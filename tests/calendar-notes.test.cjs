@@ -318,3 +318,18 @@ assert.match(html,/id="free-notes-quick"/);
 assert.match(html,/<textarea id="free-notes-text"/);
 assert.ok(!html.includes('id="free-notes-editor" hidden'));
 console.log('Independent text notes: visible rail shortcut, CRUD, autosave, reload, timestamp ties and damaged-storage protection passed');
+
+const leftPrefsKey='yugatneotime.calendar.left-groups.v41',leftPref=boot(),lp=leftPref.els;
+const groupIds=['left-balance-drawer','games-drawer','calc-panel','left-units-drawer','left-fx-drawer'];
+for(const id of groupIds){
+ assert.match(html,new RegExp('<details id="'+id+'"'));
+ lp[id].open=true;lp[id].dispatch('toggle');
+ assert.equal(JSON.parse(leftPref.store[leftPrefsKey])[id],true);
+}
+let restoredLeft=boot('',leftPref.store).els;
+for(const id of groupIds)assert.equal(restoredLeft[id].open,true);
+restoredLeft['calc-panel'].open=false;restoredLeft['calc-panel'].dispatch('toggle');
+assert.equal(boot('',leftPref.store).els['calc-panel'].open,false);
+assert.equal(boot('',{[leftPrefsKey]:'{bad'}).els['free-notes-editor'].hidden,false);
+assert.match(html,/<section id="tools-panel" class="panel"><div id="free-notes"/);
+console.log('Compact left tool groups: persisted expansion, independent notes and invalid preferences passed');
