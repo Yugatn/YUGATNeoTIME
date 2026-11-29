@@ -10,6 +10,8 @@ on:
       - 'maya.webmanifest'
       - 'maya/**'
       - 'shift-planner/**'
+      - 'calendar/**'
+      - 'tests/calendar-notes.test.cjs'
       - 'weather-sky.html'
       - 'weather-sky/**'
       - 'tests/weather-sky.test.cjs'
@@ -61,6 +63,8 @@ jobs:
         run: node tests/shift-planner.test.cjs
       - name: Run weather and sky checks
         run: node tests/weather-sky.test.cjs
+      - name: Run calendar notes checks
+        run: node tests/calendar-notes.test.cjs
       - name: Prepare public static site
         shell: bash
         run: |
@@ -70,6 +74,8 @@ jobs:
           mkdir -p site/maya
           cp maya/index.html site/maya/index.html
           cp -R shift-planner site/
+          cp -R calendar site/
+          test -s site/calendar/index.html
           cp weather-sky.html site/
           cp -R weather-sky site/
           cp manifest.webmanifest mini.webmanifest sw.js LICENSE README.md site/
@@ -233,3 +239,20 @@ jobs:
             fi
             echo "Live weather entry confirmed: ${BASE}/${entry}"
           done
+
+      - name: Verify public calendar notes
+        shell: bash
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          url="${SITE_URL%/}/calendar/?deploy=${GITHUB_SHA}"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if curl --fail --location --silent --show-error --max-time 20 "$url" -o /tmp/calendar-notes.html && grep -q 'id="notes-core"' /tmp/calendar-notes.html && grep -q 'id="week-grid"' /tmp/calendar-notes.html; then
+              echo "Live calendar confirmed: $url"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Calendar notes unavailable or stale"
+          exit 1
