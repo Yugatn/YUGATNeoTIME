@@ -155,3 +155,18 @@ v15e['show-settings'].onclick();v15e['pick-date'].value='2026-12-05';v15e['pick-
 const workspace15=html.slice(html.indexOf('<section class="panel" id="calendar-workspace"'),html.indexOf('<aside id="clock-rail"'));
 assert.ok(!workspace15.includes('id="history-controls"'));assert.ok(!workspace15.includes('id="pick-date"'));assert.ok(!workspace15.includes('id="calendar-mode-switch"'));assert.match(workspace15,/id="fx-drawer"/);
 console.log('Compact workspace, central settings, remembered currency drawer and date navigation passed');
+
+const Weather16=vm.runInNewContext(s[1][2]+'\nCalendarWeather');
+const p16={name:'Тест',latitude:52.52,longitude:13.405};assert.equal(Weather16.place(p16),true);assert.equal(Weather16.place({...p16,latitude:91}),false);assert.match(Weather16.forecast(p16),/forecast_days=7/);assert.match(Weather16.code(71),/Снег/);
+const j16={timezone:'Europe/Berlin',current:{temperature_2m:3},daily:{time:['2026-11-29','2026-11-30'],weather_code:[0,71],temperature_2m_min:[0,-2],temperature_2m_max:[5,1],precipitation_probability_max:[10,80]}};
+assert.equal(Weather16.valid(j16),true);assert.equal(Weather16.valid({...j16,daily:{...j16.daily,temperature_2m_min:[]}}),false);
+assert.equal(t('2026-11-29T12:00:00Z','UTC').dayPercent,50);
+assert.equal(t('2026-03-28T23:00:00Z','Europe/Berlin').dayPercent,100);
+assert.equal(t('2026-03-29T10:30:00Z','Europe/Berlin').dayPercent,50);
+assert.equal(t('2026-10-25T10:30:00Z','Europe/Berlin').dayPercent,50);
+assert.equal(t('2028-01-01T00:00:00Z','UTC').yearPercent,100);
+assert.equal(t('2028-07-02T00:00:00Z','UTC').yearPercent,50);
+const v16=boot('',{'yugatneotime.calendar-weather.city.v16':JSON.stringify(p16),'yugatneotime.calendar-weather.cache.v16':JSON.stringify({place:p16,data:j16,savedAt:new Date(2026,10,29,9,30).getTime()})}),e16=v16.els;
+assert.match(e16['weather-summary'].textContent,/Тест/);assert.equal(e16['weather-days'].children.length,2);assert.match(e16['weather-status'].textContent,/Сохранённый прогноз/);assert.match(e16['local-day-percent'].textContent,/%$/);assert.match(e16['city-year-percent'].textContent,/%$/);
+assert.ok(html.indexOf('id="balance-tools"')<html.indexOf('id="calendar-weather"'));assert.ok(html.indexOf('id="calendar-weather"')<html.indexOf('id="clock-tools-v5"'));
+console.log('Seven-day forecast validation, cached weather and timezone/DST/leap-year remaining percentages passed');
