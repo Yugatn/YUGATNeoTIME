@@ -118,7 +118,7 @@ assert.match(html,/#editor\{position:fixed;inset:0;margin:auto/);
 console.log('Centered note dialog, selected-day menu, cross-dialog navigation and draft protection passed');
 
 assert.match(html,/#editor\{background:rgba\(0,0,0,\.76\);backdrop-filter:none/);
-assert.match(html,/#editor::backdrop\{background:rgba\(6,12,11,\.16\);backdrop-filter:none/);
+assert.match(html,/#editor::backdrop\{background:rgba\(0,0,0,\.16\);backdrop-filter:none/);
 assert.match(html,/#editor input:not\(\[type=checkbox\]\),#editor select,#editor textarea\{background:rgba\(16,32,32,\.88\)/);
 assert.match(html,/#utility-tray\[data-view="agenda"\] #agenda\{background:transparent\}/);
 assert.match(html,/body:has\(#editor\[open\]\) #utility-tray\[data-view="agenda"\]\{visibility:hidden\}/);
