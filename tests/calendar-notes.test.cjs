@@ -116,3 +116,11 @@ e11['editor-close'].onclick();assert.equal(e11.editor.open,false);
 const protect=boot('',{},false,()=>false), ep=protect.els;ep['add-note'].onclick();ep['note-title'].value='Черновик';ep['editor-close'].onclick();assert.equal(ep.editor.open,true);ep.editor.oncancel({preventDefault(){}});assert.equal(ep.editor.open,true);
 assert.match(html,/#editor\{position:fixed;inset:0;margin:auto/);
 console.log('Centered note dialog, selected-day menu, cross-dialog navigation and draft protection passed');
+
+assert.match(html,/#editor\{background:rgba\(23,33,34,\.76\);backdrop-filter:none/);
+assert.match(html,/#editor::backdrop\{background:rgba\(6,12,11,\.16\);backdrop-filter:none/);
+assert.match(html,/#editor input:not\(\[type=checkbox\]\),#editor select,#editor textarea\{background:rgba\(16,32,32,\.88\)/);
+assert.match(html,/#utility-tray\[data-view="agenda"\] #agenda\{background:transparent\}/);
+assert.match(html,/body:has\(#editor\[open\]\) #utility-tray\[data-view="agenda"\]\{visibility:hidden\}/);
+assert.match(html,/@media\(prefers-contrast:more\)/);
+console.log('Translucent note surfaces, readable controls and unobstructed calendar CSS checks passed');
