@@ -403,3 +403,10 @@ he45['history-reader-next'].onclick();assert.equal(he45['pick-date'].value,'1865
 he45['history-reader-notes'].onclick();assert.equal(he45['history-reader'].open,false);assert.equal(he45['agenda'].hidden,false);
 assert.equal(history45.store['yugatneotime.calendar-notes.v1'],undefined);
 console.log('Independent historical reader, daily and annual chronology, year navigation and personal note isolation passed');
+
+const study46=boot('',{'yugatneotime.calendar-history.v7':JSON.stringify({RU:true,BY:true,UA:true})}),se46=study46.els;
+se46['year-mode'].onclick();se46['year-quick-input'].value='1897';se46['year-quick-go'].onclick();
+assert.match(findYearDay(se46,'1897-02-09').className,/year-exact/);
+findYearDay(se46,'1897-02-09').onclick();
+assert.ok(se46['history-reader-list'].children.some(x=>x.children.some(y=>y.textContent==='Первая всеобщая перепись населения Российской империи')));
+const study46Test=(async()=>{await se46['history-event-next'].onclick();assert.equal(se46['pick-date'].value,'1905-01-22');await se46['history-event-prev'].onclick();assert.equal(se46['pick-date'].value,'1897-02-09');se46['history-reader-year-input'].value='1924';se46['history-reader-go'].onclick();assert.equal(se46['pick-date'].value,'1924-01-01');assert.ok(se46['history-reader-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('31.01.1924'))));se46['history-reader-current'].onclick();assert.equal(se46['pick-date'].value,'2026-11-29');assert.equal(se46['year-mode'].attrs['aria-pressed'],'true');console.log('History study navigation: skip empty dates, exact constitution date, direct year and today passed')})();study46Test.catch(e=>{console.error(e);process.exitCode=1});
