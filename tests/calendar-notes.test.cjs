@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),html=read('calendar/index.html'),s=[...html.matchAll(/<script id="([^"]+)">([\s\S]*?)<\/script>/g)];
+assert.equal(s.length,3);for(const x of s)new vm.Script(x[2]);assert.equal(s[0][2].trim(),read('src/calendar-engine.js').trim());
+const C=vm.runInNewContext(s[1][2]+'\nNotesCore'),E=vm.runInNewContext(s[0][2]+'\nMayaTime');
+assert.equal(C.week('2026-11-29')[0],'2026-11-23');assert.equal(C.week('2026-12-01')[0],'2026-11-30');assert.equal(C.month('2026-11-29').length,42);assert.equal(C.moveMonth('2028-01-31',1),'2028-02-29');assert.equal(C.valid('2026-02-29'),false);
+const n=(id,start,end)=>C.note({id,date:'2026-11-29',title:id,text:'',allDay:false,color:'mint',start,end});const ns=[n('a','08:00','11:00'),n('b','09:00','10:00'),n('c','11:00','12:00'),n('d','23:00','24:00')],l=C.layout(ns);assert.equal(l[0].columns,2);assert.equal(l[1].columns,2);assert.equal(l[2].columns,1);assert.equal(l[3].b,1440);assert.equal(C.normalize({version:1,notes:ns}).notes.length,4);assert.throws(()=>n('e','12:00','11:00'));assert.throws(()=>C.normalize({version:1,notes:[ns[0],ns[0]]}));
+const era=d=>E.russianEraFromJdn(E.gregorianToJdn(d)).annoMundi;assert.equal(era('2026-11-29'),7535);assert.equal(era('2026-09-13'),7534);assert.equal(era('2026-09-14'),7535);
+const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]));for(const m of s[2][2].matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.has(m[1]),m[1]);
+assert.match(read('index.html'),/href="\.\/calendar\/"/);assert.match(read('time-mini.html'),/href="\.\/calendar\/"/);assert.match(read('sw.js'),/'\.\/calendar\/index.html'/);assert.match(read('.github/workflows/publish-pages.yml'),/cp -R calendar site\//);console.log('Calendar notes: dates, overlaps, data, eras and packaging passed');
