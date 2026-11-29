@@ -131,3 +131,16 @@ assert.ok(leftTools.indexOf('id="balance-left"')<leftTools.indexOf('id="clock-to
 assert.ok(leftTools.indexOf('id="balance-left"')<leftTools.indexOf('id="calc-panel"'));
 assert.ok(leftTools.indexOf('id="balance-left"')<leftTools.indexOf('id="unit-category"'));
 console.log('Balance tools are first in the left drawer');
+
+const v14=boot(),v14e=v14.els,v14key='yugatneotime.calendar-view.v14';
+v14e['three-mode'].onclick();assert.equal(v14e['three-mode'].attrs['aria-pressed'],'true');assert.equal(v14e['month-view'].hidden,true);assert.equal(v14e['week-view'].hidden,false);assert.equal(v14e['schedule-inner'].attrs['data-days'],'3');assert.equal(v14e['week-grid'].children.length,4);assert.equal(v14e['all-grid'].children.length,4);assert.equal(v14e['week-head'].children[1].textContent,'Вс 29.11');assert.equal(v14e['week-head'].children[2].textContent,'Пн 30.11');assert.equal(v14e['week-head'].children[3].textContent,'Вт 01.12');
+v14e.next.onclick();assert.equal(v14e['pick-date'].value,'2026-12-02');v14e.prev.onclick();assert.equal(v14e['pick-date'].value,'2026-11-29');
+assert.equal(JSON.parse(v14.store[v14key]).mode,'three');assert.equal(boot('',v14.store).els['week-grid'].children.length,4);
+v14e['day-mode'].onclick();assert.equal(v14e['week-grid'].children.length,2);assert.equal(v14e['schedule-inner'].attrs['data-days'],'1');assert.match(v14e.period.textContent,/29/);
+v14e.next.onclick();assert.equal(v14e['pick-date'].value,'2026-11-30');v14e['week-grid'].children[1].children[10].onclick();assert.equal(v14e.editor.open,true);assert.equal(v14e['note-date'].value,'2026-11-30');assert.equal(v14e.start.value,'10:00');v14e['editor-close'].onclick();
+assert.equal(boot('',v14.store).els['day-mode'].attrs['aria-pressed'],'true');
+v14e['remember-view'].checked=false;v14e['remember-view'].onchange();assert.equal(JSON.parse(v14.store[v14key]).remember,false);assert.equal(v14e['day-mode'].attrs['aria-pressed'],'true');assert.equal(boot('',v14.store).els['month-mode'].attrs['aria-pressed'],'true');
+v14e['remember-view'].checked=true;v14e['remember-view'].onchange();assert.equal(boot('',v14.store).els['day-mode'].attrs['aria-pressed'],'true');
+assert.equal(boot('',{[v14key]:'{"remember":true,"mode":"unknown"}'}).els['month-mode'].attrs['aria-pressed'],'true');
+assert.match(html,/#schedule-inner\[data-days="3"\]/);
+console.log('One-day and three-day calendar modes, dates, navigation, timed notes and view persistence passed');
