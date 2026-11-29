@@ -124,3 +124,10 @@ assert.match(html,/#utility-tray\[data-view="agenda"\] #agenda\{background:trans
 assert.match(html,/body:has\(#editor\[open\]\) #utility-tray\[data-view="agenda"\]\{visibility:hidden\}/);
 assert.match(html,/@media\(prefers-contrast:more\)/);
 console.log('Translucent note surfaces, readable controls and unobstructed calendar CSS checks passed');
+
+assert.match(html,/<section id="tools-panel" class="panel"><div id="balance-tools" class="clock-tools"><h2>Колёса баланса<\/h2>/);
+const leftTools=html.slice(html.indexOf('<section id="tools-panel"'),html.indexOf('</section>',html.indexOf('<section id="tools-panel"')));
+assert.ok(leftTools.indexOf('id="balance-left"')<leftTools.indexOf('id="clock-tools-v5"'));
+assert.ok(leftTools.indexOf('id="balance-left"')<leftTools.indexOf('id="calc-panel"'));
+assert.ok(leftTools.indexOf('id="balance-left"')<leftTools.indexOf('id="unit-category"'));
+console.log('Balance tools are first in the left drawer');
