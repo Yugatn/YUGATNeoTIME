@@ -39,3 +39,14 @@ function workspaceChecks(assert){const b=boot(),e=b.els;assert.equal(e['month-gr
 
 workspaceChecks(assert);
 assert.match(html,/id="calendar-workspace"/);assert.match(html,/id="clock-toggle"/);assert.match(html,/height:100dvh/);console.log('Calendar fixed workspace, collapse, persistence, notes, timers and storage safety passed');
+
+
+function toolsChecks(T,assert){
+const state=T.blank(),n=new Date(2026,10,29,9,50).getTime();state.watch.start=n;assert.equal(T.elapsed(state.watch,n+125000),125000);assert.equal(T.display(125000),'00:02:05');state.watch.base=T.elapsed(state.watch,n+125000);state.watch.start=null;assert.equal(T.elapsed(state.watch,n+140000),125000);
+state.timer={duration:60000,left:60000,end:n+60000};assert.equal(T.remaining(state.timer,n+20000),40000);assert.equal(T.advance(state,n+59999).length,0);assert.equal(T.advance(state,n+60000).length,1);assert.equal(state.timer.end,null);assert.equal(T.advance(state,n+90000).length,0);
+const due=T.next('10:00',n);assert.equal(new Date(due).getHours(),10);assert.equal(new Date(due).getDate(),29);state.alarms.push({id:'a',time:'10:00',at:due,daily:false,on:true,label:'Встреча'},{id:'b',time:'10:00',at:due,daily:true,on:true,label:''});assert.equal(T.advance(state,due).length,2);assert.equal(state.alarms[0].on,false);assert.equal(state.alarms[1].on,true);assert.equal(new Date(state.alarms[1].at).getDate(),30);assert.equal(T.advance(state,due).length,0);assert.equal(T.normalize(JSON.parse(JSON.stringify(state))).signals.length,3);
+const z=boot(),e=z.els;e['sw-start'].onclick();assert.equal(e['sw-start'].textContent,'Пауза');e['sw-lap'].onclick();assert.equal(e['sw-laps'].children.length,1);e['sw-reset'].onclick();assert.equal(e['sw-value'].textContent,'00:00:00');e['cd-h'].value='0';e['cd-m'].value='1';e['cd-s'].value='30';e['cd-start'].onclick();assert.equal(e['cd-value'].textContent,'00:01:30');assert.equal(e['cd-start'].textContent,'Пауза');e['cd-start'].onclick();assert.equal(e['cd-state'].textContent,'Готов к запуску');e['preset-25'].onclick();assert.equal(e['cd-value'].textContent,'00:25:00');e['alarm-time'].value='10:00';e['alarm-label'].value='Звонок';e['alarm-daily'].checked=true;e['alarm-add'].onclick();assert.equal(JSON.parse(z.store['yugatneotime.clock-tools.v1']).alarms.length,1);assert.equal(boot('',z.store).els['alarm-list'].children.length,1);
+const expired=T.blank();expired.timer={duration:1000,left:1000,end:n-1000};const store={'yugatneotime.clock-tools.v1':JSON.stringify(expired)};const b=boot('',store);assert.equal(b.els['clock-signal'].hidden,false);assert.equal(b.els['cd-value'].textContent,'00:00:00');b.els['signal-ok'].onclick();assert.equal(b.els['clock-signal'].hidden,true);
+}
+
+toolsChecks(vm.runInNewContext(s[1][2]+'\nClockTools'),assert);assert.match(html,/id="clock-tools-v5"/);console.log('Clock tools regression passed');
