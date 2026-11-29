@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),html=read('calendar/index.html'),s=[...html.matchAll(/<script id="([^"]+)">([\s\S]*?)<\/script>/g)];
-assert.equal(s.length,3);for(const x of s)new vm.Script(x[2]);assert.equal(s[0][2].trim(),read('src/calendar-engine.js').trim());
+assert.equal(s.length,4);assert.equal(s.map(x=>x[1]).join(','),'embedded-calendar-engine,notes-core,notes-ui,free-notes-ui');for(const x of s)new vm.Script(x[2]);assert.equal(s[0][2].trim(),read('src/calendar-engine.js').trim());
 const C=vm.runInNewContext(s[1][2]+'\nNotesCore'),E=vm.runInNewContext(s[0][2]+'\nMayaTime');
 assert.equal(C.week('2026-11-29')[0],'2026-11-23');assert.equal(C.week('2026-12-01')[0],'2026-11-30');assert.equal(C.month('2026-11-29').length,42);assert.equal(C.moveMonth('2028-01-31',1),'2028-02-29');assert.equal(C.valid('2026-02-29'),false);
 const n=(id,start,end)=>C.note({id,date:'2026-11-29',title:id,text:'',allDay:false,color:'mint',start,end});const ns=[n('a','08:00','11:00'),n('b','09:00','10:00'),n('c','11:00','12:00'),n('d','23:00','24:00')],l=C.layout(ns);assert.equal(l[0].columns,2);assert.equal(l[1].columns,2);assert.equal(l[2].columns,1);assert.equal(l[3].b,1440);assert.equal(C.normalize({version:1,notes:ns}).notes.length,4);assert.throws(()=>n('e','12:00','11:00'));assert.throws(()=>C.normalize({version:1,notes:[ns[0],ns[0]]}));
@@ -33,8 +33,8 @@ console.log('Calendar notes, world clocks, priorities, reminders and countdowns 
 // Actual event-handler smoke tests for the fixed workspace.
 const scripts=s.map(x=>x[2]);
 
-class Elem{constructor(){this.children=[];this.value='';this.textContent='';this.style={};this.hidden=false;this.checked=false;this.attrs={};this.classes=new Set();this.classList={add:c=>this.classes.add(c),toggle:(c,on)=>{if(on===undefined)on=!this.classes.has(c);if(on)this.classes.add(c);else this.classes.delete(c);return on},contains:c=>this.classes.has(c)};this.scrollTop=0;this.scrollLeft=0}append(...n){this.children.push(...n)}replaceChildren(...n){this.children=n}setAttribute(k,v){this.attrs[k]=v}removeAttribute(k){delete this.attrs[k]}focus(){}showModal(){this.open=true}close(){this.open=false}querySelector(s){for(const n of this.children){if(n.className===s.slice(1))return n;const a=n.querySelector(s);if(a)return a}return null}}
-function boot(search='',store={},mobile=false,confirmFn=()=>true,fetchFn=undefined,abortFn=undefined,nav={}){const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]),els=Object.fromEntries(ids.map(id=>[id,new Elem()])),body=new Elem(),events={};const doc={getElementById:id=>els[id],createElement:()=>new Elem(),body},storage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v};const fixed=new Date(2026,10,29,9,50).getTime();class FixedDate extends Date{constructor(...a){super(...(a.length?a:[fixed]))}static now(){return fixed}}const win={matchMedia:()=>({matches:mobile}),addEventListener:(n,fn)=>events[n]=fn};let tick;new Function('document','localStorage','window','navigator','location','confirm','setInterval','URLSearchParams','Date','fetch','AbortController',scripts.join('\n'))(doc,storage,win,nav, {protocol:'https:',search},confirmFn,fn=>{tick=fn;return 0},URLSearchParams,FixedDate,fetchFn,abortFn);return{els,body,events,tick,store}}
+class Elem{constructor(){this.children=[];this.value='';this.textContent='';this.style={};this.hidden=false;this.checked=false;this.attrs={};this.classes=new Set();this.classList={add:c=>this.classes.add(c),toggle:(c,on)=>{if(on===undefined)on=!this.classes.has(c);if(on)this.classes.add(c);else this.classes.delete(c);return on},contains:c=>this.classes.has(c)};this.scrollTop=0;this.scrollLeft=0;this.listeners={}}addEventListener(k,fn){(this.listeners[k]??=[]).push(fn)}dispatch(k,event={}){for(const fn of this.listeners[k]||[])fn(event)}getAttribute(k){return this.attrs[k]??null}click(){this.onclick?.()}append(...n){this.children.push(...n)}replaceChildren(...n){this.children=n}setAttribute(k,v){this.attrs[k]=v}removeAttribute(k){delete this.attrs[k]}focus(){}showModal(){this.open=true}close(){this.open=false}querySelector(s){for(const n of this.children){if(n.className===s.slice(1))return n;const a=n.querySelector(s);if(a)return a}return null}}
+function boot(search='',store={},mobile=false,confirmFn=()=>true,fetchFn=undefined,abortFn=undefined,nav={}){const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]),els=Object.fromEntries(ids.map(id=>[id,new Elem()])),body=new Elem(),events={};const doc={getElementById:id=>els[id],createElement:()=>new Elem(),body},storage={getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v};const fixed=new Date(2026,10,29,9,50).getTime();class FixedDate extends Date{constructor(...a){super(...(a.length?a:[fixed]))}static now(){return fixed}}const win={matchMedia:()=>({matches:mobile}),addEventListener:(n,fn)=>{const previous=events[n];events[n]=e=>{previous?.(e);fn(e)}}};let tick;new Function('document','localStorage','window','navigator','location','confirm','setInterval','URLSearchParams','Date','fetch','AbortController',scripts.join('\n'))(doc,storage,win,nav, {protocol:'https:',search},confirmFn,fn=>{tick=fn;return 0},URLSearchParams,FixedDate,fetchFn,abortFn);return{els,body,events,tick,store}}
 function workspaceChecks(assert){const b=boot(),e=b.els;assert.equal(e['month-grid'].children.length,49);assert.equal(e['clock-toggle'].attrs['aria-expanded'],'true');e['clock-toggle'].onclick();assert.equal(b.body.classes.has('clocks-closed'),true);assert.equal(e['clock-panel'].inert,true);assert.equal(e['clock-toggle'].attrs['aria-expanded'],'false');assert.equal(JSON.parse(b.store['yugatneotime.calendar-layout.v4']).clockClosed,true);const restored=boot('',b.store);assert.equal(restored.els['clock-toggle'].attrs['aria-expanded'],'false');restored.els['clock-toggle'].onclick();assert.equal(restored.body.classes.has('clocks-closed'),false);assert.equal(boot('',{},true).els['clock-toggle'].attrs['aria-expanded'],'false');e['week-mode'].onclick();assert.equal(e['week-grid'].children.length,8);e['week-scroll'].scrollTop=540;e['week-scroll'].scrollLeft=100;e['next'].onclick();assert.equal(e['week-scroll'].scrollTop,540);assert.equal(e['week-scroll'].scrollLeft,100);e['show-agenda'].onclick();assert.equal(e['utility-tray'].hidden,false);assert.equal(e.agenda.hidden,false);assert.equal(e['priority-panel'].hidden,true);e['show-settings'].onclick();assert.equal(e['settings-panel'].hidden,false);assert.equal(e['calendar-settings-dialog'].open,true);assert.equal(e['utility-tray'].hidden,true);e['settings-done'].onclick();assert.equal(e['calendar-settings-dialog'].open,false);e['today'].onclick();e['add-note'].onclick();e['note-date'].value='2026-11-29';e['note-title'].value='Тест';e['all-day'].checked=false;e['all-day'].onchange();e.start.value='10:00';e.end.value='11:00';e['note-priority'].value='high';e['note-reminder'].value='15';e['note-form'].onsubmit({preventDefault(){}});const note=JSON.parse(b.store['yugatneotime.calendar-notes.v1']).notes[0];assert.equal(note.title,'Тест');assert.equal(e['show-timers'].textContent,'Таймеры · 1');e['show-timers'].onclick();assert.equal(e['priority-panel'].hidden,false);assert.equal(e['priority-list'].children[0].children[3].textContent,'00:10:00');const t=boot('?view=timers&note='+note.id,b.store);assert.equal(t.body.classes.has('timer-only'),true);assert.equal(t.els['priority-panel'].hidden,false);assert.equal(t.els['utility-tray'].hidden,false);assert.equal(t.els['priority-list'].children[0].children[3].textContent,'00:10:00');assert.equal(e['city-clock'].textContent.length,8);const broken={'yugatneotime.calendar-notes.v1':'{bad'};const k=boot('',broken);k.els['add-note'].onclick();k.els['note-title'].value='Новая';k.els['note-form'].onsubmit({preventDefault(){}});assert.equal(broken['yugatneotime.calendar-notes.v1'],'{bad');assert.match(k.els['workspace-status'].textContent,/не прочитано/)}
 
 workspaceChecks(assert);
@@ -125,12 +125,12 @@ assert.match(html,/body:has\(#editor\[open\]\) #utility-tray\[data-view="agenda"
 assert.match(html,/@media\(prefers-contrast:more\)/);
 console.log('Translucent note surfaces, readable controls and unobstructed calendar CSS checks passed');
 
-assert.match(html,/<section id="tools-panel" class="panel"><div id="balance-tools" class="clock-tools"><h2>Колёса баланса<\/h2>/);
+assert.match(html,/<section id="tools-panel" class="panel"><div id="free-notes" class="clock-tools">/);assert.match(html,/<div id="balance-tools" class="clock-tools"><h2>Колёса баланса<\/h2>/);
 const leftTools=html.slice(html.indexOf('<section id="tools-panel"'),html.indexOf('</section>',html.indexOf('<section id="tools-panel"')));
 assert.ok(!leftTools.includes('id="clock-tools-v5"'));
 assert.ok(leftTools.indexOf('id="balance-left"')<leftTools.indexOf('id="calc-panel"'));
 assert.ok(leftTools.indexOf('id="balance-left"')<leftTools.indexOf('id="unit-category"'));
-console.log('Balance tools are first in the left drawer');
+assert.ok(leftTools.indexOf('id="free-notes"')<leftTools.indexOf('id="balance-tools"'));console.log('Standalone notes first; balance tools remain above calculators and converters');
 
 const v14=boot(),v14e=v14.els,v14key='yugatneotime.calendar-view.v14';
 v14e['three-mode'].onclick();assert.equal(v14e['three-mode'].attrs['aria-pressed'],'true');assert.equal(v14e['month-view'].hidden,true);assert.equal(v14e['week-view'].hidden,false);assert.equal(v14e['schedule-inner'].attrs['data-days'],'3');assert.equal(v14e['week-grid'].children.length,4);assert.equal(v14e['all-grid'].children.length,4);assert.equal(v14e['week-head'].children[1].textContent,'Вс 29.11');assert.equal(v14e['week-head'].children[2].textContent,'Пн 30.11');assert.equal(v14e['week-head'].children[3].textContent,'Вт 01.12');
@@ -282,3 +282,34 @@ console.log('Annual symmetry: ordered 12 months, six equal week rows, responsive
 const b36=boot('',{'yugatneotime.calendar-history.v7':JSON.stringify({RU:true,BY:true,UA:true})}),e36=b36.els;e36['year-mode'].onclick();e36['year-quick-input'].value='1961';e36['year-quick-go'].onclick();
 for(const [left,right] of [[false,false],[true,false],[false,true],[true,true]]){if((e36['tools-toggle'].attrs['aria-expanded']==='true')!==left)e36['tools-toggle'].onclick();if((e36['clock-toggle'].attrs['aria-expanded']==='true')!==right)e36['clock-toggle'].onclick();assert.equal(e36['tools-toggle'].attrs['aria-expanded'],String(left));assert.equal(e36['clock-toggle'].attrs['aria-expanded'],String(right));assert.equal(e36['year-grid'].children.length,12);assert.ok(e36['year-grid'].children.every(m=>m.children[1].children.length===49));assert.match(findYearDay(e36,'1961-04-12').className,/year-exact/)}
 assert.match(html,/@container annual-calendar \(min-width:560px\)\{\s*#year-grid\{grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/);assert.ok(!html.includes('body.tools-closed.clocks-closed #year-grid'));assert.match(html,/@container annual-calendar \(min-width:840px\)/);console.log('Annual grid independent of rail state, compact six-column layout and preserved dates passed');
+
+const free=boot(),fe=free.els,freeKey='yugatneotime.calendar.free-text-notes.v1';
+assert.equal(fe['tools-toggle'].attrs['aria-expanded'],'false');
+fe['free-notes-quick'].onclick();
+assert.equal(fe['tools-toggle'].attrs['aria-expanded'],'true');
+assert.equal(fe['free-notes-drawer'].open,true);
+assert.equal(fe['tools-panel'].scrollTop,0);
+assert.equal(fe['free-notes-editor'].hidden,true);
+fe['free-notes-add'].onclick();
+fe['free-notes-title'].value='Идея';
+fe['free-notes-title'].dispatch('input');
+fe['free-notes-text'].value='Текст без даты';
+fe['free-notes-text'].dispatch('input');
+const firstFree=JSON.parse(free.store[freeKey])[0];
+assert.equal(firstFree.title,'Идея');
+assert.equal(firstFree.text,'Текст без даты');
+assert.equal(free.store['yugatneotime.calendar-notes.v1'],undefined);
+fe['free-notes-add'].onclick();
+fe['free-notes-text'].value='Вторая запись';
+fe['free-notes-text'].dispatch('input');
+const freshFree=boot('',free.store).els;
+assert.equal(freshFree['free-notes-text'].value,'Вторая запись');
+freshFree['free-notes-list'].value=firstFree.id;freshFree['free-notes-list'].onchange();
+assert.equal(freshFree['free-notes-title'].value,'Идея');
+freshFree['free-notes-delete'].onclick();assert.equal(JSON.parse(free.store[freeKey]).length,1);
+const brokenFree=boot('',{[freeKey]:'{bad'});
+assert.equal(brokenFree.els['free-notes-add'].disabled,true);
+assert.equal(brokenFree.store[freeKey],'{bad');
+assert.match(html,/id="free-notes-drawer" open/);
+assert.match(html,/id="free-notes-quick"/);
+console.log('Independent text notes: visible rail shortcut, CRUD, autosave, reload, timestamp ties and damaged-storage protection passed');
