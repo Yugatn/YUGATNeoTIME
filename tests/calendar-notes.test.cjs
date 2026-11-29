@@ -126,7 +126,7 @@ assert.match(html,/@media\(prefers-contrast:more\)/);
 console.log('Translucent note surfaces, readable controls and unobstructed calendar CSS checks passed');
 
 assert.match(html,/<section id="tools-panel" class="panel"><div id="free-notes" class="clock-tools">/);assert.match(html,/<div id="balance-tools" class="clock-tools"><h2>Колёса баланса<\/h2>/);
-const leftTools=html.slice(html.indexOf('<section id="tools-panel"'),html.indexOf('</section>',html.indexOf('<section id="tools-panel"')));
+const leftTools=html.slice(html.indexOf('<section id="tools-panel"'),html.indexOf('<div id="tools-rail-controls">'));assert.ok(leftTools.includes('id="selected-day-balance-open"'));assert.ok(leftTools.includes('id="balance-left"'));assert.ok(leftTools.includes('id="calc-panel"'));
 assert.ok(!leftTools.includes('id="clock-tools-v5"'));
 assert.ok(leftTools.indexOf('id="balance-left"')<leftTools.indexOf('id="calc-panel"'));
 assert.ok(leftTools.indexOf('id="balance-left"')<leftTools.indexOf('id="unit-category"'));
@@ -514,3 +514,9 @@ const mob57=boot('',{},true).els;mob57['year-mode'].onclick();findYearDay(mob57,
 ba57['year-quick-input'].value='1762';ba57['year-quick-go'].onclick();findYearDay(ba57,'1762-07-09').onclick();assert.ok(ba57['day-popup-history'].children.some(x=>x.children.some(y=>y.textContent==='Восшествие Екатерины II на престол')));
 const d57=JSON.parse(html.match(/const HISTORY_STUDY_57=(.*?);\n/)[1]);assert.equal(d57.length,10);
 console.log('Daily balance restored in desktop popup and mobile sidebar: save, reopen, progress, future goals and historical archive; new chronology passed');
+
+const early58=boot('',{'yugatneotime.calendar-history.v7':JSON.stringify({RU:true,BY:true,UA:true})}),ee58=early58.els;
+ee58['year-mode'].onclick();ee58['year-quick-input'].value='882';ee58['year-quick-go'].onclick();assert.equal(ee58['year-history-context'].hidden,false);assert.ok(ee58['year-context-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('Утверждение князя Олега'))));assert.ok(!findYearDay(ee58,'0882-01-01').className.includes('year-exact'));
+ee58['year-quick-input'].value='1530';ee58['year-quick-go'].onclick();findYearDay(ee58,'1530-09-04').onclick();assert.ok(ee58['day-popup-history'].children.some(x=>x.children.some(y=>y.textContent==='Рождение Ивана IV Грозного')));ee58['day-popup-done'].onclick();
+const d58=JSON.parse(html.match(/const HISTORY_STUDY_58=(.*?);\n/)[1]);assert.equal(d58.length,19);for(const e of d58){assert.ok(e[0].length===4||C.valid(e[0]));assert.ok(e[4].startsWith('https://'))}
+console.log('Early Rus and Muscovite chronology: year-only events, exact dates, desktop popup and preserved balance access passed');
