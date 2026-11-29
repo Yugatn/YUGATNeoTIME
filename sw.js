@@ -1,7 +1,7 @@
 /* YUGATNeoTIME PWA: same-origin offline app shell; no user data is cached. */
 'use strict';
 const CACHE_PREFIX='yugatneotime-shell-';
-const CACHE_NAME=CACHE_PREFIX+'2026-11-29-calendar-history-v21';
+const CACHE_NAME=CACHE_PREFIX+'2026-11-29-calendar-history-v22';
 const BASE=new URL(self.registration.scope);
 // Public, static resources only. Do not add localStorage, JSON exports or remote APIs.
 const ASSETS=[
@@ -20,7 +20,9 @@ const ASSETS=[
  './data/cultural-transmission-example.json'
 ];
 const urls=ASSETS.map(path=>new URL(path,BASE).href);
-const allow=new Set(urls);
+// Historical supplements are fetched and cached only when a period is requested.
+const HISTORY_ASSETS=['1200','1700','1800','1900'].map(c=>new URL('./calendar/history/'+c+'.v1.json',BASE).href);
+const allow=new Set([...urls,...HISTORY_ASSETS]);
 self.addEventListener('install',event=>{
  // Essential pages must be available. Optional older atlas assets must not
  // make the whole PWA installation fail when one resource is unavailable.
