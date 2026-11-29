@@ -167,6 +167,15 @@ assert.equal(t('2026-10-25T10:30:00Z','Europe/Berlin').dayPercent,50);
 assert.equal(t('2028-01-01T00:00:00Z','UTC').yearPercent,100);
 assert.equal(t('2028-07-02T00:00:00Z','UTC').yearPercent,50);
 const v16=boot('',{'yugatneotime.calendar-weather.city.v16':JSON.stringify(p16),'yugatneotime.calendar-weather.cache.v16':JSON.stringify({place:p16,data:j16,savedAt:new Date(2026,10,29,9,30).getTime()})}),e16=v16.els;
-assert.match(e16['weather-summary'].textContent,/Тест/);assert.equal(e16['weather-days'].children.length,2);assert.match(e16['weather-status'].textContent,/Сохранённый прогноз/);assert.match(e16['local-day-percent'].textContent,/%$/);assert.match(e16['city-year-percent'].textContent,/%$/);
+assert.match(e16['weather-summary'].textContent,/Тест/);assert.equal(e16['weather-days'].children.length,2);assert.match(e16['weather-status'].textContent,/Сохранённый прогноз/);assert.ok(e16['local-day-bar'].style.width.endsWith('%'));assert.ok(e16['city-year-bar'].style.width.endsWith('%'));
 assert.ok(html.indexOf('id="balance-tools"')<html.indexOf('id="calendar-weather"'));assert.ok(html.indexOf('id="calendar-weather"')<html.indexOf('id="clock-tools-v5"'));
 console.log('Seven-day forecast validation, cached weather and timezone/DST/leap-year remaining percentages passed');
+
+const H17={...j16,hourly:{time:['2026-11-29T08:00','2026-11-29T09:00','2026-11-29T10:00','2026-11-29T11:00'],temperature_2m:[1,2,3,4],precipitation_probability:[0,20,60,100]}};
+const hrs17=Weather16.hours(H17,'2026-11-29T09:00',2);assert.equal(hrs17.length,2);assert.equal(hrs17[0].temp,2);assert.equal(hrs17[1].rain,60);assert.match(Weather16.chart(hrs17),/<path d=/);assert.match(Weather16.chart(hrs17),/Вероятность осадков/);assert.equal(Weather16.chart([]),'');
+assert.match(Weather16.forecast(p16),/hourly=temperature_2m,precipitation_probability/);
+assert.ok(!html.includes('id="local-day-percent"'));assert.match(html,/class="settings-gear"/);
+const v17=boot('',{'yugatneotime.calendar-weather.city.v16':JSON.stringify(p16),'yugatneotime.calendar-weather.cache.v16':JSON.stringify({place:p16,data:H17,savedAt:new Date(2026,10,29,9,30).getTime()})}),e17=v17.els;
+e17['weather-details-open'].onclick();assert.equal(e17['weather-dialog'].open,true);assert.match(e17['weather-dialog-place'].textContent,/Тест/);assert.equal(e17['weather-dialog-days'].children.length,2);
+e17['weather-chart-period'].value='48';e17['weather-chart-period'].onchange();e17['weather-dialog-done'].onclick();assert.equal(e17['weather-dialog'].open,false);
+console.log('Compact rails, gear icon, bar-only countdown and detailed weather chart passed');
