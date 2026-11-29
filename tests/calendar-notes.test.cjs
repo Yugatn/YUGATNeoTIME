@@ -166,7 +166,7 @@ assert.equal(t('2026-03-29T10:30:00Z','Europe/Berlin').dayPercent,50);
 assert.equal(t('2026-10-25T10:30:00Z','Europe/Berlin').dayPercent,50);
 assert.equal(t('2028-01-01T00:00:00Z','UTC').yearPercent,100);
 assert.equal(t('2028-07-02T00:00:00Z','UTC').yearPercent,50);
-const v16=boot('',{'yugatneotime.calendar-weather.city.v16':JSON.stringify(p16),'yugatneotime.calendar-weather.cache.v16':JSON.stringify({place:p16,data:j16,savedAt:new Date(2026,10,29,9,30).getTime()})}),e16=v16.els;
+const v16=boot('',{'yugatneotime.calendar-clock.v2':JSON.stringify({...p16,zone:'Europe/Berlin'}),'yugatneotime.calendar-weather.city.v16':JSON.stringify(p16),'yugatneotime.calendar-weather.cache.v16':JSON.stringify({place:p16,data:j16,savedAt:new Date(2026,10,29,9,30).getTime()})}),e16=v16.els;
 assert.match(e16['weather-summary'].textContent,/Тест/);assert.equal(e16['weather-days'].children.length,2);assert.match(e16['weather-status'].textContent,/Сохранённый прогноз/);assert.ok(e16['local-day-bar'].style.width.endsWith('%'));assert.ok(e16['city-year-bar'].style.width.endsWith('%'));
 assert.ok(html.indexOf('id="balance-tools"')<html.indexOf('id="calendar-weather"'));assert.ok(html.indexOf('id="calendar-weather"')<html.indexOf('id="clock-tools-v5"'));
 console.log('Seven-day forecast validation, cached weather and timezone/DST/leap-year remaining percentages passed');
@@ -175,7 +175,7 @@ const H17={...j16,hourly:{time:['2026-11-29T08:00','2026-11-29T09:00','2026-11-2
 const hrs17=Weather16.hours(H17,'2026-11-29T09:00',2);assert.equal(hrs17.length,2);assert.equal(hrs17[0].temp,2);assert.equal(hrs17[1].rain,60);assert.match(Weather16.chart(hrs17),/<path d=/);assert.match(Weather16.chart(hrs17),/Вероятность осадков/);assert.equal(Weather16.chart([]),'');
 assert.match(Weather16.forecast(p16),/hourly=temperature_2m,precipitation_probability/);
 assert.ok(!html.includes('id="local-day-percent"'));assert.match(html,/class="settings-gear"/);
-const v17=boot('',{'yugatneotime.calendar-weather.city.v16':JSON.stringify(p16),'yugatneotime.calendar-weather.cache.v16':JSON.stringify({place:p16,data:H17,savedAt:new Date(2026,10,29,9,30).getTime()})}),e17=v17.els;
+const v17=boot('',{'yugatneotime.calendar-clock.v2':JSON.stringify({...p16,zone:'Europe/Berlin'}),'yugatneotime.calendar-weather.city.v16':JSON.stringify(p16),'yugatneotime.calendar-weather.cache.v16':JSON.stringify({place:p16,data:H17,savedAt:new Date(2026,10,29,9,30).getTime()})}),e17=v17.els;
 e17['weather-details-open'].onclick();assert.equal(e17['weather-dialog'].open,true);assert.match(e17['weather-dialog-place'].textContent,/Тест/);assert.equal(e17['weather-dialog-days'].children.length,2);
 e17['weather-chart-period'].value='48';e17['weather-chart-period'].onchange();e17['weather-dialog-done'].onclick();assert.equal(e17['weather-dialog'].open,false);
 console.log('Compact rails, gear icon, bar-only countdown and detailed weather chart passed');
@@ -187,3 +187,10 @@ const v18=boot(),e18=v18.els;assert.ok(e18['game-select'].children.length>=40);e
 e18['game-select'].value='https://example.com';e18['game-open'].onclick();assert.equal(e18['game-dialog'].open,false);
 assert.match(html,/#tools-panel #weather-details-open,#tools-panel #game-open\{width:100%;min-height:38px/);
 console.log('Weather day timeline, current-time marker and existing game launcher passed');
+
+const v19=boot(),e19=v19.els;assert.match(e19['weather-summary'].textContent,/Москва/);assert.equal(e19['weather-city'].value,'Москва');
+const restored19=boot('',{'yugatneotime.calendar-clock.v2':JSON.stringify({name:'Берлин',zone:'Europe/Berlin',latitude:52.52,longitude:13.405}),'yugatneotime.calendar-weather.city.v16':JSON.stringify({name:'Москва',latitude:55.7558,longitude:37.6173})});
+assert.match(restored19.els['weather-summary'].textContent,/Берлин/);assert.equal(restored19.els['weather-city'].value,'Берлин');assert.equal(JSON.parse(restored19.store['yugatneotime.calendar-weather.city.v16']).latitude,52.52);
+restored19.els['custom-city'].value='Москва';restored19.els['zone-select'].value='Europe/Moscow';restored19.els['apply-zone'].onclick();assert.match(restored19.els['weather-summary'].textContent,/Москва/);assert.equal(JSON.parse(restored19.store['yugatneotime.calendar-clock.v2']).latitude,55.7558);
+assert.match(html,/syncClockWeather\(\);\s*const GAME_CATALOG/);
+console.log('Forecast initializes from saved clock city and changes with clock selection');
