@@ -179,3 +179,11 @@ const v17=boot('',{'yugatneotime.calendar-weather.city.v16':JSON.stringify(p16),
 e17['weather-details-open'].onclick();assert.equal(e17['weather-dialog'].open,true);assert.match(e17['weather-dialog-place'].textContent,/Тест/);assert.equal(e17['weather-dialog-days'].children.length,2);
 e17['weather-chart-period'].value='48';e17['weather-chart-period'].onchange();e17['weather-dialog-done'].onclick();assert.equal(e17['weather-dialog'].open,false);
 console.log('Compact rails, gear icon, bar-only countdown and detailed weather chart passed');
+
+const w18=Weather16.dayWindow(H17,'2026-11-29',24);
+assert.equal(w18.length,4);assert.match(Weather16.chart(w18,'2026-11-29T09:30'),/Сейчас 09:30/);
+assert.match(Weather16.forecast(p16),/past_days=2/);assert.ok(!Weather16.chart(w18,'2026-12-01T09:30').includes('Сейчас'));
+const v18=boot(),e18=v18.els;assert.ok(e18['game-select'].children.length>=40);e18['game-select'].value='tetris/';e18['game-open'].onclick();assert.equal(e18['game-dialog'].open,true);assert.equal(e18['game-frame'].src,'https://yugatn.github.io/YUGATNEO_GAME/tetris/');assert.match(e18['game-dialog-title'].textContent,/Tetris/);e18['game-close'].onclick();assert.equal(e18['game-dialog'].open,false);assert.equal(e18['game-frame'].src,'about:blank');assert.equal(boot('',v18.store).els['game-select'].value,'tetris/');
+e18['game-select'].value='https://example.com';e18['game-open'].onclick();assert.equal(e18['game-dialog'].open,false);
+assert.match(html,/#tools-panel #weather-details-open,#tools-panel #game-open\{width:100%;min-height:38px/);
+console.log('Weather day timeline, current-time marker and existing game launcher passed');
