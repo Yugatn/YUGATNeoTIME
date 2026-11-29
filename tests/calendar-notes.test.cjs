@@ -93,3 +93,15 @@ assert.equal(e9['balance-trend'].hidden,false);
 e9['pick-date'].value='2026-12-02';e9['pick-date'].onchange();assert.equal(e9['balance-day'].open,true);
 assert.match(e9['balance-mode'].textContent,/План/);
 console.log('Calculator arithmetic, day wheel, monthly progress and trends passed');
+
+const b10=boot(),e10=b10.els;
+assert.equal(Boolean(e10['balance-dialog'].open),false);
+e10['balance-day-open'].onclick();assert.equal(e10['balance-dialog'].open,true);
+assert.match(e10['balance-dialog-date'].textContent,/29/);
+e10['balance-next'].onclick();assert.equal(e10['pick-date'].value,'2026-11-30');assert.match(e10['balance-mode'].textContent,/План/);
+e10['balance-prev'].onclick();assert.equal(e10['pick-date'].value,'2026-11-29');
+e10['balance-close'].onclick();assert.equal(e10['balance-dialog'].open,false);
+e10['balance-agenda-progress'].onclick();assert.equal(e10['balance-dialog'].open,true);assert.equal(e10['balance-progress'].open,true);
+e10['balance-dialog'].oncancel({preventDefault(){}});assert.equal(e10['balance-dialog'].open,false);
+e10['pick-date'].value='2026-11-29';e10['pick-date'].onchange();assert.equal(e10['balance-dialog'].open,true);
+console.log('Centered balance modal, date navigation, progress and close passed');
