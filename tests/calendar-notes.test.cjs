@@ -77,3 +77,19 @@ e8['balance-save'].onclick();assert.equal(JSON.parse(b8.store[bk])['2026-12-01|m
 e8['cd-d'].value='365';e8['cd-h'].value='0';e8['cd-m'].value='0';e8['cd-s'].value='0';e8['cd-start'].onclick();assert.equal(e8['cd-value'].textContent,'365 д · 00:00:00.00');
 e8['era-swap'].onclick();assert.equal(e8['era-blocks'].children[0],e8['era-reform']);
 console.log('Daily balance wheels, dated goals, saved snapshots, long timer and era order passed');
+
+const b9=boot(),e9=b9.els;
+e9['calc-input'].value='1200 × 15%';e9['calc-input'].oninput();assert.equal(e9['calc-result'].textContent,'180');
+e9['calc-input'].value='(2+3)*4';e9['calc-input'].oninput();assert.equal(e9['calc-result'].textContent,'20');
+e9['calc-input'].value='1/0';e9['calc-input'].oninput();assert.equal(e9['calc-result'].textContent,'—');
+e9['calc-input'].value='0,1+0,2';e9['calc-input'].oninput();assert.equal(e9['calc-result'].textContent,'0,3');
+e9['balance-day-open'].onclick();assert.equal(e9['balance-day'].open,true);
+assert.match(e9['balance-average'].textContent,/0 \/ 9/);
+for(const l of e9['balance-inputs'].children){const sel=l.children[0].children[1];sel.value='6';sel.onchange()}
+assert.match(e9['balance-average'].textContent,/6,0/);e9['balance-save'].onclick();
+assert.match(e9['balance-month-summary'].textContent,/1 дн. с оценкой/);
+e9['balance-progress-open'].onclick();assert.equal(e9['balance-progress'].open,true);assert.match(e9['balance-progress-summary'].textContent,/1 из 30 дней/);
+assert.equal(e9['balance-trend'].hidden,false);
+e9['pick-date'].value='2026-12-02';e9['pick-date'].onchange();assert.equal(e9['balance-day'].open,true);
+assert.match(e9['balance-mode'].textContent,/План/);
+console.log('Calculator arithmetic, day wheel, monthly progress and trends passed');
