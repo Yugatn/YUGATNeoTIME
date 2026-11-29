@@ -1,9 +1,37 @@
-window.__APB64=window.__APB64||[];
 (function(){
-  var b64=(window.__APB64||[]).join('');
-  if(!b64){console.error('app chunks missing');return;}
-  var bin=atob(b64), arr=new Uint8Array(bin.length);
-  for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
-  var code=new TextDecoder().decode(arr);
-  try{(0,eval)(code);}catch(e){console.error('app load',e);}
+'use strict';
+const C=window.YTCalendar;
+const state={cursor:new Date(),selected:C.todayISO(),view:'month',simple:false,notesByDate:{},balanceByDate:{},editing:null};
+function $(id){return document.getElementById(id)}
+function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=m;t.classList.remove('hidden');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.add('hidden'),2500)}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+async function loadSettings(){const s=(await YTStorage.get(YTStorage.SETTINGS_KEY))||{};if(['month','day'].includes(s.view))state.view=s.view;state.simple=!!s.simple;if(s.selected)state.selected=s.selected;if(s.cursor)state.cursor=C.parseISODate(s.cursor)}
+async function saveSettings(){const p=(await YTStorage.get(YTStorage.SETTINGS_KEY))||{};await YTStorage.set(YTStorage.SETTINGS_KEY,{...p,view:state.view,simple:state.simple,selected:state.selected,cursor:C.toISODate(state.cursor),onboarded:true})}
+async function refresh(){try{state.notesByDate=await YTNotes.byDateMap()}catch{state.notesByDate={}}try{state.balanceByDate=await YTBalance.mapForMonth(state.cursor.getFullYear(),state.cursor.getMonth())}catch{state.balanceByDate={}}}
+function goToday(){state.cursor=new Date();state.selected=C.todayISO();saveSettings();render()}
+function shift(d){const x=new Date(state.cursor);if(state.view==='month')x.setMonth(x.getMonth()+d);else x.setDate(x.getDate()+d);state.cursor=x;state.selected=C.toISODate(x);saveSettings();render()}
+function select(iso){state.selected=iso;state.cursor=C.parseISODate(iso);saveSettings();render()}
+function noteCard(n){return '<div class="note-item priority-'+esc(n.priority||'low')+'" data-id="'+esc(n.id)+'"><div class="title">'+esc(n.title||'Без названия')+'</div><div class="muted">'+esc((n.body||'').slice(0,80))+'</div></div>'}
+function bindNotes(root){(root||document).querySelectorAll('.note-item[data-id]').forEach(el=>{el.onclick=async()=>{const n=await YTNotes.get(el.dataset.id);if(n)openNote(n)}})}
+function renderMonth(){const cells=C.monthMatrix(state.cursor.getFullYear(),state.cursor.getMonth());const head=C.WEEKDAYS.map(w=>'<div class="weekday">'+w+'</div>').join('');const body=cells.map(c=>{const notes=state.notesByDate[c.iso]||[];const bal=state.balanceByDate[c.iso];let chips=notes.slice(0,2).map(n=>'<span class="chip note">'+esc(n.title||n.body||'Заметка')+'</span>').join('');if(bal)chips+='<span class="chip balance">Баланс '+esc(String(bal.average))+'</span>';const cls=['day',c.outside?'outside':'',c.iso===C.todayISO()?'today':'',c.iso===state.selected?'selected':''].filter(Boolean).join(' ');return '<div class="'+cls+'" data-iso="'+c.iso+'"><div class="dayhead"><span>'+c.date.getDate()+'</span></div>'+chips+'</div>'}).join('');$('calendar-grid').innerHTML='<div class="month-grid">'+head+body+'</div>';$('calendar-grid').querySelectorAll('.day').forEach(n=>{n.onclick=()=>select(n.dataset.iso)})}
+async function renderSide(){const iso=state.selected;let notes=[],hist=[],bal=null;try{notes=await YTNotes.list({date:iso})}catch{}try{hist=await YTHistory.forDate(iso)}catch{}try{bal=await YTBalance.getDay(iso)}catch{}const sn=$('side-notes');if(sn){sn.innerHTML=notes.length?notes.map(noteCard).join(''):'<p class="muted">Пока пусто</p>';bindNotes(sn)}const sh=$('side-history');if(sh)sh.innerHTML=hist.length?hist.map(e=>'<div class="history-item"><strong>'+esc(e.title)+'</strong><div class="muted">'+esc(e.date)+'</div></div>').join(''):'<p class="muted">Нет событий</p>';const sb=$('side-balance');if(sb)sb.innerHTML=bal?'<div class="balance-score">'+esc(String(bal.average))+'</div>':'<p class="muted">Нет оценки</p>';if($('month-title'))$('month-title').textContent=C.formatMonthTitle(state.cursor);if($('selected-label'))$('selected-label').textContent=iso;if($('main'))$('main').classList.toggle('simple',state.simple)}
+function clock(){const n=new Date();if($('live-clock'))$('live-clock').textContent=n.toLocaleTimeString('ru-RU');if($('live-date'))$('live-date').textContent=n.toLocaleDateString('ru-RU',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
+async function render(){await refresh();renderMonth();await renderSide();clock()}
+function openNote(note){state.editing=note||{id:null,date:state.selected,title:'',body:'',priority:'medium',time:''};$('note-title').value=state.editing.title||'';$('note-body').value=state.editing.body||'';$('note-date').value=state.editing.date||state.selected;$('note-time').value=state.editing.time||'';$('note-priority').value=state.editing.priority||'medium';$('note-dialog').classList.remove('hidden')}
+function closeNote(){$('note-dialog').classList.add('hidden');state.editing=null}
+async function saveNote(){try{await YTNotes.upsert({...(state.editing||{}),title:$('note-title').value.trim(),body:$('note-body').value.trim(),date:$('note-date').value||state.selected,time:$('note-time').value||'',priority:$('note-priority').value});closeNote();toast('Сохранено');render()}catch(e){toast(e.message||'Ошибка')}}
+async function delNote(){if(!state.editing||!state.editing.id){closeNote();return}if(!confirm('Удалить?'))return;await YTNotes.remove(state.editing.id);closeNote();toast('Удалено');render()}
+function openBal(){YTBalance.getDay(state.selected).then(day=>{const scores=day?day.scores:YTBalance.emptyScores();const box=$('balance-fields');box.innerHTML=YTBalance.SPHERES.map(s=>'<div class="balance-row"><label>'+esc(s.label)+'</label><div><input type="range" min="0" max="10" value="'+(scores[s.id]||5)+'" data-sphere="'+s.id+'"/><strong data-val="'+s.id+'">'+(scores[s.id]||5)+'</strong></div></div>').join('');box.querySelectorAll('input').forEach(i=>{i.oninput=()=>{const v=box.querySelector('[data-val="'+i.dataset.sphere+'"]');if(v)v.textContent=i.value}});$('balance-note').value=(day&&day.note)||'';$('balance-dialog').classList.remove('hidden')})}
+async function saveBal(){const scores={};document.querySelectorAll('#balance-fields input').forEach(i=>{scores[i.dataset.sphere]=Number(i.value)});await YTBalance.setDay(state.selected,scores,$('balance-note').value||'');$('balance-dialog').classList.add('hidden');toast('Сохранено');render()}
+async function exp(){const p=await YTStorage.exportAll();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));a.download='backup-'+C.todayISO()+'.json';a.click();toast('Бэкап')}
+async function init(){try{const boot=await YTStorage.init();await loadSettings();
+$('btn-today').onclick=goToday;$('btn-today-top').onclick=goToday;$('btn-prev').onclick=()=>shift(-1);$('btn-next').onclick=()=>shift(1);
+$('btn-note').onclick=()=>openNote(null);$('btn-balance').onclick=openBal;$('btn-balance-side').onclick=openBal;$('btn-export').onclick=exp;
+$('btn-simple').onclick=()=>{state.simple=!state.simple;saveSettings();render()};
+document.querySelectorAll('[data-view]').forEach(b=>{b.onclick=()=>{state.view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));saveSettings();render()}});
+$('note-save').onclick=saveNote;$('note-delete').onclick=delNote;$('note-cancel').onclick=closeNote;$('balance-save').onclick=saveBal;$('balance-cancel').onclick=()=>$('balance-dialog').classList.add('hidden');
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;if(e.key==='t'||e.key==='T'||e.key==='е'){e.preventDefault();goToday()}else if(e.key==='n'||e.key==='N'||e.key==='т'){e.preventDefault();openNote(null)}else if(e.key==='ArrowLeft'){e.preventDefault();shift(-1)}else if(e.key==='ArrowRight'){e.preventDefault();shift(1)}});
+if($('storage-mode'))$('storage-mode').textContent=boot.useIdb?'IndexedDB':'localStorage';
+await render();setInterval(clock,1000)}catch(e){console.error(e);toast('Ошибка запуска')}}
+document.addEventListener('DOMContentLoaded',init);
 })();
