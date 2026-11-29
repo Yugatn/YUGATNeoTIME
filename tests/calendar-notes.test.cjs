@@ -376,3 +376,20 @@ for(const mode of ['year','month','week','three','day']){
 assert.match(html,/<button id="today" type="button"/);
 assert.match(html,/#calendar-workspace #today\{background:var\(--accent\)/);
 console.log('Today shortcut: all five views, exact local date, schedule scroll and unchanged view mode passed');
+
+const picker44=boot(),pe44=picker44.els;
+pe44['cd-picker-open'].onclick();assert.equal(pe44['cd-picker-dialog'].open,true);
+assert.equal(pe44['cd-picker-grid'].children.length,49);
+const pick44=d=>pe44['cd-picker-grid'].children.find(x=>x.attrs['data-date']===d);
+assert.equal(pick44('2026-11-28').disabled,true);
+assert.equal(pick44('2026-11-29').attrs['aria-current'],'date');
+pe44['cd-picker-next'].onclick();assert.equal(pe44['cd-picker-month'].value,'12');
+pick44('2026-12-15').onclick();pe44['cd-picker-h'].value='14';pe44['cd-picker-m'].value='25';pe44['cd-picker-s'].value='30';pe44['cd-picker-s'].oninput();
+assert.equal(pe44['cd-picker-apply'].disabled,false);pe44['cd-picker-apply'].onclick();
+assert.equal(pe44['cd-picker-dialog'].open,false);assert.equal(pe44['cd-target'].value,'2026-12-15T14:25:30');
+pe44['cd-until'].onclick();assert.equal(JSON.parse(picker44.store[clockKey42]).timer.target,new Date(2026,11,15,14,25,30).getTime());
+pe44['cd-picker-open'].onclick();assert.equal(pick44('2026-12-15').attrs['aria-pressed'],'true');pe44['cd-picker-h'].value='25';pe44['cd-picker-h'].oninput();assert.equal(pe44['cd-picker-apply'].disabled,true);pe44['cd-picker-cancel'].onclick();assert.equal(pe44['cd-target'].value,'2026-12-15T14:25:30');
+assert.match(html,/<input id="cd-target" type="hidden">/);
+assert.match(html,/#cd-picker-grid\{display:grid;grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/);
+assert.ok(html.indexOf('id="cd-picker-dialog"')>html.indexOf('id="clock-rail"'));
+console.log('Standalone countdown date picker: 7-column grid, future dates, time validation, apply/cancel and correct deadline passed');
