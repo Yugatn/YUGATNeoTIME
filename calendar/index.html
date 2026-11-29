@@ -873,14 +873,14 @@ function current(){return notes.find(n=>n.id===selected)}
 function name(n){return n.title.trim()||n.text.trim().split(/\r?\n/)[0].slice(0,55)||'Без названия'}
 function options(){
   const list=$('list');list.replaceChildren();
-  const ordered=notes.slice().sort((a,b)=>b.updated-a.updated);
+  const ordered=notes.slice().reverse().sort((a,b)=>b.updated-a.updated);
   for(const n of ordered){const o=document.createElement('option');o.value=n.id;o.textContent=name(n);list.append(o)}
   if(!ordered.length){const o=document.createElement('option');o.value='';o.textContent='Нет заметок';list.append(o)}
   list.value=selected||'';list.disabled=!notes.length;$('count').textContent=notes.length?'· '+notes.length:'';
   $('add').disabled=readOnly||notes.length>=200;
 }
 function render(){
-  if(!current())selected=notes.slice().sort((a,b)=>b.updated-a.updated)[0]?.id||null;
+  if(!current())selected=notes.slice().reverse().sort((a,b)=>b.updated-a.updated)[0]?.id||null;
   const n=current();options();$('editor').hidden=!n;
   $('title').disabled=$('text').disabled=$('delete').disabled=readOnly;
   if(n){$('title').value=n.title;$('text').value=n.text}
