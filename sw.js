@@ -1,7 +1,7 @@
 /* YUGATNeoTIME PWA: same-origin offline app shell; no user data is cached. */
 'use strict';
 const CACHE_PREFIX='yugatneotime-shell-';
-const CACHE_NAME=CACHE_PREFIX+'2026-11-29-calendar-mobile-day-popup-v60';
+const CACHE_NAME=CACHE_PREFIX+'2026-11-29-calendar-no-auto-rail-v61';
 const BASE=new URL(self.registration.scope);
 // Public, static resources only. Do not add localStorage, JSON exports or remote APIs.
 const ASSETS=[
@@ -60,7 +60,8 @@ self.addEventListener('fetch',event=>{
    event.respondWith((async()=>{
      const cache=await caches.open(CACHE_NAME);
      try{
-       const response=await fetch(request);
+       const calendarPage=normalized===new URL('./calendar/',BASE).href||normalized===new URL('./calendar/index.html',BASE).href;
+       const response=await fetch(request,calendarPage?{cache:'reload'}:undefined);
        if(response.ok){try{await cache.put(normalized,response.clone());}catch(error){/* Cache quota must not break online navigation. */}}
        return response;
      }catch(error){

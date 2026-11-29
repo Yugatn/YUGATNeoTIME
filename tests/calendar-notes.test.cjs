@@ -427,7 +427,7 @@ console.log('Modern history: USSR dissolution, public figures, conflict chronolo
 
 const side48=boot('',{'yugatneotime.calendar-history.v7':JSON.stringify({RU:true,BY:true,UA:true})}),si48=side48.els;
 si48['year-mode'].onclick();si48['year-quick-input'].value='1986';si48['year-quick-go'].onclick();
-findYearDay(si48,'1986-04-26').onclick();si48['day-popup-done'].onclick();assert.equal(si48['selected-day-tools'].hidden,false);assert.equal(si48['tools-toggle'].attrs['aria-expanded'],'true');assert.notEqual(si48['history-reader'].open,true);
+findYearDay(si48,'1986-04-26').onclick();si48['day-popup-done'].onclick();assert.equal(si48['selected-day-tools'].hidden,false);assert.equal(si48['tools-toggle'].attrs['aria-expanded'],'false');assert.notEqual(si48['history-reader'].open,true);
 assert.ok(si48['selected-day-content'].children.some(x=>x.children.some(y=>y.textContent==='Чернобыльская катастрофа')));
 si48['selected-day-next'].onclick();assert.equal(si48['pick-date'].value,'1986-04-27');si48['selected-day-prev'].onclick();assert.equal(si48['pick-date'].value,'1986-04-26');
 si48['selected-day-notes'].onclick();assert.match(si48['selected-day-content'].children[0].textContent,/нет личных заметок/);
@@ -542,3 +542,14 @@ for(const mode of ['week','three','day']){m60[mode+'-mode'].onclick();m60['week-
 m60['selected-day-quick'].onclick();assert.equal(m60['tools-toggle'].attrs['aria-expanded'],'true');m60['tools-toggle'].onclick();assert.equal(m60['tools-toggle'].attrs['aria-expanded'],'false');
 const restored60=boot('',mob60.store,true).els;assert.equal(restored60['tools-toggle'].attrs['aria-expanded'],'false');
 console.log('Mobile date taps: all five views use a compact dialog, sidebar stays closed, date navigation, note editor and balance retained, explicit sidebar toggle and persistence passed');
+
+for(const mobile of [true,false])for(const initiallyOpen of [true,false]){
+ const b=boot('',{'yugatneotime.calendar-tools.v6':JSON.stringify(!initiallyOpen)},mobile),e=b.els;
+ const before=e['tools-toggle'].attrs['aria-expanded'],saved=b.store['yugatneotime.calendar-tools.v6'],right=e['clock-toggle'].attrs['aria-expanded'];
+ e['year-mode'].onclick();findYearDay(e,'2026-11-29').onclick();
+ assert.equal(e['day-popup'].open,true);assert.equal(e['tools-toggle'].attrs['aria-expanded'],before);assert.equal(e['clock-toggle'].attrs['aria-expanded'],right);assert.equal(b.store['yugatneotime.calendar-tools.v6'],saved);
+ e['day-popup-next'].onclick();assert.equal(e['tools-toggle'].attrs['aria-expanded'],before);assert.equal(b.store['yugatneotime.calendar-tools.v6'],saved);e['day-popup-done'].onclick();assert.equal(e['tools-toggle'].attrs['aria-expanded'],before);
+}
+assert.match(html,/function calendarDayClick\(d,tab\)\{if\(openSelectedDay\(d,tab,false\)\)dayPopupOpen\(\)\}/);
+assert.match(html,/id="calendar-release"[^>]*>v61</);
+console.log('Device-independent date click preserves both rails and persisted preferences');

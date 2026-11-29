@@ -52,8 +52,9 @@ const self={
  async skipWaiting(){return true;},
  addEventListener(name,fn){handlers[name]=fn;}
 };
-let online=true,networkRequests=[];
-async function fetch(request){
+let online=true,networkRequests=[],networkOptions=[];
+async function fetch(request,options){
+ networkOptions.push(options);
  networkRequests.push(typeof request==='string'?request:request.url);
  if(!online)throw Error('offline');
  return {ok:true,url:typeof request==='string'?request:request.url,clone(){return this;}};
@@ -98,6 +99,10 @@ async function test(){
  assert.equal(start('fetch',{method:'POST',mode:'cors',url:scope+'index.html'}),undefined);
  assert.equal(start('fetch',{method:'GET',mode:'cors',url:scope+'secret-local-export.json'}),undefined);
  assert.equal(start('fetch',{method:'GET',mode:'cors',url:'https://example.test/another-app/index.html'}),undefined);
+ await start('fetch',{method:'GET',mode:'navigate',url:scope+'calendar/?v=61'});
+ assert.equal(networkOptions.at(-1).cache,'reload');
+ await start('fetch',{method:'GET',mode:'navigate',url:scope+'calendar/index.html'});
+ assert.equal(networkOptions.at(-1).cache,'reload');
  online=false;
  const offline=await start('fetch',{method:'GET',mode:'navigate',url:scope+'index.html?date=2026-11-08'});
  assert.equal(offline.url,scope+'index.html','Offline date deep-link should resolve from cached static page');
