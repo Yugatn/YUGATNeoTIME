@@ -410,3 +410,17 @@ assert.match(findYearDay(se46,'1897-02-09').className,/year-exact/);
 findYearDay(se46,'1897-02-09').onclick();
 assert.ok(se46['history-reader-list'].children.some(x=>x.children.some(y=>y.textContent==='Первая всеобщая перепись населения Российской империи')));
 const study46Test=(async()=>{await se46['history-event-next'].onclick();assert.equal(se46['pick-date'].value,'1905-01-22');await se46['history-event-prev'].onclick();assert.equal(se46['pick-date'].value,'1897-02-09');se46['history-reader-year-input'].value='1924';se46['history-reader-go'].onclick();assert.equal(se46['pick-date'].value,'1924-01-01');assert.ok(se46['history-reader-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('31.01.1924'))));se46['history-reader-current'].onclick();assert.equal(se46['pick-date'].value,'2026-11-29');assert.equal(se46['year-mode'].attrs['aria-pressed'],'true');console.log('History study navigation: skip empty dates, exact constitution date, direct year and today passed')})();study46Test.catch(e=>{console.error(e);process.exitCode=1});
+
+const modern47=boot('',{'yugatneotime.calendar-history.v7':JSON.stringify({RU:true,BY:true,UA:true})}),me47=modern47.els;
+me47['year-mode'].onclick();me47['year-quick-input'].value='1991';me47['year-quick-go'].onclick();
+assert.match(findYearDay(me47,'1991-12-26').className,/year-exact/);
+findYearDay(me47,'1991-12-26').onclick();
+assert.ok(me47['history-reader-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('Распад СССР'))));
+me47['history-reader-year'].onclick();assert.ok(me47['history-reader-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('25.12.1991'))));
+me47['history-reader-year-input'].value='2022';me47['history-reader-go'].onclick();
+assert.match(findYearDay(me47,'2022-04-06').className,/year-exact/);assert.match(findYearDay(me47,'2022-02-24').className,/year-exact/);
+me47['history-reader-done'].onclick();findYearDay(me47,'2022-04-06').onclick();assert.ok(me47['history-reader-list'].children.some(x=>x.children.some(y=>y.textContent==='Смерть Владимира Жириновского')));
+me47['history-reader-settings'].onclick();me47['history-topic'].value='biography';me47['history-topic'].onchange();
+assert.match(findYearDay(me47,'2022-04-06').className,/year-exact/);assert.ok(!findYearDay(me47,'2022-02-24').className.includes('year-exact'));
+const data47=JSON.parse(html.match(/const HISTORY_MODERN=(.*?);\nfor/)[1]);assert.equal(data47.length,31);assert.equal(new Set(data47.map(e=>e[0]+'|'+e[2])).size,31);for(const e of data47){assert.ok(e[0].length===4||C.valid(e[0]));assert.ok(e[4].startsWith('https://'))}
+console.log('Modern history: USSR dissolution, public figures, conflict chronology, thematic filters and dataset integrity passed');
