@@ -7,4 +7,17 @@ assert.equal(C.week('2026-11-29')[0],'2026-11-23');assert.equal(C.week('2026-12-
 const n=(id,start,end)=>C.note({id,date:'2026-11-29',title:id,text:'',allDay:false,color:'mint',start,end});const ns=[n('a','08:00','11:00'),n('b','09:00','10:00'),n('c','11:00','12:00'),n('d','23:00','24:00')],l=C.layout(ns);assert.equal(l[0].columns,2);assert.equal(l[1].columns,2);assert.equal(l[2].columns,1);assert.equal(l[3].b,1440);assert.equal(C.normalize({version:1,notes:ns}).notes.length,4);assert.throws(()=>n('e','12:00','11:00'));assert.throws(()=>C.normalize({version:1,notes:[ns[0],ns[0]]}));
 const era=d=>E.russianEraFromJdn(E.gregorianToJdn(d)).annoMundi;assert.equal(era('2026-11-29'),7535);assert.equal(era('2026-09-13'),7534);assert.equal(era('2026-09-14'),7535);
 const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]));for(const m of s[2][2].matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.has(m[1]),m[1]);
-assert.match(read('index.html'),/href="\.\/calendar\/"/);assert.match(read('time-mini.html'),/href="\.\/calendar\/"/);assert.match(read('sw.js'),/'\.\/calendar\/index.html'/);assert.match(read('.github/workflows/publish-pages.yml'),/cp -R calendar site\//);console.log('Calendar notes: dates, overlaps, data, eras and packaging passed');
+assert.match(read('index.html'),/href="\.\/calendar\/"/);assert.match(read('time-mini.html'),/href="\.\/calendar\/"/);assert.match(read('sw.js'),/'\.\/calendar\/index.html'/);assert.match(read('.github/workflows/publish-pages.yml'),/cp -R calendar site\//);
+const W=vm.runInNewContext(s[1][2]+'\nWorldClock');
+const t=(s,z)=>W.read(Date.parse(s),z);
+assert.equal(t('2026-12-31T20:00:00Z','Europe/Moscow').time,'23:00:00');
+assert.equal(t('2026-12-31T20:00:00Z','Europe/Moscow').untilYear.time,'01:00:00');
+assert.equal(t('2026-12-31T20:00:00Z','Asia/Tokyo').date,'2027-01-01');
+assert.equal(t('2026-03-29T00:00:00Z','Europe/Berlin').dayEnd,Date.parse('2026-03-29T22:00:00Z'));
+assert.equal(t('2026-03-28T23:00:00Z','Europe/Berlin').untilDay.time,'23:00:00');
+assert.equal(t('2026-10-24T22:00:00Z','Europe/Berlin').untilDay.days,1);
+assert.equal(t('2026-10-24T22:00:00Z','Europe/Berlin').untilDay.time,'01:00:00');
+assert.equal(t('2026-12-31T18:15:00Z','Asia/Kathmandu').date,'2027-01-01');
+assert.equal(W.valid('Not/AZone'),false);
+assert.match(html,/id="world-clock-v2"/);assert.match(html,/id="city-year-left"/);
+console.log('Calendar notes, world clocks, DST and countdowns passed');
