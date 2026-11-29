@@ -20,4 +20,13 @@ assert.equal(t('2026-10-24T22:00:00Z','Europe/Berlin').untilDay.time,'01:00:00')
 assert.equal(t('2026-12-31T18:15:00Z','Asia/Kathmandu').date,'2027-01-01');
 assert.equal(W.valid('Not/AZone'),false);
 assert.match(html,/id="world-clock-v2"/);assert.match(html,/id="city-year-left"/);
-console.log('Calendar notes, world clocks, DST and countdowns passed');
+
+const R=vm.runInNewContext(s[1][2]+'\nReminderCore');
+const old=C.note(n('legacy','10:00','11:00'));assert.equal(old.priority,'normal');assert.equal(old.reminder,-1);assert.equal(old.pinned,false);
+const important=C.note({...old,priority:'high',pinned:true,reminder:15});
+const at=R.target(important);assert.equal(R.due(important,at-900001),false);assert.equal(R.due(important,at-900000),true);assert.equal(R.due(important,at+86400000),false);
+assert.equal(R.text(important,at-90000).value,'00:01:30');assert.equal(R.text(important,at+1000).elapsed,true);
+assert.equal(R.list([important,old],at-1000).length,1);assert.equal(R.list([old],at-1000,old.id).length,1);
+const all=C.note({...old,allDay:true,allDayTime:'15:30',priority:'urgent',reminder:0});assert.equal(new Date(R.target(all)).getHours(),15);assert.equal(new Date(R.target(all)).getMinutes(),30);assert.equal(C.normalize({version:1,notes:[all]}).notes[0].priority,'urgent');
+assert.match(html,/id="priority-panel"/);assert.match(html,/view=timers/);
+console.log('Calendar notes, world clocks, priorities, reminders and countdowns passed');
