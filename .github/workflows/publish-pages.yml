@@ -248,7 +248,7 @@ jobs:
           set -euo pipefail
           url="${SITE_URL%/}/calendar/?deploy=${GITHUB_SHA}"
           for attempt in 1 2 3 4 5 6 7 8; do
-            if curl --fail --location --silent --show-error --max-time 20 "$url" -o /tmp/calendar-notes.html && grep -q 'id="notes-core"' /tmp/calendar-notes.html && grep -q 'id="week-grid"' /tmp/calendar-notes.html && grep -q 'id="world-clock-v2"' /tmp/calendar-notes.html && grep -q 'id="priority-panel"' /tmp/calendar-notes.html; then
+            if curl --fail --location --silent --show-error --max-time 20 "$url" -o /tmp/calendar-notes.html && grep -q 'id="notes-core"' /tmp/calendar-notes.html && grep -q 'id="week-grid"' /tmp/calendar-notes.html && grep -q 'id="world-clock-v2"' /tmp/calendar-notes.html && grep -q 'id="priority-panel"' /tmp/calendar-notes.html && grep -q 'id="clock-toggle"' /tmp/calendar-notes.html && grep -q 'id="calendar-workspace"' /tmp/calendar-notes.html; then
               echo "Live calendar confirmed: $url"
               exit 0
             fi
