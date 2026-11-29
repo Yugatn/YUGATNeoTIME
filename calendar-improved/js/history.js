@@ -1,6 +1,5 @@
 /**
  * Historical events from YUGATNeoTIME century JSON + local sample.
- * Array format: [dateOrYear, country, title, summary, url, topic]
  */
 (function (global) {
   'use strict';
@@ -14,33 +13,21 @@
       const [dateOrYear, country, title, summary, url, topic] = row;
       let date = String(dateOrYear || '');
       let yearOnly = false;
-      if (/^\d{4}$/.test(date)) {
-        yearOnly = true;
-        date = date + '-01-01';
-      }
+      if (/^\d{4}$/.test(date)) { yearOnly = true; date = date + '-01-01'; }
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
       return {
         id: 'h-' + date + '-' + String(title || '').slice(0, 24),
-        date,
-        yearOnly,
-        country: country || '',
-        title: title || 'Событие',
-        summary: summary || '',
-        url: url || '',
-        topics: topic ? [topic] : [],
+        date, yearOnly, country: country || '', title: title || 'Событие',
+        summary: summary || '', url: url || '', topics: topic ? [topic] : [],
         century: century || date.slice(0, 2) + '00'
       };
     }
     if (row && typeof row === 'object' && row.date && row.title) {
       return {
         id: row.id || ('h-' + row.date + '-' + String(row.title).slice(0, 24)),
-        date: row.date,
-        yearOnly: !!row.yearOnly,
-        country: row.place || row.country || '',
-        title: row.title,
-        summary: row.summary || '',
-        url: row.url || '',
-        topics: row.topics || [],
+        date: row.date, yearOnly: !!row.yearOnly,
+        country: row.place || row.country || '', title: row.title,
+        summary: row.summary || '', url: row.url || '', topics: row.topics || [],
         century: row.century || ''
       };
     }
@@ -56,21 +43,16 @@
         const res = await fetch('./data/history-sample.json', { cache: 'force-cache' });
         if (res.ok) {
           const data = await res.json();
-          (data.events || []).forEach((e) => {
-            const n = normalizeEvent(e);
-            if (n) events.push(n);
-          });
+          (data.events || []).forEach((e) => { const n = normalizeEvent(e); if (n) events.push(n); });
         }
       } catch {}
       for (const c of CENTURIES) {
         try {
-          const res = await fetch('./data/history/' + c + '.v1.json', { cache: 'force-cache' });
+          let res = await fetch('../calendar/history/' + c + '.v1.json', { cache: 'force-cache' });
+          if (!res.ok) res = await fetch('./data/history/' + c + '.v1.json', { cache: 'force-cache' });
           if (!res.ok) continue;
           const data = await res.json();
-          (data.events || []).forEach((row) => {
-            const n = normalizeEvent(row, c);
-            if (n) events.push(n);
-          });
+          (data.events || []).forEach((row) => { const n = normalizeEvent(row, c); if (n) events.push(n); });
         } catch {}
       }
       const map = new Map();
@@ -82,17 +64,13 @@
     return loading;
   }
 
-  function monthDay(iso) {
-    return String(iso).slice(5, 10);
-  }
+  function monthDay(iso) { return String(iso).slice(5, 10); }
 
   async function forDate(iso) {
     const data = await load();
     const md = monthDay(iso);
     const year = String(iso).slice(0, 4);
-    const exact = [];
-    const anniversary = [];
-    const yearMatch = [];
+    const exact = [], anniversary = [], yearMatch = [];
     for (const e of data.events) {
       if (e.date === iso) exact.push({ ...e, kind: 'exact' });
       else if (!e.yearOnly && monthDay(e.date) === md) anniversary.push({ ...e, kind: 'anniversary' });
