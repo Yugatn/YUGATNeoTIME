@@ -194,3 +194,13 @@ assert.match(restored19.els['weather-summary'].textContent,/Берлин/);asser
 restored19.els['custom-city'].value='Москва';restored19.els['zone-select'].value='Europe/Moscow';restored19.els['apply-zone'].onclick();assert.match(restored19.els['weather-summary'].textContent,/Москва/);assert.equal(JSON.parse(restored19.store['yugatneotime.calendar-clock.v2']).latitude,55.7558);
 assert.match(html,/syncClockWeather\(\);\s*const GAME_CATALOG/);
 console.log('Forecast initializes from saved clock city and changes with clock selection');
+
+const timer20=vm.runInNewContext(s[1][2]+'\nClockTools');
+assert.equal(timer20.remainingPercent({duration:10000,left:10000,end:null},1000),100);
+assert.equal(timer20.remainingPercent({duration:10000,left:10000,end:11000},6000),50);
+assert.equal(timer20.remainingPercent({duration:10000,left:5000,end:null},20000),50);
+assert.equal(timer20.remainingPercent({duration:10000,left:10000,end:11000},12000),0);
+assert.equal(timer20.remainingPercent({duration:10000,left:10000,end:11000},0),100);
+const b20=boot(),e20=b20.els;assert.equal(e20['cd-progress-fill'].style.width,'100%');e20['cd-start'].onclick();assert.equal(e20['cd-progress'].attrs['data-state'],'running');e20['cd-reset'].onclick();assert.equal(e20['cd-progress'].attrs['data-state'],'ready');assert.equal(e20['cd-progress-fill'].style.width,'100%');
+const mid20=timer20.blank();mid20.timer={duration:60000,left:15000,end:null};const paused20=boot('',{'yugatneotime.clock-tools.v1':JSON.stringify(mid20)});assert.equal(paused20.els['cd-progress-fill'].style.width,'25%');assert.equal(paused20.els['cd-progress'].attrs['data-state'],'paused');mid20.timer.left=0;const done20=boot('',{'yugatneotime.clock-tools.v1':JSON.stringify(mid20)});assert.equal(done20.els['cd-progress-fill'].style.width,'0%');
+console.log('Countdown progress: start, pause, restore, reset, completion and ratio clamping passed');
