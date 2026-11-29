@@ -422,7 +422,7 @@ assert.match(findYearDay(me47,'2022-04-06').className,/year-exact/);assert.match
 me47['history-reader-done'].onclick();findYearDay(me47,'2022-04-06').onclick();me47['selected-day-full'].onclick();assert.ok(me47['history-reader-list'].children.some(x=>x.children.some(y=>y.textContent==='Смерть Владимира Жириновского')));
 me47['history-reader-settings'].onclick();me47['history-topic'].value='biography';me47['history-topic'].onchange();
 assert.match(findYearDay(me47,'2022-04-06').className,/year-exact/);assert.ok(!findYearDay(me47,'2022-02-24').className.includes('year-exact'));
-const data47=JSON.parse(html.match(/const HISTORY_MODERN=(.*?);\nfor/)[1]);assert.equal(data47.length,31);assert.equal(new Set(data47.map(e=>e[0]+'|'+e[2])).size,31);for(const e of data47){assert.ok(e[0].length===4||C.valid(e[0]));assert.ok(e[4].startsWith('https://'))}
+const data47=JSON.parse(html.match(/const HISTORY_MODERN=(.*?);\n/)[1]);assert.equal(data47.length,31);assert.equal(new Set(data47.map(e=>e[0]+'|'+e[2])).size,31);for(const e of data47){assert.ok(e[0].length===4||C.valid(e[0]));assert.ok(e[4].startsWith('https://'))}
 console.log('Modern history: USSR dissolution, public figures, conflict chronology, thematic filters and dataset integrity passed');
 
 const side48=boot('',{'yugatneotime.calendar-history.v7':JSON.stringify({RU:true,BY:true,UA:true})}),si48=side48.els;
@@ -437,3 +437,9 @@ si48['selected-day-history'].onclick();assert.ok(si48['selected-day-content'].ch
 si48['selected-day-full'].onclick();assert.equal(si48['history-reader'].open,true);si48['history-reader-done'].onclick();
 si48['selected-day-hide'].onclick();assert.equal(si48['selected-day-tools'].hidden,true);si48['selected-day-quick'].onclick();assert.equal(si48['selected-day-tools'].hidden,false);
 console.log('Selected day sidebar: history and personal notes separated, date navigation, add note, full history and quick access passed');
+
+const skip49=boot('',{'yugatneotime.calendar-history.v7':JSON.stringify({RU:true,BY:true,UA:true})}),sk49=skip49.els;
+sk49['year-mode'].onclick();sk49['year-quick-input'].value='1985';sk49['year-quick-go'].onclick();
+findYearDay(sk49,'1985-03-11').onclick();
+assert.ok(sk49['selected-day-content'].children.some(x=>x.children.some(y=>y.textContent==='Избрание Михаила Горбачёва генеральным секретарём')));
+const skip49test=(async()=>{await sk49['selected-day-event-next'].onclick();assert.equal(sk49['pick-date'].value,'1986-04-26');await sk49['selected-day-event-prev'].onclick();assert.equal(sk49['pick-date'].value,'1985-03-11');sk49['selected-day-topic'].value='science';sk49['selected-day-topic'].onchange();assert.equal(sk49['history-topic'].value,'science');await sk49['selected-day-event-prev'].onclick();assert.equal(sk49['pick-date'].value,'1975-07-17');sk49['selected-day-notes'].onclick();assert.equal(sk49['selected-day-event-nav'].hidden,true);assert.equal(sk49['selected-day-topic-wrap'].hidden,true);assert.notEqual(sk49['history-reader'].open,true);console.log('Sidebar chronological skipping, topical filter, independent notes and additional sourced events passed')})();skip49test.catch(e=>{console.error(e);process.exitCode=1});
