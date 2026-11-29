@@ -117,7 +117,7 @@ const protect=boot('',{},false,()=>false), ep=protect.els;ep['add-note'].onclick
 assert.match(html,/#editor\{position:fixed;inset:0;margin:auto/);
 console.log('Centered note dialog, selected-day menu, cross-dialog navigation and draft protection passed');
 
-assert.match(html,/#editor\{background:rgba\(23,33,34,\.76\);backdrop-filter:none/);
+assert.match(html,/#editor\{background:rgba\(0,0,0,\.76\);backdrop-filter:none/);
 assert.match(html,/#editor::backdrop\{background:rgba\(6,12,11,\.16\);backdrop-filter:none/);
 assert.match(html,/#editor input:not\(\[type=checkbox\]\),#editor select,#editor textarea\{background:rgba\(16,32,32,\.88\)/);
 assert.match(html,/#utility-tray\[data-view="agenda"\] #agenda\{background:transparent\}/);
@@ -270,3 +270,5 @@ console.log('Unified bottom menu, removed top header, independent settings, mode
 
 const b32=boot(),e32=b32.els;const right32=html.slice(html.indexOf('id="clock-panel"'),html.indexOf('<aside id="utility-tray"'));assert.ok(right32.includes('id="clock-tools-v5"'));assert.ok(right32.indexOf('id="world-clock-v2"')<right32.indexOf('id="clock-tools-v5"'));assert.ok(right32.indexOf('id="clock-tools-v5"')<right32.indexOf('id="era-blocks"'));for(const id of ['sw-value','cd-value','alarm-list','cd-progress','sound-test'])assert.ok(right32.includes('id="'+id+'"'));e32['sw-start'].onclick();assert.equal(e32['sw-summary'].textContent,'00:00:00');e32['sw-reset'].onclick();assert.equal(e32['sw-summary'].textContent,'');e32['preset-25'].onclick();e32['cd-start'].onclick();assert.equal(e32['cd-summary'].textContent,'00:25:00');assert.equal(e32['cd-progress-fill'].style.width,'100%');assert.equal(boot('',b32.store).els['cd-summary'].textContent,'00:25:00');assert.match(html,/function fastDigits\(\)\{if\(!document.hidden&&!clockClosed&&!timerOnly\)/);
 console.log('Right rail time tools, running summaries, preserved countdown and visibility passed');
+
+assert.match(html,/:root\{color-scheme:dark;--bg:#000000;--panel:#080808;--line:#28623b/);assert.match(html,/--grid-line:#347c45/);assert.match(html,/#calendar-workspace,#tools-rail,#clock-rail\{background:#000\}/);assert.match(html,/\.mint\{background:#255640/);assert.match(html,/\.history-chip\.history-exact\{background:#57452a/);assert.match(html,/name="theme-color" content="#000000"/);console.log('Black and green calendar theme preserves note colors and translucent editor');
