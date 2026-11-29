@@ -205,7 +205,7 @@ const b20=boot(),e20=b20.els;assert.equal(e20['cd-progress-fill'].style.width,'1
 const mid20=timer20.blank();mid20.timer={duration:60000,left:15000,end:null};const paused20=boot('',{'yugatneotime.clock-tools.v1':JSON.stringify(mid20)});assert.equal(paused20.els['cd-progress-fill'].style.width,'25%');assert.equal(paused20.els['cd-progress'].attrs['data-state'],'paused');mid20.timer.left=0;const done20=boot('',{'yugatneotime.clock-tools.v1':JSON.stringify(mid20)});assert.equal(done20.els['cd-progress-fill'].style.width,'0%');
 console.log('Countdown progress: start, pause, restore, reset, completion and ratio clamping passed');
 
-const h21=boot(),e21=h21.els;
+const h21=boot('',{'yugatneotime.calendar-history.v7':JSON.stringify({RU:true,BY:true,UA:true})}),e21=h21.els;
 e21['show-settings'].onclick();e21['pick-date'].value='1961-04-12';e21['pick-date'].onchange();assert.equal(e21['pick-date'].value,'1961-04-12');assert.equal(e21['balance-dialog'].open===true,false);assert.ok(e21['history-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('Первый полёт человека в космос'))));assert.ok(e21['history-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('лето 7469'))));
 e21['pick-date'].value='2026-04-12';e21['pick-date'].onchange();assert.ok(!e21['history-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('Первый полёт человека в космос'))));
 e21['history-mode'].value='both';e21['history-mode'].onchange();assert.ok(e21['history-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('годовщина'))));
