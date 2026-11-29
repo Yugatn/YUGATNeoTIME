@@ -394,7 +394,7 @@ assert.match(html,/#cd-picker-grid\{display:grid;grid-template-columns:repeat\(7
 assert.ok(html.indexOf('id="cd-picker-dialog"')>html.indexOf('id="clock-rail"'));
 console.log('Standalone countdown date picker: 7-column grid, future dates, time validation, apply/cancel and correct deadline passed');
 
-const history45=boot(),he45=history45.els;he45['year-mode'].onclick();he45['year-quick-input'].value='1864';he45['year-quick-go'].onclick();
+const history45=boot('',{'yugatneotime.calendar-history.v7':JSON.stringify({RU:true,BY:true,UA:true})}),he45=history45.els;he45['year-mode'].onclick();he45['year-quick-input'].value='1864';he45['year-quick-go'].onclick();
 assert.match(findYearDay(he45,'1864-01-13').className,/year-exact/);assert.match(findYearDay(he45,'1864-12-02').className,/year-exact/);
 findYearDay(he45,'1864-12-02').onclick();assert.equal(he45['history-reader'].open,true);
 assert.ok(he45['history-reader-list'].children.some(x=>x.children.some(y=>y.textContent==='Судебная реформа')));
