@@ -63,6 +63,7 @@ self.addEventListener('fetch',event=>{
        const calendarPage=normalized===new URL('./calendar/',BASE).href||normalized===new URL('./calendar/index.html',BASE).href;
        const response=await fetch(request,calendarPage?{cache:'reload'}:undefined);
        if(response.ok){try{await cache.put(normalized,response.clone());}catch(error){/* Cache quota must not break online navigation. */}}
+       if(response.status>=500){const fallback=await cache.match(normalized);if(fallback)return fallback}
        return response;
      }catch(error){
        const fallback=await cache.match(normalized);
@@ -78,6 +79,7 @@ self.addEventListener('fetch',event=>{
    try{
      const response=await fetch(request);
      if(response.ok){try{await cache.put(normalized,response.clone());}catch(error){/* Cache quota must not break online requests. */}}
+     if(response.status>=500){const fallback=await cache.match(normalized);if(fallback)return fallback}
      return response;
    }catch(error){
      const fallback=await cache.match(normalized);
