@@ -224,7 +224,7 @@ const findYearDay=(e,d)=>e['year-grid'].children.flatMap(m=>m.children[1].childr
 e23['year-mode'].onclick();assert.equal(e23['year-view'].hidden,false);assert.equal(e23['month-view'].hidden,true);assert.equal(e23['week-view'].hidden,true);assert.equal(e23['year-grid'].children.length,12);assert.equal(e23.period.textContent,'2026 год');assert.equal(e23['year-mode'].attrs['aria-pressed'],'true');assert.match(e23['year-era'].textContent,/7534 — 7535/);
 assert.equal(e23['year-grid'].children.flatMap(m=>m.children[1].children).filter(b=>b.attrs['data-date']).length,365);assert.equal(boot('',h23.store).els['year-view'].hidden,false);
 e23.prev.onclick();assert.equal(e23.period.textContent,'2025 год');e23.next.onclick();assert.equal(e23.period.textContent,'2026 год');
-e23['pick-year'].value='1961';e23['go-year'].onclick();assert.equal(e23.period.textContent,'1961 год');const event23=findYearDay(e23,'1961-04-12');assert.match(event23.className,/year-exact/);assert.match(event23.attrs['aria-label'],/Первый полёт человека в космос/);event23.onclick();assert.equal(e23['history-reader'].open,true);e23['history-reader-done'].onclick();assert.equal(e23['pick-date'].value,'1961-04-12');assert.equal(e23['year-view'].hidden,false);assert.ok(e23['history-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('лето 7469'))));
+e23['pick-year'].value='1961';e23['go-year'].onclick();assert.equal(e23.period.textContent,'1961 год');const event23=findYearDay(e23,'1961-04-12');assert.match(event23.className,/year-exact/);assert.match(event23.attrs['aria-label'],/Первый полёт человека в космос/);event23.onclick();assert.equal(e23['selected-day-tools'].hidden,false);e23['selected-day-full'].onclick();assert.equal(e23['history-reader'].open,true);e23['history-reader-done'].onclick();assert.equal(e23['pick-date'].value,'1961-04-12');assert.equal(e23['year-view'].hidden,false);assert.ok(e23['history-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('лето 7469'))));
 e23['year-grid'].children[3].children[0].onclick();assert.equal(e23['month-view'].hidden,false);assert.equal(e23['pick-date'].value,'1961-04-01');
 e23['pick-year'].value='2028';e23['go-year'].onclick();assert.ok(findYearDay(e23,'2028-02-29'));assert.equal(e23['year-grid'].children.flatMap(m=>m.children[1].children).filter(b=>b.attrs['data-date']).length,366);
 e23['pick-year'].value='862';e23['go-year'].onclick();assert.equal(e23.period.textContent,'862 год');assert.equal(e23['year-history-context'].hidden,false);assert.ok(e23['year-context-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('Рюрика'))));
@@ -396,7 +396,7 @@ console.log('Standalone countdown date picker: 7-column grid, future dates, time
 
 const history45=boot('',{'yugatneotime.calendar-history.v7':JSON.stringify({RU:true,BY:true,UA:true})}),he45=history45.els;he45['year-mode'].onclick();he45['year-quick-input'].value='1864';he45['year-quick-go'].onclick();
 assert.match(findYearDay(he45,'1864-01-13').className,/year-exact/);assert.match(findYearDay(he45,'1864-12-02').className,/year-exact/);
-findYearDay(he45,'1864-12-02').onclick();assert.equal(he45['history-reader'].open,true);
+findYearDay(he45,'1864-12-02').onclick();he45['selected-day-full'].onclick();assert.equal(he45['history-reader'].open,true);
 assert.ok(he45['history-reader-list'].children.some(x=>x.children.some(y=>y.textContent==='Судебная реформа')));
 he45['history-reader-year'].onclick();assert.ok(he45['history-reader-list'].children.some(x=>x.children.some(y=>y.textContent==='Земская реформа')));
 he45['history-reader-next'].onclick();assert.equal(he45['pick-date'].value,'1865-01-01');he45['history-reader-prev'].onclick();assert.equal(he45['pick-date'].value,'1864-01-01');
@@ -407,20 +407,33 @@ console.log('Independent historical reader, daily and annual chronology, year na
 const study46=boot('',{'yugatneotime.calendar-history.v7':JSON.stringify({RU:true,BY:true,UA:true})}),se46=study46.els;
 se46['year-mode'].onclick();se46['year-quick-input'].value='1897';se46['year-quick-go'].onclick();
 assert.match(findYearDay(se46,'1897-02-09').className,/year-exact/);
-findYearDay(se46,'1897-02-09').onclick();
+findYearDay(se46,'1897-02-09').onclick();se46['selected-day-full'].onclick();
 assert.ok(se46['history-reader-list'].children.some(x=>x.children.some(y=>y.textContent==='Первая всеобщая перепись населения Российской империи')));
 const study46Test=(async()=>{await se46['history-event-next'].onclick();assert.equal(se46['pick-date'].value,'1905-01-22');await se46['history-event-prev'].onclick();assert.equal(se46['pick-date'].value,'1897-02-09');se46['history-reader-year-input'].value='1924';se46['history-reader-go'].onclick();assert.equal(se46['pick-date'].value,'1924-01-01');assert.ok(se46['history-reader-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('31.01.1924'))));se46['history-reader-current'].onclick();assert.equal(se46['pick-date'].value,'2026-11-29');assert.equal(se46['year-mode'].attrs['aria-pressed'],'true');console.log('History study navigation: skip empty dates, exact constitution date, direct year and today passed')})();study46Test.catch(e=>{console.error(e);process.exitCode=1});
 
 const modern47=boot('',{'yugatneotime.calendar-history.v7':JSON.stringify({RU:true,BY:true,UA:true})}),me47=modern47.els;
 me47['year-mode'].onclick();me47['year-quick-input'].value='1991';me47['year-quick-go'].onclick();
 assert.match(findYearDay(me47,'1991-12-26').className,/year-exact/);
-findYearDay(me47,'1991-12-26').onclick();
+findYearDay(me47,'1991-12-26').onclick();me47['selected-day-full'].onclick();
 assert.ok(me47['history-reader-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('Распад СССР'))));
 me47['history-reader-year'].onclick();assert.ok(me47['history-reader-list'].children.some(x=>x.children.some(y=>String(y.textContent).includes('25.12.1991'))));
 me47['history-reader-year-input'].value='2022';me47['history-reader-go'].onclick();
 assert.match(findYearDay(me47,'2022-04-06').className,/year-exact/);assert.match(findYearDay(me47,'2022-02-24').className,/year-exact/);
-me47['history-reader-done'].onclick();findYearDay(me47,'2022-04-06').onclick();assert.ok(me47['history-reader-list'].children.some(x=>x.children.some(y=>y.textContent==='Смерть Владимира Жириновского')));
+me47['history-reader-done'].onclick();findYearDay(me47,'2022-04-06').onclick();me47['selected-day-full'].onclick();assert.ok(me47['history-reader-list'].children.some(x=>x.children.some(y=>y.textContent==='Смерть Владимира Жириновского')));
 me47['history-reader-settings'].onclick();me47['history-topic'].value='biography';me47['history-topic'].onchange();
 assert.match(findYearDay(me47,'2022-04-06').className,/year-exact/);assert.ok(!findYearDay(me47,'2022-02-24').className.includes('year-exact'));
 const data47=JSON.parse(html.match(/const HISTORY_MODERN=(.*?);\nfor/)[1]);assert.equal(data47.length,31);assert.equal(new Set(data47.map(e=>e[0]+'|'+e[2])).size,31);for(const e of data47){assert.ok(e[0].length===4||C.valid(e[0]));assert.ok(e[4].startsWith('https://'))}
 console.log('Modern history: USSR dissolution, public figures, conflict chronology, thematic filters and dataset integrity passed');
+
+const side48=boot('',{'yugatneotime.calendar-history.v7':JSON.stringify({RU:true,BY:true,UA:true})}),si48=side48.els;
+si48['year-mode'].onclick();si48['year-quick-input'].value='1986';si48['year-quick-go'].onclick();
+findYearDay(si48,'1986-04-26').onclick();assert.equal(si48['selected-day-tools'].hidden,false);assert.equal(si48['tools-toggle'].attrs['aria-expanded'],'true');assert.notEqual(si48['history-reader'].open,true);
+assert.ok(si48['selected-day-content'].children.some(x=>x.children.some(y=>y.textContent==='Чернобыльская катастрофа')));
+si48['selected-day-next'].onclick();assert.equal(si48['pick-date'].value,'1986-04-27');si48['selected-day-prev'].onclick();assert.equal(si48['pick-date'].value,'1986-04-26');
+si48['selected-day-notes'].onclick();assert.match(si48['selected-day-content'].children[0].textContent,/нет личных заметок/);
+si48['selected-day-add'].onclick();si48['note-title'].value='Моя запись';si48['note-text'].value='Личный текст';si48['all-day'].checked=true;si48['note-form'].onsubmit({preventDefault(){}});
+assert.ok(si48['selected-day-content'].children.some(x=>x.children.some(y=>y.textContent==='Личный текст')));
+si48['selected-day-history'].onclick();assert.ok(si48['selected-day-content'].children.some(x=>x.children.some(y=>y.textContent==='Чернобыльская катастрофа')));
+si48['selected-day-full'].onclick();assert.equal(si48['history-reader'].open,true);si48['history-reader-done'].onclick();
+si48['selected-day-hide'].onclick();assert.equal(si48['selected-day-tools'].hidden,true);si48['selected-day-quick'].onclick();assert.equal(si48['selected-day-tools'].hidden,false);
+console.log('Selected day sidebar: history and personal notes separated, date navigation, add note, full history and quick access passed');
