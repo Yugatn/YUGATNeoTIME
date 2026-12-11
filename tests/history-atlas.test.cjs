@@ -1,0 +1,4 @@
+'use strict';
+const assert=require('node:assert/strict');const c=require('../calendar/atlas/core.js');
+assert.equal(c.parseYear('1','bce'),0);assert.equal(c.parseYear('2','bce'),-1);assert.equal(c.parseYear('1','ce'),1);assert.equal(c.parseYear('0','ce'),null);assert.equal(c.parseYear('1.5','ce'),null);assert.equal(c.formatYear(0),'1 до н. э.');
+const world=require('../data/historical-events.json').events.map(c.fromWorld).filter(Boolean);assert.ok(world.length>0);const supp=require('../calendar/history/1200.v1.json').events.map(c.fromSupplement).filter(Boolean);assert.ok(supp.length>0);assert.equal(c.filterEvents(supp,1200,1299,'невская').length,1);assert.equal(c.filterEvents(supp,-999,0,'').length,0);assert.equal(c.fromWorld({date:'?',title:'x'}),null);console.log('History atlas tests passed');

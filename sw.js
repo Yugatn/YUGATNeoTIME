@@ -1,11 +1,11 @@
 /* YUGATNeoTIME PWA: same-origin offline app shell; no user data is cached. */
 'use strict';
 const CACHE_PREFIX='yugatneotime-shell-';
-const CACHE_NAME=CACHE_PREFIX+'2026-11-29-calendar-no-auto-rail-v61';
+const CACHE_NAME=CACHE_PREFIX+'2026-12-atlas-history-v62';
 const BASE=new URL(self.registration.scope);
 // Public, static resources only. Do not add localStorage, JSON exports or remote APIs.
 const ASSETS=[
- './','./calendar/','./calendar/index.html','./weather-sky.html','./weather-sky/','./weather-sky/index.html','./shift-planner/','./shift-planner/index.html','./shift-planner/shift-core.js','./shift-planner/load.html','./index.html','./life-clock.html','./time-mini.html','./maya-mini.html','./cultural-graph.html',
+ './','./calendar/','./calendar/index.html','./calendar/atlas/','./calendar/atlas/index.html','./calendar/atlas/core.js','./calendar/atlas/app.js','./calendar/atlas/atlas.css','./weather-sky.html','./weather-sky/','./weather-sky/index.html','./shift-planner/','./shift-planner/index.html','./shift-planner/shift-core.js','./shift-planner/load.html','./index.html','./life-clock.html','./time-mini.html','./maya-mini.html','./cultural-graph.html',
  './manifest.webmanifest','./mini.webmanifest','./maya.webmanifest',
  './icons/yugatneotime-192.png','./icons/yugatneotime-512.png',
  './src/calendar-engine.js','./src/life-clock.js','./src/time-mini.js','./src/life-clock-ui.js',
@@ -21,7 +21,7 @@ const ASSETS=[
 ];
 const urls=ASSETS.map(path=>new URL(path,BASE).href);
 // Historical supplements are fetched and cached only when a period is requested.
-const HISTORY_ASSETS=['1200','1700','1800','1900'].map(c=>new URL('./calendar/history/'+c+'.v1.json',BASE).href);
+const HISTORY_ASSETS=['early','0800','0900','1000','1100','1200','1300','1400','1500','1600','1700','1800','1900','2000'].map(c=>new URL('./calendar/history/'+c+'.v1.json',BASE).href);
 const allow=new Set([...urls,...HISTORY_ASSETS]);
 self.addEventListener('install',event=>{
  // Essential pages must be available. Optional older atlas assets must not
