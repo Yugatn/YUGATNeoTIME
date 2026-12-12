@@ -45,7 +45,8 @@
   },
   lastEpisode: "echo-a",
   hero: "yugatn",
-  heroChosen: true
+  heroChosen: true,
+  coopHero: "brotsky"
 }
 ```
 
@@ -59,7 +60,7 @@
 2. отсутствующие `episodes`, `branches`, `lastEpisode` создаются;
 3. `schema` поднимается до 2;
 4. `best`, `memories`, `weapons`, `freed`, `hacks` не обнуляются;
-5. `normalizeHeroState()` приводит `hero` к `yugatn`/`brotsky`, а `heroChosen` — к boolean; старый save без выбора получает Югатна;
+5. `normalizeHeroState()` приводит `hero` и `coopHero` к `yugatn`/`brotsky`, а `heroChosen` — к boolean; старый save без выбора получает Югатна и БРОцкого для P2;
 6. `normalizeSettings()` создаёт `settings: { shake, flash }`; отсутствующее поле означает `true`, отключает опцию только явный `false`;
 7. `normalizeCureState()` / `SX.isCuredSave()` восстанавливают причинную цепочку:
    внедрённый Закон означает исцелённую Матрицу и оконченные войны, а
@@ -90,6 +91,7 @@ SX.isEpisodeAvailable('echo-b');
 
 - Не удаляйте старые ключи при добавлении новой ветки.
 - `hero` не меняет канон: при любом выборе лекарство остаётся лекарством Югатна, но визуальный главный герой и его силуэт выбираются игроком.
+- `coopHero` — только выбор героя для P2 в локальном кооперативе. Поле не влияет на сюжет, одиночный режим или сетевые подключения.
 - `settings.shake` и `settings.flash` — настройки доступности. Они не связаны с сюжетными ветвями и не должны влиять на сложность.
 - Используйте простые JSON-значения: строки, числа, boolean, массивы и объекты.
 - Не кладите в `branches` временные боевые данные.

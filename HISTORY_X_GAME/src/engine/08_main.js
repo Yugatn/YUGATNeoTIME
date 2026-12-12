@@ -125,12 +125,12 @@ function initUI() {
 
 function debugAPI() {
   const api = {
-    G, Player, Level, Enemies, Boss, Portal, Input, Sound, bullets, ebullets, items, LEVELS, save, Tele, SX, Phone, TrainFX, HEROES: SX.HEROES,
+    G, Player, Level, Enemies, Boss, Portal, Input, Sound, bullets, ebullets, items, LEVELS, save, Tele, SX, Phone, TrainFX, Coop, HEROES: SX.HEROES,
     episode: () => SX.currentEpisode(),
     hero(id) { if (!SX.HEROES || !SX.HEROES[id]) return false; save.hero = id; save.heroChosen = true; G.hero = id; writeSave(); return id; },
     Stealth, Hack, WEAPONS, WEAPON_ORDER, weaponUnlocked, unlockWeapon, collectWeapon: w => Player.collectWeapon(w),
     startNewGame, startLevel, killPlayer, startPortal, levelClear, layout,
-    state() { return { mode: G.mode, hero: G.hero, stage: G.stage, x: Math.round(Player.x), y: Math.round(Player.y), hp: Player.hp, matrix: G.matrix, score: G.score, camX: Math.round(G.camX), enemies: Enemies.list.filter(e => !e.dead).length, boss: Boss.active ? Boss.hp : null, wave: G.wave, weapon: Player.weapon, holstered: Player.holstered, stealth: Player.stealth, alert: Stealth.globalAlert(), freed: G.freed || 0, hacks: G.hacks || 0, w: W, h: G.viewH, portal: Portal.active ? { x: Portal.x, y: Portal.y } : null }; },
+    state() { return { mode: G.mode, hero: G.hero, stage: G.stage, x: Math.round(Player.x), y: Math.round(Player.y), hp: Player.hp, matrix: G.matrix, score: G.score, camX: Math.round(G.camX), enemies: Enemies.list.filter(e => !e.dead).length, boss: Boss.active ? Boss.hp : null, wave: G.wave, weapon: Player.weapon, holstered: Player.holstered, stealth: Player.stealth, alert: Stealth.globalAlert(), freed: G.freed || 0, hacks: G.hacks || 0, w: W, h: G.viewH, portal: Portal.active ? { x: Portal.x, y: Portal.y } : null, coop: Coop.active, p2: Coop.player2 ? { x: Math.round(Coop.player2.x), y: Math.round(Coop.player2.y), hp: Coop.player2.hp, dead: Coop.player2.dead, hero: Coop.player2.hero } : null }; },
     aim() { const a = Player.aimSolution(); return { frame: a.frame, x: a.x, y: a.y, angle: a.angle, tx: a.tx, ty: a.ty, muzzleX: a.muzzleX, muzzleY: a.muzzleY }; },
     goto(x) { Player.x = x; Player.y = 80; },
     matrix() { G.matrix = true; G.wipeR = 0; Player.hp = Player.maxHp; G.wave = 100; Sound.play('matrix'); },
@@ -206,6 +206,7 @@ boot();
 if (DEBUG) {
   console.log('СЮЖЕТ ИКС · debug. Доступны команды через window.__SX');
   window.addEventListener('keydown', e => {
+    if (typeof Coop !== 'undefined' && Coop.active) return;
     if (e.code === 'KeyG') { debugAPI().matrix(); console.log('MATRIX ON'); }
     if (e.code === 'KeyB') { Boss.spawn(); }
     if (e.code === 'KeyN') { G.score += 10000; }

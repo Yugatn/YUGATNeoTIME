@@ -1119,6 +1119,7 @@ function drawWorld(camX, camY) {
   if (Level.def.theme === 'moscow' && typeof MoscowFX !== 'undefined') MoscowFX.drawWorld();
   drawItems();
   Player.draw();
+  if (typeof Coop !== 'undefined' && Coop.active) Coop.draw();
   drawBullets();
   drawParticles();
   DC.restore();

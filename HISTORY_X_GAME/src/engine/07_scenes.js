@@ -13,6 +13,7 @@ const SCENES = {
   archiveSel: 0, archiveScroll: 0, archiveFrom: 'title', archiveOpen: false, archiveT: 0, helpPage: 0,
   weaponFrom: 'pause', weaponSel: 0, completeT: 0, completeSel: 0,
   heroSel: 0, heroSelectT: 0, heroPurpose: 'start', heroCards: [],
+  coopPending: null, coopP1: 'yugatn',
 };
 const INTRO = [
   { who: 'МИРА · 03:17', color: '#ff8ad8', lines: [
@@ -662,7 +663,11 @@ const REBIRTH_QUOTES = [
 ];
 
 function startNewGame() {
-  G.hero = (window.SX && SX.normalizeHeroId) ? SX.normalizeHeroId(save.hero) : save.hero;
+  if (SCENES.coopPending) {
+    Coop.start(SCENES.coopPending.p1, SCENES.coopPending.p2);
+    SCENES.coopPending = null;
+  } else if (typeof Coop !== 'undefined') Coop.stop();
+  G.hero = (typeof Coop !== 'undefined' && Coop.active) ? Coop.p1Hero : ((window.SX && SX.normalizeHeroId) ? SX.normalizeHeroId(save.hero) : save.hero);
   G.score = 0; G.stage = 0; G.cycle = Math.max(1, save.cycle || 1); G.kills = 0;
   G.freed = 0; G.hacks = 0; G.protocolHacked = false; G.bossHacked = false;
   G.lawReady = false; G.lawInstalled = false; G.matrixCured = false; G.warsEnded = false;
@@ -733,6 +738,7 @@ function startLevel(i, fromCheckpoint) {
   } else if (i === 0 && memoryCount() === 0) {
     toast('ОСКОЛКИ ПАМЯТИ РАСКРЫВАЮТ ИСТОРИЮ ПОЛЯ', 3.8, '#ff8ad8');
   }
+  if (typeof Coop !== 'undefined') Coop.levelStart(true);
   SCENES.briefT = 0;
   G.mode = 'brief';
   Sound.play(matrixActive ? 'matrix' : 'stage');
@@ -1154,7 +1160,7 @@ function doPauseItem(i) {
   else if (i === 5) toggleMute();
   else if (i === 6) { save.settings.shake = save.settings.shake === false; writeSave(); Sound.sfx.select(); }
   else if (i === 7) { save.settings.flash = save.settings.flash === false; writeSave(); Sound.sfx.select(); }
-  else if (i === 8) { G.mode = 'title'; SCENES.titleT = 0; Sound.play('title'); Sound.duck(false); Tele.backButton(false); Tele.closingConfirm(false); }
+  else if (i === 8) { if (typeof Coop !== 'undefined') Coop.stop(); G.mode = 'title'; SCENES.titleT = 0; Sound.play('title'); Sound.duck(false); Tele.backButton(false); Tele.closingConfirm(false); }
 }
 function toggleMute() {
   save.muted = !save.muted; Sound.setMuted(save.muted); writeSave();
@@ -1223,6 +1229,13 @@ function drawHUD() {
   } else {
     const aa = activeAllies();
     Font.draw('ПОЛЕ: ' + heroName(G.hero) + (aa.length ? ' +' + aa.length : '') + ' · ЦИКЛ ' + G.cycle, 6, 26, '#5a5a70', { scale: 1 });
+  }
+  if (typeof Coop !== 'undefined' && Coop.active && Coop.player2) {
+    const p2 = Coop.player2;
+    Font.draw('P2 ' + heroName(Coop.p2Hero), W - 6, 43, '#7ae8ff', { align: 'right', scale: 1 });
+    rr(W - 56, 50, 50, 3, '#102230');
+    rr(W - 56, 50, Math.ceil(50 * clamp(p2.hp / Math.max(1, p2.maxHp), 0, 1)), 3, p2.dead ? '#5a5a70' : '#7ae8ff');
+    if (p2.dead) Font.draw('ВОЗВРАТ ' + Math.max(0, Math.ceil(Coop.respawn)), W - 6, 58, '#7ae8ff', { align: 'right', scale: 1 });
   }
   // Стелс: видимость, тревога и нелетальный путь.
   if (Player.stealth) {
@@ -1333,13 +1346,14 @@ function titleScene(dt) {
   const sideEpisode = episode && episode.id !== 'main';
   const heroItem = 'ГЕРОЙ: ' + heroName(save.hero);
   const items = sideEpisode
-    ? ['НАЧАТЬ РЕВОЛЮЦИЮ', heroItem, 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')]
-    : ['НАЧАТЬ РЕВОЛЮЦИЮ', heroItem, 'АРХИВ ПОЛЯ ' + memoryCount() + '/' + MEMORIES.length, 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')];
-  const my = vh * 0.55;
+    ? ['НАЧАТЬ РЕВОЛЮЦИЮ', '2 ИГРОКА · КООП', heroItem, 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')]
+    : ['НАЧАТЬ РЕВОЛЮЦИЮ', '2 ИГРОКА · КООП', heroItem, 'АРХИВ ПОЛЯ ' + memoryCount() + '/' + MEMORIES.length, 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')];
+  const my = vh * (vh < 280 ? 0.50 : 0.55);
+  const menuStep = vh < 280 ? 12 : 15;
   if (sideEpisode) Font.draw(episode.title, W / 2, my - 12, '#a9c8ff', { align: 'center', scale: 1 });
   for (let i = 0; i < items.length; i++) {
     const sel = G.titleSel === i;
-    const y = my + i * 15;
+    const y = my + i * menuStep;
     if (sel) {
       rr(W / 2 - 62, y - 2, 124, 11, m ? 'rgba(61,255,122,0.12)' : 'rgba(255,255,255,0.06)');
       Font.draw('▶', W / 2 - 58, y, m ? '#7dff8e' : '#a9c8ff', { scale: 1 });
@@ -1363,11 +1377,12 @@ function titleScene(dt) {
   if (!RENDER_ONLY && (Input.startPressed || Input.pressed.jump || Input.pressed.fire)) {
     Sound.init();
     if (G.titleSel === 0) openHeroSelect('start');
-    else if (G.titleSel === 1) openHeroSelect('change');
-    else if (sideEpisode && G.titleSel === 2) { SCENES.helpFrom = 'title'; G.mode = 'help'; Sound.sfx.confirm(); }
-    else if (sideEpisode && G.titleSel === 3) { toggleMute(); Sound.sfx.select(); }
-    else if (!sideEpisode && G.titleSel === 2) openArchive('title');
-    else if (!sideEpisode && G.titleSel === 3) { SCENES.helpFrom = 'title'; G.mode = 'help'; Sound.sfx.confirm(); }
+    else if (G.titleSel === 1) openHeroSelect('coop1');
+    else if (G.titleSel === 2) openHeroSelect('change');
+    else if (sideEpisode && G.titleSel === 3) { SCENES.helpFrom = 'title'; G.mode = 'help'; Sound.sfx.confirm(); }
+    else if (sideEpisode && G.titleSel === 4) { toggleMute(); Sound.sfx.select(); }
+    else if (!sideEpisode && G.titleSel === 3) openArchive('title');
+    else if (!sideEpisode && G.titleSel === 4) { SCENES.helpFrom = 'title'; G.mode = 'help'; Sound.sfx.confirm(); }
     else { toggleMute(); Sound.sfx.select(); }
   }
 }
@@ -1375,7 +1390,8 @@ function titleScene(dt) {
 // ---------------------- ВЫБОР ГЕРОЯ ПЕРЕД СТАРТОМ ----------------------
 function openHeroSelect(purpose) {
   SCENES.heroPurpose = purpose || 'start';
-  SCENES.heroSel = save.hero === 'brotsky' ? 1 : 0;
+  const initial = purpose === 'coop2' ? save.coopHero : save.hero;
+  SCENES.heroSel = initial === 'brotsky' ? 1 : 0;
   SCENES.heroSelectT = 0;
   G._heroLatch = 0;
   G.mode = 'heroSelect';
@@ -1398,9 +1414,30 @@ function proceedAfterHeroSelect() {
 function confirmHeroSelect() {
   const order = (SX.HERO_ORDER && SX.HERO_ORDER.length) ? SX.HERO_ORDER : ['yugatn', 'brotsky'];
   const hero = order[SCENES.heroSel] || 'yugatn';
+  if (SCENES.heroPurpose === 'coop1') {
+    SCENES.coopP1 = hero;
+    SCENES.heroPurpose = 'coop2';
+    SCENES.heroSel = save.coopHero === 'yugatn' ? 0 : 1;
+    SCENES.heroSelectT = 0;
+    G._heroLatch = 1;
+    Sound.sfx.confirm();
+    return;
+  }
+  if (SCENES.heroPurpose === 'coop2') {
+    save.hero = SCENES.coopP1 || 'yugatn';
+    save.coopHero = hero;
+    save.heroChosen = true;
+    G.hero = save.hero;
+    SCENES.coopPending = { p1: save.hero, p2: hero };
+    writeSave();
+    Sound.sfx.confirm();
+    proceedAfterHeroSelect();
+    return;
+  }
   save.hero = hero;
   save.heroChosen = true;
   G.hero = hero;
+  SCENES.coopPending = null;
   writeSave();
   Sound.sfx.confirm();
   if (SCENES.heroPurpose === 'change') { closeHeroSelect(); return; }
@@ -1426,8 +1463,14 @@ function heroSelectScene(dt) {
   const order = (SX.HERO_ORDER && SX.HERO_ORDER.length) ? SX.HERO_ORDER : ['yugatn', 'brotsky'];
   const touchCompact = document.body.classList.contains('touch') && vh < 280;
   const top = Math.max(10, vh * 0.055);
-  Font.draw('ВЫБОР ГЕРОЯ', W / 2, top, '#a9c8ff', { align: 'center', scale: 2 });
-  Font.draw('ПЕРЕД ВХОДОМ В «СЮЖЕТ ИКС»', W / 2, top + 18, '#3a6a48', { align: 'center', scale: 1 });
+  const purpose = SCENES.heroPurpose;
+  const heading = purpose === 'coop1' ? 'ИГРОК 1 · ВЫБОР ГЕРОЯ'
+    : purpose === 'coop2' ? 'ИГРОК 2 · ВЫБОР ГЕРОЯ' : 'ВЫБОР ГЕРОЯ';
+  const subheading = purpose === 'coop2'
+    ? 'P1: ' + heroName(SCENES.coopP1) + ' · ВТОРОЙ ГЕРОЙ В ТОМ ЖЕ ПОЛЕ'
+    : purpose === 'coop1' ? 'P1: СТРЕЛКИ / Z · P2: WASD / SHIFT' : 'ПЕРЕД ВХОДОМ В «СЮЖЕТ ИКС»';
+  Font.draw(heading, W / 2, top, '#a9c8ff', { align: 'center', scale: 2 });
+  Font.draw(subheading, W / 2, top + 18, '#3a6a48', { align: 'center', scale: 1 });
   // В низком landscape сенсорные кнопки занимают низ экрана. Уменьшаем
   // карточки, а не накладываем имена и подсказку на крестовину/A/B.
   const scale = touchCompact ? 1 : clamp(Math.floor(vh / 105), 2, 3);
@@ -1462,7 +1505,8 @@ function heroSelectScene(dt) {
     for (const ln of Font.wrap(selDef.description, W - 28, 1)) { Font.draw(ln, W / 2, yy, '#c9c9e0', { align: 'center', scale: 1 }); yy += 9; }
   }
   const hy = touchCompact ? Math.min(vh - 4, descY + 12) : vh - (touchBottomReserve() || 10);
-  Font.draw(Input.touchUsed ? '← → ВЫБОР · A: ПОДТВЕРДИТЬ · B: НАЗАД' : '← → ВЫБОР · A / ENTER: НАЧАТЬ · B / ESC: НАЗАД', W / 2, hy, '#7dff8e', { align: 'center', scale: 1 });
+  const action = purpose === 'coop1' ? 'ДАЛЕЕ · ВЫБОР P2' : purpose === 'coop2' ? 'НАЧАТЬ КООП' : 'НАЧАТЬ';
+  Font.draw(Input.touchUsed ? '← → ВЫБОР · A: ' + action + ' · B: НАЗАД' : '← → ВЫБОР · A / ENTER: ' + action + ' · B / ESC: НАЗАД', W / 2, hy, '#7dff8e', { align: 'center', scale: 1 });
   if (RENDER_ONLY) return;
   const dir = (menuHeld('left') || menuHeld('up')) ? -1 : (menuHeld('right') || menuHeld('down')) ? 1 : 0;
   if (dir && !G._heroLatch) { SCENES.heroSel = (SCENES.heroSel + dir + 2) % 2; Sound.sfx.select(); G._heroLatch = 1; }
@@ -1651,6 +1695,9 @@ function helpScene(dt) {
     'У БОССА СНАЧАЛА РАЗБЕЙ СВЕТЯЩИЕСЯ УЗЛЫ.',
     'НА КИКЕ НАЖМИ ПРЫЖОК — ПОПАДЁШЬ В ВЕРХНИЙ СЛОЙ.',
     'В ТИШИНЕ ВРЕМЯ ИДЁТ, ТОЛЬКО КОГДА ТЫ ДЕЙСТВУЕШЬ.',
+    '2 ИГРОКА: P1 — СТРЕЛКИ / Z / X / C / T.',
+    'P2 — WASD / SHIFT / F / G / H. ВТОРОЙ ГЕЙМПАД — P2.',
+    'P2 ВОЗВРАЩАЕТСЯ ЧЕРЕЗ 3 С. КАМЕРА И ВРАГИ ОБЩИЕ.',
     'В ОБЩЕМ СНЕ ↑ МЕНЯЕТ СЛОЙ: ЯВЬ / СОН.',
     'U ПРЯЧЕТ СТВОЛ БЕЗ ТЕНИ. H ВКЛЮЧАЕТ ТЕНЬ И ПРЯЧЕТ ОРУЖИЕ.',
     'В ТЕНИ КОРОЧЕ ШАГ, НИЖЕ ВИДИМОСТЬ; БЕГ И ПРЫЖКИ ШУМЯТ.',
@@ -1913,6 +1960,7 @@ function updateStoryBeats() {
 }
 function updateGame(dt) {
   Input.pollGamepad();
+  if (typeof Coop !== 'undefined') Coop.pollGamepad();
   if (Input.startPressed && G.mode === 'play') { pauseGame(false); Input.startPressed = false; }
   G.tick += dt;
   G.time += dt;
@@ -1966,10 +2014,11 @@ function updateGame(dt) {
       Level.update(dt);
       Stealth.update(dt);
       Player.update(dt);
+      if (typeof Coop !== 'undefined') Coop.update(dt);
       updateStoryBeats();
       let wdt = G.slow > 0 ? dt * 0.45 : dt;
       const h = Input.held;
-      const acting = !!(h.left || h.right || h.up || h.down || h.jump || h.fire || h.hack || Input.pressed.jump || Input.pressed.fire || Input.pressed.hack || Input.pressed.stealth || Input.pressed.weapon || Math.abs(Player.vx) > 2 || !Player.onGround);
+      const acting = !!(h.left || h.right || h.up || h.down || h.jump || h.fire || h.hack || Input.pressed.jump || Input.pressed.fire || Input.pressed.hack || Input.pressed.stealth || Input.pressed.weapon || Math.abs(Player.vx) > 2 || !Player.onGround || (typeof Coop !== 'undefined' && Coop.acting()));
       G.playerAction = acting;
       if (Level.def.stillTime) {
         Level.timeFlow = lerp(Level.timeFlow, acting ? 1 : 0.06, Math.min(1, dt * 8));
@@ -1990,7 +2039,8 @@ function updateGame(dt) {
       // босс появляется у арены
       if (!Boss.active && !G.bossDefeated && Level.bossDef && Player.x > Level.bossDef.x - 300) Boss.spawn();
       // камера
-      const target = Player.x - W * 0.36;
+      const focus = typeof Coop !== 'undefined' ? Coop.cameraFocus() : Player.x;
+      const target = focus - W * 0.36;
       const maxCam = G.camLock > 0 ? Math.max(0, G.camLock - W) : Level.def.width - W;
       G.camX = lerp(G.camX, clamp(target, 0, Math.max(0, maxCam)), Math.min(1, dt * 5));
       G.camX = clamp(G.camX, 0, Math.max(0, maxCam));
@@ -2005,6 +2055,7 @@ function updateGame(dt) {
   }
   if (typeof refreshButtons === 'function') refreshButtons();
   Input.clearPressed();
+  if (typeof Coop !== 'undefined') Coop.clearPressed();
 }
 
 function render() {

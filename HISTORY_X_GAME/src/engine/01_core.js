@@ -136,6 +136,7 @@ function normalizeCureState(s) {
 }
 function normalizeHeroState(s) {
   s.hero = (window.SX && SX.normalizeHeroId) ? SX.normalizeHeroId(s.hero) : (s.hero === 'brotsky' ? 'brotsky' : 'yugatn');
+  s.coopHero = s.coopHero === 'yugatn' || s.coopHero === 'brotsky' ? s.coopHero : 'brotsky';
   s.heroChosen = s.heroChosen === true;
   return s;
 }
@@ -146,7 +147,7 @@ function normalizeSettings(s) {
   s.settings.flash = s.settings.flash !== false;
   return s;
 }
-const save = { schema: SAVE_SCHEMA, best: 0, rebirths: 0, portal: {}, muted: false, settings: { shake: true, flash: true }, stage: 0, cycle: 1, intro: false, introVersion: 0, wins: 0, memories: {}, trueEnding: false, weapons: {}, freed: 0, hacks: 0, episodes: {}, branches: {}, lastEpisode: 'main', hero: 'yugatn', heroChosen: false, lawInstalled: false, matrixCured: false, warsEnded: false, cures: 0, law: null };
+const save = { schema: SAVE_SCHEMA, best: 0, rebirths: 0, portal: {}, muted: false, settings: { shake: true, flash: true }, stage: 0, cycle: 1, intro: false, introVersion: 0, wins: 0, memories: {}, trueEnding: false, weapons: {}, freed: 0, hacks: 0, episodes: {}, branches: {}, lastEpisode: 'main', hero: 'yugatn', heroChosen: false, coopHero: 'brotsky', lawInstalled: false, matrixCured: false, warsEnded: false, cures: 0, law: null };
 // Выбор героя влияет на набор спрайтов, но не меняет канонический сюжет.
 function heroPalKeyFor(hero, mode) {
   const bro = hero === 'brotsky';

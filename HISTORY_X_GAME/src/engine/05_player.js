@@ -58,6 +58,7 @@ const Input = {
   },
   init() {
     addEventListener('keydown', e => {
+      if (typeof Coop !== 'undefined' && Coop.handleKeyDown(e)) return;
       if (e.code === 'Enter') { if (!e.repeat) this.startPressed = true; e.preventDefault(); Sound.init(); return; }
       if (e.code === 'Escape' || e.code === 'KeyP') { if (!e.repeat) this.pausePressed = true; e.preventDefault(); return; }
       if (e.code === 'KeyM') { if (!e.repeat) toggleMute(); e.preventDefault(); return; }
@@ -65,12 +66,20 @@ const Input = {
       const k = this.keyMap[e.code];
       if (k) { e.preventDefault(); Sound.init(); if (!this.held[k]) this.pressed[k] = 1; this.held[k] = 1; }
     }, { passive: false });
-    addEventListener('keyup', e => { const k = this.keyMap[e.code]; if (k) { this.held[k] = 0; e.preventDefault(); } }, { passive: false });
+    addEventListener('keyup', e => {
+      if (typeof Coop !== 'undefined' && Coop.handleKeyUp(e)) return;
+      const k = this.keyMap[e.code]; if (k) { this.held[k] = 0; e.preventDefault(); }
+    }, { passive: false });
     addEventListener('blur', () => { this.reset(); if (G.mode === 'play') pauseGame(true); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) { Sound.suspend(); if (G.mode === 'play') pauseGame(true); } else Sound.resume(); });
     this.initTouch();
   },
-  reset() { for (const k in this.held) this.held[k] = 0; for (const k in this.pressed) this.pressed[k] = 0; this.screenPressed = false; },
+  reset() {
+    for (const k in this.held) this.held[k] = 0;
+    for (const k in this.pressed) this.pressed[k] = 0;
+    this.screenPressed = false;
+    if (typeof Coop !== 'undefined') Coop.resetInput();
+  },
   // Стандартный gamepad через Gamepad API. Ось и кнопки переводятся в те же
   // команды, что клавиатура, поэтому меню, игра и все сцены работают без
   // отдельной логики. Состояния отправляются только по фронту: без auto-repeat.
@@ -232,6 +241,7 @@ const Player = {
   aim: 'f', angle: 0, crouch: false, animT: 0, muzzle: null, muzzleT: 0, dead: false, deadT: 0, jumpBuf: 0,
   kills: 0, barrier: 0, swim: false, hintCd: 0, recoilT: 0,
   holstered: false, stealth: false, stealthRestore: false, ammoStock: {}, lastWeapon: 'N',
+  hero: null, coopTag: '',
 
   reset(x, y) {
     this.x = x; this.y = y; this.vx = 0; this.vy = 0; this.h = 24; this.half = 5;
@@ -244,6 +254,10 @@ const Player = {
     for (const w of WEAPON_ORDER) if (w !== 'N') this.ammoStock[w] = weaponUnlocked(w) ? 30 : 0;
   },
   visualWeapon() { return (this.holstered || this.stealth) ? '0' : this.weapon; },
+  palKey(mode) {
+    if (this === Player) return heroPalKey(mode);
+    return heroPalKeyFor(this.hero || 'brotsky', mode);
+  },
   weaponLabel() {
     if (this.holstered || this.stealth) return 'БЕЗ ОРУЖИЯ';
     const w = WEAPONS[this.weapon] || WEAPONS.N;
@@ -316,7 +330,12 @@ const Player = {
   },
   hurt(dmg, fromX, pit = false) {
     if (this.invuln > 0 || this.dead || G.mode !== 'play') return;
-    if (pit) { this.hp = 0; killPlayer(true); return; }
+    if (pit) {
+      this.hp = 0;
+      if (this === Player) killPlayer(true);
+      else if (typeof Coop !== 'undefined') Coop.onP2Death();
+      return;
+    }
     if (this.barrier > 0) { this.invuln = 0.2; Sound.sfx.stop(); spawnSparks(this.x, this.y - 12, true); return; }
     if (G.cycle > 1) dmg = Math.min(2, dmg + (G.cycle > 2 ? 1 : 0));
     this.hp -= dmg;
@@ -325,12 +344,16 @@ const Player = {
     Sound.sfx.hurt(); Haptic.notify('error');
     this.vy = -100; this.vx = (this.x < fromX ? -1 : 1) * 45; this.recoilT = 0.18;
     spawnSparks(this.x, this.y - 12, false);
-    if (this.hp <= 0) killPlayer(false);
-    else if (this.hp === 1) toast('ЕЩЁ ОДИН УДАР — И НОВЫЙ КРУГ', 1.6, '#ff5a4a');
+    if (this.hp <= 0) {
+      if (this === Player) killPlayer(false);
+      else if (typeof Coop !== 'undefined') Coop.onP2Death();
+    } else if (this.hp === 1) toast('ЕЩЁ ОДИН УДАР — И НОВЫЙ КРУГ', 1.6, '#ff5a4a');
   },
   update(dt) {
     if (this.dead) { this.deadT += dt; this.vy += 240 * dt; this.y += this.vy * dt; return; }
     const wasGround = this.onGround;
+    const pr = this === Player ? Input.pressed : Coop.input2.pressed;
+    const h = this === Player ? Input.held : Coop.input2.held;
     this.invuln = Math.max(0, this.invuln - dt);
     this.fireCd -= dt; this.muzzleT = Math.max(0, this.muzzleT - dt);
     this.barrier = Math.max(0, this.barrier - dt);
@@ -338,18 +361,19 @@ const Player = {
     this.hintCd = Math.max(0, this.hintCd - dt);
     this.recoilT = Math.max(0, (this.recoilT || 0) - dt);
     this.jumpBuf = Math.max(0, (this.jumpBuf || 0) - dt);
-    if (Input.pressed.jump) this.jumpBuf = 0.14;
-    if (Input.pressed.up && G.mode === 'play') Level.tryInteract();
-    if (Input.pressed.phone && G.mode === 'play') Phone.open();
+    if (pr.jump) this.jumpBuf = 0.14;
+    if (this === Player && pr.up && G.mode === 'play') Level.tryInteract();
+    if (this === Player && pr.phone && G.mode === 'play') Phone.open();
     if (G.mode === 'play') {
-      if (Input.pressed.wprev) this.cycleWeapon(-1);
-      if (Input.pressed.wnext || Input.pressed.weapon) this.cycleWeapon(1);
-      for (let i = 1; i <= 6; i++) if (Input.pressed['w' + i]) this.selectWeapon(WEAPON_ORDER[i - 1]);
-      if (Input.pressed.stealth) this.setStealth(!this.stealth);
-      if (Input.pressed.holster) this.toggleHolster();
-      if (Input.pressed.hack) Hack.tryStart();
+      if (pr.wprev) this.cycleWeapon(-1);
+      if (pr.wnext || pr.weapon) this.cycleWeapon(1);
+      if (this === Player) {
+        for (let i = 1; i <= 6; i++) if (pr['w' + i]) this.selectWeapon(WEAPON_ORDER[i - 1]);
+        if (pr.stealth) this.setStealth(!this.stealth);
+        if (pr.holster) this.toggleHolster();
+        if (pr.hack) Hack.tryStart();
+      }
     }
-    const h = Input.held;
     let speed = G.matrix ? 74 : 60;
     if (this.stealth) speed *= 0.62;
     if (this.crouch) speed *= 0.55;
@@ -370,7 +394,7 @@ const Player = {
     // прыжок: обычный + двойной в Матрице
     // Буфер на 140 мс прощает нажатие чуть раньше касания земли.
     if (this.jumpBuf > 0) {
-      if (Level.tryKick()) { this.jumpBuf = 0; }
+      if (this === Player && Level.tryKick()) { this.jumpBuf = 0; }
       else if (h.down && this.onGround && !wantCrouch) {
         const pl = Level.platUnder(this.x, this.y + 2, this.y, 5);
         if (pl) { this.y += 4; this.onGround = false; this.dropLock = 0.25; this.vy = 20; this.jumpBuf = 0; }
@@ -401,15 +425,18 @@ const Player = {
 
     // огонь: с убранным оружием кнопка B становится тихим освобождением.
     const fireHeld = h.fire || (this.fireCd > 0 && h.fire);
-    if ((h.fire || Input.pressed.fire) && this.fireCd <= 0 && G.mode === 'play') this.shoot();
+    if ((h.fire || pr.fire) && this.fireCd <= 0 && G.mode === 'play') this.shoot();
     // Икс-волна
-    if (Input.pressed.x && G.mode === 'play') this.useWave();
-    if (Input.pressed.time && G.mode === 'play') this.useTime();
+    if (pr.x && G.mode === 'play') this.useWave();
+    if (pr.time && G.mode === 'play') this.useTime();
 
     // границы
     if (this.x < G.camX + 8) this.x = G.camX + 8;
     if (G.camLock > 0 && this.x > G.camLock - 8) this.x = G.camLock - 8;
-    if (this.y > H + 60) { killPlayer(true); }
+    if (this.y > H + 60) {
+      if (this === Player) killPlayer(true);
+      else if (!this.dead && typeof Coop !== 'undefined') { this.hp = 0; Coop.onP2Death(); }
+    }
     if (this.y > 196 && !this.onGround) { this.swim = true; if (!this._splashed) { Sound.sfx.splash(); spawnSplash(this.x, 200, G.matrix); this._splashed = true; } }
     else this._splashed = false;
   },
@@ -430,7 +457,7 @@ const Player = {
   },
   muzzleLocal(frameName) {
     const vw = this.visualWeapon();
-    const key = (G.identity === 'zelenin' ? 'Z' : heroPalKey(G.matrix ? 'matrix' : 'normal')) + ':' + vw;
+    const key = (G.identity === 'zelenin' && this === Player ? 'Z' : this.palKey(G.matrix ? 'matrix' : 'normal')) + ':' + vw;
     const fr = Sprites.hero[key] || Sprites.hero['N:N'];
     let name = frameName || this.frameName();
     if (!fr.m[name]) name = 'aim:' + this.aim;
@@ -457,8 +484,10 @@ const Player = {
   shoot() {
     if (this.holstered || this.stealth) {
       this.fireCd = 0.3;
-      if (!Stealth.tryTakedown()) {
-        if (this.hintCd <= 0) { toast('РУКИ СВОБОДНЫ · ПОДОЙДИ СЗАДИ К ТОМУ, КТО НЕ ВИДИТ', 1.8, '#a9c8ff'); this.hintCd = 3; }
+      if (this === Player) {
+        if (!Stealth.tryTakedown() && this.hintCd <= 0) {
+          toast('РУКИ СВОБОДНЫ · ПОДОЙДИ СЗАДИ К ТОМУ, КТО НЕ ВИДИТ', 1.8, '#a9c8ff'); this.hintCd = 3;
+        }
       }
       return;
     }
@@ -469,7 +498,7 @@ const Player = {
     const w = WEAPONS[firedWeapon];
     const rate = w.rate * (G.matrix ? 0.62 : 1);
     this.fireCd = rate;
-    Stealth.onGunshot(this.x, this.y);
+    if (this === Player) Stealth.onGunshot(this.x, this.y);
     const m = this.aimSolution();
     const mx = m.x, my = m.y;
     this.angle = m.angle;
@@ -523,15 +552,15 @@ const Player = {
     const wd = hasAlly('brotsky') ? 12 : 8;
     for (const e of Enemies.list) if (!e.dead && e.x > G.camX - 20 && e.x < G.camX + W + 20) killEnemy(e, wd, true);
     if (Boss.active && !Boss.dying) { const dmg = hasAlly('brotsky') ? 20 : 12; Boss.hit(dmg); Boss.flash = 0.3; spawnSparks(Boss.x, Boss.y - 20, true); }
-    if (hasAlly('mira')) Player.hp = Math.min(Player.maxHp, Player.hp + 1);
+    if (hasAlly('mira')) this.hp = Math.min(this.maxHp, this.hp + 1);
     if (hasAlly('zelenin')) G.timeCd = 0;
     toast(activeAllies().length >= 3 ? 'ТРАНСПЕРСОНАЛЬНАЯ ВОЛНА' : 'ВОЛНА ИКС', 1.2, '#7dff8e');
   },
   draw() {
     if (this.dead && this.deadT > 1.2) return;
-    let img, key = G.identity === 'zelenin' ? 'Z' : heroPalKey(G.matrix ? 'matrix' : 'normal');
-    if (this.invuln > 0 && save.settings.flash !== false && Math.floor(this.invuln * 16) % 2 === 0 && !this.dead) key = G.identity === 'zelenin' ? 'F' : heroPalKey('flash');
-    if (this.barrier > 0 && (save.settings.flash === false || Math.floor(this.barrier * 12) % 2 === 0)) key = G.identity === 'zelenin' ? 'B' : heroPalKey('barrier');
+    let img, key = G.identity === 'zelenin' && this === Player ? 'Z' : this.palKey(G.matrix ? 'matrix' : 'normal');
+    if (this.invuln > 0 && save.settings.flash !== false && Math.floor(this.invuln * 16) % 2 === 0 && !this.dead) key = G.identity === 'zelenin' && this === Player ? 'F' : this.palKey('flash');
+    if (this.barrier > 0 && (save.settings.flash === false || Math.floor(this.barrier * 12) % 2 === 0)) key = G.identity === 'zelenin' && this === Player ? 'B' : this.palKey('barrier');
     const fr = Sprites.heroFrame(key, this.visualWeapon());
     let name = this.frameName();
     if (!fr.f[name]) name = this.onGround ? 'aim:f' : 'jmp:f';
@@ -669,12 +698,15 @@ function updateBullets(dt) {
     if (b.life <= 0) { b.dead = true; continue; }
     if (b.type === 'shell' && Level.rectSolid({ x: b.x - 2, y: b.y - 2, w: 4, h: 4 })) { b.dead = true; explosion(b.x, b.y, 1, G.matrix); continue; }
     if (b.x < G.camX - 120 || b.x > G.camX + W + 200 || b.y > H + 120 || b.y < -160) { b.dead = true; continue; }
-    if (!Player.dead && Player.invuln <= 0) {
-      const px = Player.x, py = Player.y - Player.h / 2;
-      if (Math.abs(b.x - px) < Player.half + b.r && Math.abs(b.y - py) < Player.h / 2 + b.r) {
+    const targets = (typeof Coop !== 'undefined' && Coop.active && Coop.player2) ? [Player, Coop.player2] : [Player];
+    for (const p of targets) {
+      if (b.dead) break;
+      if (p.dead || p.invuln > 0) continue;
+      const px = p.x, py = p.y - p.h / 2;
+      if (Math.abs(b.x - px) < p.half + b.r && Math.abs(b.y - py) < p.h / 2 + b.r) {
         b.dead = true;
         if (b.type === 'shell' || b.type === 'boom') { explosion(b.x, b.y, 1, G.matrix); }
-        Player.hurt(b.dmg, b.x);
+        p.hurt(b.dmg, b.x);
       }
     }
   }
@@ -757,6 +789,7 @@ function updateItems(dt) {
 }
 function drawItems() {
   for (const it of items) {
+    if (it.dead) continue;
     if (it.kind === 'memory') {
       const mem = it.mem;
       const yy = it.y + Math.sin(it.t * 3) * 2;

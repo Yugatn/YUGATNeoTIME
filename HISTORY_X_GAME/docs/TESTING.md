@@ -4,13 +4,13 @@
 
 ```bash
 node tools/build.mjs --check    # 5 HTML синхронизированы с src/
-node --test tests/*.test.mjs    # 8 architecture tests
+node --test tests/*.test.mjs    # 11 architecture tests
 node tests/check-site.mjs .     # 5 deep links и ресурсы
 
 pip install -r tests/requirements.txt
 playwright install chromium
-python3 tests/e2e_multihmtl.py  # 22 multi-HTML checks
-python3 tests/run_regression.py # 10 gameplay-наборов из tests/legacy/
+python3 tests/e2e_multihmtl.py  # 23 multi-HTML checks
+python3 tests/run_regression.py # 11 gameplay-наборов из tests/legacy/
 npm run test:story             # 33 проверки вируса, Закона, исцеления и мира
 npm run test:mobile            # 22 проверки Telegram touch, portrait и смартфона
 ```
@@ -28,6 +28,7 @@ npm run test:browser
 - Бронепоезд: тело Зеленина, движущийся фон, крыши/люки, книги, смартфон, Комиссар и спасение Троцкого;
 - Москва: движущаяся электричка, девять реальных прыжковых разрывов, Глашатай, площадь и присутствие в толпе;
 - стандартный gamepad: движение, прицел, прыжок, огонь, волна, оружие, Start/Select и отключение;
+- локальный кооператив: отдельный выбор P1/P2, раздельный ввод, общая камера, общие враги и пули, второй геймпад, возрождение P2;
 - доступность: отключение тряски и полноэкранных вспышек, миграция и сохранение настроек;
 - opening: первый разрыв **12 px**, противник ждёт пересечения;
 - граф: fork/parallel/merge/return, условия ветвей;
@@ -52,7 +53,7 @@ npm run test:browser
 
 | Проверка | Результат |
 |---|---:|
-| Architecture tests | **10 / 10** |
+| Architecture tests | **11 / 11** |
 | Deep links | **5 / 5** |
 | Multi-HTML browser E2E | **23 / 23** |
 | Campaign regression (`test_campaign.py`) | **26 / 26** |
@@ -65,6 +66,7 @@ npm run test:browser
 | Armored train (`test_trotsky_train.py`) | **32 / 32** |
 | Heroes + Moscow (`test_heroes_moscow.py`) | **32 / 32** |
 | Gamepad + accessibility (`test_gamepad_accessibility.py`) | **31 / 31** |
+| Local co-op (`test_coop.py`) | **21 / 21** |
 | Virus/Law/cure (`tests/story_cure.py`) | **33 / 33** |
 | Telegram mobile/trails (`tests/mobile_telegram.py`) | **22 / 22** |
 
@@ -98,3 +100,4 @@ npm run test:browser
 13. Убедиться, что после исцеления титул и карта реальностей показывают конец войн, а сохранение переживает перезапуск.
 14. Подключить стандартный геймпад: пройти меню, подвигаться, прыгнуть, выстрелить, сменить оружие и открыть/закрыть паузу Start. После отключения не должно остаться зажатых команд.
 15. В паузе выключить **ТРЯСКА** и **ВСПЫШКИ**, перезапустить уровень и страницу; настройки должны сохраниться, а белая полноэкранная вспышка и смещение камеры — исчезнуть.
+16. Выбрать **2 ИГРОКА · КООП**, назначить разных героев P1/P2, проверить P1 стрелками/Z/X/C/T и P2 через WASD/Shift/F/G/H. Второй геймпад должен остаться за P2. При гибели P2 игра продолжается, а через 3 секунды P2 возвращается.

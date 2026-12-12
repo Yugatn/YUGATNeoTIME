@@ -18,7 +18,7 @@
 |---|---|---|
 | Runtime | `src/runtime/sx.js` | Реестры уровней/эпизодов, граф, URL, ветви, save API |
 | Story canon | `src/content/story.js` | Вирус, знание Югатна, Закон развития Амбивалентного Солипсизма, результат исцеления |
-| Engine | `src/engine/*.js` | Физика, клавиатура/touch/gamepad, два героя, бой, стелс, хакинг, Бронепоезд, Москва, сцены |
+| Engine | `src/engine/*.js` | Физика, клавиатура/touch/gamepad, выбор героев и локальный co-op (`04e_coop.js`), бой, стелс, хакинг, Бронепоезд, Москва, сцены |
 | Levels | `src/content/levels/**/*.js` | Только данные конкретного уровня |
 | Episodes | `src/content/episodes/*.js` | Состав, URL, ветвление, hackStory, финальные choices |
 | Campaign | `src/content/campaign.js` | Узлы и рёбра: fork, parallel, merge, return |
@@ -35,7 +35,7 @@ inline SX_ROOT + SX_EPISODE_ID
 → src/content/episodes/*.js
 → src/content/campaign.js
 → только levels[] текущего эпизода
-→ src/engine/01_core.js … 08_main.js
+→ src/engine/01_core.js … 08_main.js (включая 04e_coop.js)
 ```
 
 `04_level.js` вызывает `SX.resolveLevels()` и получает уровни текущего эпизода. Поэтому основной HTML содержит 13 уровней, а Эхо-А — один. При добавлении файла уровня сборщик сам находит его регистрацию `SX.levels.register(...)`.

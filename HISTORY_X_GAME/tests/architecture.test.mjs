@@ -75,6 +75,22 @@ test('hero selection has the required silhouettes and is included in every page'
   }
 });
 
+test('local co-op keeps two heroes, separate input and shared campaign', () => {
+  const coop = read('src/engine/04e_coop.js');
+  assert.match(coop, /KeyA: 'left'/);
+  assert.match(coop, /KeyW: 'up'/);
+  assert.match(coop, /KeyF: 'fire'/);
+  assert.match(coop, /this\.respawn = 3/);
+  assert.match(coop, /cameraFocus\(\)/);
+  const scenes = read('src/engine/07_scenes.js');
+  assert.match(scenes, /2 ИГРОКА · КООП/);
+  assert.match(scenes, /SCENES\.coopPending/);
+  const save = read('docs/SAVE_FORMAT.md');
+  assert.match(save, /coopHero/);
+  const main = read('index.html');
+  assert.ok(main.includes('src/engine/04e_coop.js'), 'coop engine must be loaded');
+});
+
 test('opening regression remains fixed in content', () => {
   const ctx = loadRegistry();
   const first = ctx.SX.levels.get('main-01');
