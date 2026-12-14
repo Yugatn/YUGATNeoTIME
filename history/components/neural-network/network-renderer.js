@@ -265,7 +265,8 @@ export function createNetworkRenderer({ canvas, state, bus, reducedMotion = fals
       const rWorld = exposure === 'full' ? pos.r : Math.max(4.5, pos.r * 0.62);
       const r = Math.max(3.2, rWorld * cam.zoom * 1.35);
 
-      const alpha = selected ? 1 : (dimmedByFocus ? 0.16 : (exposure === 'full' ? 0.98 : 0.78));
+      const otherBranchDim = s2.selectedBranch && exposure !== 'full' && !selected && !neighbor;
+      const alpha = selected ? 1 : (dimmedByFocus ? 0.16 : (exposure === 'full' ? 0.98 : (otherBranchDim ? 0.3 : 0.78)));
       const labelEligible = selected || labelNeighbors.has(node.id) || inFocus || (exposure === 'full' && cam.zoom >= CONFIG.view.labelZoom && !hasEmphasis);
       const showLabel = labelEligible && showLabels && r >= 3;
 
