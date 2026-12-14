@@ -237,6 +237,44 @@ export function createInfoPanel({ stage, state, bus, actions }) {
     panel.append(head, body);
   }
 
+  /* Карточка архивной записи (слой архива: машинный перевод, не в графе). */
+  function renderArchive(record) {
+    if (!record) return;
+    currentRoute = null; currentId = null;
+    panel.classList.remove('hidden');
+    clear(panel);
+    const head = el('div', { class: 'ip-head' });
+    const titles = el('div', { class: 'ip-titles' });
+    titles.append(el('div', { class: 'ip-type' }, [
+      el('span', { text: 'Архивная запись' }),
+      el('span', { text: '·' }),
+      el('span', { text: `${record.region} · ${record.category}` }),
+    ]));
+    titles.append(el('h2', { text: record.title || '—' }));
+    const closeBtn = el('button', { class: 'ip-close', type: 'button', 'aria-label': 'Закрыть', text: '✕' });
+    closeBtn.addEventListener('click', close);
+    head.append(titles, closeBtn);
+    const body = el('div', { class: 'ip-body scroll' });
+    body.append(el('div', { class: 'ip-date', text: record.dateRaw || 'дата отсутствует' }));
+    body.append(el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '6px' } }, [
+      el('span', { class: 'badge warn', text: 'архив · машинный перевод' }),
+      el('span', { class: 'badge warn', text: 'не классифицировано' }),
+      el('span', { class: 'badge', text: 'не входит в граф' }),
+    ]));
+    body.append(el('p', { class: 'ip-summary', text: record.summary || '' }));
+    if (record.origEn) body.append(el('p', { class: 'ip-context', text: `Оригинал (en): ${record.origEn}` }));
+    body.append(el('div', { class: 'ip-section' }, [
+      el('h3', { text: 'Источник записи' }),
+      el('div', { class: 'ip-source' }, [
+        el('div', { class: 's-meta', text: 'Wikipedia contributors · CC BY-SA 4.0 · машинный перевод' }),
+        el('div', { class: 's-limits', text: 'Датировка и календарный стиль требуют проверки; формулировки — машинный перевод; категория не классифицирована.' }),
+        record.url ? el('div', {}, [link(record.url, record.url)]) : null,
+      ]),
+    ]));
+    body.append(el('div', { class: 'ip-footnote', text: 'Архивный слой подключается только для поиска и обзора. Записи архива не имеют типизированных связей и не участвуют в обходах «происхождение/последствия».' }));
+    panel.append(head, body);
+  }
+
   /* Подписки */
   bus.on('select', (payload) => {
     const node = state.model?.graph.getNode(payload?.id);
@@ -250,7 +288,7 @@ export function createInfoPanel({ stage, state, bus, actions }) {
   });
 
   return {
-    panel, renderNode, renderRoute, close, renderEmpty,
+    panel, renderNode, renderRoute, renderArchive, close, renderEmpty,
     isOpen: () => !panel.classList.contains('hidden'),
   };
 }

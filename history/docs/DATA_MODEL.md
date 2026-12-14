@@ -15,6 +15,7 @@ Draft 2020-12). Валидация: `node history/tools/validate-data.mjs`.
 | `core/search-index.json` | сериализованный поисковый индекс (строится офлайн) | 204 docs, 3340 постингов |
 | `core/trunk-bundles.json` | агрегат межмагистральных связей (для обзора) | 16 пар |
 | `core/stats.json` | счётчики по магистралям | — |
+| `core/archive-adapter.js` | адаптер архивного слоя `../calendar/history/*.v1.json` (только поиск/список, с пометкой «машинный перевод, требует проверки»; не граф) | 19 734 архивные записи в 14 файлах (лениво) |
 
 ## 2. Узел (`trunks/*.json → nodes[]`, схема `event.schema.json`)
 

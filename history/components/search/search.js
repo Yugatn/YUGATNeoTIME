@@ -6,7 +6,7 @@ import { CONFIG } from '../../assets/js/config.js';
 import { el, clear, debounce } from '../../assets/js/dom.js';
 import { searchIndex } from '../../core/search-engine.js';
 
-export function createSearchComponent({ topbar, index, state, bus, workerUrl, indexUrl, onPick }) {
+export function createSearchComponent({ topbar, index, state, bus, workerUrl, indexUrl, onPick, archive = null }) {
   const wrap = el('div', { class: 'search-wrap', role: 'search' });
   const input = el('input', {
     type: 'search', placeholder: 'Найти: событие, идею, цивилизацию…', autocomplete: 'off',
@@ -65,9 +65,10 @@ export function createSearchComponent({ topbar, index, state, bus, workerUrl, in
     clear(results);
     const q = input.value.trim();
     if (!current.length) {
-      results.append(el('div', { class: 'sr-empty', text: `Ничего не найдено по «${q}». Попробуйте другое слово или снимите фильтры.` }));
+      results.append(el('div', { class: 'sr-empty', text: `В графе ничего не найдено по «${q}».` }));
       show();
       bus.emit('search', { query: q, results: [] });
+      if (archive) runArchiveSearch(q);
       return;
     }
     const groups = new Map();
@@ -92,6 +93,35 @@ export function createSearchComponent({ topbar, index, state, bus, workerUrl, in
     }
     show();
     bus.emit('search', { query: q, results: current.map((r) => ({ id: r.id, score: r.score })) });
+    if (archive) runArchiveSearch(q);
+  }
+
+  /* Архивный слой: поиск по calendar/history/*.v1.json — с явной пометкой «машинный перевод,
+     требует проверки»; записи не входят в граф и не имеют типизированных связей. */
+  let archiveSeq = 0;
+  async function runArchiveSearch(query) {
+    const my = ++archiveSeq;
+    if (String(query || '').trim().length < 3) return;
+    let records = [];
+    try { records = await archive.search(query, { limit: 12 }); } catch { records = []; }
+    if (my !== archiveSeq) return; // устарел (новый запрос)
+    if (!records.length) {
+      if (!current.length) results.append(el('div', { class: 'sr-empty', text: `Ничего не найдено по «${query}» (ни в графе, ни в архиве).` }));
+      return;
+    }
+    const emptyNote = results.querySelector?.('.sr-empty');
+    if (emptyNote) emptyNote.remove();
+    const group = el('div', { class: 'sr-group', text: `Архив · машинный перевод, требует проверки (${records.length})` });
+    results.append(group);
+    for (const r of records) {
+      const btn = el('button', { class: 'sr-item sr-archive', role: 'option', type: 'button' }, [
+        el('span', { class: 'sr-title', text: r.title || '—' }),
+        el('span', { class: 'sr-meta', text: `${r.dateRaw || ''} · ${r.region} · ${r.category} · не в графе` }),
+      ]);
+      btn.addEventListener('click', () => { hide(); input.blur(); bus.emit('archive', { record: r }); });
+      results.append(btn);
+    }
+    show();
   }
 
   function pick(id) {

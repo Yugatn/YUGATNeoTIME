@@ -26,6 +26,7 @@ import { createComparison } from '../../components/comparison/comparison.js';
 import { createGeography } from '../../components/geography/geography.js';
 import { createRouteRunner } from '../../components/routes/route-runner.js';
 import { createMapOverlay } from '../../components/navigation/map-overlay.js';
+import { createArchiveLoader } from '../../core/archive-adapter.js';
 
 const boot = document.getElementById('boot');
 const stage = document.getElementById('stage');
@@ -652,11 +653,18 @@ async function bootApp() {
     buildTopbar();
     // поиск (вставляется в собранную верхнюю панель)
     const searchIndexData = searchData || model.searchIndex;
+    // архивный слой: только поиск/список с пометкой, не граф (см. core/archive-adapter.js)
+    const archive = createArchiveLoader({
+      base: new URL(CONFIG.paths.archiveBase, document.baseURI).href,
+      centuries: CONFIG.paths.archiveCenturies,
+      curatedUrl: new URL(CONFIG.paths.archiveCurated, document.baseURI).href,
+    });
     searchCtl = createSearchComponent({
       topbar: topbarEl, index: searchIndexData, state, bus, workerUrl: CONFIG.paths.searchWorker,
       indexUrl: new URL(CONFIG.paths.searchIndex, document.baseURI).href,
-      onPick: (id) => actions.selectNode(id),
+      onPick: (id) => actions.selectNode(id), archive,
     });
+    bus.on('archive', ({ record }) => infoPanel.renderArchive(record));
     setupKeyboard();
 
     createMapOverlay({ stage, state, bus, renderer, actions });

@@ -37,7 +37,7 @@ history/
     css/{base,neural-network,panels,timeline,responsive}.css
     js/{app,config,event-bus,dom}.js
     icons/{icon.svg,icon-192.png,icon-512.png}
-  core/                      — 9 модулей ядра (см. выше), без DOM
+  core/                      — 9 модулей ядра (см. выше) + archive-adapter.js (слой архива), без DOM
   components/
     neural-network/{network-renderer,node-renderer,edge-renderer,cluster-renderer,network-interaction}.js
     timeline/timeline.js
