@@ -356,6 +356,7 @@ const actions = {
     state.setFilter('trunks', null);
     syncFocusBanner();
     bus.emit('filter'); bus.emit('select', { id: null }); bus.emit('navigate', { view: 'overview' });
+    renderer?.clearOffsets?.();
     renderer?.resetView();
   },
 
@@ -368,6 +369,8 @@ const actions = {
     renderer?.invalidate();
   },
 
+  back() { historyBack(); },
+
   clearSelection() {
     state.clearSelection();
     state.clearEmphasis();
@@ -378,6 +381,40 @@ const actions = {
     bus.emit('navigate', { view: state.snapshot.view });
   },
 };
+
+/* ---------- полноэкранный режим и история навигации ---------- */
+function toggleFullscreen() {
+  const doc = document;
+  try {
+    if (!doc.fullscreenElement) doc.documentElement.requestFullscreen?.().catch(() => toast('Полноэкранный режим недоступен в этой среде.'));
+    else doc.exitFullscreen?.();
+  } catch { toast('Полноэкранный режим недоступен в этой среде.'); }
+}
+function historyBack() {
+  // Назад по истории исследования: снять фокус → снять выбор → свернуть ветвь → свернуть магистраль → обзор
+  if (state.snapshot.focusMode) { actions.clearFocus(); return true; }
+  if (state.snapshot.selectedId) { actions.clearSelection(); return true; }
+  const s = state.snapshot;
+  const branches = [...s.expandedBranches];
+  if (branches.length) {
+    const last = branches[branches.length - 1];
+    state.collapseBranch(last);
+    bus.emit('navigate', { view: 'branch', collapsedBranch: last });
+    return true;
+  }
+  const trunks = [...s.expandedTrunks];
+  if (trunks.length) {
+    const last = trunks[trunks.length - 1];
+    state.collapseTrunk(last);
+    state.snapshot.selectedTrunk = trunks.length > 1 ? trunks[trunks.length - 2] : null;
+    state.snapshot.selectedBranch = null;
+    if (!s.expandedTrunks.size) state.snapshot.view = 'overview';
+    bus.emit('navigate', { view: state.snapshot.view });
+    return true;
+  }
+  renderer?.resetView();
+  return false;
+}
 
 /* ---------- баннер фокуса ---------- */
 let focusBanner = null;
@@ -420,6 +457,10 @@ function showContextMenu(hit, clientX, clientY) {
     items.push({ label: 'Раскрыть / свернуть ветвь', run: () => actions.toggleBranch(hit.key, hit.trunkId) });
   } else if (hit.type === 'cluster') {
     items.push({ label: 'Приблизить', run: () => actions.handleMapClick(hit) });
+  }
+  if (hit.type === 'node') {
+    items.push({ sep: true });
+    items.push({ label: 'Сбросить смещение узла', run: () => { renderer?.setNodeOffset(hit.id, 0, 0); } });
   }
   if (!items.length) return;
   const menu = el('div', { class: 'context-menu', role: 'menu' });
@@ -511,7 +552,13 @@ function buildTopbar() {
   const btnHelp = el('button', { class: 'btn icon', type: 'button', title: 'Как пользоваться', 'aria-label': 'Справка', text: '?' });
   btnHelp.addEventListener('click', () => showHelp());
 
-  actionsEl.append(eraSelect, edgeSelect, labelSelect, btnCompare, btnGeo, btnFilters, btnReset, btnHelp);
+  const btnBack = el('button', { class: 'btn icon', type: 'button', title: 'Назад (история навигации)', 'aria-label': 'Назад', text: '←' });
+  btnBack.addEventListener('click', () => actions.back());
+
+  const btnFull = el('button', { class: 'btn icon', type: 'button', title: 'Полноэкранный режим', 'aria-label': 'Полноэкранный режим', text: '⛶' });
+  btnFull.addEventListener('click', () => toggleFullscreen());
+
+  actionsEl.append(eraSelect, edgeSelect, labelSelect, btnCompare, btnGeo, btnFilters, btnReset, btnBack, btnFull, btnHelp);
   topbarEl.append(toggle, brand, spacer, actionsEl);
 
   toggle.addEventListener('click', () => sidebar.toggle());
@@ -570,7 +617,8 @@ function setupKeyboard() {
     const cam = renderer?.getCamera();
     if (!cam) return;
     const pan = 60 / cam.zoom;
-    if (ev.key === '+' || ev.key === '=') { renderer.zoomAt(1.25, renderer.getViewport().W / 2, renderer.getViewport().H / 2); }
+    if (ev.key === 'Backspace') { ev.preventDefault(); actions.back(); }
+    else if (ev.key === '+' || ev.key === '=') { renderer.zoomAt(1.25, renderer.getViewport().W / 2, renderer.getViewport().H / 2); }
     else if (ev.key === '-') { renderer.zoomAt(0.8, renderer.getViewport().W / 2, renderer.getViewport().H / 2); }
     else if (ev.key === 'ArrowLeft') { keyboardPan(-pan, 0); }
     else if (ev.key === 'ArrowRight') { keyboardPan(pan, 0); }

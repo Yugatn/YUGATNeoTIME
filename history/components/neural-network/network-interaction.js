@@ -7,7 +7,8 @@
 import { CONFIG } from '../../assets/js/config.js';
 
 export function attachNetworkInteraction({ canvas, renderer, getState, actions, bus, onContextMenu }) {
-  let drag = null;              // {startX, startY, camX, camY, moved, pointerId}
+  let drag = null;              // {startX, startY, camX, camY, moved, pointerId, nodeId?}
+  let nodeDrag = null;          // {id, startWx, startWy, baseDx, baseDy}
   let pinch = null;             // {dist, centerX, centerY, zoom}
   let lastHover = null;
   let hoverRaf = 0;
@@ -44,7 +45,10 @@ export function attachNetworkInteraction({ canvas, renderer, getState, actions, 
     }
     const pt = localPoint(ev);
     const cam = renderer.getCamera();
-    drag = { startX: pt.x, startY: pt.y, camX: cam.x, camY: cam.y, moved: false, pointerId: ev.pointerId };
+    // запоминаем узел под курсором: перетаскивание узла — локальное смещение (сбрасывается кнопкой)
+    const hit = renderer.hitTest(pt.x, pt.y);
+    drag = { startX: pt.x, startY: pt.y, camX: cam.x, camY: cam.y, moved: false, pointerId: ev.pointerId,
+      nodeId: hit?.type === 'node' ? hit.id : null };
   });
 
   canvas.addEventListener('pointermove', (ev) => {
@@ -66,10 +70,25 @@ export function attachNetworkInteraction({ canvas, renderer, getState, actions, 
 
     if (drag && drag.pointerId === ev.pointerId) {
       const dx = pt.x - drag.startX, dy = pt.y - drag.startY;
-      if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; canvas.classList.add('dragging'); }
+      const far = Math.hypot(dx, dy) > 4;
+      if (!drag.moved && far) {
+        drag.moved = true;
+        canvas.classList.add('dragging');
+        if (drag.nodeId) {
+          // начинаем перетаскивание узла (локальное смещение)
+          const [wx, wy] = renderer.screenToWorld(drag.startX, drag.startY);
+          const base = renderer.getNodeOffset(drag.nodeId);
+          nodeDrag = { id: drag.nodeId, startWx: wx, startWy: wy, baseDx: base.dx, baseDy: base.dy };
+        }
+      }
       if (drag.moved) {
         const zoom = renderer.getCamera().zoom;
-        renderer.setCamera({ x: drag.camX - dx / zoom, y: drag.camY - dy / zoom });
+        if (nodeDrag) {
+          const [wx, wy] = renderer.screenToWorld(pt.x, pt.y);
+          renderer.setNodeOffset(nodeDrag.id, nodeDrag.baseDx + (wx - nodeDrag.startWx), nodeDrag.baseDy + (wy - nodeDrag.startWy));
+        } else {
+          renderer.setCamera({ x: drag.camX - dx / zoom, y: drag.camY - dy / zoom });
+        }
         return;
       }
     }
@@ -84,8 +103,14 @@ export function attachNetworkInteraction({ canvas, renderer, getState, actions, 
     if (pointers.size < 2) pinch = null;
     if (drag && drag.pointerId === ev.pointerId) {
       const wasDrag = drag.moved;
+      const draggedNode = nodeDrag?.id || null;
       drag = null;
+      nodeDrag = null;
       canvas.classList.remove('dragging');
+      if (wasDrag && draggedNode) {
+        bus.emit('node-moved', { id: draggedNode });
+        return;
+      }
       if (!wasDrag && ev.type === 'pointerup') {
         const pt = localPoint(ev);
         const hit = renderer.hitTest(pt.x, pt.y);

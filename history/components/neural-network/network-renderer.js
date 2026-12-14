@@ -32,6 +32,14 @@ export function createNetworkRenderer({ canvas, state, bus, reducedMotion = fals
   let showEdgesAlways = false;
   let labelDensity = 'auto';  // auto | all | none
   const view = { clusters: new Map(), hitNodes: [], hitTrunks: [], hitBranches: [], hitClusters: [], hitEdges: [] };
+  /* Локальные смещения узлов (перетаскивание): не меняют раскладку и данные; сбрасываются кнопкой. */
+  const offsets = new Map();
+  function posOf(id) {
+    const p = layout?.nodes.get(id);
+    if (!p) return null;
+    const o = offsets.get(id);
+    return o ? { ...p, x: p.x + o.dx, y: p.y + o.dy } : p;
+  }
 
   /* ---------- геометрия ---------- */
   function resize() {
@@ -225,11 +233,11 @@ export function createNetworkRenderer({ canvas, state, bus, reducedMotion = fals
     // 2) Бюджет подписей: выбранный + не более 6 ближайших соседей (иначе в плотной ветви подписи сливаются)
     const labelNeighbors = new Set();
     if (s2.selectedId) {
-      const selPos = layout.nodes.get(s2.selectedId);
+      const selPos = posOf(s2.selectedId);
       const neighbors = [];
       for (const id of (s2.emphasisIds || [])) {
         if (id === s2.selectedId) continue;
-        const p = layout.nodes.get(id);
+        const p = posOf(id);
         if (p && selPos) neighbors.push({ id, d: Math.hypot(p.x - selPos.x, p.y - selPos.y) });
       }
       neighbors.sort((a, b) => a.d - b.d);
@@ -239,7 +247,7 @@ export function createNetworkRenderer({ canvas, state, bus, reducedMotion = fals
 
     // 3) Узлы
     for (const node of model.nodes) {
-      const pos = layout.nodes.get(node.id);
+      const pos = posOf(node.id);
       if (!pos) continue;
       const exposure = nodeExposure(node);
       if (exposure === 'overview' || exposure === 'dim') continue;
@@ -333,7 +341,7 @@ export function createNetworkRenderer({ canvas, state, bus, reducedMotion = fals
     const allowEdgeLabels = cam.zoom >= 1.45 || highlightedCount <= 5;
 
     for (const rel of list) {
-      const pa = layout.nodes.get(rel.from), pb = layout.nodes.get(rel.to);
+      const pa = posOf(rel.from), pb = posOf(rel.to);
       if (!pa || !pb) continue;
       // Не рисуем связи между узлами, полностью скрытыми обзором
       const ea = nodeExposure(model.graph.getNode(rel.from)), eb = nodeExposure(model.graph.getNode(rel.to));
@@ -401,7 +409,7 @@ export function createNetworkRenderer({ canvas, state, bus, reducedMotion = fals
 
     // Подсветка выбранного узла — поверх всего
     if (s.selectedId) {
-      const pos = layout.nodes.get(s.selectedId);
+      const pos = posOf(s.selectedId);
       if (pos) {
         const [sx, sy] = worldToScreen(pos.x, pos.y);
         const r = Math.max(6, pos.r * cam.zoom * 1.35);
@@ -491,7 +499,7 @@ export function createNetworkRenderer({ canvas, state, bus, reducedMotion = fals
     animateTo({ x: mx, y: my, zoom: Math.max(0.55, Math.min(1.25, z)) });
   }
 
-  function resetView() { animateTo(fitView()); }
+  function resetView() { offsets.clear(); animateTo(fitView()); }
 
   /* ---------- hit-test ---------- */
   function hitTest(sx, sy) {
@@ -555,6 +563,15 @@ export function createNetworkRenderer({ canvas, state, bus, reducedMotion = fals
   }
   function getViewport() { return { W, H }; }
 
+  /* Локальное смещение узла (перетаскивание); не влияет на раскладку/данные. */
+  function setNodeOffset(id, dx, dy) {
+    if (!id) return;
+    if (!dx && !dy) offsets.delete(id); else offsets.set(id, { dx, dy });
+    invalidate();
+  }
+  function getNodeOffset(id) { return offsets.get(id) || { dx: 0, dy: 0 }; }
+  function clearOffsets() { offsets.clear(); invalidate(); }
+
   /* Динамическая подстановка данных (после догрузки магистрали). */
   function setData(newModel, newLayout) {
     model = newModel; layout = newLayout;
@@ -563,7 +580,7 @@ export function createNetworkRenderer({ canvas, state, bus, reducedMotion = fals
   }
 
   return {
-    setData,
+    setData, setNodeOffset, getNodeOffset, clearOffsets,
     resize, invalidate, render,
     worldToScreen, screenToWorld,
     zoomAt, fitView, focusOnWorld, focusOnNode, focusOnTrunk, focusOnBranch, resetView, animateTo,
