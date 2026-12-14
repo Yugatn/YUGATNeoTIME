@@ -19,7 +19,7 @@ const STATUS_TONE = {
   OBSERVED: 'accent', DERIVED: 'accent', CLAIMED: '', NOT_TESTED: 'warn', CONFLICTED: 'danger', RESIDUAL: 'warn',
 };
 
-export function createInfoPanel({ stage, state, bus, actions }) {
+export function createInfoPanel({ stage, state, bus, actions, personal = null }) {
   const panel = el('aside', { class: 'infopanel hidden', id: 'infopanel', 'aria-label': 'Карточка объекта', 'aria-live': 'polite' });
   stage.append(panel);
   let currentId = null;
@@ -124,6 +124,13 @@ export function createInfoPanel({ stage, state, bus, actions }) {
       b.addEventListener('click', () => actions.focusMode(mode, node.id));
       return b;
     };
+    if (personal) {
+      const inRoute = personal.has(node.id);
+      const prBtn = el('button', { class: `btn${inRoute ? ' active' : ''}`, type: 'button', title: 'Сохранить объект в личный маршрут (localStorage)',
+        text: inRoute ? '★ В моём маршруте' : '☆ В мой маршрут' });
+      prBtn.addEventListener('click', () => { personal.toggle(node.id); renderNode(node); });
+      actionsBox.append(prBtn);
+    }
     actionsBox.append(mk('Показать происхождение', 'Обратный обход по причинным и контактным связям', 'origin'));
     actionsBox.append(mk('Показать последствия', 'Прямой обход по причинным и контактным связям', 'consequences'));
     actionsBox.append(mk('Параллельные процессы', 'Объекты того же времени в других ветвях — без утверждения о связи', 'parallel'));

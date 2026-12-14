@@ -28,14 +28,14 @@
   `tools/generators/*.py` (детерминированные генераторы стартовой базы).
 - **UI**: `index.html`, `manifest.webmanifest`, `sw.js`, 5 CSS-файлов, 4 JS-файла `assets/js/`,
   иконки (svg + 192/512 png), 16 файлов компонентов (`components/**`).
-- **Тесты**: `tests/{graph-engine,chronology,relationships,data-validation,integration,independence,archive-adapter}.test.mjs`.
+- **Тесты**: `tests/{graph-engine,chronology,relationships,data-validation,integration,independence,archive-adapter,personal-routes}.test.mjs` (57 тестов).
 
 ## 3. Результаты прогонов (после изменений)
 
 | Проверка | Команда | Результат |
 |---|---|---|
 | Валидатор данных | `node history/tools/validate-data.mjs` | **PASS**, 0 ошибок, 0 предупреждений; 204 узла, 264 связи, 228 источников, 9 магистралей, 8 маршрутов |
-| Тесты модуля | `node --test history/tests/` | **53 теста, 53 pass** |
+| Тесты модуля | `node --test history/tests/` | **57 тестов, 57 pass** |
 | Сборка лёгких данных | `node history/tools/build-core-data.mjs` | индекс: 204 docs, 3340 постингов, 16 межмагистральных пар |
 | Существующие тесты | `node --test tests/` | 21 pass, 1 fail (`calendar-notes`) — предсуществующий |
 | Проверка репозитория | `python3 .github/scripts/check_repository_basics.py` | PASS |

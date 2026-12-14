@@ -4,7 +4,7 @@
 import { el, clear } from '../../assets/js/dom.js';
 import { CONFIG } from '../../assets/js/config.js';
 
-export function createSidebar({ stage, state, bus, actions }) {
+export function createSidebar({ stage, state, bus, actions, personal = null }) {
   const aside = el('aside', { class: 'sidebar', id: 'sidebar', 'aria-label': 'Направления и маршруты' });
   const inner = el('div', { class: 'sidebar-inner scroll' });
   aside.append(inner);
@@ -92,6 +92,15 @@ export function createSidebar({ stage, state, bus, actions }) {
       routes.append(btn);
     }
     if (!(model.routes || []).length) routes.append(el('div', { class: 'muted small', text: 'Маршруты не загружены.' }));
+    if (personal) {
+      const pCount = personal.count();
+      const pBtn = el('button', { class: 'route-item', type: 'button' }, [
+        el('span', { text: `★ Мой маршрут (${pCount})` }),
+        el('span', { class: 'r-sum', text: pCount ? 'личная подборка объектов — нажмите, чтобы открыть' : 'пусто: откройте карточку объекта и нажмите «☆ В мой маршрут»' }),
+      ]);
+      pBtn.addEventListener('click', () => actions.openRoute('personal-route'));
+      routes.append(pBtn);
+    }
     inner.append(routes);
 
     // Режимы-подсказки
@@ -113,6 +122,7 @@ export function createSidebar({ stage, state, bus, actions }) {
   bus.on('state', render);
   bus.on('navigate', render);
   bus.on('data', render);
+  bus.on('personal-routes', render);
 
   return {
     render,

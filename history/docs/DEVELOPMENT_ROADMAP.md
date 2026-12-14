@@ -39,11 +39,12 @@
   трактовки, 4 кнопки исследования, связи по семействам с обоснованием и уверенностью,
   источники с `limits`), шкала эпох + окно времени, сравнение эпох, география, маршруты
   (пошаговое проведение), легенда, «хлебные крошки», тосты.
+- Личные маршруты (★ «В мой маршрут» в карточке, localStorage) и восстановление состояния исследования после перезагрузки (`research-state` в localStorage).
 - Адаптивная вёрстка (≤1180, ≤900, ≤600px), `prefers-reduced-motion`, `prefers-contrast`.
 
 ### Проверка
 - `node history/tools/validate-data.mjs` → 0 ошибок, 0 предупреждений.
-- `node --test history/tests/` → 53 теста, 53 pass (graph-engine, chronology, relationships,
+- `node --test history/tests/` → 57 тестов, 57 pass (graph-engine, chronology, relationships,
   data-validation, integration).
 - Браузерный смоук (headless Chromium, Playwright): загрузка страницы, раскрытие магистрали
   кликом, поиск, карточка (связи/источники/кнопки), «происхождение», «вся цепочка», сравнение

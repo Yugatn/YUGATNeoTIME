@@ -27,6 +27,7 @@ import { createGeography } from '../../components/geography/geography.js';
 import { createRouteRunner } from '../../components/routes/route-runner.js';
 import { createMapOverlay } from '../../components/navigation/map-overlay.js';
 import { createArchiveLoader } from '../../core/archive-adapter.js';
+import { createPersonalRoutes } from '../../components/routes/personal-routes.js';
 
 const boot = document.getElementById('boot');
 const stage = document.getElementById('stage');
@@ -255,7 +256,11 @@ const actions = {
   },
 
   async openRoute(routeId) {
-    const route = (state.model?.routes || []).find((r) => r.id === routeId);
+    let route = (state.model?.routes || []).find((r) => r.id === routeId);
+    if (routeId === 'personal-route') {
+      route = personalRoutes.toRoute();
+      if (!route) { toast('Личный маршрут пуст: откройте карточку объекта и нажмите «☆ В мой маршрут».'); return; }
+    }
     if (!route) return;
     // догрузить магистрали, упомянутые в маршруте, чтобы все шаги были кликабельны
     const need = new Set();
@@ -511,11 +516,12 @@ function buildTopbar() {
 
   toggle.addEventListener('click', () => sidebar.toggle());
 }
-const sidebar = createSidebar({ stage, state, bus, actions });
+const personalRoutes = createPersonalRoutes({ state, bus, storage });
+const sidebar = createSidebar({ stage, state, bus, actions, personal: personalRoutes });
 const comparison = createComparison({ stage, state, bus, actions });
 const geography = createGeography({ stage, state, bus, actions });
 const filters = createFilters({ stage, state, bus });
-const infoPanel = createInfoPanel({ stage, state, bus, actions });
+const infoPanel = createInfoPanel({ stage, state, bus, actions, personal: personalRoutes });
 const timeline = createTimeline({ stage, state, bus, actions });
 const routeRunner = createRouteRunner({ state, bus, actions });
 
@@ -618,6 +624,46 @@ async function loadSearchIndex() {
   return null; // fallback: модель соберёт индекс сама после загрузки всех магистралей
 }
 
+/* ---------- сохранение/восстановление состояния исследования ---------- */
+const STATE_KEY = 'research-state';
+function saveResearchState() {
+  try {
+    const snap = state.toJSON();
+    storage.set(STATE_KEY, {
+      selectedId: snap.selectedId, selectedTrunk: snap.selectedTrunk, selectedBranch: snap.selectedBranch,
+      expandedTrunks: snap.expandedTrunks, expandedBranches: snap.expandedBranches, savedAt: new Date().toISOString(),
+    });
+  } catch { /* хранилище недоступно — не критично */ }
+}
+const saveResearchStateDebounced = debounce(saveResearchState, 400);
+for (const ev of ['select', 'navigate', 'state']) bus.on(ev, saveResearchStateDebounced);
+
+async function restoreResearchState() {
+  const saved = storage.get(STATE_KEY, null);
+  if (!saved || typeof saved !== 'object') return false;
+  const trunkIds = new Set(state.meta.trunks.map((t) => t.id));
+  const trunks = (saved.expandedTrunks || []).filter((id) => trunkIds.has(id));
+  if (!trunks.length) return false;
+  const results = await Promise.all(trunks.map((id) => loadTrunkData(id)));
+  if (!results.some(Boolean)) return false;
+  rebuildModel();
+  for (const id of trunks) state.expandTrunk(id);
+  for (const key of (saved.expandedBranches || [])) if (key && trunks.includes(key.split(':')[0])) state.expandBranch(key);
+  state.snapshot.selectedTrunk = saved.selectedTrunk && trunkIds.has(saved.selectedTrunk) ? saved.selectedTrunk : trunks[0];
+  state.snapshot.selectedBranch = saved.selectedBranch || null;
+  state.snapshot.view = 'branch';
+  if (saved.selectedId && model.graph.hasNode(saved.selectedId)) {
+    await ensureNeighborsLoaded(saved.selectedId);
+    navigatorCtl.openNode(model.graph.getNode(saved.selectedId));
+    refreshNeighbors();
+    state.snapshot.view = 'detail';
+    renderer?.focusOnNode(saved.selectedId);
+  } else {
+    bus.emit('navigate', { view: 'branch', restored: true });
+  }
+  return true;
+}
+
 /* ---------- старт ---------- */
 async function bootApp() {
   try {
@@ -669,6 +715,9 @@ async function bootApp() {
 
     createMapOverlay({ stage, state, bus, renderer, actions });
     attachNetworkInteraction({ canvas, renderer, getState: () => state, actions, bus, onContextMenu: showContextMenu });
+
+    // восстановить прошлое состояние исследования (если есть) — не критично при ошибке
+    restoreResearchState().catch((error) => console.warn('[history] состояние не восстановлено:', error));
 
     window.addEventListener('resize', debounce(() => renderer.resize(), 80));
     if (window.ResizeObserver) new ResizeObserver(() => renderer.resize()).observe(stage);
