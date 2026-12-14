@@ -1,0 +1,55 @@
+{
+ "schema": "YUGATNeoTIME.HistoryStats/1.0",
+ "generatedAt": "2026-12-14",
+ "totals": {
+  "nodes": 204,
+  "relations": 264
+ },
+ "trunks": {
+  "A": {
+   "title": "Информация и Вселенная",
+   "nodes": 8,
+   "relations": 9
+  },
+  "B": {
+   "title": "Биологическая эволюция",
+   "nodes": 15,
+   "relations": 16
+  },
+  "C": {
+   "title": "Человеческие общества",
+   "nodes": 15,
+   "relations": 19
+  },
+  "D": {
+   "title": "Цивилизации мира",
+   "nodes": 51,
+   "relations": 58
+  },
+  "E": {
+   "title": "Наука и технологии",
+   "nodes": 29,
+   "relations": 36
+  },
+  "F": {
+   "title": "История идей",
+   "nodes": 24,
+   "relations": 29
+  },
+  "G": {
+   "title": "Искусство и культура",
+   "nodes": 16,
+   "relations": 24
+  },
+  "H": {
+   "title": "Общество и политика",
+   "nodes": 24,
+   "relations": 38
+  },
+  "I": {
+   "title": "Информационная цивилизация",
+   "nodes": 22,
+   "relations": 35
+  }
+ }
+}

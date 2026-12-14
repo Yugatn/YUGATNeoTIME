@@ -1,0 +1,506 @@
+{
+ "schema": "YUGATNeoTIME.HistoryRelations/1.0",
+ "trunk": "H",
+ "relations": [
+  {
+   "id": "h-rel-kinship-property",
+   "from": "h-kinship",
+   "to": "h-property",
+   "type": "influenced_by",
+   "rationale": "Родственные структуры определяли ранние формы владения и наследования.",
+   "sources": [
+    "wiki-kinship",
+    "wiki-private-property"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-kinship-state",
+   "from": "h-kinship",
+   "to": "h-state-power",
+   "type": "chronological",
+   "rationale": "Государственные институты формировались на основе стратифицированных обществ, выросших из родственных организаций.",
+   "sources": [
+    "wiki-state"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-property-trade",
+   "from": "h-property",
+   "to": "h-trade-networks",
+   "type": "influenced_by",
+   "rationale": "Обмен и собственность взаимосвязаны: торговля предполагает определённые права на товар.",
+   "sources": [
+    "wiki-trade",
+    "wiki-private-property"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-trade-money",
+   "from": "h-trade-networks",
+   "to": "h-money",
+   "type": "developed_from",
+   "rationale": "Деньги возникли как средство обслуживания растущих рынков и обмена.",
+   "sources": [
+    "wiki-history-of-money",
+    "wiki-trade"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-trade-silk",
+   "from": "h-trade-networks",
+   "to": "d-china-han",
+   "type": "influenced_by",
+   "rationale": "Шёлковый путь связал сети обмена с империей Хань и средиземноморским миром.",
+   "sources": [
+    "wiki-silk-road"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-money-capitalism",
+   "from": "h-money",
+   "to": "h-capitalism",
+   "type": "developed_from",
+   "rationale": "Кредит, банки и монетарные системы — предпосылки капиталистических институтов.",
+   "sources": [
+    "wiki-history-of-capitalism",
+    "wiki-history-of-money"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-slavery-colonial",
+   "from": "h-slavery",
+   "to": "h-colonialism",
+   "type": "influenced_by",
+   "rationale": "Колониальная экспансия опиралась на рабский труд, особенно в Атлантике (XVI–XIX вв.).",
+   "sources": [
+    "wiki-atlantic-slave-trade",
+    "wiki-colonial-empire"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-hammurabi-law",
+   "from": "h-code-hammurabi",
+   "to": "h-citizenship-law",
+   "type": "developed_from",
+   "rationale": "Письменные своды законов — ранняя ступень правовой традиции, которую унаследовало римское право.",
+   "sources": [
+    "wiki-hammurabi",
+    "wiki-roman-law"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "h-rel-rome-law-reception",
+   "from": "h-citizenship-law",
+   "to": "h-magna-carta-law",
+   "type": "transmitted_through",
+   "rationale": "Римская правовая традиция (через Юстиниана и каноническое право) питала средневековые правовые представления, включая Magna Carta.",
+   "sources": [
+    "wiki-roman-law",
+    "wiki-magna-carta"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "h-rel-democracy-athen",
+   "from": "h-athenian-democracy",
+   "to": "h-democracy-modern",
+   "type": "influenced_by",
+   "rationale": "Идеи афинской демократии использовались в Новое время как образец (через тексты и рецепцию), но не как прямая преемственность.",
+   "sources": [
+    "wiki-athenian-democracy",
+    "wiki-age-of-revolutions"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "h-rel-democracy-revolution",
+   "from": "h-athenian-democracy",
+   "to": "h-french-revolution",
+   "type": "influenced_by",
+   "rationale": "Республиканские идеалы и примеры античности вдохновляли французских революционеров.",
+   "sources": [
+    "wiki-french-revolution"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "h-rel-westphalia-sov",
+   "from": "h-westphalia",
+   "to": "h-international-relations",
+   "type": "developed_from",
+   "rationale": "Вестфальская система суверенных государств — предыстория современного международного порядка.",
+   "sources": [
+    "wiki-peace-of-westphalia",
+    "wiki-international-relations"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-industrial-capitalism",
+   "from": "h-scientific-revolution-politics",
+   "to": "h-capitalism",
+   "type": "caused_by",
+   "rationale": "Промышленная революция укрепила капиталистические отношения.",
+   "sources": [
+    "wiki-industrial-revolution",
+    "wiki-history-of-capitalism"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-industrial-socialism",
+   "from": "h-scientific-revolution-politics",
+   "to": "h-socialism-marxism",
+   "type": "caused_by",
+   "rationale": "Индустриализация и рост рабочего класса стали социальной базой социалистических движений.",
+   "sources": [
+    "wiki-industrial-revolution",
+    "wiki-socialism"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-industrial-nationalism",
+   "from": "h-scientific-revolution-politics",
+   "to": "h-nationalism",
+   "type": "influenced_by",
+   "rationale": "Промышленность, транспорт и печать способствовали формированию национальных общностей.",
+   "sources": [
+    "wiki-nationalism",
+    "wiki-industrial-revolution"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-enlight-revolution",
+   "from": "f-enlightenment",
+   "to": "h-french-revolution",
+   "type": "influenced_by",
+   "rationale": "Идеи Просвещения (права, разум, суверенитет народа) — идейный контекст Французской революции.",
+   "sources": [
+    "wiki-french-revolution",
+    "sep-enlightenment"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-frrev-democracy",
+   "from": "h-french-revolution",
+   "to": "h-democracy-modern",
+   "type": "influenced_by",
+   "rationale": "Революция и наполеоновские завоевания распространили правовые и политические модели по Европе.",
+   "sources": [
+    "wiki-french-revolution"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-frrev-nationalism",
+   "from": "h-french-revolution",
+   "to": "h-nationalism",
+   "type": "influenced_by",
+   "rationale": "Французская революция дала импульс национализму как массовому явлению.",
+   "sources": [
+    "wiki-nationalism",
+    "wiki-french-revolution"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-marx-socialism",
+   "from": "f-marx",
+   "to": "h-socialism-marxism",
+   "type": "influenced_by",
+   "rationale": "Марксизм стал теоретическим ядром части социалистического движения.",
+   "sources": [
+    "sep-marx",
+    "wiki-socialism"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-socialism-rusrev",
+   "from": "h-socialism-marxism",
+   "to": "h-russian-revolution",
+   "type": "influenced_by",
+   "rationale": "Большевики опирались на марксистскую программу (в собственной интерпретации).",
+   "sources": [
+    "wiki-russian-revolution",
+    "sep-marx"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-capitalism-colonial",
+   "from": "h-capitalism",
+   "to": "h-colonialism",
+   "type": "influenced_by",
+   "rationale": "Колониальная экспансия была тесно связана с капиталистической мировой экономикой.",
+   "sources": [
+    "wiki-colonial-empire",
+    "wiki-history-of-capitalism"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-colonial-ww",
+   "from": "h-colonialism",
+   "to": "h-world-wars",
+   "type": "influenced_by",
+   "rationale": "Империалистическое соперничество — один из факторов мировых войн.",
+   "sources": [
+    "wiki-world-war-i",
+    "wiki-colonial-empire"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-ww-un",
+   "from": "h-world-wars",
+   "to": "h-un",
+   "type": "caused_by",
+   "rationale": "ООН создана как ответ на провалы Лиги Наций и опыт Второй мировой войны.",
+   "sources": [
+    "wiki-un"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-un-udhr",
+   "from": "h-un",
+   "to": "h-udhr",
+   "type": "developed_from",
+   "rationale": "Всеобщая декларация прав человека принята под эгидой ООН.",
+   "sources": [
+    "wiki-udhr",
+    "wiki-un"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-ww-welfare",
+   "from": "h-world-wars",
+   "to": "h-welfare-state",
+   "type": "influenced_by",
+   "rationale": "Военная экономика и массовая мобилизация ускорили развитие социального государства в XX веке.",
+   "sources": [
+    "wiki-welfare-state"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-industrial-welfare",
+   "from": "h-scientific-revolution-politics",
+   "to": "h-welfare-state",
+   "type": "caused_by",
+   "rationale": "Индустриализация создала социальные риски, на которые отвечало социальное страхование.",
+   "sources": [
+    "wiki-welfare-state",
+    "wiki-industrial-revolution"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-colonial-decol",
+   "from": "h-colonialism",
+   "to": "d-decolonization",
+   "type": "caused_by",
+   "rationale": "Деколонизация — следствие колониальных режимов и антиколониальных движений.",
+   "sources": [
+    "wiki-decolonization"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-udhr-decol",
+   "from": "h-udhr",
+   "to": "d-decolonization",
+   "type": "influenced_by",
+   "rationale": "Права человека и антиколониальная риторика взаимно усиливали друг друга.",
+   "sources": [
+    "wiki-decolonization",
+    "wiki-udhr"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "h-rel-westphalia-capital",
+   "from": "h-westphalia",
+   "to": "h-capitalism",
+   "type": "parallel_development",
+   "rationale": "Суверенные государства и капиталистическая экономика формировались в одну эпоху (сравнение).",
+   "sources": [
+    "wiki-peace-of-westphalia",
+    "wiki-history-of-capitalism"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "h-rel-hammurabi-code",
+   "from": "h-code-hammurabi",
+   "to": "d-mesopotamia-hammurabi",
+   "type": "parallel_development",
+   "rationale": "Две записи о правовых нормах Месопотамии относятся к одной традиции (дубликат темы, связь сравнительная).",
+   "sources": [
+    "wiki-hammurabi"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-rome-republic-cit",
+   "from": "d-rome-republic",
+   "to": "h-citizenship-law",
+   "type": "influenced_by",
+   "rationale": "Римская республика — контекст институтов гражданства и права.",
+   "sources": [
+    "wiki-roman-republic",
+    "wiki-roman-law"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-massdocs-print",
+   "from": "g-print-culture",
+   "to": "h-democracy-modern",
+   "type": "influenced_by",
+   "rationale": "Расширение печати создало публичную сферу, важную для демократических движений.",
+   "sources": [
+    "wiki-printing-press"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-nationalism-decol",
+   "from": "h-nationalism",
+   "to": "d-decolonization",
+   "type": "influenced_by",
+   "rationale": "Национальные движения были одной из движущих сил деколонизации.",
+   "sources": [
+    "wiki-decolonization",
+    "wiki-nationalism"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-state-assyria",
+   "from": "d-mesopotamia-neoassyria",
+   "to": "h-state-power",
+   "type": "developed_from",
+   "rationale": "Новоассирийская империя — один из первых примеров имперской администрации с провинциями; рассматривается как звено в развитии имперской государственности.",
+   "sources": [
+    "wiki-neo-assyrian",
+    "wiki-empire"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-state-achaemenid",
+   "from": "d-persia-achaemenid",
+   "to": "h-state-power",
+   "type": "developed_from",
+   "rationale": "Держава Ахеменидов с сатрапиями и «царской дорогой» — пример ранней имперской организации управления.",
+   "sources": [
+    "wiki-achaemenid",
+    "wiki-empire"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-state-rome",
+   "from": "d-rome-empire",
+   "to": "h-state-power",
+   "type": "developed_from",
+   "rationale": "Римская империя — классический пример имперской государственности: право, армия, провинциальное управление.",
+   "sources": [
+    "wiki-roman-empire",
+    "wiki-empire"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-state-han",
+   "from": "d-china-han",
+   "to": "h-state-power",
+   "type": "developed_from",
+   "rationale": "Империя Хань — пример развитой бюрократической государственности (административные округа, экзаменационная традиция).",
+   "sources": [
+    "wiki-han",
+    "wiki-state"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "h-rel-state-ottoman",
+   "from": "d-ottoman-empire",
+   "to": "h-state-power",
+   "type": "developed_from",
+   "rationale": "Османская империя — пример имперской организации, соединившей кочевую, исламскую и византийскую традиции управления.",
+   "sources": [
+    "wiki-ottoman",
+    "wiki-empire"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  }
+ ]
+}

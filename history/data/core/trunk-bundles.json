@@ -1,0 +1,160 @@
+{
+ "schema": "YUGATNeoTIME.HistoryTrunkBundles/1.0",
+ "notice": "Агрегированные межмагистральные связи: счётчик связей между магистралями (для обзорного вида). Детальные связи — в data/relations/*.json.",
+ "bundles": [
+  {
+   "a": "D",
+   "b": "H",
+   "count": 11,
+   "relations": [
+    "h-rel-trade-silk",
+    "h-rel-colonial-decol",
+    "h-rel-udhr-decol",
+    "h-rel-hammurabi-code",
+    "h-rel-rome-republic-cit",
+    "h-rel-nationalism-decol",
+    "h-rel-state-assyria",
+    "h-rel-state-achaemenid",
+    "h-rel-state-rome",
+    "h-rel-state-han",
+    "h-rel-state-ottoman"
+   ]
+  },
+  {
+   "a": "E",
+   "b": "G",
+   "count": 5,
+   "relations": [
+    "g-rel-radio-maxwell",
+    "g-rel-eniac-digital",
+    "g-rel-ml-generative",
+    "g-rel-genai-art",
+    "g-rel-television-internet"
+   ]
+  },
+  {
+   "a": "B",
+   "b": "C",
+   "count": 4,
+   "relations": [
+    "c-rel-earlyhomo-sapiens",
+    "c-rel-sapiens-dispersal",
+    "c-rel-sapiens-language",
+    "c-rel-sapiens-cave"
+   ]
+  },
+  {
+   "a": "D",
+   "b": "G",
+   "count": 4,
+   "relations": [
+    "g-rel-cuneiform-gilgamesh",
+    "g-rel-greece-theatre",
+    "g-rel-print-books",
+    "g-rel-arch-greek"
+   ]
+  },
+  {
+   "a": "D",
+   "b": "E",
+   "count": 3,
+   "relations": [
+    "e-rel-euclid-alexandria",
+    "e-rel-abbasid-khwarizmi",
+    "e-rel-abbasid-indian"
+   ]
+  },
+  {
+   "a": "D",
+   "b": "I",
+   "count": 3,
+   "relations": [
+    "i-rel-alphabet-greek",
+    "i-rel-libraries-alexandria",
+    "i-rel-print-reformation"
+   ]
+  },
+  {
+   "a": "G",
+   "b": "I",
+   "count": 2,
+   "relations": [
+    "g-rel-script-writing",
+    "i-rel-radio-tv-i"
+   ]
+  },
+  {
+   "a": "F",
+   "b": "H",
+   "count": 2,
+   "relations": [
+    "h-rel-enlight-revolution",
+    "h-rel-marx-socialism"
+   ]
+  },
+  {
+   "a": "C",
+   "b": "D",
+   "count": 1,
+   "relations": [
+    "d-rel-uruk-sumer"
+   ]
+  },
+  {
+   "a": "E",
+   "b": "F",
+   "count": 1,
+   "relations": [
+    "f-rel-shannon-info-philosophy"
+   ]
+  },
+  {
+   "a": "D",
+   "b": "F",
+   "count": 1,
+   "relations": [
+    "f-rel-buddha-nalanda"
+   ]
+  },
+  {
+   "a": "F",
+   "b": "G",
+   "count": 1,
+   "relations": [
+    "g-rel-print-reformation"
+   ]
+  },
+  {
+   "a": "G",
+   "b": "H",
+   "count": 1,
+   "relations": [
+    "h-rel-massdocs-print"
+   ]
+  },
+  {
+   "a": "C",
+   "b": "I",
+   "count": 1,
+   "relations": [
+    "i-rel-uruk-writing"
+   ]
+  },
+  {
+   "a": "E",
+   "b": "I",
+   "count": 1,
+   "relations": [
+    "i-rel-shannon-telecom"
+   ]
+  },
+  {
+   "a": "F",
+   "b": "I",
+   "count": 1,
+   "relations": [
+    "i-rel-ai-philosophy"
+   ]
+  }
+ ]
+}

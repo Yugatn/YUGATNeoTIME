@@ -1,0 +1,977 @@
+{
+ "schema": "YUGATNeoTIME.HistoryTrunk/1.0",
+ "id": "I",
+ "title": "Информационная цивилизация",
+ "subtitle": "письмо, печать, сети, большие данные",
+ "description": "История хранения, передачи и обработки информации: письменность и носители, архивы и библиотеки, книгопечатание, почта, телеграф, телефон, радио, компьютеры, сети, интернет, поиск, соцсети, большие данные, машинное обучение, генеративный ИИ.",
+ "datasetStatus": "research-draft",
+ "lastReviewed": "2026-12-14",
+ "notice": "Магистраль I связывает древние носители информации с цифровой эпохой; часть связей между эпохами носит сопоставительный характер (parallel_development) и не является причинной.",
+ "nodes": [
+  {
+   "id": "i-writing",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "writing",
+   "title": "Письменность: возникновение",
+   "date": {
+    "start": -3400,
+    "end": -3100,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 3400–3100 до н. э. — ранние таблички Урука; Египет — ок. 3200 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east",
+    "africa"
+   ],
+   "locations": [
+    {
+     "name": "Урук",
+     "modern": "Ирак"
+    }
+   ],
+   "actors": [],
+   "summary": "Возникновение письменности из учётных практик (клинопись) и её независимые очаги: Месопотамия, Египет, Китай, Мезоамерика, Инд.",
+   "context": "Письменность изобреталась независимо в нескольких регионах; ранние формы (учётные знаки, пиктограммы) постепенно развились в системы с фонетическим компонентом.",
+   "causes": [],
+   "consequences": [
+    "Администрация",
+    "Право",
+    "Литература",
+    "История как дисциплина"
+   ],
+   "tags": [
+    "письменность",
+    "клинопись",
+    "Урук"
+   ],
+   "sources": [
+    "wiki-writing",
+    "wiki-cuneiform"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-cuneiform",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "writing",
+   "title": "Клинопись и её распространение",
+   "date": {
+    "start": -3300,
+    "end": 100,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 3300 до н. э. — I в. н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Шуруппак",
+     "modern": "Ирак"
+    }
+   ],
+   "actors": [],
+   "summary": "Клинописная система, служившая для шумерского, аккадского, хеттского, урартского и других языков; одна из первых развёрнутых систем письма.",
+   "context": "Клинопись прошла эволюцию от пиктограмм к слогово-идеографической системе; дешифровка — XIX век (Гротефенд, Роулинсон, Опперт).",
+   "causes": [],
+   "consequences": [
+    "Глиняные таблички",
+    "Литература и законы",
+    "Дешифровка древних языков"
+   ],
+   "tags": [
+    "клинопись",
+    "таблички",
+    "Месопотамия"
+   ],
+   "sources": [
+    "wiki-cuneiform"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-alphabet",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "writing",
+   "title": "Алфавитное письмо",
+   "date": {
+    "start": -1800,
+    "end": -1050,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "протосинайское — ок. 1800 до н. э.; финикийский алфавит — ок. 1050 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east",
+    "mediterranean"
+   ],
+   "locations": [
+    {
+     "name": "Библ",
+     "modern": "Ливан"
+    }
+   ],
+   "actors": [],
+   "summary": "Переход от слоговых и идеографических систем к алфавиту из согласных знаков; финикийское письмо стало основой греческого и многих других алфавитов.",
+   "context": "Протоалфавитные системы возникли в кругу семитских языков Леванта; греческий алфавит добавил гласные (ок. VIII в. до н. э.).",
+   "causes": [],
+   "consequences": [
+    "Греческий алфавит",
+    "Латинский алфавит",
+    "Грамотность"
+   ],
+   "tags": [
+    "алфавит",
+    "Финикия",
+    "письмо"
+   ],
+   "sources": [
+    "wiki-phoenician-alphabet"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-papyrus-codex",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "storage",
+   "title": "Носители информации: папирус, пергамент, кодекс",
+   "date": {
+    "start": -3000,
+    "end": 400,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "папирус — с III тыс. до н. э.; кодекс — с I–IV вв. н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean",
+    "africa"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Материальные формы текста: глиняные таблички, папирус, пергамент, бамбуковые дощечки и кодекс как форма книги.",
+   "context": "Переход от свитка к кодексу (I–IV вв. н. э.) изменил практики чтения и сохранения текстов; выбор носителя зависел от климата и ресурсов региона.",
+   "causes": [],
+   "consequences": [
+    "Библиотеки",
+    "Сохранение текстов",
+    "Книжная культура"
+   ],
+   "tags": [
+    "папирус",
+    "кодекс",
+    "носители"
+   ],
+   "sources": [
+    "wiki-papyrus",
+    "wiki-codex"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-libraries",
+   "type": "institution",
+   "trunk": "I",
+   "branch": "storage",
+   "title": "Библиотеки и архивы древности",
+   "date": {
+    "start": -2600,
+    "end": 400,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "архивы Месопотамии — с III тыс. до н. э.; Александрийская библиотека — III в. до н. э.; Ашшурбанипала — VII в. до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east",
+    "mediterranean",
+    "east-asia"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Собрания текстов и архивов: храмовые и царские архивы, Александрийская библиотека, библиотека Ашшурбанипала, китайские хранилища.",
+   "context": "Древние библиотеки были в первую очередь административными и культовыми институтами; сохранность фондов крайне неравномерна.",
+   "causes": [],
+   "consequences": [
+    "Текстуальная критика",
+    "Сохранение знаний",
+    "Университеты"
+   ],
+   "tags": [
+    "библиотеки",
+    "архивы",
+    "Александрия"
+   ],
+   "sources": [
+    "wiki-history-of-libraries",
+    "wiki-library-alexandria"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-paper",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "storage",
+   "title": "Бумага и её распространение",
+   "date": {
+    "start": -100,
+    "end": 800,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "Китай — II в. до н. э. — 105 н. э.; исламский мир — VIII в.; Европа — XII–XIII вв."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "east-asia",
+    "near-east",
+    "europe"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Изобретение бумаги в Китае (традиционно Цай Лунь, 105 г. н. э.) и её распространение через исламский мир в Европу.",
+   "context": "Археологические находки указывают на более раннее использование бумаги; арабские бумажные мельницы (VIII век) стали каналом передачи технологии на запад.",
+   "causes": [],
+   "consequences": [
+    "Книгопечатание",
+    "Бюрократия",
+    "Массовая грамотность"
+   ],
+   "tags": [
+    "бумага",
+    "Цай Лунь",
+    "Китай"
+   ],
+   "sources": [
+    "wiki-papermaking"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-printing-east",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "storage",
+   "title": "Печать в Восточной Азии: ксилография и подвижной шрифт",
+   "date": {
+    "start": 700,
+    "end": 1400,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ксилография — VII–VIII вв.; подвижной шрифт Би Шэна — ок. 1040-е"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "east-asia"
+   ],
+   "locations": [
+    {
+     "name": "Кайфэн",
+     "modern": "Китай"
+    },
+    {
+     "name": "Корея"
+    }
+   ],
+   "actors": [],
+   "summary": "Ксилографическая печать (Даймокудзу, 770; «Алмазная сутра», 868) и подвижной шрифт из обожжённой глины (Би Шэн), металла и дерева.",
+   "context": "Восточноазиатские технологии печати предшествуют Гутенбергу; массовое распространение сдерживалось объёмом иероглифического набора.",
+   "causes": [],
+   "consequences": [
+    "Книжная культура Восточной Азии",
+    "Каналы передачи технологий на запад"
+   ],
+   "tags": [
+    "ксилография",
+    "Би Шэн",
+    "печать"
+   ],
+   "sources": [
+    "wiki-printing-in-east-asia"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-printing-press",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "storage",
+   "title": "Книгопечатание Гутенберга",
+   "date": {
+    "start": 1440,
+    "end": 1500,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 1440–1455; Библия Гутенберга — ок. 1455"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Майнц",
+     "modern": "Германия"
+    }
+   ],
+   "actors": [
+    "Иоганн Гутенберг"
+   ],
+   "summary": "Металлический подвижной шрифт, печатный пресс и масляная краска; распространение печатной книги по Европе к 1500 году.",
+   "context": "Гутенберг соединил известные элементы (шрифт, пресс, краска, бумага) в экономически эффективную систему; его роль подтверждается документами о судебных тяжбах.",
+   "causes": [],
+   "consequences": [
+    "Реформация",
+    "Научная революция",
+    "Печатная публичная сфера"
+   ],
+   "tags": [
+    "Гутенберг",
+    "печатный станок",
+    "книга"
+   ],
+   "sources": [
+    "wiki-printing-press"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-postal",
+   "type": "institution",
+   "trunk": "I",
+   "branch": "telecom",
+   "title": "Почта и государственные коммуникации",
+   "date": {
+    "start": -500,
+    "end": 1900,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "Персидская почтовая система — VI в. до н. э.; Римская cursus publicus — I в.; современная почта — XVII–XIX вв."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east",
+    "mediterranean",
+    "europe"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Организованная доставка сообщений и документов; от имперских гонцов до почтовых ведомств и почтового союза (1874).",
+   "context": "Почтовые системы были инструментом власти; массовая почта возникла с развитием торговли и грамотности в Новое время.",
+   "causes": [],
+   "consequences": [
+    "Телеграф",
+    "Газеты",
+    "Связность государств"
+   ],
+   "tags": [
+    "почта",
+    "курьеры",
+    "связь"
+   ],
+   "sources": [
+    "wiki-history-of-communication"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-telegraph",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "telecom",
+   "title": "Электрический телеграф и телеграфные сети",
+   "date": {
+    "start": 1837,
+    "end": 1870,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1837–1844 — первые линии; 1866 — трансатлантический кабель"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe",
+    "americas",
+    "global"
+   ],
+   "locations": [],
+   "actors": [
+    "Сэмюэл Морзе"
+   ],
+   "summary": "Мгновенная передача сообщений по проводам; первая глобальная сеть связи (трансатлантический кабель, 1866).",
+   "context": "Телеграф отделил информацию от физической перевозки; он изменил торговлю, новости, дипломатию и военное дело.",
+   "causes": [],
+   "consequences": [
+    "Информационные агентства",
+    "Биржи",
+    "Телефон",
+    "Имперское управление"
+   ],
+   "tags": [
+    "телеграф",
+    "кабель",
+    "связь"
+   ],
+   "sources": [
+    "wiki-telegraphy",
+    "wiki-telecommunications"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-telephone",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "telecom",
+   "title": "Телефон",
+   "date": {
+    "start": 1876,
+    "end": 1900,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1876 — патент Белла; телефонные сети — 1880–1900-е"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas",
+    "europe"
+   ],
+   "locations": [],
+   "actors": [
+    "Александр Белл"
+   ],
+   "summary": "Передача голоса по проводам; телефонные сети и коммутаторы сделали личную связь массовой.",
+   "context": "Патентные споры (Меуччи, Грей) — часть истории изобретения; телефон был электрическим продолжением телеграфной инфраструктуры.",
+   "causes": [],
+   "consequences": [
+    "Городская телефонизация",
+    "Удалённые переговоры",
+    "Модемы и интернет (через телефонные линии)"
+   ],
+   "tags": [
+    "телефон",
+    "Белл",
+    "сети"
+   ],
+   "sources": [
+    "wiki-telephone"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-radio",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "telecom",
+   "title": "Радиовещание",
+   "date": {
+    "start": 1901,
+    "end": 1930,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1901 — трансатлантическая радиосвязь; 1920-е — радиовещание"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [
+    "Гульельмо Маркони",
+    "Александр Попов"
+   ],
+   "summary": "Беспроводная передача звука широкой аудитории; первая электронная массовая медиа-среда.",
+   "context": "Радио стало инструментом как информации, так и пропаганды; в разных странах модели вещания (общественная, коммерческая, государственная) различались.",
+   "causes": [],
+   "consequences": [
+    "Массовая культура",
+    "Пропаганда",
+    "Телевидение"
+   ],
+   "tags": [
+    "радио",
+    "вещание",
+    "масс-медиа"
+   ],
+   "sources": [
+    "wiki-broadcasting",
+    "wiki-radio"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-computers",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "computing",
+   "title": "Компьютеры: от ламп к микропроцессорам",
+   "date": {
+    "start": 1945,
+    "end": 1981,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ENIAC — 1945; транзистор — 1947; IBM PC — 1981"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas",
+    "europe"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Эволюция вычислительных машин: электронные лампы, транзисторы, интегральные схемы, микропроцессоры и персональные компьютеры.",
+   "context": "Переход от мейнфреймов к персональным компьютерам (1970–80-е) сделал вычислительную технику массовой; программное обеспечение стало самостоятельной отраслью.",
+   "causes": [],
+   "consequences": [
+    "Цифровая экономика",
+    "Автоматизация",
+    "Интернет"
+   ],
+   "tags": [
+    "компьютеры",
+    "микропроцессор",
+    "PC"
+   ],
+   "sources": [
+    "wiki-computing-hardware",
+    "wiki-personal-computer"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-networks",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "computing",
+   "title": "Сети передачи данных: ARPANET и TCP/IP",
+   "date": {
+    "start": 1969,
+    "end": 1983,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1969 — ARPANET; 1983 — переход на TCP/IP"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas"
+   ],
+   "locations": [],
+   "actors": [
+    "Винт Серф",
+    "Боб Кан"
+   ],
+   "summary": "Пакетная коммутация и протоколы TCP/IP; децентрализованная сеть, ставшая инфраструктурой Интернета.",
+   "context": "ARPANET финансировался ARPA (Минобороны США); открытость протоколов способствовала росту сети и её коммерциализации в 1990-е.",
+   "causes": [],
+   "consequences": [
+    "Интернет",
+    "Электронная почта",
+    "Веб"
+   ],
+   "tags": [
+    "сети",
+    "TCP/IP",
+    "ARPANET"
+   ],
+   "sources": [
+    "wiki-arpanet",
+    "wiki-history-of-internet"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-internet",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "internet",
+   "title": "Интернет и World Wide Web",
+   "date": {
+    "start": 1989,
+    "end": 1995,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1989–1991 — Web; 1993 — Mosaic; 1995 — коммерческий интернет"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [
+    "Тим Бернерс-Ли"
+   ],
+   "summary": "Глобальная сеть сетей и гипертекстовая система Web; универсальная платформа для публикации, общения и сервисов.",
+   "context": "Интернет (инфраструктура) и Web (сервис поверх него) различаются; открытые стандарты (HTML, HTTP, URL) обеспечили рост.",
+   "causes": [],
+   "consequences": [
+    "Электронная коммерция",
+    "Социальные сети",
+    "Поисковые системы",
+    "Облачные сервисы"
+   ],
+   "tags": [
+    "Интернет",
+    "Web",
+    "гипертекст"
+   ],
+   "sources": [
+    "wiki-www",
+    "wiki-history-of-internet"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-search",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "internet",
+   "title": "Поисковые системы",
+   "date": {
+    "start": 1990,
+    "end": 2000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1990-е — первые поисковики; 1998 — Google"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [
+    "Ларри Пейдж",
+    "Сергей Брин"
+   ],
+   "summary": "Автоматический поиск по вебу; PageRank и алгоритмы ранжирования стали главным способом навигации в море информации.",
+   "context": "От каталогов (Yahoo!) к алгоритмическому ранжированию; поиск сформировал рекламную модель финансирования интернета.",
+   "causes": [],
+   "consequences": [
+    "Цифровая реклама",
+    "Информационные монополии",
+    "ИИ-ассистенты"
+   ],
+   "tags": [
+    "поиск",
+    "PageRank",
+    "веб"
+   ],
+   "sources": [
+    "wiki-search-engine",
+    "wiki-google-search"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-social-media",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "internet",
+   "title": "Социальные сети",
+   "date": {
+    "start": 2004,
+    "end": 2020,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "2004 — Facebook; 2006 — Twitter; 2010-е — смартфонные платформы"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Платформы пользовательского контента и социальных связей; изменили публичную коммуникацию, медиа и политику.",
+   "context": "Соцсети выросли из веб-форумов и блогов; их влияние на выборы, психическое здоровье и поляризацию — предмет активных исследований.",
+   "causes": [],
+   "consequences": [
+    "Пользовательский контент",
+    "Алгоритмические ленты",
+    "Регулирование платформ"
+   ],
+   "tags": [
+    "соцсети",
+    "платформы",
+    "медиа"
+   ],
+   "sources": [
+    "wiki-social-media",
+    "wiki-online-social-network"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-big-data",
+   "type": "concept",
+   "trunk": "I",
+   "branch": "ai",
+   "title": "Большие данные",
+   "date": {
+    "start": 2001,
+    "end": 2020,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "термин — 1990-е — 2001; массовые практики — 2010-е"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Сбор, хранение и анализ массивов данных; вычислительная инфраструктура (облака, распределённые системы) и новые методы анализа.",
+   "context": "«Большие данные» — отчасти маркетинговый термин; ключевые изменения — экономика хранения и обработки данных, а также их использование в машинном обучении.",
+   "causes": [],
+   "consequences": [
+    "Машинное обучение",
+    "Персонализация",
+    "Наблюдение и приватность"
+   ],
+   "tags": [
+    "большие данные",
+    "данные",
+    "аналитика"
+   ],
+   "sources": [
+    "wiki-big-data"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-ml",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "ai",
+   "title": "Машинное обучение и глубокие нейросети",
+   "date": {
+    "start": 1958,
+    "end": 2015,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1958 — перцептрон; 1986 — обратное распространение; 2012 — AlexNet; 2015 — ResNet"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [
+    "Фрэнк Розенблатт",
+    "Джеффри Хинтон",
+    "Ян Лекун"
+   ],
+   "summary": "Алгоритмы, обучающиеся на данных; глубокое обучение произвело революцию в распознавании изображений и речи.",
+   "context": "Нейросети пережили периоды спада интереса; сочетание больших данных, GPU и новых архитектур привело к прорыву 2012–2015 годов.",
+   "causes": [],
+   "consequences": [
+    "Компьютерное зрение",
+    "Голосовые ассистенты",
+    "Генеративный ИИ"
+   ],
+   "tags": [
+    "машинное обучение",
+    "глубокое обучение",
+    "нейросети"
+   ],
+   "sources": [
+    "wiki-ml"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-transformer",
+   "type": "document",
+   "trunk": "I",
+   "branch": "ai",
+   "title": "Transformer и большие языковые модели",
+   "date": {
+    "start": 2017,
+    "end": 2020,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "2017 — Transformer; 2018–2020 — BERT, GPT-2/3"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [
+    "Google",
+    "OpenAI"
+   ],
+   "summary": "Архитектура самовнимания и масштабные языковые модели; новый уровень качества обработки и генерации текста.",
+   "context": "Transformer (2017) заменил рекуррентные сети; масштабирование параметров и данных показало неожиданные эмерджентные способности.",
+   "causes": [],
+   "consequences": [
+    "Генеративный ИИ",
+    "Чат-боты",
+    "Новые интерфейсы"
+   ],
+   "tags": [
+    "Transformer",
+    "LLM",
+    "внимание"
+   ],
+   "sources": [
+    "arxiv-vaswani-2017",
+    "wiki-transformer"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-generative-ai",
+   "type": "technology",
+   "trunk": "I",
+   "branch": "ai",
+   "title": "Генеративный ИИ",
+   "date": {
+    "start": 2022,
+    "end": 2025,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "2022 — ChatGPT, Stable Diffusion, Midjourney; 2023–2025 — массовое распространение"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [
+    "OpenAI",
+    "Anthropic",
+    "Google DeepMind",
+    "Meta AI"
+   ],
+   "summary": "Модели, создающие текст, изображения, код и другие медиа; массовые сервисы на их основе.",
+   "context": "Быстрый рост 2022–2025 годов; вопросы авторских прав, достоверности, безопасности и влияния на рынок труда остаются открытыми.",
+   "causes": [],
+   "consequences": [
+    "Автоматизация",
+    "Дезинформация",
+    "Трансформация профессий",
+    "Регулирование"
+   ],
+   "tags": [
+    "генеративный ИИ",
+    "ChatGPT",
+    "LLM"
+   ],
+   "sources": [
+    "wiki-chatgpt",
+    "wiki-ai"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "i-information-age",
+   "type": "concept",
+   "trunk": "I",
+   "branch": "ai",
+   "title": "Информационное общество и информационная цивилизация",
+   "date": {
+    "start": 1970,
+    "end": 2026,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "концепция — 1970-е (Д. Белл, Э. Тоффлер); цифровая эпоха — 2000-е"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Концепция общества, в котором производство и обработка информации становятся главным ресурсом; цифровая глобализация и сетевые экосистемы.",
+   "context": "Термин охватывает разные явления (экономика знаний, цифровое неравенство, платформенный капитализм); оценки его эвристической ценности различаются.",
+   "causes": [],
+   "consequences": [
+    "Цифровая экономика",
+    "Глобальные сети",
+    "Вопросы приватности"
+   ],
+   "tags": [
+    "информационное общество",
+    "цифровая эпоха",
+    "глобализация"
+   ],
+   "sources": [
+    "wiki-information-age"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  }
+ ]
+}

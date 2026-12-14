@@ -1,0 +1,1081 @@
+{
+ "schema": "YUGATNeoTIME.HistoryTrunk/1.0",
+ "id": "H",
+ "title": "Общество и политика",
+ "subtitle": "обмен, власть, институты, права",
+ "description": "Социальная и политическая история: родство, собственность, торговля и деньги, рабство, правовые системы, государство и империи, революции, демократия, социализм, капитализм, национализм, колониализм, права человека, современные институты.",
+ "datasetStatus": "research-draft",
+ "lastReviewed": "2026-12-14",
+ "notice": "Магистраль H — выборка социально-политических процессов; связи, обозначенные parallel_development, — сравнительные и не утверждают влияния.",
+ "nodes": [
+  {
+   "id": "h-kinship",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "exchange",
+   "title": "Семья и родственные системы",
+   "date": {
+    "start": -50000,
+    "end": -10000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "древнейшие формы — палеолит; письменные свидетельства — с III тыс. до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Родство как основа социальной организации: брачные правила, наследование, группы родства, кланы.",
+   "context": "Антропологические модели родства (линидж, клан, племя) — аналитические конструкты; конкретные общества демонстрируют огромное разнообразие.",
+   "causes": [],
+   "consequences": [
+    "Собственность",
+    "Наследование",
+    "Право",
+    "Государственность"
+   ],
+   "tags": [
+    "родство",
+    "семья",
+    "антропология"
+   ],
+   "sources": [
+    "wiki-kinship"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-property",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "exchange",
+   "title": "Собственность",
+   "date": {
+    "start": -10000,
+    "end": -3000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "формирование частной и общинной собственности — неолит и бронзовый век"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Институты владения, распоряжения и наследования вещей и земли; от общинных форм к частной собственности и правовым нормам.",
+   "context": "Представление о «естественности» частной собственности — исторически изменчиво: разные общества выработали разные режимы собственности (общинные, храмовые, государственные, частные).",
+   "causes": [],
+   "consequences": [
+    "Право",
+    "Договор",
+    "Налоги",
+    "Рынки"
+   ],
+   "tags": [
+    "собственность",
+    "право",
+    "экономика"
+   ],
+   "sources": [
+    "wiki-private-property",
+    "wiki-roman-law"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-trade-networks",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "exchange",
+   "title": "Обмен и торговые сети",
+   "date": {
+    "start": -3000,
+    "end": -1000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "обмен — с палеолита; дальние торговые сети — с бронзового века"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [
+    {
+     "name": "Обсидиан Меланезии",
+     "modern": "Папуа — Новая Гвинея"
+    }
+   ],
+   "actors": [],
+   "summary": "Обмен товарами, дарами и людьми как основа межобщинных связей; торговые сети связывали регионы задолго до письменности.",
+   "context": "Дар и обмен (М. Мосс) — не только экономика, но и социальный институт; торговые пути бронзового века (лазурит, олово, медь) документированы археологически.",
+   "causes": [],
+   "consequences": [
+    "Шёлковый путь",
+    "Деньги",
+    "Города",
+    "Культурный обмен"
+   ],
+   "tags": [
+    "торговля",
+    "обмен",
+    "сети"
+   ],
+   "sources": [
+    "wiki-trade"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-money",
+   "type": "technology",
+   "trunk": "H",
+   "branch": "exchange",
+   "title": "Деньги и монета",
+   "date": {
+    "start": -600,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "approximate",
+    "display": "ок. 600 до н. э. — первые монеты в Лидии; денежные формы — ранее"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east",
+    "mediterranean"
+   ],
+   "locations": [
+    {
+     "name": "Лидия",
+     "modern": "Турция"
+    }
+   ],
+   "actors": [],
+   "summary": "Стандартизированные средства обмена: от ракушек, скота и металлических слитков к монетам и бумажным деньгам.",
+   "context": "Монеты Лидии (электрум, ок. 600 до н. э.) — ранний пример; китайские бронзовые деньги и бумажные деньги Сун развивались независимо.",
+   "causes": [],
+   "consequences": [
+    "Рынки",
+    "Кредит",
+    "Банки",
+    "Налоги"
+   ],
+   "tags": [
+    "деньги",
+    "монета",
+    "Лидия"
+   ],
+   "sources": [
+    "wiki-history-of-money",
+    "wiki-coin"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-slavery",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "power",
+   "title": "Рабство как исторический институт",
+   "date": {
+    "start": -3000,
+    "end": 1900,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "древнейшие письменные свидетельства — III тыс. до н. э.; отмена — XVIII–XX вв."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Институт собственности на человека, существовавший в разных формах почти во всех известных письменных обществах; масштабы и формы различались.",
+   "context": "Рабство не было «естественным» или универсально одинаковым: античное, атлантическое, восточное рабство различались по правовому и экономическому смыслу. Отмена — длительный процесс.",
+   "causes": [],
+   "consequences": [
+    "Колониальная экономика",
+    "Работорговля",
+    "Аболиционизм"
+   ],
+   "tags": [
+    "рабство",
+    "право",
+    "экономика"
+   ],
+   "sources": [
+    "wiki-history-of-slavery",
+    "wiki-atlantic-slave-trade"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-code-hammurabi",
+   "type": "document",
+   "trunk": "H",
+   "branch": "power",
+   "title": "Ранние правовые своды",
+   "date": {
+    "start": -2100,
+    "end": -1750,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "Ур-Намму — ок. 2100 до н. э.; Хаммурапи — ок. 1750 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Ур",
+     "modern": "Ирак"
+    },
+    {
+     "name": "Вавилон",
+     "modern": "Ирак"
+    }
+   ],
+   "actors": [],
+   "summary": "Первые известные письменные своды законов; регулирование собственности, долгов, брака, наказаний и статусов.",
+   "context": "Кодексы не были «действующим правом» в современном смысле: их значение — в фиксации норм и идеологии справедливости.",
+   "causes": [],
+   "consequences": [
+    "Правовые системы",
+    "Государственная идеология"
+   ],
+   "tags": [
+    "право",
+    "Хаммурапи",
+    "Ур-Намму"
+   ],
+   "sources": [
+    "wiki-hammurabi",
+    "wiki-roman-law"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-state-power",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "power",
+   "title": "Государство и империя",
+   "date": {
+    "start": -3500,
+    "end": 1900,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "первые государства — IV–III тыс. до н. э.; империи — с I тыс. до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Институты централизованной власти: налоги, армия, бюрократия, суд, границы; империи как расширенные формы господства.",
+   "context": "Государство — не единственная форма политической организации: вождества, конфедерации, города-государства, кочевые союзы существовали наравне с ним.",
+   "causes": [],
+   "consequences": [
+    "Империи",
+    "Войны",
+    "Право",
+    "Нации"
+   ],
+   "tags": [
+    "государство",
+    "империя",
+    "власть"
+   ],
+   "sources": [
+    "wiki-state",
+    "wiki-empire"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-citizenship-law",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "power",
+   "title": "Правовые системы и гражданство",
+   "date": {
+    "start": -500,
+    "end": 500,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "Римская республика — V–I вв. до н. э.; эдикт Каракаллы — 212 н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Понятия гражданина, правового статуса, суда и законности; римское право стало матрицей европейских правовых традиций.",
+   "context": "Гражданство в античности было исключительным статусом (исключало женщин, рабов, чужеземцев) и не тождественно современным правам человека.",
+   "causes": [],
+   "consequences": [
+    "Римское право",
+    "Республиканские институты",
+    "Современное гражданство"
+   ],
+   "tags": [
+    "гражданство",
+    "право",
+    "Рим"
+   ],
+   "sources": [
+    "wiki-roman-law",
+    "wiki-roman-republic"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-athenian-democracy",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "power",
+   "title": "Афинская демократия",
+   "date": {
+    "start": -508,
+    "end": -322,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 508–322 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean"
+   ],
+   "locations": [
+    {
+     "name": "Афины",
+     "modern": "Греция"
+    }
+   ],
+   "actors": [],
+   "summary": "Система прямого участия граждан в собрании, суде и жеребьёвке должностей; один из первых примеров демократических институтов.",
+   "context": "Правами обладала лишь часть населения (исключались женщины, метеки, рабы); афинская демократия — важный, но не универсальный образец.",
+   "causes": [],
+   "consequences": [
+    "Политическая философия",
+    "Республиканизм",
+    "Современная демократия (через рецепцию)"
+   ],
+   "tags": [
+    "демократия",
+    "Афины",
+    "собрание"
+   ],
+   "sources": [
+    "wiki-athenian-democracy"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-magna-carta-law",
+   "type": "document",
+   "trunk": "H",
+   "branch": "power",
+   "title": "Ограничение власти: Magna Carta и правовые традиции",
+   "date": {
+    "start": 1215,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "1215"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Раннимид",
+     "modern": "Великобритания"
+    }
+   ],
+   "actors": [],
+   "summary": "Хартия как договор короля и знати, ограничивший произвол; позднее — символ верховенства права.",
+   "context": "Современная мифология Magna Carta создана последующими веками; сам документ — продукт конкретного конфликта 1215 года.",
+   "causes": [],
+   "consequences": [
+    "Парламентаризм",
+    "Правовое государство",
+    "Конституционализм"
+   ],
+   "tags": [
+    "Magna Carta",
+    "право",
+    "парламент"
+   ],
+   "sources": [
+    "wiki-magna-carta"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-westphalia",
+   "type": "historical_event",
+   "trunk": "H",
+   "branch": "power",
+   "title": "Вестфальский мир и система суверенных государств",
+   "date": {
+    "start": 1648,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "1648"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Мюнстер",
+     "modern": "Германия"
+    },
+    {
+     "name": "Оснабрюк",
+     "modern": "Германия"
+    }
+   ],
+   "actors": [],
+   "summary": "Окончание Тридцатилетней войны; утверждение принципов территориального суверенитета и религиозной терпимости в империи.",
+   "context": "«Вестфальский суверенитет» — позднейшая интерпретация; договоры были сложным компромиссом, а современная система международных отношений формировалась постепенно.",
+   "causes": [],
+   "consequences": [
+    "Международные отношения",
+    "Суверенитет",
+    "Права государств"
+   ],
+   "tags": [
+    "Вестфальский мир",
+    "суверенитет",
+    "1648"
+   ],
+   "sources": [
+    "wiki-peace-of-westphalia"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-scientific-revolution-politics",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "revolutions",
+   "title": "Промышленная революция и социальные изменения",
+   "date": {
+    "start": 1760,
+    "end": 1850,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 1760–1850 (Англия и распространяется далее)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Манчестер",
+     "modern": "Великобритания"
+    }
+   ],
+   "actors": [],
+   "summary": "Фабричное производство, урбанизация, железные дороги, новый рабочий класс и рост производительности; глубокая трансформация общества.",
+   "context": "Промышленная революция была не единым «взрывом», а длительными процессами; её первые центры — Британия и Бельгия, затем Германия, США, Япония.",
+   "causes": [],
+   "consequences": [
+    "Капитализм",
+    "Рабочее движение",
+    "Социализм",
+    "Империализм"
+   ],
+   "tags": [
+    "промышленная революция",
+    "фабрика",
+    "урбанизация"
+   ],
+   "sources": [
+    "wiki-industrial-revolution"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-french-revolution",
+   "type": "historical_event",
+   "trunk": "H",
+   "branch": "revolutions",
+   "title": "Французская революция",
+   "date": {
+    "start": 1789,
+    "end": 1799,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1789–1799"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Париж",
+     "modern": "Франция"
+    }
+   ],
+   "actors": [],
+   "summary": "Революция, разрушившая ancien régime; Декларация прав человека и гражданина (1789), республика, террор, Наполеон.",
+   "context": "Причины революции — фискальный кризис, социальное неравенство, идеи Просвещения — по-разному оцениваются историками (классическая vs ревизионистская историография).",
+   "causes": [],
+   "consequences": [
+    "Права человека",
+    "Национализм",
+    "Наполеоновские войны",
+    "Политические идеологии"
+   ],
+   "tags": [
+    "Французская революция",
+    "1789",
+    "права человека"
+   ],
+   "sources": [
+    "wiki-french-revolution"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-democracy-modern",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "revolutions",
+   "title": "Современная демократия и конституционализм",
+   "date": {
+    "start": 1776,
+    "end": 1900,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "Декларация независимости США — 1776; конституции и расширение избирательного права — XIX век"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas",
+    "europe"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Конституционные государства, разделение властей, представительная демократия и постепенное расширение избирательных прав.",
+   "context": "Демократии XIX века были ограниченными (имущественные, половые, расовые цензы); всеобщее избирательное право — достижение XX века.",
+   "causes": [],
+   "consequences": [
+    "Парламентаризм",
+    "Права человека",
+    "Политические партии"
+   ],
+   "tags": [
+    "демократия",
+    "конституция",
+    "XVIII–XIX век"
+   ],
+   "sources": [
+    "wiki-athenian-democracy",
+    "wiki-age-of-revolutions"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-socialism-marxism",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "revolutions",
+   "title": "Социализм и марксизм",
+   "date": {
+    "start": 1848,
+    "end": 1917,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "«Манифест коммунистической партии» — 1848; массовые движения — конец XIX века; революции — 1917"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [],
+   "actors": [
+    "Карл Маркс",
+    "Фридрих Энгельс"
+   ],
+   "summary": "Учения и движения за общественную собственность и равенство; марксизм как теория и политическая программа.",
+   "context": "Социализм неоднороден: утопический, марксистский, анархистский, социал-демократический, христианский; «реальный социализм» XX века разошёлся с теоретическими проектами.",
+   "causes": [],
+   "consequences": [
+    "Рабочее движение",
+    "СССР",
+    "Социал-демократия",
+    "Холодная война"
+   ],
+   "tags": [
+    "социализм",
+    "марксизм",
+    "рабочее движение"
+   ],
+   "sources": [
+    "wiki-socialism",
+    "sep-marx"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-capitalism",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "revolutions",
+   "title": "Капитализм и рыночные институты",
+   "date": {
+    "start": 1600,
+    "end": 1900,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "торговые компании — XVII век; промышленный капитализм — XIX век; финансовый — XX век"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe",
+    "global"
+   ],
+   "locations": [
+    {
+     "name": "Амстердам",
+     "modern": "Нидерланды"
+    },
+    {
+     "name": "Лондон",
+     "modern": "Великобритания"
+    }
+   ],
+   "actors": [],
+   "summary": "Система, основанная на частной собственности, рынках, наёмном труде и накоплении капитала; биржи, банки, акционерные компании.",
+   "context": "Капитализм — исторически изменчивая система: торговый, промышленный, финансовый этапы; его генезис и природа — предмет крупных теоретических споров (Маркс, Вебер, Поланьи).",
+   "causes": [],
+   "consequences": [
+    "Промышленная революция",
+    "Мировой рынок",
+    "Кризисы",
+    "Глобализация"
+   ],
+   "tags": [
+    "капитализм",
+    "рынок",
+    "банк"
+   ],
+   "sources": [
+    "wiki-history-of-capitalism"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-nationalism",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "revolutions",
+   "title": "Нации и национализм",
+   "date": {
+    "start": 1770,
+    "end": 1900,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "формирование — конец XVIII — XIX век"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe",
+    "americas",
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Идея нации как основы политической общности; национальные движения и национальные государства.",
+   "context": "Национализм — продукт Нового времени, связанный с печатью, капитализмом и революциями; его формы — гражданские и этнические, объединяющие и исключающие.",
+   "causes": [],
+   "consequences": [
+    "Национальные государства",
+    "Революции 1848 года",
+    "Мировые войны",
+    "Деколонизация"
+   ],
+   "tags": [
+    "национализм",
+    "нация",
+    "XIX век"
+   ],
+   "sources": [
+    "wiki-nationalism"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-colonialism",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "global",
+   "title": "Колониализм и империализм",
+   "date": {
+    "start": 1492,
+    "end": 1960,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1492 — начало европейской экспансии; «схватка за Африку» — 1880–1914"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Установление политического и экономического господства над другими территориями; колонии, протектораты, сферы влияния.",
+   "context": "Колониализм имел разнообразные формы и локальную динамику; последствия — неравенство, границы, миграции, культурная гибридизация — обсуждаются с разных позиций.",
+   "causes": [],
+   "consequences": [
+    "Мировая торговля",
+    "Работорговля",
+    "Деколонизация",
+    "Постколониальные исследования"
+   ],
+   "tags": [
+    "колониализм",
+    "империализм",
+    "экспансия"
+   ],
+   "sources": [
+    "wiki-colonial-empire",
+    "wiki-scramble-africa"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-udhr",
+   "type": "document",
+   "trunk": "H",
+   "branch": "global",
+   "title": "Всеобщая декларация прав человека",
+   "date": {
+    "start": 1948,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "10 декабря 1948"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [
+    {
+     "name": "Париж",
+     "modern": "Франция"
+    }
+   ],
+   "actors": [],
+   "summary": "Принята Генеральной Ассамблеей ООН; первый универсальный документ о правах человека, ставший основой международного права прав человека.",
+   "context": "Декларация не имеет обязательной юридической силы сама по себе, но её нормы вошли в международные пакты (1966) и национальные конституции.",
+   "causes": [],
+   "consequences": [
+    "Международное право прав человека",
+    "Деколонизация",
+    "Правозащитное движение"
+   ],
+   "tags": [
+    "права человека",
+    "ООН",
+    "1948"
+   ],
+   "sources": [
+    "wiki-udhr",
+    "wiki-un"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-un",
+   "type": "institution",
+   "trunk": "H",
+   "branch": "global",
+   "title": "Организация Объединённых Наций",
+   "date": {
+    "start": 1945,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "24 октября 1945 — вступление в силу Устава"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [
+    {
+     "name": "Нью-Йорк",
+     "modern": "США"
+    },
+    {
+     "name": "Женева",
+     "modern": "Швейцария"
+    }
+   ],
+   "actors": [],
+   "summary": "Международная организация для поддержания мира и безопасности, сотрудничества в экономических и социальных вопросах.",
+   "context": "ООН создана после Второй мировой войны; её структура (Совет Безопасности с правом вето) отражает баланс сил 1945 года.",
+   "causes": [],
+   "consequences": [
+    "Международные институты",
+    "Миротворчество",
+    "Права человека",
+    "Деколонизация"
+   ],
+   "tags": [
+    "ООН",
+    "международные отношения",
+    "1945"
+   ],
+   "sources": [
+    "wiki-un"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-welfare-state",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "global",
+   "title": "Социальное государство",
+   "date": {
+    "start": 1880,
+    "end": 1950,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "первые программы — 1880-е (Германия Бисмарка); «государство всеобщего благосостояния» — XX век"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe",
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Системы социального страхования, пенсий, здравоохранения и образования; перераспределение рисков через государство.",
+   "context": "Модели различаются (бисмарковская корпоративистская, бевериджская универсалистская); распространение связано с индустриализацией и рабочими движениями.",
+   "causes": [],
+   "consequences": [
+    "Социальные права",
+    "Пенсионные системы",
+    "Политические конфликты о роли государства"
+   ],
+   "tags": [
+    "социальное государство",
+    "страхование",
+    "права"
+   ],
+   "sources": [
+    "wiki-welfare-state"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-international-relations",
+   "type": "concept",
+   "trunk": "H",
+   "branch": "global",
+   "title": "Современные международные отношения",
+   "date": {
+    "start": 1919,
+    "end": 2000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "Лига Наций — 1920; ООН — 1945; международные организации и режимы — XX–XXI вв."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Организации, договоры и режимы, регулирующие отношения государств: безопасность, торговля, климат, права человека.",
+   "context": "Теории международных отношений (реализм, либерализм, конструктивизм) по-разному объясняют природу порядка; институты меняются с балансом сил.",
+   "causes": [],
+   "consequences": [
+    "Глобальное управление",
+    "Международное право",
+    "Глобальные вызовы"
+   ],
+   "tags": [
+    "международные отношения",
+    "ООН",
+    "глобализация"
+   ],
+   "sources": [
+    "wiki-international-relations",
+    "wiki-un"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-russian-revolution",
+   "type": "historical_event",
+   "trunk": "H",
+   "branch": "revolutions",
+   "title": "Революция 1917 года в России",
+   "date": {
+    "start": 1917,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "февраль — октябрь 1917"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "eurasia"
+   ],
+   "locations": [
+    {
+     "name": "Петроград",
+     "modern": "Россия"
+    }
+   ],
+   "actors": [],
+   "summary": "Падение монархии в феврале и приход большевиков к власти в октябре; начало советского государства.",
+   "context": "Причины — война, продовольственный кризис, слабость власти — и последствия (гражданская война, СССР) оцениваются в историографии по-разному.",
+   "causes": [],
+   "consequences": [
+    "СССР",
+    "Гражданская война",
+    "Коммунистическое движение"
+   ],
+   "tags": [
+    "1917",
+    "революция",
+    "Россия"
+   ],
+   "sources": [
+    "wiki-russian-revolution"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "h-world-wars",
+   "type": "historical_event",
+   "trunk": "H",
+   "branch": "global",
+   "title": "Мировые войны XX века",
+   "date": {
+    "start": 1914,
+    "end": 1945,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "Первая мировая — 1914–1918; Вторая мировая — 1939–1945"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Два глобальных конфликта, изменивших государства, экономику и общество; создали мир после 1945 года.",
+   "context": "Причины и ответственность — предмет продолжающихся исторических дискуссий; оценки потерь различаются.",
+   "causes": [],
+   "consequences": [
+    "ООН",
+    "Холодная война",
+    "Деколонизация",
+    "Ядерное оружие"
+   ],
+   "tags": [
+    "мировые войны",
+    "XX век",
+    "конфликты"
+   ],
+   "sources": [
+    "wiki-world-war-i",
+    "wiki-world-war-ii"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  }
+ ]
+}

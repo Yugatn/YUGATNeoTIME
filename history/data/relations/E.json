@@ -1,0 +1,472 @@
+{
+ "schema": "YUGATNeoTIME.HistoryRelations/1.0",
+ "trunk": "E",
+ "relations": [
+  {
+   "id": "e-rel-babylon-euclid",
+   "from": "e-babylonian-math",
+   "to": "e-euclid",
+   "type": "influenced_by",
+   "rationale": "Греческая геометрия и астрономия испытали влияние вавилонских и египетских математических знаний (документировано частично).",
+   "sources": [
+    "wiki-euclid",
+    "wiki-babylonia"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-euclid-newton",
+   "from": "e-euclid",
+   "to": "e-newton",
+   "type": "influenced_by",
+   "rationale": "Аксиоматический идеал «Начал» стал образцом для «Начал» Ньютона.",
+   "sources": [
+    "wiki-newton",
+    "wiki-euclid"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-indian-khwarizmi",
+   "from": "e-indian-zero",
+   "to": "e-al-khwarizmi",
+   "type": "transmitted_through",
+   "rationale": "Индийская десятичная система и арифметические методы были восприняты аль-Хорезми и арабской математикой.",
+   "sources": [
+    "wiki-al-khwarizmi",
+    "wiki-indian-mathematics"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-khwarizmi-algebra",
+   "from": "e-al-khwarizmi",
+   "to": "e-copernicus",
+   "type": "transmitted_through",
+   "rationale": "Латинские переводы арабских математических и астрономических трудов (XII век) вошли в европейскую учёность.",
+   "sources": [
+    "wiki-al-khwarizmi",
+    "wiki-copernicus"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-newton-maxwell",
+   "from": "e-newton",
+   "to": "e-maxwell",
+   "type": "developed_from",
+   "rationale": "Электродинамика Максвелла развилась из классической механики и исследований электричества.",
+   "sources": [
+    "wiki-maxwell"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-maxwell-relativity",
+   "from": "e-maxwell",
+   "to": "e-relativity",
+   "type": "influenced_by",
+   "rationale": "Постоянство скорости света в электродинамике Максвелла стало отправной точкой специальной теории относительности.",
+   "sources": [
+    "wiki-relativity",
+    "wiki-maxwell"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-copernicus-galileo",
+   "from": "e-copernicus",
+   "to": "e-galileo",
+   "type": "influenced_by",
+   "rationale": "Галилей использовал телескоп для проверки следствий гелиоцентрической модели Коперника.",
+   "sources": [
+    "wiki-galileo",
+    "wiki-copernicus"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-galileo-newton",
+   "from": "e-galileo",
+   "to": "e-newton",
+   "type": "developed_from",
+   "rationale": "Экспериментальная механика Галилея вошла в синтез Ньютона.",
+   "sources": [
+    "wiki-newton",
+    "wiki-galileo"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-newton-quantum",
+   "from": "e-newton",
+   "to": "e-quantum",
+   "type": "contradicts",
+   "rationale": "Квантовая механика ограничила применимость классической механики на микроуровне (не «опровергая» её в её области).",
+   "sources": [
+    "wiki-quantum"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-quantum-transistor",
+   "from": "e-quantum",
+   "to": "e-transistor",
+   "type": "caused_by",
+   "rationale": "Полупроводниковая физика и теория зон выросли из квантовой механики; транзистор — её прикладное следствие.",
+   "sources": [
+    "wiki-transistor",
+    "wiki-quantum"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-mendel-darwin",
+   "from": "e-mendel",
+   "to": "e-darwin",
+   "type": "influenced_by",
+   "rationale": "Генетика Менделя (переоткрытая в 1900) соединилась с дарвиновским отбором в синтетической теории эволюции (1930–40-е).",
+   "sources": [
+    "wiki-mendel",
+    "wiki-origin-of-species"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-dna-mendel",
+   "from": "e-mendel",
+   "to": "e-dna",
+   "type": "developed_from",
+   "rationale": "Молекулярная генетика объяснила материальную природу наследственных факторов Менделя.",
+   "sources": [
+    "wiki-dna",
+    "wiki-mendel"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-harvey-medicine",
+   "from": "e-hippocrates",
+   "to": "e-harvey",
+   "type": "influenced_by",
+   "rationale": "Гарвей опирался на античную медицинскую традицию, но опроверг галеновскую физиологию.",
+   "sources": [
+    "wiki-harvey",
+    "wiki-hippocrates"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "e-rel-steam-telegraph",
+   "from": "e-steam-engine",
+   "to": "e-telegraph",
+   "type": "parallel_development",
+   "rationale": "Паровая энергия и электрический телеграф — параллельные технологии индустриальной эпохи.",
+   "sources": [
+    "wiki-telegraphy",
+    "wiki-steam-engine"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "e-rel-maxwell-telegraph",
+   "from": "e-maxwell",
+   "to": "e-telegraph",
+   "type": "influenced_by",
+   "rationale": "Телеграф был практическим стимулом для теории передачи сигналов; Шеннон работал в Bell Labs.",
+   "sources": [
+    "wiki-telegraphy",
+    "wiki-shannon-1948"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-maxwell-radio",
+   "from": "e-maxwell",
+   "to": "e-telephone-radio",
+   "type": "caused_by",
+   "rationale": "Предсказанные Максвеллом электромагнитные волны легли в основу радиосвязи.",
+   "sources": [
+    "wiki-radio",
+    "wiki-maxwell"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-telegraph-telephone",
+   "from": "e-telegraph",
+   "to": "e-telephone-radio",
+   "type": "developed_from",
+   "rationale": "Телефон развился из телеграфной техники и сетей.",
+   "sources": [
+    "wiki-telephone",
+    "wiki-telegraphy"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-elec-transistor",
+   "from": "e-electricity-grid",
+   "to": "e-transistor",
+   "type": "influenced_by",
+   "rationale": "Электротехника и электроника создали инфраструктуру для полупроводниковой революции.",
+   "sources": [
+    "wiki-transistor"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-turing-shannon",
+   "from": "e-turing",
+   "to": "e-shannon",
+   "type": "parallel_development",
+   "rationale": "Тьюринг (вычислимость) и Шеннон (теория информации) заложили два основания информатики в 1936–1948 годах.",
+   "sources": [
+    "wiki-church-turing",
+    "wiki-shannon-1948"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-shannon-eniac",
+   "from": "e-shannon",
+   "to": "e-eniac",
+   "type": "influenced_by",
+   "rationale": "Теория информации и цифровая логика повлияли на проектирование компьютеров (Шеннон также работал над переключательными схемами).",
+   "sources": [
+    "wiki-eniac",
+    "wiki-shannon-1948"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-turing-eniac",
+   "from": "e-turing",
+   "to": "e-eniac",
+   "type": "influenced_by",
+   "rationale": "Концепция универсальной машины Тьюринга предвосхитила идею компьютера общего назначения.",
+   "sources": [
+    "wiki-eniac",
+    "wiki-church-turing"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-eniac-transistor",
+   "from": "e-eniac",
+   "to": "e-transistor",
+   "type": "developed_from",
+   "rationale": "Ламповые компьютеры сменились транзисторными — второе поколение вычислительной техники.",
+   "sources": [
+    "wiki-transistor",
+    "wiki-computing-hardware"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-transistor-arpanet",
+   "from": "e-transistor",
+   "to": "e-arpanet",
+   "type": "influenced_by",
+   "rationale": "Миниатюризация электроники сделала возможными сетевые узлы и маршрутизаторы.",
+   "sources": [
+    "wiki-arpanet",
+    "wiki-transistor"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-arpanet-www",
+   "from": "e-arpanet",
+   "to": "e-www",
+   "type": "developed_from",
+   "rationale": "World Wide Web построен поверх инфраструктуры Интернета (TCP/IP), выросшего из ARPANET.",
+   "sources": [
+    "wiki-www",
+    "wiki-history-of-internet"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-www-search",
+   "from": "e-www",
+   "to": "e-search-google",
+   "type": "developed_from",
+   "rationale": "Поисковые системы стали необходимы из-за роста числа веб-страниц.",
+   "sources": [
+    "wiki-google-search",
+    "wiki-search-engine"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-turing-ml",
+   "from": "e-turing",
+   "to": "e-ml",
+   "type": "influenced_by",
+   "rationale": "Вопрос Тьюринга «могут ли машины мыслить» (1950) и перцептрон Розенблатта (1958) открыли линию исследований ИИ.",
+   "sources": [
+    "wiki-computing-machinery",
+    "psych-rosenblatt-1958"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-shannon-ml",
+   "from": "e-shannon",
+   "to": "e-ml",
+   "type": "influenced_by",
+   "rationale": "Теория информации и статистическая теория обучения связаны концептуально (энтропия, перекрёстная энтропия).",
+   "sources": [
+    "wiki-shannon-1948",
+    "wiki-ml"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-transistor-ml",
+   "from": "e-transistor",
+   "to": "e-ml",
+   "type": "caused_by",
+   "rationale": "Рост вычислительной мощности (транзисторы, GPU) сделал возможным глубокое обучение.",
+   "sources": [
+    "wiki-ml",
+    "wiki-transistor"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-ml-transformer",
+   "from": "e-ml",
+   "to": "e-transformer",
+   "type": "developed_from",
+   "rationale": "Transformer вырос из исследований нейронных сетей и механизмов внимания.",
+   "sources": [
+    "arxiv-vaswani-2017"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-transformer-genai",
+   "from": "e-transformer",
+   "to": "e-generative-ai",
+   "type": "caused_by",
+   "rationale": "Архитектура Transformer — основа больших языковых моделей 2020-х.",
+   "sources": [
+    "arxiv-vaswani-2017",
+    "wiki-chatgpt"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-search-genai",
+   "from": "e-search-google",
+   "to": "e-generative-ai",
+   "type": "parallel_development",
+   "rationale": "Поиск и генеративные модели — конкурирующие/дополняющие способы доступа к информации (сравнение).",
+   "sources": [
+    "wiki-chatgpt",
+    "wiki-google-search"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "e-rel-euclid-alexandria",
+   "from": "d-alexandria",
+   "to": "e-euclid",
+   "type": "influenced_by",
+   "rationale": "Евклид работал в Александрии, в кругу Мусейона.",
+   "sources": [
+    "wiki-euclid",
+    "wiki-library-alexandria"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-abbasid-khwarizmi",
+   "from": "d-arab-abbasid",
+   "to": "e-al-khwarizmi",
+   "type": "influenced_by",
+   "rationale": "Аль-Хорезми работал в Багдаде в эпоху Аббасидов, в контексте «Дома мудрости».",
+   "sources": [
+    "wiki-al-khwarizmi",
+    "wiki-abbasid"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-abbasid-indian",
+   "from": "d-arab-translation-movement",
+   "to": "e-indian-zero",
+   "type": "transmitted_through",
+   "rationale": "Индийские математические тексты переводились на арабский и ложились в основу алгебры аль-Хорезми.",
+   "sources": [
+    "wiki-al-khwarizmi",
+    "wiki-indian-mathematics"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-newton-industrial",
+   "from": "e-newton",
+   "to": "e-steam-engine",
+   "type": "influenced_by",
+   "rationale": "Механика Ньютона дала теоретическую основу для расчёта паровых машин.",
+   "sources": [
+    "wiki-steam-engine",
+    "wiki-newton"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "e-rel-turing-genai",
+   "from": "e-turing",
+   "to": "e-generative-ai",
+   "type": "chronological",
+   "rationale": "Линия от вопроса Тьюринга к современным языковым моделям — хронологическая перспектива.",
+   "sources": [
+    "wiki-ai"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "schema": "YUGATNeoTIME.HistoryRelations/1.0",
+ "trunk": "B",
+ "relations": [
+  {
+   "id": "b-rel-life-luca",
+   "from": "b-first-life",
+   "to": "b-luca",
+   "type": "developed_from",
+   "rationale": "LUCA реконструируется как общий предок всех современных клеточных форм жизни.",
+   "sources": [
+    "wiki-luca"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "b-rel-luca-prok",
+   "from": "b-luca",
+   "to": "b-prokaryotes",
+   "type": "developed_from",
+   "rationale": "Прокариоты — потомки LUCA и основа биосферы.",
+   "sources": [
+    "wiki-luca"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "b-rel-prok-photo",
+   "from": "b-prokaryotes",
+   "to": "b-photosynthesis",
+   "type": "developed_from",
+   "rationale": "Фотосинтез возник у прокариот (цианобактерий).",
+   "sources": [
+    "wiki-photosynthesis"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "b-rel-photo-ox",
+   "from": "b-photosynthesis",
+   "to": "b-great-oxidation",
+   "type": "caused_by",
+   "rationale": "Кислородный фотосинтез привёл к накоплению кислорода и кислородной катастрофе.",
+   "sources": [
+    "wiki-great-oxidation",
+    "wiki-photosynthesis"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "b-rel-prok-euk",
+   "from": "b-prokaryotes",
+   "to": "b-eukaryotes",
+   "type": "developed_from",
+   "rationale": "Эукариоты возникли через симбиогенез с бактериями.",
+   "sources": [
+    "wiki-eukaryote"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "b-rel-ox-euk",
+   "from": "b-great-oxidation",
+   "to": "b-eukaryotes",
+   "type": "influenced_by",
+   "rationale": "Кислородная среда создала условия для аэробного метаболизма и эндосимбиоза.",
+   "sources": [
+    "wiki-eukaryote"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "b-rel-euk-multi",
+   "from": "b-eukaryotes",
+   "to": "b-multicellular",
+   "type": "developed_from",
+   "rationale": "Многоклеточность возникла у эукариот.",
+   "sources": [
+    "wiki-multicellular"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "b-rel-euk-sex",
+   "from": "b-eukaryotes",
+   "to": "b-sex",
+   "type": "developed_from",
+   "rationale": "Половое размножение сформировалось в эукариотической линии.",
+   "sources": [
+    "wiki-sex-evolution"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "b-rel-multi-cambrian",
+   "from": "b-multicellular",
+   "to": "b-cambrian",
+   "type": "influenced_by",
+   "rationale": "Многоклеточные животные стали основой кембрийского разнообразия.",
+   "sources": [
+    "wiki-cambrian"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "b-rel-cambrian-nervous",
+   "from": "b-cambrian",
+   "to": "b-nervous",
+   "type": "influenced_by",
+   "rationale": "Кембрийская радиация животных сопровождалась эволюцией нервных систем.",
+   "sources": [
+    "wiki-nervous-evolution"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "b-rel-nervous-senses",
+   "from": "b-nervous",
+   "to": "b-senses",
+   "type": "developed_from",
+   "rationale": "Органы чувств развились на основе нервных клеток и сенсорных систем.",
+   "sources": [
+    "wiki-nervous-evolution"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "b-rel-cambrian-mammals",
+   "from": "b-cambrian",
+   "to": "b-mammals",
+   "type": "chronological",
+   "rationale": "Млекопитающие появились значительно позже кембрия; связь только хронологическая.",
+   "sources": [
+    "wiki-mammal-evolution"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "b-rel-mammals-primates",
+   "from": "b-mammals",
+   "to": "b-primates",
+   "type": "developed_from",
+   "rationale": "Приматы — группа млекопитающих.",
+   "sources": [
+    "wiki-primate"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "b-rel-primates-hominids",
+   "from": "b-primates",
+   "to": "b-hominids",
+   "type": "developed_from",
+   "rationale": "Гоминиды выделились из линии приматов.",
+   "sources": [
+    "wiki-hominidae"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "b-rel-hominids-sapiens",
+   "from": "b-hominids",
+   "to": "b-homo-sapiens",
+   "type": "developed_from",
+   "rationale": "Homo sapiens — потомок линии гоминид.",
+   "sources": [
+    "wiki-homo-sapiens",
+    "wiki-recent-african-origin"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "b-rel-nervous-sapiens",
+   "from": "b-nervous",
+   "to": "b-homo-sapiens",
+   "type": "chronological",
+   "rationale": "Развитый мозг Homo sapiens связан с эволюцией нервной системы (широкая связь).",
+   "sources": [
+    "wiki-homo-sapiens"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  }
+ ]
+}

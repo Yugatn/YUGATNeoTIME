@@ -1,0 +1,691 @@
+{
+ "schema": "YUGATNeoTIME.HistoryTrunk/1.0",
+ "id": "B",
+ "title": "Биологическая эволюция",
+ "subtitle": "жизнь, наследственность, нервные системы",
+ "description": "Эволюция жизни: от древнейших свидетельств клеточной жизни через фотосинтез, эукариот и многоклеточность к нервным системам, млекопитающим, приматам и Homo sapiens.",
+ "datasetStatus": "research-draft",
+ "lastReviewed": "2026-12-14",
+ "notice": "Датировки магистрали B — научные оценки (шкала deep-time); ранние находки часто оспариваются, поэтому им присвоены статусы CONFLICTED/RESIDUAL и низкая уверенность.",
+ "nodes": [
+  {
+   "id": "b-first-life",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "life",
+   "title": "Древнейшие свидетельства жизни",
+   "date": {
+    "start": 3800000000,
+    "end": 3500000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "не менее 3,5 млрд лет назад; оценки до 3,8–4,1 млрд лет",
+    "alternatives": [
+     "биогенность древнейших находок (3,7–4,1 млрд лет) оспаривается"
+    ]
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Химические и микроскопические следы, интерпретируемые как свидетельства древнейшей жизни; оценки возраста расходятся.",
+   "context": "Древнейшие находки интерпретируются неоднозначно: часть может иметь абиогенное происхождение. Это открытый вопрос, а не установленный факт.",
+   "causes": [
+    "Пребиотическая химия"
+   ],
+   "consequences": [
+    "Общий предок клеточной жизни",
+    "Фотосинтез",
+    "Эволюция"
+   ],
+   "tags": [
+    "происхождение жизни",
+    "архей",
+    "строматолиты"
+   ],
+   "sources": [
+    "wiki-earliest-life-forms",
+    "wiki-abiogenesis"
+   ],
+   "epistemicStatus": "CONFLICTED",
+   "confidence": "low",
+   "alternatives": [
+    "строматолиты 3,5 млрд лет",
+    "изотопные следы 3,7–3,8 млрд лет",
+    "признаки метаболизма до 4,1 млрд лет"
+   ],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "b-luca",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "life",
+   "title": "Последний общий предок (LUCA)",
+   "date": {
+    "start": 3700000000,
+    "end": 3500000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "оценки ок. 3,5–3,9 млрд лет назад",
+    "alternatives": [
+     "оценки возраста LUCA расходятся: от ~3,5 до ~4,2 млрд лет"
+    ]
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Гипотетическая популяция организмов, от которой происходят все современные клеточные формы жизни; реконструируется по общим генам.",
+   "context": "LUCA — реконструкция, а не найденное ископаемое; он не был «первой жизнью», а существовал уже внутри развитой биохимии.",
+   "causes": [
+    "Древнейшие клеточные формы"
+   ],
+   "consequences": [
+    "Прокариоты",
+    "Единый генетический код"
+   ],
+   "tags": [
+    "LUCA",
+    "эволюция",
+    "генетический код"
+   ],
+   "sources": [
+    "wiki-luca"
+   ],
+   "epistemicStatus": "DERIVED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "b-prokaryotes",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "life",
+   "title": "Прокариоты: бактерии и археи",
+   "date": {
+    "start": 3500000000,
+    "end": 2000000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "доминирование в архее и протерозое (широкий интервал)"
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Одноклеточные организмы без ядра: бактерии и археи. Основные геохимические циклы Земли созданы и поддерживались прокариотами.",
+   "context": "Прокариоты остаются самой многочисленной и метаболически разнообразной группой; их эволюция включает горизонтальный перенос генов, что усложняет понятие вида.",
+   "causes": [
+    "LUCA"
+   ],
+   "consequences": [
+    "Фотосинтез",
+    "Кислородная атмосфера",
+    "Эукариотическая клетка"
+   ],
+   "tags": [
+    "бактерии",
+    "археи",
+    "микробиология"
+   ],
+   "sources": [
+    "wiki-luca",
+    "wiki-photosynthesis"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "b-photosynthesis",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "life",
+   "title": "Возникновение фотосинтеза",
+   "date": {
+    "start": 3500000000,
+    "end": 2500000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "древнейшие оценки ок. 3,5–2,7 млрд лет назад",
+    "alternatives": [
+     "бескислородный фотосинтез — раньше 3 млрд лет; кислородный — ок. 2,7–2,4 млрд лет"
+    ]
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Организмы научились использовать энергию света; кислородный фотосинтез цианобактерий изменил состав атмосферы Земли.",
+   "context": "Переход от бескислородного к кислородному фотосинтезу — ключевое событие для биосферы; его датировка основана на геохимических индикаторах.",
+   "causes": [
+    "Прокариоты",
+    "Солнечный свет"
+   ],
+   "consequences": [
+    "Кислородная атмосфера",
+    "Озоновый слой",
+    "Эукариоты"
+   ],
+   "tags": [
+    "фотосинтез",
+    "цианобактерии",
+    "кислород"
+   ],
+   "sources": [
+    "wiki-photosynthesis",
+    "wiki-great-oxidation"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "b-great-oxidation",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "life",
+   "title": "Кислородная катастрофа (Great Oxidation Event)",
+   "date": {
+    "start": 2400000000,
+    "end": 2000000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "ок. 2,4–2,0 млрд лет назад"
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Накопление кислорода, выделяемого фотосинтезирующими организмами, изменило атмосферу и океаны Земли.",
+   "context": "Кислород был токсичен для многих анаэробных организмов; событие связывают с оледенениями и перестройкой геохимических циклов.",
+   "causes": [
+    "Кислородный фотосинтез"
+   ],
+   "consequences": [
+    "Аэробное дыхание",
+    "Озоновый слой",
+    "Массовое вымирание анаэробов"
+   ],
+   "tags": [
+    "кислород",
+    "атмосфера",
+    "протерозой"
+   ],
+   "sources": [
+    "wiki-great-oxidation"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "b-eukaryotes",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "complexity",
+   "title": "Появление эукариотической клетки",
+   "date": {
+    "start": 2100000000,
+    "end": 1600000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "ок. 2,1–1,6 млрд лет назад (оценки расходятся)",
+    "alternatives": [
+     "древнейшие бесспорные эукариоты — ок. 1,6–1,8 млрд лет; молекулярные часы дают более ранние оценки"
+    ]
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Клетки с ядром и органеллами; возникновение через симбиоз с бактериями (митохондрии, пластиды).",
+   "context": "Эндосимбиотическая теория объясняет происхождение митохондрий и хлоропластов; первые эукариоты, вероятно, были одноклеточными.",
+   "causes": [
+    "Прокариоты",
+    "Кислородная среда"
+   ],
+   "consequences": [
+    "Многоклеточность",
+    "Сложные формы жизни"
+   ],
+   "tags": [
+    "эукариоты",
+    "эндосимбиоз",
+    "клетка"
+   ],
+   "sources": [
+    "wiki-eukaryote"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "b-multicellular",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "complexity",
+   "title": "Многоклеточность",
+   "date": {
+    "start": 1600000000,
+    "end": 600000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "возникала многократно; древнейшие находки ок. 1,6–1,0 млрд лет",
+    "alternatives": [
+     "многоклеточность возникала независимо в разных группах; древнейшие находки оспариваются"
+    ]
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Переход к многоклеточным организмам — многократное независимое событие; потребовал механизмов клеточной адгезии и дифференцировки.",
+   "context": "Причины перехода обсуждаются (рост размера, разделение труда, защита от хищников); эволюция шла параллельно в животных, растениях, грибах и водорослях.",
+   "causes": [
+    "Эукариоты"
+   ],
+   "consequences": [
+    "Дифференциация тканей",
+    "Кембрийское разнообразие",
+    "Половое размножение"
+   ],
+   "tags": [
+    "многоклеточность",
+    "эволюция",
+    "протерозой"
+   ],
+   "sources": [
+    "wiki-multicellular"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "b-sex",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "complexity",
+   "title": "Половое размножение",
+   "date": {
+    "start": 1800000000,
+    "end": 1200000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "оценки ок. 1,8–1,2 млрд лет назад; гипотезы расходятся"
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Обмен генетическим материалом при размножении увеличивает разнообразие потомства и ускоряет адаптацию.",
+   "context": "«Двойная цена пола» и преимущества рекомбинации — предмет эволюционной теории; датировки раннего полового размножения приблизительны.",
+   "causes": [
+    "Эукариоты"
+   ],
+   "consequences": [
+    "Генетическое разнообразие",
+    "Ускоренная адаптация",
+    "Видообразование"
+   ],
+   "tags": [
+    "половое размножение",
+    "рекомбинация",
+    "генетика"
+   ],
+   "sources": [
+    "wiki-sex-evolution"
+   ],
+   "epistemicStatus": "RESIDUAL",
+   "confidence": "low",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "b-cambrian",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "complexity",
+   "title": "Кембрийский взрыв",
+   "date": {
+    "start": 538000000,
+    "end": 485000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "ок. 538–485 млн лет назад"
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Резкое увеличение разнообразия многоклеточных животных с твёрдыми скелетами в палеонтологической летописи.",
+   "context": "Кембрийское разнообразие фиксируется по ископаемым; причины (рост кислорода, хищничество, изменения генетики развития) обсуждаются.",
+   "causes": [
+    "Многоклеточность",
+    "Рост содержания кислорода"
+   ],
+   "consequences": [
+    "Появление большинства типов животных",
+    "Эволюция органов чувств",
+    "Хордовые"
+   ],
+   "tags": [
+    "кембрий",
+    "палеонтология",
+    "биоразнообразие"
+   ],
+   "sources": [
+    "wiki-cambrian"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "b-nervous",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "nervous",
+   "title": "Возникновение нервных систем",
+   "date": {
+    "start": 600000000,
+    "end": 540000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "ок. 600–540 млн лет назад (оценки)",
+    "alternatives": [
+     "нервные клетки могли возникнуть у животных раньше кембрия; порядок ветвлений обсуждается"
+    ]
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Нейроны и синапсы позволили организмам быстро передавать сигналы и координировать поведение.",
+   "context": "Нервные системы независимо возникли у книдарий и билатерий; происхождение нейронов связывают с эволюцией многоклеточных животных.",
+   "causes": [
+    "Многоклеточность",
+    "Кембрийская радиация"
+   ],
+   "consequences": [
+    "Органы чувств",
+    "Мозг",
+    "Сложное поведение"
+   ],
+   "tags": [
+    "нейробиология",
+    "нейроны",
+    "эволюция"
+   ],
+   "sources": [
+    "wiki-nervous-evolution",
+    "wiki-cambrian"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "b-senses",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "nervous",
+   "title": "Эволюция органов чувств",
+   "date": {
+    "start": 540000000,
+    "end": 400000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "в кембрии и ордовике (оценка)"
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Глаза, органы обоняния и другие сенсорные системы развились в ответ на потребности ориентирования, поиска пищи и избегания хищников.",
+   "context": "Глаз эволюционировал независимо десятки раз; сложные глаза появляются в палеонтологической летописи с раннего кембрия.",
+   "causes": [
+    "Нервные системы",
+    "Кембрийская радиация"
+   ],
+   "consequences": [
+    "Активное хищничество",
+    "Сложное поведение",
+    "Рост мозга"
+   ],
+   "tags": [
+    "органы чувств",
+    "зрение",
+    "эволюция"
+   ],
+   "sources": [
+    "wiki-cambrian",
+    "wiki-nervous-evolution"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "b-mammals",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "nervous",
+   "title": "Эволюция млекопитающих",
+   "date": {
+    "start": 220000000,
+    "end": 100000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "ок. 220–100 млн лет назад; диверсификация после 66 млн лет назад"
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Млекопитающие возникли в мезозое и диверсифицировались после вымирания динозавров; ключевые черты — шерсть, молочные железы, развитый мозг.",
+   "context": "Происхождение млекопитающих прослеживается от цинодонтов; крупные мозговые структуры (неокортекс) связаны с сенсорной интеграцией.",
+   "causes": [
+    "Терапсиды",
+    "Кембрийское разнообразие"
+   ],
+   "consequences": [
+    "Приматы",
+    "Рост мозга",
+    "Социальное поведение"
+   ],
+   "tags": [
+    "млекопитающие",
+    "мезозой",
+    "палеонтология"
+   ],
+   "sources": [
+    "wiki-mammal-evolution"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "b-primates",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "primates",
+   "title": "Эволюция приматов",
+   "date": {
+    "start": 65000000,
+    "end": 10000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "ок. 65 млн лет назад — расхождение с другими плацентарными; позднейшая радиация"
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Приматы — отряд млекопитающих с развитыми зрением, хватательными конечностями и крупным мозгом; включают гоминид.",
+   "context": "Филогения приматов и время расхождений оцениваются по молекулярным часам и ископаемым; оценки различаются.",
+   "causes": [
+    "Млекопитающие"
+   ],
+   "consequences": [
+    "Гоминиды",
+    "Рост мозга",
+    "Социальные структуры"
+   ],
+   "tags": [
+    "приматы",
+    "филогения",
+    "эволюция"
+   ],
+   "sources": [
+    "wiki-primate",
+    "wiki-hominidae"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "b-hominids",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "primates",
+   "title": "Гоминиды: расхождение с линией шимпанзе",
+   "date": {
+    "start": 8000000,
+    "end": 6000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "ок. 8–6 млн лет назад (оценки)"
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "africa"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Линия, ведущая к людям, отделилась от линии шимпанзе в позднем миоцене; первые гоминиды — прямоходящие.",
+   "context": "Расхождение датируется по молекулярным часам; ископаемые находки первых гоминид редки.",
+   "causes": [
+    "Приматы"
+   ],
+   "consequences": [
+    "Ранние Homo",
+    "Прямохождение",
+    "Рост мозга"
+   ],
+   "tags": [
+    "гоминиды",
+    "миоцен",
+    "антропология"
+   ],
+   "sources": [
+    "wiki-hominidae"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "b-homo-sapiens",
+   "type": "scientific_process",
+   "trunk": "B",
+   "branch": "primates",
+   "title": "Возникновение Homo sapiens",
+   "date": {
+    "start": 300000,
+    "end": 200000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "ок. 300 тыс. лет назад; древнейшие находки Джебель Ирхуд",
+    "alternatives": [
+     "древнейшие находки Homo sapiens — Джебель Ирхуд (Марокко), ок. 315 тыс. лет; генетические оценки — ок. 200–300 тыс. лет"
+    ]
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "africa"
+   ],
+   "locations": [
+    {
+     "name": "Джебель Ирхуд",
+     "modern": "Марокко",
+     "historicalNames": [
+      "Jebel Irhoud"
+     ]
+    }
+   ],
+   "actors": [],
+   "summary": "Homo sapiens сформировался в Африке; модель недавнего африканского происхождения подкреплена генетическими и археологическими данными.",
+   "context": "Происхождение вида — процесс, а не единичное событие; в Африке сосуществовали разные линии Homo. Генетические данные указывают на сложную структуру популяций.",
+   "causes": [
+    "Гоминиды",
+    "Рост мозга"
+   ],
+   "consequences": [
+    "Расселение по планете",
+    "Символическое поведение",
+    "Язык"
+   ],
+   "tags": [
+    "Homo sapiens",
+    "антропология",
+    "Африка"
+   ],
+   "sources": [
+    "wiki-homo-sapiens",
+    "wiki-recent-african-origin",
+    "wiki-jebel-irhoud"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [
+    "«недавнее африканское происхождение» с миграциями и скрещиваниями",
+    "расширенная модель: структурированные популяции по всей Африке"
+   ],
+   "lastReviewed": "2026-12-14"
+  }
+ ]
+}

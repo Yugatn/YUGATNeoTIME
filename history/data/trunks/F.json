@@ -1,0 +1,1160 @@
+{
+ "schema": "YUGATNeoTIME.HistoryTrunk/1.0",
+ "id": "F",
+ "title": "История идей",
+ "subtitle": "миф, философия, наука о сознании",
+ "description": "История мысли: мифологические системы, восточные и античные традиции, средневековая мысль, Новое время и Просвещение, немецкий идеализм, экзистенциализм, феноменология, психология, социология, современные теории сознания и философия информации. Фиксируются документированные связи учительства и влияния, а не только последовательность имён.",
+ "datasetStatus": "research-draft",
+ "lastReviewed": "2026-12-14",
+ "notice": "Магистраль F — выборка ключевых фигур и традиций; связи teacher_of/transmitted_through снабжены источниками, сравнительные (parallel_development) помечены отдельно.",
+ "nodes": [
+  {
+   "id": "f-myth",
+   "type": "concept",
+   "trunk": "F",
+   "branch": "myth",
+   "title": "Мифологические системы",
+   "date": {
+    "start": -3000,
+    "end": -500,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "от древнейших письменных мифов (III тыс. до н. э.) до античности"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Ранние системы объяснения мира: космогонии, генеалогии богов, ритуалы; средство передачи коллективного опыта и норм.",
+   "context": "Миф — не «ложное знание», а культурная форма осмысления; сравнение мифов разных традиций требует осторожности от универсалистских обобщений.",
+   "causes": [],
+   "consequences": [
+    "Религиозные системы",
+    "Философия",
+    "Литература"
+   ],
+   "tags": [
+    "миф",
+    "религия",
+    "культура"
+   ],
+   "sources": [
+    "wiki-myth"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-confucius",
+   "type": "person",
+   "trunk": "F",
+   "branch": "eastern",
+   "title": "Конфуций и конфуцианская традиция",
+   "date": {
+    "start": -551,
+    "end": -479,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "551–479 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "east-asia"
+   ],
+   "locations": [
+    {
+     "name": "Цюйфу",
+     "modern": "Китай"
+    }
+   ],
+   "actors": [
+    "Конфуций"
+   ],
+   "summary": "Учение о нравственном самосовершенствовании, ритуале (ли), отношениях и управлении через добродетель; основа китайской бюрократической этики.",
+   "context": "Изречения «Лунь юй» записаны учениками; аутентичность отдельных речений обсуждается. Конфуцианство стало государственной идеологией при Хань.",
+   "causes": [],
+   "consequences": [
+    "Конфуцианская этика",
+    "Экзаменационная система",
+    "Восточноазиатская политическая культура"
+   ],
+   "tags": [
+    "Конфуций",
+    "конфуцианство",
+    "этика"
+   ],
+   "sources": [
+    "sep-confucius"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-buddha",
+   "type": "person",
+   "trunk": "F",
+   "branch": "eastern",
+   "title": "Будда и ранний буддизм",
+   "date": {
+    "start": -500,
+    "end": -400,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. V–IV вв. до н. э. (датировки расходятся на сто лет и более)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "south-asia"
+   ],
+   "locations": [
+    {
+     "name": "Лумбини",
+     "modern": "Непал"
+    },
+    {
+     "name": "Бодхгая",
+     "modern": "Индия"
+    }
+   ],
+   "actors": [
+    "Сиддхартха Гаутама"
+   ],
+   "summary": "Учение о страдании, его причинах и пути освобождения; одна из мировых религий и философских традиций.",
+   "context": "Датировка жизни Будды дискуссионна (ок. 480–400 до н. э. или позже); Палийский канон записан спустя столетия после проповеди.",
+   "causes": [],
+   "consequences": [
+    "Буддизм",
+    "Философия сознания",
+    "Наланда",
+    "Распространение в Азии"
+   ],
+   "tags": [
+    "Будда",
+    "буддизм",
+    "Индия"
+   ],
+   "sources": [
+    "sep-buddha"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "low",
+   "alternatives": [
+    "«короткая хронология»: ок. 480–400 до н. э.",
+    "«длинная хронология»: ок. 563–483 до н. э."
+   ],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-socrates",
+   "type": "person",
+   "trunk": "F",
+   "branch": "ancient",
+   "title": "Сократ: философский диалог",
+   "date": {
+    "start": -470,
+    "end": -399,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 470–399 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean"
+   ],
+   "locations": [
+    {
+     "name": "Афины",
+     "modern": "Греция"
+    }
+   ],
+   "actors": [
+    "Сократ"
+   ],
+   "summary": "Философ, известный через диалоги Платона и Ксенофонта; метод вопросов и поиск определений; осуждён и казнён в 399 до н. э.",
+   "context": "Сократ не оставил текстов; исторический Сократ отделяется от литературного персонажа платоновских диалогов — «сократическая проблема».",
+   "causes": [],
+   "consequences": [
+    "Платон",
+    "Стоическая традиция",
+    "Философия как диалог"
+   ],
+   "tags": [
+    "Сократ",
+    "Афины",
+    "диалектика"
+   ],
+   "sources": [
+    "sep-socrates"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-plato",
+   "type": "person",
+   "trunk": "F",
+   "branch": "ancient",
+   "title": "Платон и Академия",
+   "date": {
+    "start": -428,
+    "end": -347,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 428/427–348/347 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean"
+   ],
+   "locations": [
+    {
+     "name": "Афины",
+     "modern": "Греция"
+    }
+   ],
+   "actors": [
+    "Платон"
+   ],
+   "summary": "Учение об идеях, теория познания, государство и душа; основание Академии — одного из первых устойчивых философских институтов.",
+   "context": "Хронология диалогов реконструируется стилометрически; Академия как институт пережила Платона на столетия (до 86 до н. э.).",
+   "causes": [],
+   "consequences": [
+    "Аристотель",
+    "Неоплатонизм",
+    "Христианская философия",
+    "Политическая теория"
+   ],
+   "tags": [
+    "Платон",
+    "идеи",
+    "Академия"
+   ],
+   "sources": [
+    "sep-plato"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-aristotle",
+   "type": "person",
+   "trunk": "F",
+   "branch": "ancient",
+   "title": "Аристотель: логика и систематизация знания",
+   "date": {
+    "start": -384,
+    "end": -322,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "384–322 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean"
+   ],
+   "locations": [
+    {
+     "name": "Афины",
+     "modern": "Греция"
+    }
+   ],
+   "actors": [
+    "Аристотель"
+   ],
+   "summary": "Логика (силлогизм), физика, биология, этика, политика, метафизика; учитель Александра Македонского, основатель Ликея.",
+   "context": "Сохранившиеся тексты — редакции лекционных записей; корпус прошёл сложную историю передачи через греческий, сирийский, арабский и латинский миры.",
+   "causes": [],
+   "consequences": [
+    "Схоластика",
+    "Логика",
+    "Научная традиция",
+    "Исламская философия"
+   ],
+   "tags": [
+    "Аристотель",
+    "логика",
+    "Ликей"
+   ],
+   "sources": [
+    "sep-aristotle"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-stoicism",
+   "type": "concept",
+   "trunk": "F",
+   "branch": "ancient",
+   "title": "Стоическая философия",
+   "date": {
+    "start": -300,
+    "end": 200,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "основана ок. 300 до н. э. (Зенон); римский стоицизм — I–II вв. н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean"
+   ],
+   "locations": [],
+   "actors": [
+    "Зенон Китийский",
+    "Сенека",
+    "Эпиктет",
+    "Марк Аврелий"
+   ],
+   "summary": "Философия о разуме, природе, добродетели и судьбе; этика самоконтроля и космополитизма.",
+   "context": "Ранние стоики известны фрагментарно; римский стоицизм представлен литературно сохранёнными текстами Сенеки, Эпиктета и Марка Аврелия.",
+   "causes": [],
+   "consequences": [
+    "Христианская этика",
+    "Философия права",
+    "Современный стоицизм"
+   ],
+   "tags": [
+    "стоицизм",
+    "этика",
+    "Сенека"
+   ],
+   "sources": [
+    "sep-stoicism"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-ibn-rushd-philosophy",
+   "type": "person",
+   "trunk": "F",
+   "branch": "medieval",
+   "title": "Исламская философия и Ибн Рушд",
+   "date": {
+    "start": 1126,
+    "end": 1198,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1126–1198"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean",
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Кордова",
+     "modern": "Испания"
+    }
+   ],
+   "actors": [
+    "Ибн Рушд",
+    "Ибн Сина",
+    "аль-Фараби"
+   ],
+   "summary": "Арабоязычная философская традиция: синтез аристотелизма с исламской мыслью; комментарии Ибн Рушда вошли в латинскую схоластику.",
+   "context": "«Фальсафа» развивалась в контексте переводческого движения; аль-Газали критиковал философов, Ибн Рушд отвечал («Опровержение опровержения»).",
+   "causes": [],
+   "consequences": [
+    "Латинский аверроизм",
+    "Схоластика",
+    "Средневековая наука"
+   ],
+   "tags": [
+    "Ибн Рушд",
+    "фальсафа",
+    "Аристотель"
+   ],
+   "sources": [
+    "sep-ibn-rushd"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-scholasticism",
+   "type": "concept",
+   "trunk": "F",
+   "branch": "medieval",
+   "title": "Схоластика и университетская мысль",
+   "date": {
+    "start": 1100,
+    "end": 1400,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "XII–XIV века"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Париж",
+     "modern": "Франция"
+    },
+    {
+     "name": "Оксфорд",
+     "modern": "Великобритания"
+    }
+   ],
+   "actors": [
+    "Фома Аквинский",
+    "Пьер Абеляр",
+    "Уильям Оккам"
+   ],
+   "summary": "Систематическая философия и теология в университетах, основанная на логике Аристотеля и комментаторской традиции.",
+   "context": "Схоластика — не «схоластическое пустословие» стереотипа, а строгая методология диспута; рецепция Аристотеля шла через арабские и греческие переводы.",
+   "causes": [],
+   "consequences": [
+    "Философия Нового времени",
+    "Университетская традиция",
+    "Логика"
+   ],
+   "tags": [
+    "схоластика",
+    "Фома Аквинский",
+    "университеты"
+   ],
+   "sources": [
+    "wiki-history-of-science",
+    "wiki-medieval-university"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-descartes",
+   "type": "person",
+   "trunk": "F",
+   "branch": "modern",
+   "title": "Декарт: рационализм и метод",
+   "date": {
+    "start": 1596,
+    "end": 1650,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1596–1650"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Париж",
+     "modern": "Франция"
+    },
+    {
+     "name": "Лейден",
+     "modern": "Нидерланды"
+    }
+   ],
+   "actors": [
+    "Рене Декарт"
+   ],
+   "summary": "Сомнение как метод, cogito, дуализм души и тела, аналитическая геометрия; один из основателей философии Нового времени.",
+   "context": "Декарт был также математиком и естествоиспытателем; его дуализм стал предметом критики уже у современников (Елизавета Богемская).",
+   "causes": [],
+   "consequences": [
+    "Рационализм",
+    "Философия сознания",
+    "Аналитическая геометрия"
+   ],
+   "tags": [
+    "Декарт",
+    "рационализм",
+    "cogito"
+   ],
+   "sources": [
+    "sep-descartes"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-locke-hume",
+   "type": "person",
+   "trunk": "F",
+   "branch": "modern",
+   "title": "Эмпиризм: Локк и Юм",
+   "date": {
+    "start": 1632,
+    "end": 1776,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "Локк 1632–1704; Юм 1711–1776"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Лондон",
+     "modern": "Великобритания"
+    },
+    {
+     "name": "Эдинбург",
+     "modern": "Великобритания"
+    }
+   ],
+   "actors": [
+    "Джон Локк",
+    "Дэвид Юм"
+   ],
+   "summary": "Философия опыта: критика врождённых идей, анализ причинности и познания; политическая теория Локка (права, собственность, согласие).",
+   "context": "Эмпиризм и рационализм — идеальные типы, а не жёсткие лагеря: Локк и Юм расходились во многом.",
+   "causes": [],
+   "consequences": [
+    "Эмпиризм",
+    "Просвещение",
+    "Политическая философия",
+    "Кант"
+   ],
+   "tags": [
+    "Локк",
+    "Юм",
+    "эмпиризм"
+   ],
+   "sources": [
+    "sep-locke",
+    "sep-hume"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-enlightenment",
+   "type": "concept",
+   "trunk": "F",
+   "branch": "modern",
+   "title": "Просвещение",
+   "date": {
+    "start": 1680,
+    "end": 1800,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 1680–1800"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe",
+    "americas"
+   ],
+   "locations": [],
+   "actors": [
+    "Вольтер",
+    "Дидро",
+    "Монтескьё",
+    "Руссо",
+    "Кант"
+   ],
+   "summary": "Интеллектуальное движение, утверждавшее разум, критику традиции, права человека и прогресс; «Энциклопедия» (1751–1772) как его проект.",
+   "context": "Просвещение было неоднородным (радикальные и умеренные течения); его связь с революциями и колониализмом — предмет историографических споров.",
+   "causes": [],
+   "consequences": [
+    "Американская и Французская революции",
+    "Немецкая классическая философия",
+    "Права человека"
+   ],
+   "tags": [
+    "Просвещение",
+    "разум",
+    "энциклопедия"
+   ],
+   "sources": [
+    "sep-enlightenment"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-kant",
+   "type": "person",
+   "trunk": "F",
+   "branch": "modern",
+   "title": "Кант: критическая философия",
+   "date": {
+    "start": 1724,
+    "end": 1804,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1724–1804"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Кёнигсберг",
+     "modern": "Калининград"
+    }
+   ],
+   "actors": [
+    "Иммануил Кант"
+   ],
+   "summary": "«Критика чистого разума» (1781): синтетические априорные суждения, границы познания; этика долга и категорический императив.",
+   "context": "Кант синтезировал рационализм и эмпиризм; его влияние на последующую философию — от немецкого идеализма до аналитической традиции.",
+   "causes": [],
+   "consequences": [
+    "Немецкий идеализм",
+    "Этика",
+    "Философия науки"
+   ],
+   "tags": [
+    "Кант",
+    "критика",
+    "этика"
+   ],
+   "sources": [
+    "sep-kant"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-hegel",
+   "type": "person",
+   "trunk": "F",
+   "branch": "modern",
+   "title": "Гегель: диалектика и философия истории",
+   "date": {
+    "start": 1770,
+    "end": 1831,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1770–1831"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Берлин",
+     "modern": "Германия"
+    }
+   ],
+   "actors": [
+    "Георг Вильгельм Фридрих Гегель"
+   ],
+   "summary": "«Феноменология духа» (1807), диалектика, абсолютный идеализм, философия истории и права.",
+   "context": "Гегельянство разделилось на «младогегельянцев» и «старогегельянцев»; Маркс критиковал Гегеля, сохраняя диалектический метод.",
+   "causes": [],
+   "consequences": [
+    "Марксизм",
+    "Экзистенциализм",
+    "Философия истории"
+   ],
+   "tags": [
+    "Гегель",
+    "диалектика",
+    "идеализм"
+   ],
+   "sources": [
+    "sep-hegel"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-marx",
+   "type": "person",
+   "trunk": "F",
+   "branch": "contemporary",
+   "title": "Маркс: исторический материализм",
+   "date": {
+    "start": 1818,
+    "end": 1883,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1818–1883"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Лондон",
+     "modern": "Великобритания"
+    }
+   ],
+   "actors": [
+    "Карл Маркс",
+    "Фридрих Энгельс"
+   ],
+   "summary": "«Капитал» (1867), исторический материализм, критика политической экономии; основа социалистических и коммунистических движений.",
+   "context": "Маркс опирался на Гегеля, классическую политэкономию и утопический социализм; его идеи были присвоены и переработаны разными политическими режимами.",
+   "causes": [],
+   "consequences": [
+    "Социализм",
+    "Рабочее движение",
+    "СССР",
+    "Политическая экономия"
+   ],
+   "tags": [
+    "Маркс",
+    "капитал",
+    "материализм"
+   ],
+   "sources": [
+    "sep-marx"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-kierkegaard",
+   "type": "person",
+   "trunk": "F",
+   "branch": "contemporary",
+   "title": "Кьеркегор: экзистенциальная мысль",
+   "date": {
+    "start": 1813,
+    "end": 1855,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1813–1855"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Копенгаген",
+     "modern": "Дания"
+    }
+   ],
+   "actors": [
+    "Сёрен Кьеркегор"
+   ],
+   "summary": "Философия выбора, веры, отчаяния и «единичного» перед лицом существования; предвосхищение экзистенциализма.",
+   "context": "Кьеркегор писал преимущественно под псевдонимами; его полемика с гегельянством и официальной церковью — часть замысла.",
+   "causes": [],
+   "consequences": [
+    "Экзистенциализм",
+    "Психология",
+    "Теология"
+   ],
+   "tags": [
+    "Кьеркегор",
+    "экзистенция",
+    "вера"
+   ],
+   "sources": [
+    "sep-kierkegaard"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-wundt",
+   "type": "institution",
+   "trunk": "F",
+   "branch": "contemporary",
+   "title": "Вундт и экспериментальная психология",
+   "date": {
+    "start": 1879,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "1879 — лаборатория в Лейпциге"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Лейпциг",
+     "modern": "Германия"
+    }
+   ],
+   "actors": [
+    "Вильгельм Вундт"
+   ],
+   "summary": "Отделение психологии от философии: лабораторные методы, интроспекция, исследования восприятия и внимания.",
+   "context": "Вундт — не единственный «отец» психологии: физиологи (Гельмгольц, Фехнер) и философы подготовили почву; Джемс и Фрейд считаются основателями других школ.",
+   "causes": [],
+   "consequences": [
+    "Психология как наука",
+    "Когнитивная психология",
+    "Психофизика"
+   ],
+   "tags": [
+    "Вундт",
+    "психология",
+    "лаборатория"
+   ],
+   "sources": [
+    "wiki-wundt"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-freud",
+   "type": "person",
+   "trunk": "F",
+   "branch": "contemporary",
+   "title": "Фрейд и психоанализ",
+   "date": {
+    "start": 1856,
+    "end": 1939,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1856–1939"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Вена",
+     "modern": "Австрия"
+    }
+   ],
+   "actors": [
+    "Зигмунд Фрейд"
+   ],
+   "summary": "Психоанализ: бессознательное, сновидения, защитные механизмы, психосексуальное развитие; терапия через свободные ассоциации.",
+   "context": "Научный статус психоанализа оспаривается; его влияние на культуру XX века, гуманитарные науки и терапию огромно.",
+   "causes": [],
+   "consequences": [
+    "Психоанализ",
+    "Психотерапия",
+    "Культурология"
+   ],
+   "tags": [
+    "Фрейд",
+    "психоанализ",
+    "бессознательное"
+   ],
+   "sources": [
+    "sep-freud"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-husserl",
+   "type": "person",
+   "trunk": "F",
+   "branch": "contemporary",
+   "title": "Гуссерль: феноменология",
+   "date": {
+    "start": 1859,
+    "end": 1938,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1859–1938"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Фрайбург",
+     "modern": "Германия"
+    }
+   ],
+   "actors": [
+    "Эдмунд Гуссерль"
+   ],
+   "summary": "Феноменология: описание структур опыта и сознания, интенциональность, «эпохе»; основа философской традиции XX века.",
+   "context": "Гуссерль начинал как математик; его последователи разошлись радикально — от Хайдеггера до Мерло-Понти и Левинаса.",
+   "causes": [],
+   "consequences": [
+    "Хайдеггер",
+    "Экзистенциализм",
+    "Философия сознания"
+   ],
+   "tags": [
+    "Гуссерль",
+    "феноменология",
+    "интенциональность"
+   ],
+   "sources": [
+    "sep-husserl"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-heidegger-existentialism",
+   "type": "concept",
+   "trunk": "F",
+   "branch": "contemporary",
+   "title": "Хайдеггер и экзистенциализм",
+   "date": {
+    "start": 1927,
+    "end": 1945,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1927 — «Бытие и время»; расцвет экзистенциализма — 1940-е"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Фрайбург",
+     "modern": "Германия"
+    },
+    {
+     "name": "Париж",
+     "modern": "Франция"
+    }
+   ],
+   "actors": [
+    "Мартин Хайдеггер",
+    "Жан-Поль Сартр",
+    "Симона де Бовуар"
+   ],
+   "summary": "Фундаментальная онтология и экзистенциальная философия: бытие-в-мире, свобода, выбор, ответственность.",
+   "context": "Хайдеггер — ученик Гуссерля; его нацистское прошлое — существенная часть оценки его наследия. Сартр и Бовуар развивали французский экзистенциализм в ином контексте.",
+   "causes": [],
+   "consequences": [
+    "Философия XX века",
+    "Герменевтика",
+    "Психиатрия"
+   ],
+   "tags": [
+    "Хайдеггер",
+    "Сартр",
+    "экзистенциализм"
+   ],
+   "sources": [
+    "sep-heidegger",
+    "sep-existentialism"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-wittgenstein",
+   "type": "person",
+   "trunk": "F",
+   "branch": "contemporary",
+   "title": "Витгенштейн и философия языка",
+   "date": {
+    "start": 1889,
+    "end": 1951,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1889–1951"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Кембридж",
+     "modern": "Великобритания"
+    }
+   ],
+   "actors": [
+    "Людвиг Витгенштейн"
+   ],
+   "summary": "«Логико-философский трактат» (1921) и «Философские исследования» (1953): язык как картина мира и как языковые игры; один из ключевых авторов аналитической философии.",
+   "context": "Две философии Витгенштейна существенно различаются; «Философские исследования» изданы посмертно.",
+   "causes": [],
+   "consequences": [
+    "Аналитическая философия",
+    "Философия языка",
+    "Лингвистическая философия"
+   ],
+   "tags": [
+    "Витгенштейн",
+    "язык",
+    "аналитическая философия"
+   ],
+   "sources": [
+    "sep-wittgenstein"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-sociology",
+   "type": "institution",
+   "trunk": "F",
+   "branch": "contemporary",
+   "title": "Становление социологии: Вебер и Дюркгейм",
+   "date": {
+    "start": 1890,
+    "end": 1920,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 1890–1920; термин введён Контом (1838)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [],
+   "actors": [
+    "Макс Вебер",
+    "Эмиль Дюркгейм",
+    "Огюст Конт"
+   ],
+   "summary": "Социология как дисциплина: метод понимающей социологии (Вебер), социальные факты и солидарность (Дюркгейм), эмпирические исследования.",
+   "context": "Национальные традиции социологии (французская, немецкая, американская) развивались по-разному; Вебер и Дюркгейм работали независимо.",
+   "causes": [],
+   "consequences": [
+    "Социология",
+    "Социальная теория",
+    "Эмпирические исследования"
+   ],
+   "tags": [
+    "социология",
+    "Вебер",
+    "Дюркгейм"
+   ],
+   "sources": [
+    "sep-weber",
+    "wiki-sociology"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-consciousness",
+   "type": "concept",
+   "trunk": "F",
+   "branch": "contemporary",
+   "title": "Современные теории сознания",
+   "date": {
+    "start": 1990,
+    "end": 2026,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1990-е — 2020-е"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [
+    "Дэвид Чалмерс",
+    "Дэниел Деннет"
+   ],
+   "summary": "Философские и научные подходы к сознанию: «трудная проблема», глобальное рабочее пространство, иллюзионизм, интеграция информации.",
+   "context": "Общепринятой теории сознания нет; подходы различаются методологически (первое лицо, нейронаука, вычислительные модели).",
+   "causes": [],
+   "consequences": [
+    "Когнитивная наука",
+    "Нейронаука",
+    "Философия ИИ"
+   ],
+   "tags": [
+    "сознание",
+    "трудная проблема",
+    "нейрофилософия"
+   ],
+   "sources": [
+    "sep-consciousness"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "f-philosophy-information",
+   "type": "concept",
+   "trunk": "F",
+   "branch": "contemporary",
+   "title": "Философия информации",
+   "date": {
+    "start": 1970,
+    "end": 2026,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "формирование — 1970–2000-е"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [
+    "Лучано Флориди"
+   ],
+   "summary": "Философские вопросы об информации: её природа, связь с данными и знанием, этика информационного общества.",
+   "context": "Понятие информации многозначно: техническая (Шеннон), семантическая, физическая; философия информации пытается связать эти трактовки.",
+   "causes": [],
+   "consequences": [
+    "Информационная этика",
+    "Философия сознания",
+    "Философия науки"
+   ],
+   "tags": [
+    "информация",
+    "Флориди",
+    "этика"
+   ],
+   "sources": [
+    "sep-information"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  }
+ ]
+}

@@ -1,0 +1,467 @@
+{
+ "schema": "YUGATNeoTIME.HistoryRelations/1.0",
+ "trunk": "I",
+ "relations": [
+  {
+   "id": "i-rel-uruk-writing",
+   "from": "c-uruk",
+   "to": "i-writing",
+   "type": "developed_from",
+   "rationale": "Ранняя письменность возникла из учётных практик города Урука.",
+   "sources": [
+    "wiki-writing",
+    "wiki-uruk"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-writing-cuneiform",
+   "from": "i-writing",
+   "to": "i-cuneiform",
+   "type": "developed_from",
+   "rationale": "Клинопись — первая развёрнутая письменная система, развившаяся из прототипных знаков.",
+   "sources": [
+    "wiki-cuneiform"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-cuneiform-alphabet",
+   "from": "i-cuneiform",
+   "to": "i-alphabet",
+   "type": "influenced_by",
+   "rationale": "Алфавитные системы Леванта возникли в зоне влияния месопотамской и египетской письменности.",
+   "sources": [
+    "wiki-phoenician-alphabet",
+    "wiki-writing"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "i-rel-writing-papyrus",
+   "from": "i-writing",
+   "to": "i-papyrus-codex",
+   "type": "developed_from",
+   "rationale": "Письменность потребовала материальных носителей.",
+   "sources": [
+    "wiki-papyrus"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-papyrus-libraries",
+   "from": "i-papyrus-codex",
+   "to": "i-libraries",
+   "type": "influenced_by",
+   "rationale": "Папирус и кодекс — материальная база библиотек древности.",
+   "sources": [
+    "wiki-history-of-libraries",
+    "wiki-papyrus"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-alphabet-greek",
+   "from": "i-alphabet",
+   "to": "d-aegean-greece",
+   "type": "transmitted_through",
+   "rationale": "Греческий алфавит произошёл от финикийского (ок. VIII в. до н. э.).",
+   "sources": [
+    "wiki-phoenician-alphabet",
+    "wiki-ancient-greece"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-greek-roman-alphabet",
+   "from": "d-aegean-greece",
+   "to": "d-rome-empire",
+   "type": "transmitted_through",
+   "rationale": "Латинский алфавит — производное от греческого через этрусское посредничество.",
+   "sources": [
+    "wiki-roman-empire"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-libraries-alexandria",
+   "from": "d-alexandria",
+   "to": "i-libraries",
+   "type": "parallel_development",
+   "rationale": "Александрийская библиотека — институт эллинистического мира (см. также узел d-alexandria).",
+   "sources": [
+    "wiki-library-alexandria"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-paper-printing",
+   "from": "i-paper",
+   "to": "i-printing-east",
+   "type": "caused_by",
+   "rationale": "Бумага сделала возможной массовую печать в Восточной Азии.",
+   "sources": [
+    "wiki-papermaking",
+    "wiki-printing-in-east-asia"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-printingeast-printing",
+   "from": "i-printing-east",
+   "to": "i-printing-press",
+   "type": "transmitted_through",
+   "rationale": "Технологии печати Восточной Азии (ксилография, подвижной шрифт) — возможный канал влияния на европейское книгопечатание; механизм дискуссионен.",
+   "sources": [
+    "wiki-printing-press",
+    "wiki-printing-in-east-asia"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "i-rel-paper-printingpress",
+   "from": "i-paper",
+   "to": "i-printing-press",
+   "type": "influenced_by",
+   "rationale": "Бумага (через исламский мир) стала материальной основой европейского книгопечатания.",
+   "sources": [
+    "wiki-papermaking",
+    "wiki-printing-press"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-print-reformation",
+   "from": "i-printing-press",
+   "to": "d-europe-university",
+   "type": "influenced_by",
+   "rationale": "Печатная книга преобразовала университеты и учёность.",
+   "sources": [
+    "wiki-printing-press",
+    "wiki-medieval-university"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-postal-telegraph",
+   "from": "i-postal",
+   "to": "i-telegraph",
+   "type": "developed_from",
+   "rationale": "Телеграф развился как электрическая альтернатива почтовым коммуникациям.",
+   "sources": [
+    "wiki-telegraphy",
+    "wiki-history-of-communication"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-telegraph-telephone",
+   "from": "i-telegraph",
+   "to": "i-telephone",
+   "type": "developed_from",
+   "rationale": "Телефонная связь выросла из телеграфной техники и сетей.",
+   "sources": [
+    "wiki-telephone",
+    "wiki-telegraphy"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-telegraph-radio",
+   "from": "i-telegraph",
+   "to": "i-radio",
+   "type": "developed_from",
+   "rationale": "Радио — беспроводное продолжение телеграфной связи.",
+   "sources": [
+    "wiki-radio",
+    "wiki-broadcasting"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-telephone-computers",
+   "from": "i-telephone",
+   "to": "i-computers",
+   "type": "influenced_by",
+   "rationale": "Телефонная сеть стала инфраструктурой для модемов и ранних компьютерных сетей.",
+   "sources": [
+    "wiki-computing-hardware",
+    "wiki-history-of-internet"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-shannon-telecom",
+   "from": "e-shannon",
+   "to": "i-telephone",
+   "type": "influenced_by",
+   "rationale": "Теория информации Шеннона (1948) была создана в контексте телефонных систем Bell Labs.",
+   "sources": [
+    "wiki-shannon-1948"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-computers-networks",
+   "from": "i-computers",
+   "to": "i-networks",
+   "type": "developed_from",
+   "rationale": "Компьютерные сети связывали вычислительные машины между собой.",
+   "sources": [
+    "wiki-arpanet",
+    "wiki-computing-hardware"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-networks-internet",
+   "from": "i-networks",
+   "to": "i-internet",
+   "type": "developed_from",
+   "rationale": "Интернет вырос из ARPANET и протоколов TCP/IP.",
+   "sources": [
+    "wiki-history-of-internet",
+    "wiki-www"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-internet-search",
+   "from": "i-internet",
+   "to": "i-search",
+   "type": "developed_from",
+   "rationale": "Рост веба сделал необходимыми поисковые системы.",
+   "sources": [
+    "wiki-search-engine",
+    "wiki-google-search"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-internet-social",
+   "from": "i-internet",
+   "to": "i-social-media",
+   "type": "developed_from",
+   "rationale": "Социальные сети построены на веб-платформах и интернет-инфраструктуре.",
+   "sources": [
+    "wiki-social-media"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-networks-bigdata",
+   "from": "i-networks",
+   "to": "i-big-data",
+   "type": "influenced_by",
+   "rationale": "Сетевые сервисы и облака создали инфраструктуру для больших данных.",
+   "sources": [
+    "wiki-big-data"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-bigdata-ml",
+   "from": "i-big-data",
+   "to": "i-ml",
+   "type": "caused_by",
+   "rationale": "Большие наборы данных и вычислительные мощности сделали возможным глубокое обучение.",
+   "sources": [
+    "wiki-big-data",
+    "wiki-ml"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-ml-transformer-i",
+   "from": "i-ml",
+   "to": "i-transformer",
+   "type": "developed_from",
+   "rationale": "Transformer — архитектура глубокого обучения, развитая в рамках исследований нейросетей.",
+   "sources": [
+    "arxiv-vaswani-2017"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-transformer-genai",
+   "from": "i-transformer",
+   "to": "i-generative-ai",
+   "type": "caused_by",
+   "rationale": "Большие языковые модели на Transformer стали основой генеративного ИИ 2020-х.",
+   "sources": [
+    "arxiv-vaswani-2017",
+    "wiki-chatgpt"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-search-genai-i",
+   "from": "i-search",
+   "to": "i-generative-ai",
+   "type": "parallel_development",
+   "rationale": "Поиск и генеративные ассистенты — конкурирующие и дополняющие парадигмы доступа к информации.",
+   "sources": [
+    "wiki-chatgpt",
+    "wiki-google-search"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "i-rel-genai-infoage",
+   "from": "i-generative-ai",
+   "to": "i-information-age",
+   "type": "influenced_by",
+   "rationale": "Генеративный ИИ стал одним из факторов трансформации информационного общества 2020-х.",
+   "sources": [
+    "wiki-information-age",
+    "wiki-chatgpt"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "i-rel-telegraph-infoage",
+   "from": "i-telegraph",
+   "to": "i-information-age",
+   "type": "influenced_by",
+   "rationale": "Телеграф — первая электрическая информационная сеть, начало линии к информационному обществу.",
+   "sources": [
+    "wiki-telegraphy",
+    "wiki-information-age"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "i-rel-social-infoage",
+   "from": "i-social-media",
+   "to": "i-information-age",
+   "type": "influenced_by",
+   "rationale": "Платформы соцсетей — характерная черта современного информационного общества.",
+   "sources": [
+    "wiki-social-media",
+    "wiki-information-age"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-writing-computers",
+   "from": "i-writing",
+   "to": "i-computers",
+   "type": "chronological",
+   "rationale": "Вычислительные машины используют символьные системы, восходящие к письменности (широкая хронологическая перспектива).",
+   "sources": [
+    "wiki-computing-hardware",
+    "wiki-writing"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "i-rel-printing-search",
+   "from": "i-printing-press",
+   "to": "i-search",
+   "type": "parallel_development",
+   "rationale": "Печатный станок и поисковые системы — аналогичные по функции «машины доступа к знаниям» в разные эпохи (сравнение).",
+   "sources": [
+    "wiki-printing-press",
+    "wiki-search-engine"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "i-rel-libraries-computers",
+   "from": "i-libraries",
+   "to": "i-computers",
+   "type": "chronological",
+   "rationale": "Библиотеки и вычислительные машины — институты хранения и обработки информации в разные эпохи.",
+   "sources": [
+    "wiki-history-of-libraries"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-radio-tv-i",
+   "from": "i-radio",
+   "to": "g-television",
+   "type": "developed_from",
+   "rationale": "Телевидение соединило радиовещание с передачей изображения.",
+   "sources": [
+    "wiki-television",
+    "wiki-broadcasting"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-computers-ml",
+   "from": "i-computers",
+   "to": "i-ml",
+   "type": "influenced_by",
+   "rationale": "Рост вычислительной мощности — условие машинного обучения.",
+   "sources": [
+    "wiki-ml",
+    "wiki-computing-hardware"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "i-rel-ai-philosophy",
+   "from": "i-generative-ai",
+   "to": "f-consciousness",
+   "type": "influenced_by",
+   "rationale": "Современные ИИ-системы обострили философские вопросы сознания, понимания и авторства.",
+   "sources": [
+    "sep-consciousness",
+    "wiki-ai"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  }
+ ]
+}
