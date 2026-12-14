@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yugatn.github.io/YUGATNeoTIME/history/schemas/civilization.schema.json",
+  "title": "YUGATNeoTIME History — цивилизация / государство / общество",
+  "description": "Узел типа civilization: длительный исторический субъект с интервальной датировкой.",
+  "allOf": [
+    { "$ref": "https://yugatn.github.io/YUGATNeoTIME/history/schemas/event.schema.json" },
+    {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "const": "civilization" } }
+    }
+  ]
+}

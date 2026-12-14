@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yugatn.github.io/YUGATNeoTIME/history/schemas/person.schema.json",
+  "title": "YUGATNeoTIME History — личность",
+  "description": "Узел типа person: биографический объект с теми же обязательными полями, что и базовая схема исторического объекта.",
+  "allOf": [
+    { "$ref": "https://yugatn.github.io/YUGATNeoTIME/history/schemas/event.schema.json" },
+    {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "const": "person" } }
+    }
+  ]
+}
