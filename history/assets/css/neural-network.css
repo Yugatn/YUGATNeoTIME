@@ -1,0 +1,84 @@
+/* Стили нейронной карты и оверлеев, лежащих поверх canvas. */
+
+/* Легенда в углу карты */
+.legend {
+  position: absolute; left: 12px; bottom: 12px; z-index: 5; transition: left .22s ease;
+  display: flex; flex-wrap: wrap; gap: 6px 12px; max-width: min(560px, calc(100% - 24px));
+  background: rgba(5, 10, 13, 0.72); border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 10px; font-size: 11px; color: var(--text-dim); backdrop-filter: blur(4px);
+}
+.legend .swatch { display: inline-flex; align-items: center; gap: 5px; }
+.legend .swatch i { display: inline-block; width: 18px; height: 0; border-top: 2px solid currentColor; }
+.legend .swatch i.dash { border-top-style: dashed; }
+.legend .swatch i.dotted { border-top-style: dotted; }
+.legend .swatch b { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+
+/* Хлебные крошки / хлебная строка уровня */
+.crumbs {
+  position: absolute; left: 12px; top: 12px; z-index: 6; transition: left .22s ease;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  background: rgba(5, 10, 13, 0.72); border: 1px solid var(--line); border-radius: 10px;
+  padding: 5px 8px; font-size: 12px; backdrop-filter: blur(4px);
+}
+.crumbs button { background: none; border: none; padding: 2px 4px; color: var(--accent-2); font-size: 12px; }
+.crumbs button:hover { text-decoration: underline; }
+.crumbs span.sep { color: var(--text-dim); }
+.crumbs .current { color: var(--text); }
+
+/* Кластер-подсказка */
+.cluster-hint {
+  position: absolute; z-index: 4; transform: translate(-50%, 0);
+  background: rgba(5, 10, 13, 0.85); border: 1px solid var(--panel-border); border-radius: 8px;
+  padding: 4px 8px; font-size: 11px; max-width: 220px; pointer-events: none;
+}
+
+/* Плавающие кнопки управления масштабом */
+.map-controls {
+  position: absolute; right: 12px; top: 12px; z-index: 5;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.map-controls .btn { background: rgba(5, 10, 13, 0.8); }
+.map-controls .btn .kbd { font-size: 10px; opacity: .6; }
+
+/* Подсветка следа исследования на canvas не требует CSS,
+   но статусная плашка режима — да: */
+.focus-banner {
+  position: absolute; left: 50%; top: 54px; transform: translateX(-50%); z-index: 7;
+  display: flex; gap: 8px; align-items: center;
+  background: rgba(8, 24, 22, 0.9); border: 1px solid var(--panel-border);
+  border-radius: 999px; padding: 5px 12px; font-size: 12px; box-shadow: var(--shadow);
+}
+.focus-banner strong { color: #a7f3d0; font-weight: 600; }
+.focus-banner button { background: none; border: none; color: var(--text-dim); font-size: 12px; text-decoration: underline; }
+
+/* Мини-подсказка при наведении (tooltip) */
+#tooltip {
+  position: fixed; z-index: 40; pointer-events: none; max-width: 300px;
+  background: rgba(6, 12, 16, 0.96); border: 1px solid var(--panel-border);
+  border-radius: 8px; padding: 7px 10px; font-size: 12px; line-height: 1.35;
+  box-shadow: var(--shadow);
+}
+#tooltip strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
+#tooltip .tip-sub { color: var(--text-dim); font-size: 11px; }
+
+/* Контекстное меню узла (по правому клику / долгому нажатию) */
+.context-menu {
+  position: fixed; z-index: 45; min-width: 190px;
+  background: rgba(8, 14, 18, 0.97); border: 1px solid var(--panel-border);
+  border-radius: 10px; padding: 5px; box-shadow: var(--shadow);
+}
+.context-menu button {
+  display: block; width: 100%; text-align: left; background: none; border: none;
+  padding: 7px 9px; border-radius: 6px; font-size: 12.5px; color: var(--text);
+}
+.context-menu button:hover { background: rgba(45, 212, 191, 0.12); }
+.context-menu hr { border: none; border-top: 1px solid var(--line); margin: 4px 0; }
+
+/* Сдвиг оверлеев вправо, когда панель направлений раскрыта (десктоп). */
+@media (min-width: 901px) {
+  .sidebar:not(.collapsed) ~ .crumbs { left: calc(var(--sidebar-w) + 12px); }
+  .sidebar:not(.collapsed) ~ .legend { left: calc(var(--sidebar-w) + 12px); }
+}
+/* Легенда по умолчанию свёрнута; открывается кнопкой «≡» (см. map-overlay.js). */
+.legend.collapsed { display: none; }
+.legend { top: 54px; bottom: auto; left: 12px; max-width: 430px; }

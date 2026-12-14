@@ -1,0 +1,48 @@
+/* Адаптивность и режимы отображения для средних/малых экранов. */
+
+/* Средние экраны: боковая панель сворачивается, инфопанель уже. */
+@media (max-width: 1180px) {
+  :root { --infopanel-w: 340px; }
+}
+
+@media (max-width: 900px) {
+  :root { --sidebar-w: 240px; --topbar-h: 48px; }
+  .sidebar { transform: translateX(-100%); top: 0; z-index: 30; }
+  .sidebar.open { transform: translateX(0); box-shadow: 20px 0 60px rgba(0, 0, 0, 0.6); }
+  .sidebar.collapsed { transform: translateX(-100%); }
+  .sidebar-edge-toggle { display: none; }
+  .panel-toggle { display: inline-flex; }
+  .topbar .brand small { display: none; }
+  .topbar select { max-width: 110px; }
+  .topbar .hide-sm { display: none; }
+  .infopanel { width: min(100%, 420px); }
+  .legend { max-width: calc(100% - 24px); font-size: 10px; }
+  .crumbs { font-size: 11px; max-width: calc(100% - 24px); }
+}
+
+@media (max-width: 600px) {
+  .topbar { gap: 6px; padding: 0 8px; }
+  .topbar .brand a { font-size: 13.5px; }
+  .topbar .search-wrap { flex-basis: 120px; }
+  .topbar .search-wrap kbd { display: none; }
+  .topbar .actions .btn { padding: 5px 7px; }
+  .infopanel { width: 100%; border-left: none; }
+  .map-controls { top: auto; bottom: 96px; }
+  .legend { display: none; }
+  .timeline { bottom: 8px; }
+}
+
+/* Компактный режим (настройка отображения): скрывает часть оформления карты. */
+body.compact .legend { display: none; }
+body.compact .timeline { width: min(560px, calc(100% - 180px)); }
+
+/* Полноэкранный режим: прячем вспомогательные элементы ещё компактнее. */
+body.focus-mode .sidebar { transform: translateX(-100%); }
+body.focus-mode .sidebar-edge-toggle { display: none; }
+body.focus-mode .timeline { opacity: .65; }
+
+/* Высококонтрастная тема (системная настройка). */
+@media (prefers-contrast: more) {
+  :root { --line: rgba(230, 241, 234, 0.5); --text-dim: #c3d0cb; --panel: rgba(8, 13, 17, 0.98); }
+  .btn { border-color: rgba(230, 241, 234, 0.6); }
+}

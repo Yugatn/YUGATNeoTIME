@@ -1,0 +1,35 @@
+/* Временная шкала-навигатор по эпохам (компактная полоса внизу карты). */
+.timeline {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 8;
+  width: min(720px, calc(100% - 200px)); min-width: 260px;
+  background: rgba(5, 10, 13, 0.78); border: 1px solid var(--line); border-radius: 12px;
+  padding: 8px 12px 10px; backdrop-filter: blur(5px);
+}
+.timeline .tl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.timeline .tl-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: .09em; color: var(--text-dim); }
+.timeline .tl-range { font-size: 11px; color: #a7f3d0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.timeline .tl-track { position: relative; display: flex; height: 34px; align-items: stretch; gap: 2px; }
+.timeline .era-seg {
+  flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-radius: 6px;
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.08), rgba(45, 212, 191, 0.02));
+  position: relative; cursor: pointer; padding: 0; overflow: hidden;
+}
+.timeline .era-seg:hover { border-color: var(--accent); }
+.timeline .era-seg.active { border-color: var(--accent); background: rgba(24, 60, 50, 0.6); }
+.timeline .era-seg .era-label {
+  position: absolute; inset: 0; display: block; text-align: center;
+  font-size: 10px; line-height: 34px; color: var(--text-dim); pointer-events: none; padding: 0 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.timeline .era-seg.active .era-label { color: #c9f7e4; }
+.timeline .era-seg .era-count {
+  position: absolute; right: 3px; top: 2px; font-size: 9px; color: var(--text-dim); pointer-events: none;
+}
+.timeline .tl-slider { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.timeline .tl-slider input[type="range"] { flex: 1; accent-color: var(--accent); }
+.timeline .tl-slider .yr { font-size: 11.5px; color: var(--text-dim); min-width: 92px; text-align: right; }
+
+@media (max-width: 900px) {
+  .timeline { width: calc(100% - 24px); left: 12px; transform: none; bottom: 10px; }
+  .timeline .era-seg .era-label { font-size: 9px; }
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Нейронная история">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#0c2a26"/>
+      <stop offset="100%" stop-color="#05080b"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <g fill="none" stroke-linecap="round">
+    <circle cx="256" cy="256" r="70" stroke="#34d399" stroke-opacity="0.25" stroke-width="3"/>
+    <circle cx="256" cy="256" r="140" stroke="#2dd4bf" stroke-opacity="0.22" stroke-width="3"/>
+    <circle cx="256" cy="256" r="205" stroke="#2dd4bf" stroke-opacity="0.16" stroke-width="3"/>
+    <path d="M120 300 Q190 220 256 256 T392 200" stroke="#34d399" stroke-width="6"/>
+    <path d="M140 180 Q210 240 256 256 T330 360" stroke="#2dd4bf" stroke-width="4.5" stroke-opacity="0.85"/>
+    <path d="M150 380 Q210 320 256 256 T410 300" stroke="#7c8cf8" stroke-width="4" stroke-opacity="0.7" stroke-dasharray="10 9"/>
+  </g>
+  <g>
+    <circle cx="256" cy="256" r="46" fill="url(#glow)"/>
+    <circle cx="256" cy="256" r="20" fill="#08110f" stroke="#34d399" stroke-width="6"/>
+    <circle cx="120" cy="300" r="12" fill="#08110f" stroke="#34d399" stroke-width="4"/>
+    <circle cx="392" cy="200" r="12" fill="#08110f" stroke="#34d399" stroke-width="4"/>
+    <circle cx="140" cy="180" r="9" fill="#08110f" stroke="#2dd4bf" stroke-width="3.5"/>
+    <circle cx="330" cy="360" r="9" fill="#08110f" stroke="#2dd4bf" stroke-width="3.5"/>
+    <circle cx="150" cy="380" r="9" fill="#08110f" stroke="#7c8cf8" stroke-width="3.5"/>
+    <circle cx="410" cy="300" r="9" fill="#08110f" stroke="#7c8cf8" stroke-width="3.5"/>
+  </g>
+</svg>

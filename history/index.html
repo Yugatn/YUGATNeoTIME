@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="YUGATNeoTIME · Нейронная история человечества — интерактивный атлас связей между событиями, идеями, технологиями и цивилизациями. Данные — курируемая исследовательская выборка с источниками и уровнями достоверности.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05080b">
+  <title>Нейронная история · YUGATNeoTIME</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/neural-network.css">
+  <link rel="stylesheet" href="./assets/css/panels.css">
+  <link rel="stylesheet" href="./assets/css/timeline.css">
+  <link rel="stylesheet" href="./assets/css/responsive.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar" id="topbar" aria-label="Панель управления атласом"></header>
+    <main id="stage" aria-label="Карта нейронной истории">
+      <canvas id="network-canvas" role="img"
+        aria-label="Интерактивная карта связей исторических объектов. Управление: колесо — масштаб, перетаскивание — сдвиг, щелчок — выбор. Полный список объектов доступен через поиск и панель направлений."></canvas>
+
+      <div id="boot" role="status">
+        <h1>Нейронная история человечества</h1>
+        <div class="spinner" aria-hidden="true"></div>
+        <div class="muted small">Загрузка данных и сборка карты…</div>
+        <noscript>
+          <p>Для работы интерактивного атласа нужен JavaScript. Данные и документация доступны в папке <code>history/data</code> и <code>history/docs</code>.</p>
+        </noscript>
+      </div>
+    </main>
+  </div>
+  <div id="toast" aria-live="polite"></div>
+
+  <script type="module" src="./assets/js/app.js"></script>
+  <script nomodule>
+    document.getElementById('boot').innerHTML = '<h1>Нейронная история</h1><p>Ваш браузер не поддерживает ES-модули. Откройте страницу в современном браузере (Chrome, Firefox, Safari, Edge).</p>';
+  </script>
+</body>
+</html>
