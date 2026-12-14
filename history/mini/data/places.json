@@ -1,0 +1,716 @@
+{
+ "schema": "YUGATNeoTIME.HistoryMiniPlaces/1.0",
+ "notice": "Географический указатель: только названия мест и стран из полей locations курируемой базы. Координат в данных нет — карта с точками не строится, пока не будут подключены проверенные координаты.",
+ "lastReviewed": "2026-12-14",
+ "places": [
+  {
+   "name": "Париж",
+   "modern": "Франция",
+   "nodeIds": [
+    "d-europe-university",
+    "f-scholasticism",
+    "f-descartes",
+    "f-heidegger-existentialism",
+    "g-gothic",
+    "g-film",
+    "h-french-revolution",
+    "h-udhr"
+   ]
+  },
+  {
+   "name": "Афины",
+   "modern": "Греция",
+   "nodeIds": [
+    "d-aegean-greece",
+    "f-socrates",
+    "f-plato",
+    "f-aristotle",
+    "g-architecture",
+    "g-greek-theatre",
+    "h-athenian-democracy"
+   ]
+  },
+  {
+   "name": "Константинополь",
+   "modern": "Стамбул",
+   "nodeIds": [
+    "d-rome-empire",
+    "d-rome-law",
+    "d-byzantium-empire",
+    "d-byzantium-1453"
+   ]
+  },
+  {
+   "name": "Лондон",
+   "modern": "Великобритания",
+   "nodeIds": [
+    "e-darwin",
+    "f-locke-hume",
+    "f-marx",
+    "h-capitalism"
+   ]
+  },
+  {
+   "name": "Багдад",
+   "modern": "Ирак",
+   "nodeIds": [
+    "d-arab-abbasid",
+    "d-arab-translation-movement",
+    "e-al-khwarizmi"
+   ]
+  },
+  {
+   "name": "Вавилон",
+   "modern": "Ирак",
+   "nodeIds": [
+    "d-mesopotamia-hammurabi",
+    "e-babylonian-math",
+    "h-code-hammurabi"
+   ]
+  },
+  {
+   "name": "Кембридж",
+   "modern": "Великобритания",
+   "nodeIds": [
+    "e-newton",
+    "e-dna",
+    "f-wittgenstein"
+   ]
+  },
+  {
+   "name": "Урук",
+   "modern": "Ирак",
+   "nodeIds": [
+    "c-uruk",
+    "d-mesopotamia-sumer",
+    "i-writing"
+   ]
+  },
+  {
+   "name": "Александрия",
+   "modern": "Египет",
+   "nodeIds": [
+    "d-alexandria",
+    "e-euclid"
+   ]
+  },
+  {
+   "name": "Гиза",
+   "modern": "Египет",
+   "nodeIds": [
+    "d-egypt-old-kingdom",
+    "g-architecture"
+   ]
+  },
+  {
+   "name": "Кайфэн",
+   "modern": "Китай",
+   "nodeIds": [
+    "d-china-song",
+    "i-printing-east"
+   ]
+  },
+  {
+   "name": "Кордова",
+   "modern": "Испания",
+   "nodeIds": [
+    "d-arab-ibn-rushd",
+    "f-ibn-rushd-philosophy"
+   ]
+  },
+  {
+   "name": "Ласко",
+   "modern": "Франция",
+   "nodeIds": [
+    "c-cave-art",
+    "g-cave-art"
+   ]
+  },
+  {
+   "name": "Майнц",
+   "modern": "Германия",
+   "nodeIds": [
+    "g-print-culture",
+    "i-printing-press"
+   ]
+  },
+  {
+   "name": "Ниневия",
+   "modern": "Ирак",
+   "nodeIds": [
+    "d-mesopotamia-neoassyria",
+    "g-gilgamesh"
+   ]
+  },
+  {
+   "name": "Раннимид",
+   "modern": "Великобритания",
+   "nodeIds": [
+    "d-europe-magna-carta",
+    "h-magna-carta-law"
+   ]
+  },
+  {
+   "name": "Рим",
+   "modern": "Италия",
+   "nodeIds": [
+    "d-rome-republic",
+    "d-rome-empire"
+   ]
+  },
+  {
+   "name": "Фрайбург",
+   "modern": "Германия",
+   "nodeIds": [
+    "f-husserl",
+    "f-heidegger-existentialism"
+   ]
+  },
+  {
+   "name": "CERN",
+   "modern": "Швейцария",
+   "nodeIds": [
+    "e-www"
+   ]
+  },
+  {
+   "name": "Аксум",
+   "modern": "Эфиопия",
+   "nodeIds": [
+    "d-africa-aksum"
+   ]
+  },
+  {
+   "name": "Амстердам",
+   "modern": "Нидерланды",
+   "nodeIds": [
+    "h-capitalism"
+   ]
+  },
+  {
+   "name": "Ангкор",
+   "modern": "Камбоджа",
+   "nodeIds": [
+    "d-khmer-angkor"
+   ]
+  },
+  {
+   "name": "Аньян (Иньсюй)",
+   "modern": "Китай",
+   "nodeIds": [
+    "d-china-shang"
+   ]
+  },
+  {
+   "name": "Ахен",
+   "modern": "Германия",
+   "nodeIds": [
+    "d-europe-carolingian"
+   ]
+  },
+  {
+   "name": "Берлин",
+   "modern": "Германия",
+   "nodeIds": [
+    "f-hegel"
+   ]
+  },
+  {
+   "name": "Библ",
+   "modern": "Ливан",
+   "nodeIds": [
+    "i-alphabet"
+   ]
+  },
+  {
+   "name": "Бодхгая",
+   "modern": "Индия",
+   "nodeIds": [
+    "f-buddha"
+   ]
+  },
+  {
+   "name": "Болонья",
+   "modern": "Италия",
+   "nodeIds": [
+    "d-europe-university"
+   ]
+  },
+  {
+   "name": "Бостон",
+   "modern": "США",
+   "nodeIds": [
+    "g-video-games"
+   ]
+  },
+  {
+   "name": "Брно",
+   "modern": "Чехия",
+   "nodeIds": [
+    "e-mendel"
+   ]
+  },
+  {
+   "name": "Вена",
+   "modern": "Австрия",
+   "nodeIds": [
+    "f-freud"
+   ]
+  },
+  {
+   "name": "Гёбекли-Тепе",
+   "modern": "Турция",
+   "nodeIds": [
+    "c-goebekli"
+   ]
+  },
+  {
+   "name": "Джебель Ирхуд",
+   "modern": "Марокко",
+   "nodeIds": [
+    "b-homo-sapiens"
+   ]
+  },
+  {
+   "name": "Женева",
+   "modern": "Швейцария",
+   "nodeIds": [
+    "h-un"
+   ]
+  },
+  {
+   "name": "Иерихон",
+   "modern": "Палестина",
+   "nodeIds": [
+    "c-jericho"
+   ]
+  },
+  {
+   "name": "Каракорум",
+   "modern": "Монголия",
+   "nodeIds": [
+    "d-steppe-mongol"
+   ]
+  },
+  {
+   "name": "Караль",
+   "modern": "Перу",
+   "nodeIds": [
+    "d-america-caral"
+   ]
+  },
+  {
+   "name": "Киев",
+   "modern": "Украина",
+   "nodeIds": [
+    "d-russia-kievan"
+   ]
+  },
+  {
+   "name": "Кносс",
+   "modern": "Греция",
+   "nodeIds": [
+    "d-aegean-minoan"
+   ]
+  },
+  {
+   "name": "Копенгаген",
+   "modern": "Дания",
+   "nodeIds": [
+    "f-kierkegaard"
+   ]
+  },
+  {
+   "name": "Корея",
+   "modern": "",
+   "nodeIds": [
+    "i-printing-east"
+   ]
+  },
+  {
+   "name": "Кос",
+   "modern": "Греция",
+   "nodeIds": [
+    "e-hippocrates"
+   ]
+  },
+  {
+   "name": "Ктесифон",
+   "modern": "Ирак",
+   "nodeIds": [
+    "d-persia-sasanian"
+   ]
+  },
+  {
+   "name": "Куско",
+   "modern": "Перу",
+   "nodeIds": [
+    "d-america-inca"
+   ]
+  },
+  {
+   "name": "Кёнигсберг",
+   "modern": "Калининград",
+   "nodeIds": [
+    "f-kant"
+   ]
+  },
+  {
+   "name": "Ла-Вента",
+   "modern": "Мексика",
+   "nodeIds": [
+    "d-america-olmec"
+   ]
+  },
+  {
+   "name": "Лейден",
+   "modern": "Нидерланды",
+   "nodeIds": [
+    "f-descartes"
+   ]
+  },
+  {
+   "name": "Лейпциг",
+   "modern": "Германия",
+   "nodeIds": [
+    "f-wundt"
+   ]
+  },
+  {
+   "name": "Лидия",
+   "modern": "Турция",
+   "nodeIds": [
+    "h-money"
+   ]
+  },
+  {
+   "name": "Лоян",
+   "modern": "",
+   "nodeIds": [
+    "d-china-han"
+   ]
+  },
+  {
+   "name": "Лумбини",
+   "modern": "Непал",
+   "nodeIds": [
+    "f-buddha"
+   ]
+  },
+  {
+   "name": "Манчестер",
+   "modern": "Великобритания",
+   "nodeIds": [
+    "h-scientific-revolution-politics"
+   ]
+  },
+  {
+   "name": "Мачу-Пикчу",
+   "modern": "Перу",
+   "nodeIds": [
+    "d-america-inca"
+   ]
+  },
+  {
+   "name": "Мемфис",
+   "modern": "Египет",
+   "nodeIds": [
+    "d-egypt-old-kingdom"
+   ]
+  },
+  {
+   "name": "Москва",
+   "modern": "Россия",
+   "nodeIds": [
+    "d-ussr"
+   ]
+  },
+  {
+   "name": "Мохенджо-Даро",
+   "modern": "Пакистан",
+   "nodeIds": [
+    "d-indus-civilization"
+   ]
+  },
+  {
+   "name": "Мюнстер",
+   "modern": "Германия",
+   "nodeIds": [
+    "h-westphalia"
+   ]
+  },
+  {
+   "name": "Наланда",
+   "modern": "Индия",
+   "nodeIds": [
+    "d-india-nalanda"
+   ]
+  },
+  {
+   "name": "Ниани",
+   "modern": "Мали",
+   "nodeIds": [
+    "d-africa-mali"
+   ]
+  },
+  {
+   "name": "Нью-Йорк",
+   "modern": "США",
+   "nodeIds": [
+    "h-un"
+   ]
+  },
+  {
+   "name": "Обсидиан Меланезии",
+   "modern": "Папуа — Новая Гвинея",
+   "nodeIds": [
+    "h-trade-networks"
+   ]
+  },
+  {
+   "name": "Оксфорд",
+   "modern": "Великобритания",
+   "nodeIds": [
+    "f-scholasticism"
+   ]
+  },
+  {
+   "name": "Олдувайское ущелье",
+   "modern": "Танзания",
+   "nodeIds": [
+    "c-oldowan"
+   ]
+  },
+  {
+   "name": "Оснабрюк",
+   "modern": "Германия",
+   "nodeIds": [
+    "h-westphalia"
+   ]
+  },
+  {
+   "name": "Падуя",
+   "modern": "Италия",
+   "nodeIds": [
+    "e-galileo"
+   ]
+  },
+  {
+   "name": "Паленке",
+   "modern": "Мексика",
+   "nodeIds": [
+    "d-america-maya"
+   ]
+  },
+  {
+   "name": "Пасаргады",
+   "modern": "",
+   "nodeIds": [
+    "d-persia-achaemenid"
+   ]
+  },
+  {
+   "name": "Паталипутра",
+   "modern": "Индия",
+   "nodeIds": [
+    "d-india-maurya"
+   ]
+  },
+  {
+   "name": "Персеполь",
+   "modern": "Иран",
+   "nodeIds": [
+    "d-persia-achaemenid"
+   ]
+  },
+  {
+   "name": "Петроград",
+   "modern": "Россия",
+   "nodeIds": [
+    "h-russian-revolution"
+   ]
+  },
+  {
+   "name": "Плодородный полумесяц",
+   "modern": "",
+   "nodeIds": [
+    "c-neolithic"
+   ]
+  },
+  {
+   "name": "Розетта (Рашид)",
+   "modern": "Египет",
+   "nodeIds": [
+    "d-egypt-rosetta"
+   ]
+  },
+  {
+   "name": "Сан-Лоренсо",
+   "modern": "Мексика",
+   "nodeIds": [
+    "d-america-olmec"
+   ]
+  },
+  {
+   "name": "Санкт-Петербург",
+   "modern": "Россия",
+   "nodeIds": [
+    "d-russia-empire"
+   ]
+  },
+  {
+   "name": "Спарта",
+   "modern": "Греция",
+   "nodeIds": [
+    "d-aegean-greece"
+   ]
+  },
+  {
+   "name": "Стамбул",
+   "modern": "Турция",
+   "nodeIds": [
+    "d-ottoman-empire"
+   ]
+  },
+  {
+   "name": "Сулавеси",
+   "modern": "Индонезия",
+   "nodeIds": [
+    "g-cave-art"
+   ]
+  },
+  {
+   "name": "Теночтитлан",
+   "modern": "Мехико",
+   "nodeIds": [
+    "d-america-aztec"
+   ]
+  },
+  {
+   "name": "Тикаль",
+   "modern": "Гватемала",
+   "nodeIds": [
+    "d-america-maya"
+   ]
+  },
+  {
+   "name": "Тимбукту",
+   "modern": "Мали",
+   "nodeIds": [
+    "d-africa-mali"
+   ]
+  },
+  {
+   "name": "Ур",
+   "modern": "Ирак",
+   "nodeIds": [
+    "h-code-hammurabi"
+   ]
+  },
+  {
+   "name": "Фивы",
+   "modern": "Луксор",
+   "nodeIds": [
+    "d-egypt-new-kingdom"
+   ]
+  },
+  {
+   "name": "Флоренция",
+   "modern": "Италия",
+   "nodeIds": [
+    "g-renaissance-art"
+   ]
+  },
+  {
+   "name": "Фромборк",
+   "modern": "Польша",
+   "nodeIds": [
+    "e-copernicus"
+   ]
+  },
+  {
+   "name": "Хансон (Сеул)",
+   "modern": "Южная Корея",
+   "nodeIds": [
+    "d-korea-joseon"
+   ]
+  },
+  {
+   "name": "Ханчжоу",
+   "modern": "",
+   "nodeIds": [
+    "d-china-song"
+   ]
+  },
+  {
+   "name": "Хараппа",
+   "modern": "Пакистан",
+   "nodeIds": [
+    "d-indus-civilization"
+   ]
+  },
+  {
+   "name": "Холе-Фельс",
+   "modern": "Германия",
+   "nodeIds": [
+    "g-music"
+   ]
+  },
+  {
+   "name": "Цюйфу",
+   "modern": "Китай",
+   "nodeIds": [
+    "f-confucius"
+   ]
+  },
+  {
+   "name": "Чанъань",
+   "modern": "Сиань",
+   "nodeIds": [
+    "d-china-han"
+   ]
+  },
+  {
+   "name": "Чичен-Ица",
+   "modern": "Мексика",
+   "nodeIds": [
+    "d-america-maya"
+   ]
+  },
+  {
+   "name": "Шове",
+   "modern": "Франция",
+   "nodeIds": [
+    "g-cave-art"
+   ]
+  },
+  {
+   "name": "Шуруппак",
+   "modern": "Ирак",
+   "nodeIds": [
+    "i-cuneiform"
+   ]
+  },
+  {
+   "name": "Эдинбург",
+   "modern": "Великобритания",
+   "nodeIds": [
+    "f-locke-hume"
+   ]
+  },
+  {
+   "name": "Эдо",
+   "modern": "Токио",
+   "nodeIds": [
+    "d-japan-edo"
+   ]
+  },
+  {
+   "name": "Южная Месопотамия",
+   "modern": "Ирак",
+   "nodeIds": [
+    "d-mesopotamia-sumer"
+   ]
+  }
+ ]
+}

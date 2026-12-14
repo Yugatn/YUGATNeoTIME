@@ -8,6 +8,13 @@
 Модуль самостоятелен: не зависит от других приложений репозитория и не меняет их. Все
 исторические данные — отдельные JSON-файлы в `data/`; код содержит только логику.
 
+**Мобильная версия (Telegram Mini App):** `history/mini/` — облегчённый интерфейс того же
+атласа для телефона и Telegram. Использует те же данные `data/` и общий движок поиска
+`core/search-engine.js`. Открыть: `/history/mini/` (после публикации — тот же путь на
+GitHub Pages). Документация: [`mini/README.md`](mini/README.md),
+[`mini/docs/DECISIONS.md`](mini/docs/DECISIONS.md), [`mini/docs/ARCHITECTURE.md`](mini/docs/ARCHITECTURE.md),
+[`mini/docs/ROADMAP.md`](mini/docs/ROADMAP.md). Тесты: `node --test history/mini/tests/`.
+
 Превью (снимки экрана, 1440×900): [обзор](docs/previews/overview.png) ·
 [раскрытая магистраль/ветвь](docs/previews/branch.png) · [карточка + связи](docs/previews/detail.png).
 
@@ -25,7 +32,9 @@ python3 -m http.server 8000       # затем открыть http://localhost:8
 
 ```bash
 node history/tools/validate-data.mjs        # валидация данных (схемы, целостность, источники, даты)
-node --test history/tests/                  # 49 тестов: ядро, хронология, связи, данные, интеграция, независимость
+node --test history/tests/                  # 57 тестов: ядро, хронология, связи, данные, интеграция, независимость
+node --test history/mini/tests/             # 14 тестов мини-аппа: данные, хранилище, роутер, поиск, независимость
+python3 history/mini/tools/gen_meta.py      # пересобрать data мини-аппа из history/data
 node history/tools/build-core-data.mjs      # пересобрать индекс поиска, пучки, статистику
 python3 history/tools/generators/gen_trunk_a_b_c.py   # и gen_trunk_d.py, gen_trunk_e_f.py, gen_trunk_g_h_i.py, gen_routes.py
 ```
@@ -65,7 +74,8 @@ history/
                 navigation (sidebar, map-overlay), search (+worker), filters, geography, comparison, routes
   data/         meta.json · sources.json · trunks/{A..I}.json · relations/{A..I}.json · routes/routes.json · core/*
   schemas/      6 JSON Schema (Draft 2020-12)
-  tests/        49 тестов (node:test, без браузера)
+  tests/        57 тестов (node:test, без браузера)
+  mini/         мобильный Telegram Mini App (см. mini/README.md)
   tools/        validate-data.mjs · build-core-data.mjs · generators/*.py
   docs/         PROMPT_V2.md · ARCHITECTURE.md · DATA_MODEL.md · HISTORICAL_METHODOLOGY.md ·
                 SOURCE_POLICY.md · DEVELOPMENT_ROADMAP.md · AUDIT.md

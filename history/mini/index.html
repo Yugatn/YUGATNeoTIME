@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="YUGATNeoTIME History — мобильный исторический атлас: эпохи, события, цивилизации, личности, связи и карта.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05080b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <title>История мира · YUGATNeoTIME</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/app.css">
+  <link rel="stylesheet" href="./assets/css/pages.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar" aria-label="Верхняя панель">
+      <button class="icon-btn" id="btn-menu" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      <a class="brand" href="#/" aria-label="YUGATNeoTIME — на главную">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span class="brand-text">
+          <span class="brand-name">YUGATNeoTIME</span>
+          <span class="brand-sub">История мира</span>
+        </span>
+      </a>
+      <a class="icon-btn" href="#/search" aria-label="Поиск" id="btn-search">🔍</a>
+      <a class="icon-btn" href="#/me" aria-label="Настройки и моё" id="btn-me">⚙</a>
+    </header>
+
+    <main id="screen" class="screen" aria-live="polite">
+      <div class="loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <div>Загрузка исторического атласа…</div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <a class="nav-item" href="#/" data-nav="home"><span class="nav-ico" aria-hidden="true">◎</span><span>Обзор</span></a>
+      <a class="nav-item" href="#/eras" data-nav="eras"><span class="nav-ico" aria-hidden="true">🕰</span><span>Эпохи</span></a>
+      <a class="nav-item" href="#/connections" data-nav="connections"><span class="nav-ico" aria-hidden="true">🕸</span><span>Связи</span></a>
+      <a class="nav-item" href="#/map" data-nav="map"><span class="nav-ico" aria-hidden="true">🗺</span><span>Карта</span></a>
+      <a class="nav-item" href="#/me" data-nav="me"><span class="nav-ico" aria-hidden="true">☆</span><span>Моё</span></a>
+    </nav>
+  </div>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" id="sidebar" aria-label="Разделы истории" aria-hidden="true" hidden></aside>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p style="padding:20px">Для работы мобильного атласа нужен JavaScript. Данные доступны в history/data/.</p>
+  </noscript>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
