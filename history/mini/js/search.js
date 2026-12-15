@@ -14,11 +14,12 @@ export function createSearch(data) {
     return index;
   }
 
-  function searchObjects(query, { limit = 30 } = {}) {
+  function searchObjects(query, { limit = 30, types = null } = {}) {
     ensureIndex();
     const q = String(query || '').trim();
     if (q.length < 2) return [];
-    return searchIndex(index, q, { limit: Math.max(limit, 60) }).map((r) => ({
+    const filters = types && types.length ? { types } : null;
+    return searchIndex(index, q, { limit: Math.max(limit, 60), filters }).map((r) => ({
       kind: 'object', id: r.id, doc: r.doc, score: r.score,
     }));
   }
@@ -48,15 +49,18 @@ export function createSearch(data) {
       .map((p) => ({ kind: 'place', id: p.name, title: p.name, subtitle: p.modern || 'Место', text: `${p.nodeIds.length} объектов` }));
   }
 
-  /* Единый поиск. Возвращает { eras, sections, places, objects, total }. */
-  function search(query, { limit = 12 } = {}) {
+  /* Единый поиск. Возвращает { eras, sections, places, objects, total, objectTotal }.
+   * types — необязательный фильтр типов объектов (например ['person']); эпохи,
+   * разделы и места фильтром не затрагиваются. */
+  function search(query, { limit = 12, types = null } = {}) {
     const q = String(query || '').trim();
-    const objects = searchObjects(q, { limit });
+    const objects = searchObjects(q, { limit, types });
     const eras = searchEras(q);
     const sections = searchSections(q);
     const places = searchPlaces(q);
     return {
-      query: q, objects: objects.slice(0, limit), eras, sections, places,
+      query: q, objects: objects.slice(0, limit), objectTotal: objects.length,
+      eras, sections, places,
       total: objects.length + eras.length + sections.length + places.length,
     };
   }

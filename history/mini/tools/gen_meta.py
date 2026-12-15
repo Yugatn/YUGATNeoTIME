@@ -452,12 +452,22 @@ for era in ERAS:
     era['sourceIds'] = era_sources(hits)
 
 # Схематичные позиции регионов для экрана карты (НЕ географические координаты:
-# только расположение подписей на условной схеме мира).
+# только расположение подписей на условной схеме мира). Разнесены так, чтобы подписи
+# не накладывались друг на друга на экране 390px; космос вынесен в отдельную строку.
 REGION_ANCHORS = {
-    'global': (50, 50), 'cosmos': (50, 8), 'africa': (52, 62), 'near-east': (58, 44),
-    'mediterranean': (49, 38), 'europe': (49, 27), 'south-asia': (71, 52),
-    'east-asia': (82, 42), 'central-asia': (67, 32), 'southeast-asia': (80, 60),
-    'americas': (22, 48), 'oceania': (86, 76), 'eurasia': (62, 24),
+    'cosmos': (12, 10), 'global': (50, 12), 'eurasia': (71, 20),
+    'europe': (42, 34), 'central-asia': (62, 36), 'east-asia': (85, 34),
+    'mediterranean': (38, 53), 'near-east': (57, 55), 'south-asia': (76, 56),
+    'southeast-asia': (89, 70), 'africa': (52, 79), 'americas': (12, 52),
+    'oceania': (79, 88),
+}
+# Короткие подписи на схеме (полное название видно в списке регионов ниже).
+REGION_SHORT = {
+    'global': 'Планетарное', 'cosmos': 'Космос', 'africa': 'Африка',
+    'near-east': 'Бл. Восток', 'mediterranean': 'Средиземноморье', 'europe': 'Европа',
+    'south-asia': 'Юж. Азия', 'east-asia': 'Вост. Азия', 'central-asia': 'Центр. Азия',
+    'southeast-asia': 'Юго-Вост. Азия', 'americas': 'Америка', 'oceania': 'Океания',
+    'eurasia': 'Евразия',
 }
 region_meta = json.load(open(os.path.join(DATA, 'meta.json'), encoding='utf-8')).get('regions', [])
 region_nodes = {}
@@ -468,7 +478,8 @@ regions_out = []
 for r in region_meta:
     ax, ay = REGION_ANCHORS.get(r['id'], (50, 50))
     regions_out.append({
-        'id': r['id'], 'title': r['title'], 'anchorX': ax, 'anchorY': ay,
+        'id': r['id'], 'title': r['title'], 'short': REGION_SHORT.get(r['id'], r['title']),
+        'anchorX': ax, 'anchorY': ay,
         'nodeIds': sorted(region_nodes.get(r['id'], [])), 'nodeCount': len(region_nodes.get(r['id'], [])),
     })
 with open(os.path.join(OUT, 'regions.json'), 'w', encoding='utf-8') as f:

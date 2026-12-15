@@ -41,9 +41,10 @@ export async function renderMap(container, ctx, query = {}) {
         type: 'button',
         style: { left: `${reg.anchorX}%`, top: `${reg.anchorY}%` },
         'aria-label': `${reg.title}: ${reg.nodeCount} объектов`,
+        'aria-pressed': activeRegion === reg.id ? 'true' : 'false',
       }, [
         el('span', { class: 'mr-dot', 'aria-hidden': 'true' }),
-        el('span', { class: 'mr-label', text: reg.title.split(' ')[0] }),
+        el('span', { class: 'mr-label', text: reg.short || reg.title }),
       ]);
       btn.addEventListener('click', () => {
         activeRegion = activeRegion === reg.id ? null : reg.id;

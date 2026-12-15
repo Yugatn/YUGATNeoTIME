@@ -73,7 +73,7 @@ async function show(route, meta = {}) {
     else if (name === 'sections') renderSections(holder, ctx);
     else if (name === 'section') await renderSection(holder, ctx, route.params.id);
     else if (name === 'object') await renderObject(holder, ctx, route.params.id);
-    else if (name === 'search') renderSearch(holder, ctx, route.query.q || '');
+    else if (name === 'search') renderSearch(holder, ctx, route.query);
     else if (name === 'connections') await renderConnections(holder, ctx, route.params.id || null);
     else if (name === 'map') await renderMap(holder, ctx, route.query);
     else if (name === 'me') await renderMe(holder, ctx, route.query);

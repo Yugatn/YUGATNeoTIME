@@ -6,8 +6,9 @@
   {
    "id": "global",
    "title": "Глобальное / планетарное",
+   "short": "Планетарное",
    "anchorX": 50,
-   "anchorY": 50,
+   "anchorY": 12,
    "nodeIds": [
     "a-chemistry",
     "a-earth",
@@ -71,8 +72,9 @@
   {
    "id": "cosmos",
    "title": "Космос",
-   "anchorX": 50,
-   "anchorY": 8,
+   "short": "Космос",
+   "anchorX": 12,
+   "anchorY": 10,
    "nodeIds": [
     "a-big-bang",
     "a-first-atoms",
@@ -84,8 +86,9 @@
   {
    "id": "africa",
    "title": "Африка",
+   "short": "Африка",
    "anchorX": 52,
-   "anchorY": 62,
+   "anchorY": 79,
    "nodeIds": [
     "b-hominids",
     "b-homo-sapiens",
@@ -119,8 +122,9 @@
   {
    "id": "near-east",
    "title": "Ближний Восток и Месопотамия",
-   "anchorX": 58,
-   "anchorY": 44,
+   "short": "Бл. Восток",
+   "anchorX": 57,
+   "anchorY": 55,
    "nodeIds": [
     "c-fire",
     "c-goebekli",
@@ -164,8 +168,9 @@
   {
    "id": "mediterranean",
    "title": "Средиземноморье",
-   "anchorX": 49,
-   "anchorY": 38,
+   "short": "Средиземноморье",
+   "anchorX": 38,
+   "anchorY": 53,
    "nodeIds": [
     "d-aegean-greece",
     "d-aegean-minoan",
@@ -202,8 +207,9 @@
   {
    "id": "europe",
    "title": "Европа",
-   "anchorX": 49,
-   "anchorY": 27,
+   "short": "Европа",
+   "anchorX": 42,
+   "anchorY": 34,
    "nodeIds": [
     "c-cave-art",
     "c-fire",
@@ -276,8 +282,9 @@
   {
    "id": "south-asia",
    "title": "Южная Азия",
-   "anchorX": 71,
-   "anchorY": 52,
+   "short": "Юж. Азия",
+   "anchorX": 76,
+   "anchorY": 56,
    "nodeIds": [
     "c-neolithic",
     "c-state-formation",
@@ -295,8 +302,9 @@
   {
    "id": "east-asia",
    "title": "Восточная Азия",
-   "anchorX": 82,
-   "anchorY": 42,
+   "short": "Вост. Азия",
+   "anchorX": 85,
+   "anchorY": 34,
    "nodeIds": [
     "c-neolithic",
     "c-state-formation",
@@ -319,8 +327,9 @@
   {
    "id": "central-asia",
    "title": "Центральная Азия и степи",
-   "anchorX": 67,
-   "anchorY": 32,
+   "short": "Центр. Азия",
+   "anchorX": 62,
+   "anchorY": 36,
    "nodeIds": [
     "c-pastoralism",
     "d-arab-abbasid",
@@ -335,8 +344,9 @@
   {
    "id": "southeast-asia",
    "title": "Юго-Восточная Азия",
-   "anchorX": 80,
-   "anchorY": 60,
+   "short": "Юго-Вост. Азия",
+   "anchorX": 89,
+   "anchorY": 70,
    "nodeIds": [
     "c-cave-art",
     "d-colonial-empires",
@@ -350,8 +360,9 @@
   {
    "id": "americas",
    "title": "Америка",
-   "anchorX": 22,
-   "anchorY": 48,
+   "short": "Америка",
+   "anchorX": 12,
+   "anchorY": 52,
    "nodeIds": [
     "c-neolithic",
     "d-america-aztec",
@@ -384,16 +395,18 @@
   {
    "id": "oceania",
    "title": "Океания",
-   "anchorX": 86,
-   "anchorY": 76,
+   "short": "Океания",
+   "anchorX": 79,
+   "anchorY": 88,
    "nodeIds": [],
    "nodeCount": 0
   },
   {
    "id": "eurasia",
    "title": "Евразия (широко)",
-   "anchorX": 62,
-   "anchorY": 24,
+   "short": "Евразия",
+   "anchorX": 71,
+   "anchorY": 20,
    "nodeIds": [
     "d-russia-empire",
     "d-russia-kievan",

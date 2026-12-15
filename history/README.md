@@ -33,7 +33,7 @@ python3 -m http.server 8000       # затем открыть http://localhost:8
 ```bash
 node history/tools/validate-data.mjs        # валидация данных (схемы, целостность, источники, даты)
 node --test history/tests/                  # 57 тестов: ядро, хронология, связи, данные, интеграция, независимость
-node --test history/mini/tests/             # 14 тестов мини-аппа: данные, хранилище, роутер, поиск, независимость
+node --test history/mini/tests/             # 16 тестов мини-аппа: данные, хранилище, роутер, поиск, независимость
 python3 history/mini/tools/gen_meta.py      # пересобрать data мини-аппа из history/data
 node history/tools/build-core-data.mjs      # пересобрать индекс поиска, пучки, статистику
 python3 history/tools/generators/gen_trunk_a_b_c.py   # и gen_trunk_d.py, gen_trunk_e_f.py, gen_trunk_g_h_i.py, gen_routes.py

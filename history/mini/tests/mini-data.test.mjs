@@ -353,3 +353,33 @@ test('mini independence: модули не импортируют друг др�
     }
   }
 });
+
+/* ---------- поиск с фильтром по типу ---------- */
+
+test('search: фильтр по типу объекта работает и не ломает остальные группы', () => {
+  const compact = indexDoc.nodes;
+  const fakeData = {
+    state: { loaded: true, eras: erasDoc.eras, sections: sectionsDoc.sections, places: placesDoc.places },
+    allCompact: () => compact,
+    node: (id) => compact.find((n) => n.id === id) || null,
+    trunkTitle: () => '',
+  };
+  const search = createSearch(fakeData);
+  const all = search.search('Рим');
+  assert.ok(all.objects.length >= 4);
+  const civ = search.search('Рим', { types: ['civilization'] });
+  assert.ok(civ.objects.length >= 1 && civ.objects.length < all.objects.length, 'фильтр должен сократить выдачу');
+  assert.ok(civ.objects.every((r) => r.doc.type === 'civilization'), 'все результаты — цивилизации');
+  assert.equal(civ.eras.length, all.eras.length, 'эпохи фильтром не затрагиваются');
+  const persons = search.search('Рим', { types: ['person'] });
+  assert.ok(persons.objects.every((r) => r.doc.type === 'person'));
+  const none = search.search('ДНК', { types: ['person'] });
+  assert.equal(none.objectTotal, 0, 'у «ДНК» нет личностей — фильтр должен давать пустую выдачу');
+});
+
+test('mini data: у регионов есть короткие подписи и якоря в границах схемы', () => {
+  for (const r of regionsDoc.regions) {
+    assert.ok(r.short && r.short.length <= 20, `${r.id}: нет короткой подписи`);
+    assert.ok(r.anchorX >= 5 && r.anchorX <= 95 && r.anchorY >= 5 && r.anchorY <= 95, `${r.id}: якорь у края схемы`);
+  }
+});
