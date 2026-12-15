@@ -1,0 +1,316 @@
+{
+ "schema": "YUGATNeoTIME.HistoryRelations/1.0",
+ "trunk": "G",
+ "relations": [
+  {
+   "id": "g-rel-firstimages-cave",
+   "from": "g-first-images",
+   "to": "g-cave-art",
+   "type": "developed_from",
+   "rationale": "Пещерная живопись развивает ранние формы изображения и знака.",
+   "sources": [
+    "wiki-prehistoric-art"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-cave-music",
+   "from": "g-cave-art",
+   "to": "g-music",
+   "type": "parallel_development",
+   "rationale": "Изображения и музыкальные инструменты верхнего палеолита — параллельные свидетельства символической культуры.",
+   "sources": [
+    "wiki-paleolithic-flutes",
+    "wiki-prehistoric-art"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "g-rel-cave-architecture",
+   "from": "g-cave-art",
+   "to": "g-architecture",
+   "type": "chronological",
+   "rationale": "Монументальная архитектура возникает на десятки тысяч лет позже пещерной живописи.",
+   "sources": [
+    "wiki-history-of-architecture"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-architecture-gothic",
+   "from": "g-architecture",
+   "to": "g-gothic",
+   "type": "developed_from",
+   "rationale": "Готика — позднейшее развитие монументальной архитектуры в средневековой Европе.",
+   "sources": [
+    "wiki-gothic-architecture"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-cuneiform-gilgamesh",
+   "from": "d-mesopotamia-sumer",
+   "to": "g-gilgamesh",
+   "type": "influenced_by",
+   "rationale": "Клинопись сделала возможной запись эпоса о Гильгамеше.",
+   "sources": [
+    "wiki-gilgamesh",
+    "wiki-cuneiform"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-greece-theatre",
+   "from": "d-aegean-greece",
+   "to": "g-greek-theatre",
+   "type": "influenced_by",
+   "rationale": "Древнегреческий театр — институт афинского полиса.",
+   "sources": [
+    "wiki-greek-theatre",
+    "wiki-ancient-greece"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-theatre-renaissance",
+   "from": "g-greek-theatre",
+   "to": "g-renaissance-art",
+   "type": "influenced_by",
+   "rationale": "Возрождение обратилось к античной драме и театру (Витрувий, Сенека) как к образцам.",
+   "sources": [
+    "wiki-renaissance"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "g-rel-print-renaissance",
+   "from": "g-print-culture",
+   "to": "g-renaissance-art",
+   "type": "influenced_by",
+   "rationale": "Книгопечатание ускорило распространение гуманистических идей и античных текстов.",
+   "sources": [
+    "wiki-printing-press",
+    "wiki-renaissance"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-print-reformation",
+   "from": "g-print-culture",
+   "to": "f-enlightenment",
+   "type": "influenced_by",
+   "rationale": "Печатная культура создала условия для Реформации и Просвещения (широкие последствия).",
+   "sources": [
+    "wiki-reformation",
+    "sep-enlightenment"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-print-books",
+   "from": "g-print-culture",
+   "to": "d-europe-university",
+   "type": "influenced_by",
+   "rationale": "Печать изменила университетскую культуру и доступ к текстам.",
+   "sources": [
+    "wiki-printing-press",
+    "wiki-medieval-university"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-renaissance-photo",
+   "from": "g-renaissance-art",
+   "to": "g-photography",
+   "type": "chronological",
+   "rationale": "Фотография возникла через три века после Возрождения (хронология, не преемственность).",
+   "sources": [
+    "wiki-photography"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-photo-film",
+   "from": "g-photography",
+   "to": "g-film",
+   "type": "developed_from",
+   "rationale": "Кинематограф вырос из фотографической техники и оптики.",
+   "sources": [
+    "wiki-film",
+    "wiki-photography"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-sound-radio",
+   "from": "g-sound-recording",
+   "to": "g-television",
+   "type": "developed_from",
+   "rationale": "Телевидение соединило передачу изображения с опытом радиовещания.",
+   "sources": [
+    "wiki-television",
+    "wiki-broadcasting"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-film-tv",
+   "from": "g-film",
+   "to": "g-television",
+   "type": "influenced_by",
+   "rationale": "Кино и телевидение конкурировали и обменивались кадрами, жанрами и специалистами.",
+   "sources": [
+    "wiki-television",
+    "wiki-film"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-radio-maxwell",
+   "from": "e-maxwell",
+   "to": "g-sound-recording",
+   "type": "influenced_by",
+   "rationale": "Радио стало практическим применением электромагнитных волн Максвелла (через Герца и Маркони).",
+   "sources": [
+    "wiki-radio",
+    "wiki-maxwell"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-eniac-digital",
+   "from": "e-eniac",
+   "to": "g-digital-art",
+   "type": "influenced_by",
+   "rationale": "Компьютеры сделали возможным цифровое искусство (алгоритмическая графика 1960-х).",
+   "sources": [
+    "wiki-digital-art",
+    "wiki-eniac"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-digital-games",
+   "from": "g-digital-art",
+   "to": "g-video-games",
+   "type": "parallel_development",
+   "rationale": "Цифровое искусство и видеоигры пересекаются, но развивались как разные практики.",
+   "sources": [
+    "wiki-video-game",
+    "wiki-digital-art"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "g-rel-digital-generative",
+   "from": "g-digital-art",
+   "to": "g-generative-art",
+   "type": "developed_from",
+   "rationale": "Генеративное искусство выросло из алгоритмической графики и цифровых практик.",
+   "sources": [
+    "wiki-generative-art"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-ml-generative",
+   "from": "e-ml",
+   "to": "g-generative-art",
+   "type": "influenced_by",
+   "rationale": "Нейросетевые методы расширили генеративное искусство до ИИ-изображений и текстов.",
+   "sources": [
+    "wiki-generative-art",
+    "wiki-ml"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-genai-art",
+   "from": "e-generative-ai",
+   "to": "g-generative-art",
+   "type": "influenced_by",
+   "rationale": "Массовые генеративные модели 2022 года изменили практику создания изображений.",
+   "sources": [
+    "wiki-chatgpt",
+    "wiki-generative-art"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-script-writing",
+   "from": "g-gilgamesh",
+   "to": "i-writing",
+   "type": "parallel_development",
+   "rationale": "Литература и письменность взаимосвязаны: эпос записан клинописью.",
+   "sources": [
+    "wiki-gilgamesh",
+    "wiki-writing"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-television-internet",
+   "from": "g-television",
+   "to": "e-www",
+   "type": "chronological",
+   "rationale": "Интернет и веб возникли после эпохи телевидения как новый медиум.",
+   "sources": [
+    "wiki-www",
+    "wiki-television"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "g-rel-music-film",
+   "from": "g-music",
+   "to": "g-film",
+   "type": "influenced_by",
+   "rationale": "Музыка стала частью кино (тапёры, затем звуковая дорожка).",
+   "sources": [
+    "wiki-film"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "g-rel-arch-greek",
+   "from": "g-architecture",
+   "to": "d-aegean-greece",
+   "type": "influenced_by",
+   "rationale": "Греческая архитектура (Парфенон) — часть античной цивилизации.",
+   "sources": [
+    "wiki-ancient-greece"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  }
+ ]
+}

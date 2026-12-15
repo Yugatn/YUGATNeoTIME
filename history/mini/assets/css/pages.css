@@ -1,0 +1,257 @@
+/* Стили экранов: главная, эпохи, объект, поиск, связи, карта, «Моё». */
+
+/* ---------- Главная ---------- */
+.hero { padding: 6px 2px 2px; }
+.hero h1 { font-size: 26px; margin-bottom: 4px; }
+.hero p { color: var(--muted); font-size: 13.5px; max-width: 540px; }
+.hero .counts { display: flex; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
+.hero .count { display: flex; flex-direction: column; }
+.hero .count b { font-size: 17px; color: var(--accent); }
+.hero .count span { font-size: 11px; color: var(--dim); }
+
+.continue-card {
+  display: flex; align-items: center; gap: 12px;
+  margin-top: 14px;
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.14), rgba(45, 212, 191, 0.06));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 12px 13px;
+  color: var(--text);
+}
+.continue-card .c-ico { width: 38px; height: 38px; flex: 0 0 auto; border-radius: 11px; display: grid; place-items: center; font-size: 19px; background: rgba(5, 8, 11, 0.5); }
+.continue-card .c-body { flex: 1; min-width: 0; display: block; }
+.continue-card .c-kicker { display: block; font-size: 10.5px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+.continue-card .c-title { display: block; font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.continue-card .c-go { font-size: 18px; color: var(--accent); }
+
+/* Горизонтальная лента эпох */
+.era-strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.era-strip::-webkit-scrollbar { display: none; }
+.era-card {
+  flex: 0 0 auto; width: 132px;
+  scroll-snap-align: start;
+  background: linear-gradient(180deg, var(--bg-card), var(--bg-elev));
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 10px 11px;
+  display: flex; flex-direction: column; gap: 4px;
+  color: var(--text);
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+.era-card:active { transform: scale(0.97); border-color: var(--line-strong); }
+.era-card .e-ico { display: block; font-size: 20px; }
+.era-card .e-title { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.25; min-height: 31px; }
+.era-card .e-date { display: block; font-size: 10.5px; color: var(--dim); line-height: 1.25; }
+
+/* Категории-плитки */
+.tile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.tile {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-card); border: 1px solid var(--line);
+  border-radius: 13px; padding: 11px 12px;
+  color: var(--text);
+  transition: border-color 0.14s ease, transform 0.1s ease;
+}
+.tile:active { transform: scale(0.98); border-color: var(--line-strong); }
+.tile .t-ico { font-size: 19px; width: 24px; text-align: center; flex: 0 0 auto; }
+.tile .t-body { min-width: 0; display: block; }
+.tile .t-title { display: block; font-size: 12.8px; font-weight: 600; line-height: 1.2; }
+.tile .t-count { display: block; font-size: 10.5px; color: var(--dim); margin-top: 2px; }
+
+/* События этой эпохи / открытия */
+.evt-list { display: flex; flex-direction: column; gap: 7px; }
+.evt {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-card); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 12px; color: var(--text);
+}
+.evt:active { background: var(--bg-card-2); }
+.evt .ev-date { display: block; font-size: 10.5px; color: var(--accent-2); width: 78px; flex: 0 0 auto; line-height: 1.2; }
+.evt .ev-title { font-size: 13.2px; font-weight: 550; flex: 1; min-width: 0; line-height: 1.3; }
+.evt .ev-arrow { color: var(--dim); font-size: 15px; }
+
+/* Исторические связи на главной */
+.rel-card { display: block; background: var(--bg-card); border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px; color: var(--text); }
+.rel-card + .rel-card { margin-top: 7px; }
+.rel-card .r-nodes { display: flex; align-items: center; gap: 6px; font-size: 12.5px; flex-wrap: wrap; }
+.rel-card .r-node { color: var(--text); font-weight: 550; }
+.rel-card .r-node:active { color: var(--accent); }
+.rel-card .r-arrow { color: var(--accent); font-size: 14px; }
+.rel-card .r-type { margin-top: 5px; font-size: 11px; color: var(--muted); }
+.rel-card .r-rat { margin-top: 4px; font-size: 11.5px; color: var(--dim); line-height: 1.35; }
+
+/* ---------- Эпохи ---------- */
+.era-row {
+  display: flex; align-items: center; gap: 11px;
+  padding: 11px 12px; border-radius: 13px;
+  background: var(--bg-card); border: 1px solid var(--line);
+  color: var(--text);
+}
+.era-row + .era-row { margin-top: 7px; }
+.era-row:active { background: var(--bg-card-2); }
+.era-row .er-ico { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 10px; display: grid; place-items: center; font-size: 17px; background: rgba(52, 211, 153, 0.08); }
+.era-row .er-body { flex: 1; min-width: 0; display: block; }
+.era-row .er-title { display: block; font-size: 13.8px; font-weight: 600; }
+.era-row .er-date { display: block; font-size: 11px; color: var(--dim); }
+.era-row .er-count { font-size: 11px; color: var(--accent-2); white-space: nowrap; }
+
+.era-cover {
+  border-radius: 16px; padding: 18px 16px 16px;
+  background:
+    radial-gradient(420px 160px at 100% 0%, rgba(45, 212, 191, 0.16), transparent 65%),
+    linear-gradient(160deg, #0c1a17, #081013);
+  border: 1px solid var(--line-strong);
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.era-cover .ec-ico { font-size: 34px; margin-bottom: 8px; }
+.era-cover h1 { font-size: 22px; margin-bottom: 3px; }
+.era-cover .ec-date { font-size: 12.5px; color: var(--accent); margin-bottom: 8px; }
+.era-cover .ec-summary { font-size: 13.2px; color: var(--muted); line-height: 1.45; }
+.era-cover .ec-note { margin-top: 9px; font-size: 11px; color: var(--dim); border-top: 1px solid var(--line); padding-top: 8px; line-height: 1.38; }
+
+.era-actions { display: flex; gap: 7px; margin-bottom: 4px; flex-wrap: wrap; }
+
+/* ---------- Страница объекта ---------- */
+.obj-head { margin-bottom: 10px; }
+.obj-head .oh-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.obj-head h1 { font-size: 21px; margin-bottom: 5px; }
+.obj-head .oh-date { font-size: 13px; color: var(--accent); margin-bottom: 8px; }
+.obj-head .oh-summary { font-size: 13.5px; color: var(--text); line-height: 1.5; }
+
+.obj-actions { display: flex; gap: 7px; margin: 12px 0 4px; flex-wrap: wrap; }
+
+.fact { margin-bottom: 9px; }
+.fact:last-child { margin-bottom: 0; }
+.fact .f-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); margin-bottom: 3px; }
+.fact .f-value { font-size: 13.2px; line-height: 1.45; }
+.fact .f-value li { position: relative; padding-left: 12px; margin-bottom: 3px; }
+.fact .f-value li::before { content: '·'; position: absolute; left: 2px; color: var(--accent); }
+.fact .f-note { font-size: 11px; color: var(--dim); margin-top: 3px; line-height: 1.35; }
+
+.rel-section h3 { font-size: 12.5px; color: var(--muted); font-weight: 600; margin: 12px 2px 6px; }
+.rel-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 11px; border-radius: 11px;
+  background: var(--bg-card); border: 1px solid var(--line);
+  color: var(--text); margin-bottom: 6px;
+}
+.rel-item:active { background: var(--bg-card-2); }
+.rel-item .ri-arrow { color: var(--accent); font-size: 14px; width: 16px; text-align: center; flex: 0 0 auto; }
+.rel-item .ri-body { flex: 1; min-width: 0; }
+.rel-item .ri-title { font-size: 12.8px; font-weight: 550; line-height: 1.3; }
+.rel-item .ri-kind { font-size: 10.5px; color: var(--dim); margin-top: 1px; }
+.rel-item .ri-date { font-size: 10.5px; color: var(--accent-2); white-space: nowrap; }
+
+.src-item { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.src-item:last-child { border-bottom: 0; }
+.src-item .src-title { font-size: 12.8px; font-weight: 550; }
+.src-item .src-org { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.src-item .src-meta { font-size: 11px; color: var(--dim); margin-top: 3px; line-height: 1.35; }
+.src-item a { font-size: 11.5px; word-break: break-all; }
+
+.note-area {
+  width: 100%; min-height: 84px; resize: vertical;
+  background: var(--bg-elev); color: var(--text);
+  border: 1px solid var(--line); border-radius: 11px;
+  padding: 10px 11px; font-family: inherit; font-size: 13.5px; line-height: 1.45;
+}
+.note-area:focus { border-color: var(--line-strong); }
+
+/* ---------- Поиск ---------- */
+.search-box { display: flex; align-items: center; gap: 8px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 13px; padding: 3px 5px 3px 12px; margin-bottom: 10px; }
+.search-box input {
+  flex: 1; min-width: 0; height: 40px;
+  background: transparent; border: 0; outline: none;
+  color: var(--text); font-size: 15px; font-family: inherit;
+}
+.search-box input::placeholder { color: var(--dim); }
+.search-box .s-clear { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--muted); font-size: 16px; }
+
+.result-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 11px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--line); color: var(--text); margin-bottom: 7px; }
+.result-item:active { background: var(--bg-card-2); }
+.result-item .res-ico { font-size: 17px; width: 24px; text-align: center; flex: 0 0 auto; margin-top: 1px; }
+.result-item .res-body { flex: 1; min-width: 0; }
+.result-item .res-title { font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.result-item .res-sub { font-size: 10.8px; color: var(--accent-2); margin-top: 2px; }
+.result-item .res-text { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.result-group-title { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); margin: 14px 2px 7px; }
+
+/* ---------- Связи ---------- */
+.conn-node { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 11px; background: var(--bg-card); border: 1px solid var(--line); color: var(--text); margin-bottom: 6px; }
+.conn-node .cn-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
+.conn-node .cn-body { flex: 1; min-width: 0; }
+.conn-node .cn-title { font-size: 13px; font-weight: 600; }
+.conn-node .cn-date { font-size: 10.5px; color: var(--dim); }
+
+/* ---------- Карта ---------- */
+.map-schema {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 20% 30%, rgba(52, 211, 153, 0.06), transparent 40%),
+    radial-gradient(circle at 75% 65%, rgba(45, 212, 191, 0.05), transparent 45%),
+    #071014;
+  overflow: hidden;
+}
+.map-schema .ms-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(52, 211, 153, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(52, 211, 153, 0.05) 1px, transparent 1px); background-size: 10% 10%; }
+.map-region {
+  position: absolute; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: none; border: 0; color: var(--text);
+  padding: 8px 6px; min-width: 44px; min-height: 44px; justify-content: center;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.map-region .mr-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18); flex: none; }
+.map-region .mr-label { font-size: 9px; line-height: 1.15; max-width: 78px; text-align: center; color: var(--muted); overflow-wrap: anywhere; }
+.map-region.active .mr-dot { background: var(--accent-2); box-shadow: 0 0 0 5px rgba(45, 212, 191, 0.25); }
+.map-region.active .mr-label { color: var(--text); }
+.map-region:active .mr-dot { transform: scale(0.85); }
+
+/* ---------- «Моё» ---------- */
+.me-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; scrollbar-width: none; }
+.me-tabs::-webkit-scrollbar { display: none; }
+.me-tab { flex: 0 0 auto; padding: 8px 13px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+.me-tab.active { background: rgba(52, 211, 153, 0.14); border-color: var(--line-strong); color: var(--accent); font-weight: 600; }
+
+.mini-list-item { display: flex; align-items: center; gap: 9px; padding: 9px 11px; border-radius: 11px; background: var(--bg-card); border: 1px solid var(--line); color: var(--text); margin-bottom: 6px; }
+.mini-list-item .mli-body { flex: 1; min-width: 0; }
+.mini-list-item .mli-title { font-size: 13px; font-weight: 550; line-height: 1.3; }
+.mini-list-item .mli-sub { font-size: 10.8px; color: var(--dim); margin-top: 1px; }
+.mini-list-item .mli-x { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: var(--dim); font-size: 15px; flex: 0 0 auto; }
+.mini-list-item .mli-x:active { background: rgba(248, 113, 113, 0.12); color: var(--danger); }
+
+/* Заметки в «Моё» */
+.note-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 7px; }
+.note-card .nc-link { font-size: 12.8px; font-weight: 600; }
+.note-card .nc-text { font-size: 12.3px; color: var(--muted); margin-top: 3px; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
+
+/* Маршруты */
+.route-step { display: flex; gap: 10px; padding: 8px 0; position: relative; }
+.route-step .rs-num { width: 24px; height: 24px; border-radius: 50%; flex: 0 0 auto; display: grid; place-items: center; font-size: 11px; background: rgba(52, 211, 153, 0.12); color: var(--accent); font-weight: 650; }
+.route-step .rs-body { flex: 1; min-width: 0; }
+.route-step .rs-title { font-size: 13px; font-weight: 550; }
+.route-step .rs-date { font-size: 10.5px; color: var(--dim); }
+.route-step::before { content: ''; position: absolute; left: 11.5px; top: 32px; bottom: -8px; width: 1px; background: var(--line-strong); }
+.route-step:last-child::before { display: none; }
+
+/* Категории эпохи (аккордеон) */
+.acc { border: 1px solid var(--line); border-radius: 12px; background: var(--bg-card); margin-bottom: 7px; overflow: hidden; }
+.acc-head { display: flex; align-items: center; gap: 9px; padding: 11px 12px; width: 100%; text-align: left; color: var(--text); }
+.acc-head .ah-title { font-size: 13.5px; font-weight: 600; flex: 1; }
+.acc-head .ah-count { font-size: 11px; color: var(--accent-2); }
+.acc-head .ah-chev { color: var(--dim); font-size: 12px; transition: transform 0.18s ease; }
+.acc.open .ah-chev { transform: rotate(90deg); }
+.acc-body { display: none; padding: 0 12px 10px; }
+.acc.open .acc-body { display: block; }
+.acc-body .obj-row { padding: 7px 0; border-top: 1px solid var(--line); }
+.acc-body .obj-row:first-child { border-top: 0; }
+.obj-row { display: flex; align-items: center; gap: 8px; color: var(--text); }
+.obj-row .or-body { flex: 1; min-width: 0; }
+.obj-row .or-title { font-size: 12.8px; font-weight: 550; line-height: 1.3; }
+.obj-row .or-date { font-size: 10.5px; color: var(--dim); margin-top: 1px; }
+
+.notice { font-size: 11px; color: var(--dim); line-height: 1.4; margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: rgba(251, 191, 36, 0.05); border: 1px dashed rgba(251, 191, 36, 0.22); }

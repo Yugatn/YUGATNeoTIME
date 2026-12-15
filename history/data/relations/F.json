@@ -1,0 +1,388 @@
+{
+ "schema": "YUGATNeoTIME.HistoryRelations/1.0",
+ "trunk": "F",
+ "relations": [
+  {
+   "id": "f-rel-myth-eastern",
+   "from": "f-myth",
+   "to": "f-confucius",
+   "type": "chronological",
+   "rationale": "Мифологические системы предшествуют рефлексивной философии; связь хронологическая.",
+   "sources": [
+    "wiki-myth",
+    "sep-confucius"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-myth-socrates",
+   "from": "f-myth",
+   "to": "f-socrates",
+   "type": "chronological",
+   "rationale": "Античная философия возникла на фоне мифологической традиции (Гомер, Гесиод).",
+   "sources": [
+    "sep-socrates"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-buddha-socrates",
+   "from": "f-buddha",
+   "to": "f-socrates",
+   "type": "parallel_development",
+   "rationale": "Будда и Сократ — почти современники, действовавшие независимо в разных традициях («осевое время» — сравнительная концепция).",
+   "sources": [
+    "sep-buddha",
+    "sep-socrates"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED",
+   "alternatives": [
+    "концепция «осевого времени» К. Ясперса оспаривается"
+   ]
+  },
+  {
+   "id": "f-rel-confucius-buddha",
+   "from": "f-confucius",
+   "to": "f-buddha",
+   "type": "parallel_development",
+   "rationale": "Конфуций и Будда — мыслители близкого времени в разных регионах (сравнение).",
+   "sources": [
+    "sep-confucius",
+    "sep-buddha"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "f-rel-socrates-plato",
+   "from": "f-socrates",
+   "to": "f-plato",
+   "type": "teacher_of",
+   "rationale": "Платон — ученик Сократа; диалоги Платона — главный (но литературный) источник о Сократе.",
+   "sources": [
+    "sep-socrates",
+    "sep-plato"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-plato-aristotle",
+   "from": "f-plato",
+   "to": "f-aristotle",
+   "type": "teacher_of",
+   "rationale": "Аристотель учился в Академии Платона около 20 лет.",
+   "sources": [
+    "sep-aristotle",
+    "sep-plato"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-aristotle-stoicism",
+   "from": "f-aristotle",
+   "to": "f-stoicism",
+   "type": "influenced_by",
+   "rationale": "Стоики полемизировали с аристотелевской логикой и физикой, многое заимствуя.",
+   "sources": [
+    "sep-stoicism",
+    "sep-aristotle"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-plato-stoicism",
+   "from": "f-plato",
+   "to": "f-stoicism",
+   "type": "influenced_by",
+   "rationale": "Стоическая этика и космология выросли в диалоге с платонизмом и кинизмом.",
+   "sources": [
+    "sep-stoicism"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "f-rel-aristotle-ibnrushd",
+   "from": "f-aristotle",
+   "to": "f-ibn-rushd-philosophy",
+   "type": "transmitted_through",
+   "rationale": "Комментарии Ибн Рушда — часть арабоязычной рецепции Аристотеля.",
+   "sources": [
+    "sep-ibn-rushd",
+    "sep-aristotle"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-ibnrushd-scholastic",
+   "from": "f-ibn-rushd-philosophy",
+   "to": "f-scholasticism",
+   "type": "transmitted_through",
+   "rationale": "Латинские переводы Ибн Рушда вошли в университетскую схоластику (XIII век).",
+   "sources": [
+    "sep-ibn-rushd"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-aristotle-scholastic",
+   "from": "f-aristotle",
+   "to": "f-scholasticism",
+   "type": "influenced_by",
+   "rationale": "Аристотель — главный авторитет схоластической философии (через арабские и греческие переводы).",
+   "sources": [
+    "sep-aristotle",
+    "wiki-history-of-science"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-scholastic-descartes",
+   "from": "f-scholasticism",
+   "to": "f-descartes",
+   "type": "contradicts",
+   "rationale": "Декарт строил философию в полемике со схоластикой Аристотеля.",
+   "sources": [
+    "sep-descartes"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-descartes-locke",
+   "from": "f-descartes",
+   "to": "f-locke-hume",
+   "type": "contradicts",
+   "rationale": "Эмпиризм Локка и Юма противостоит рационализму Декарта (врождённые идеи vs опыт).",
+   "sources": [
+    "sep-descartes",
+    "sep-locke"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-locke-hume",
+   "from": "f-locke-hume",
+   "to": "f-enlightenment",
+   "type": "influenced_by",
+   "rationale": "Эмпиризм и политическая философия Локка — часть интеллектуального контекста Просвещения.",
+   "sources": [
+    "sep-enlightenment",
+    "sep-locke"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-enlightenment-kant",
+   "from": "f-enlightenment",
+   "to": "f-kant",
+   "type": "influenced_by",
+   "rationale": "Кант определял Просвещение как выход из состояния несовершеннолетия; его философия — критический синтез Просвещения.",
+   "sources": [
+    "sep-kant",
+    "sep-enlightenment"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-kant-hegel",
+   "from": "f-kant",
+   "to": "f-hegel",
+   "type": "developed_from",
+   "rationale": "Немецкий идеализм (Фихте, Шеллинг, Гегель) вырос из критики Канта.",
+   "sources": [
+    "sep-hegel",
+    "sep-kant"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-hegel-marx",
+   "from": "f-hegel",
+   "to": "f-marx",
+   "type": "influenced_by",
+   "rationale": "Маркс переработал гегелевскую диалектику в материалистическом ключе.",
+   "sources": [
+    "sep-marx",
+    "sep-hegel"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-kant-schopenhauer",
+   "from": "f-kant",
+   "to": "f-kierkegaard",
+   "type": "influenced_by",
+   "rationale": "Кьеркегор полемизировал с гегельянством и кантовским рационализмом, утверждая приоритет существования.",
+   "sources": [
+    "sep-kierkegaard"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-kierkegaard-heidegger",
+   "from": "f-kierkegaard",
+   "to": "f-heidegger-existentialism",
+   "type": "influenced_by",
+   "rationale": "Хайдеггер и Ясперс опирались на Кьеркегора в разработке экзистенциальной проблематики.",
+   "sources": [
+    "sep-kierkegaard",
+    "sep-heidegger"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-husserl-heidegger",
+   "from": "f-husserl",
+   "to": "f-heidegger-existentialism",
+   "type": "teacher_of",
+   "rationale": "Хайдеггер — ученик и ассистент Гуссерля; его фундаментальная онтология выросла из феноменологии.",
+   "sources": [
+    "sep-husserl",
+    "sep-heidegger"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-husserl-existentialism",
+   "from": "f-husserl",
+   "to": "f-heidegger-existentialism",
+   "type": "influenced_by",
+   "rationale": "Феноменология Гуссерля — один из источников французского экзистенциализма (Сартр, Мерло-Понти).",
+   "sources": [
+    "sep-husserl",
+    "sep-existentialism"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-wittgenstein-kant",
+   "from": "f-kant",
+   "to": "f-wittgenstein",
+   "type": "influenced_by",
+   "rationale": "Витгенштейн (особенно поздний) развивал кантовскую критику границ познания в отношении языка.",
+   "sources": [
+    "sep-wittgenstein"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "f-rel-wundt-freud",
+   "from": "f-wundt",
+   "to": "f-freud",
+   "type": "parallel_development",
+   "rationale": "Экспериментальная психология Вундта и психоанализ Фрейда — параллельные, соперничающие подходы к психике.",
+   "sources": [
+    "wiki-wundt",
+    "sep-freud"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "f-rel-wundt-sociology",
+   "from": "f-wundt",
+   "to": "f-sociology",
+   "type": "parallel_development",
+   "rationale": "Психология и социология как дисциплины формировались одновременно в конце XIX века.",
+   "sources": [
+    "sep-weber",
+    "wiki-wundt"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "f-rel-freud-consciousness",
+   "from": "f-freud",
+   "to": "f-consciousness",
+   "type": "influenced_by",
+   "rationale": "Психоанализ поставил вопрос о бессознательном, который современные теории сознания обсуждают в иной методологии.",
+   "sources": [
+    "sep-freud",
+    "sep-consciousness"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "f-rel-shannon-info-philosophy",
+   "from": "e-shannon",
+   "to": "f-philosophy-information",
+   "type": "influenced_by",
+   "rationale": "Математическая теория информации Шеннона (1948) дала импульс философским дискуссиям об информации.",
+   "sources": [
+    "wiki-shannon-1948",
+    "sep-information"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-consciousness-info",
+   "from": "f-consciousness",
+   "to": "f-philosophy-information",
+   "type": "parallel_development",
+   "rationale": "Теории сознания и философия информации пересекаются вокруг понятия обработки информации.",
+   "sources": [
+    "sep-consciousness",
+    "sep-information"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "f-rel-socrates-aristotle",
+   "from": "f-socrates",
+   "to": "f-aristotle",
+   "type": "chronological",
+   "rationale": "Аристотель — представитель следующего поколения после Сократа (через Платона).",
+   "sources": [
+    "sep-aristotle"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "f-rel-buddha-nalanda",
+   "from": "f-buddha",
+   "to": "d-india-nalanda",
+   "type": "influenced_by",
+   "rationale": "Буддийская традиция создала монастырские центры учёности, включая Наланду.",
+   "sources": [
+    "wiki-nalanda",
+    "sep-buddha"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  }
+ ]
+}

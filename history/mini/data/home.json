@@ -1,0 +1,51 @@
+{
+ "schema": "YUGATNeoTIME.HistoryMiniHome/1.0",
+ "lastReviewed": "2026-12-14",
+ "startEra": "ancient-civilizations",
+ "featuredRelations": [
+  "i-rel-uruk-writing",
+  "e-rel-galileo-newton",
+  "h-rel-enlight-revolution",
+  "e-rel-dna-mendel",
+  "i-rel-networks-internet"
+ ],
+ "suggestedRoutes": [
+  "route-writing-to-ai",
+  "route-life-to-human"
+ ],
+ "featuredSections": [
+  "universe",
+  "life",
+  "human-evolution",
+  "ancient-world",
+  "science",
+  "technology",
+  "philosophy",
+  "it-history"
+ ],
+ "featuredDiscoveries": [
+  "e-dna",
+  "e-maxwell",
+  "e-relativity",
+  "e-quantum",
+  "e-galileo",
+  "e-mendel"
+ ],
+ "searchHints": [
+  "Гутенберг",
+  "Рим",
+  "ДНК",
+  "неолит",
+  "телеграф",
+  "Кант",
+  "буддизм"
+ ],
+ "mapPlaceholder": "Найти место: Париж, Багдад, Ласко…",
+ "stats": {
+  "nodes": 204,
+  "relations": 264,
+  "eras": 23,
+  "sections": 22,
+  "places": 96
+ }
+}

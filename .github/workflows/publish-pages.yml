@@ -27,6 +27,7 @@ on:
       - 'icons/**'
       - 'data/**'
       - 'docs/**'
+      - 'history/**'
       - 'LICENSE'
       - 'README.md'
       - '.github/workflows/publish-pages.yml'
@@ -65,6 +66,15 @@ jobs:
         run: node tests/weather-sky.test.cjs
       - name: Run calendar notes checks
         run: node tests/calendar-notes.test.cjs
+      - name: Run neural history atlas checks
+        run: |
+          node history/tools/validate-data.mjs
+          node --test history/tests/
+          node --test history/mini/tests/
+      - name: Check history mini data is up to date with curated data
+        run: |
+          python3 history/mini/tools/gen_meta.py
+          git diff --exit-code -- history/mini/data
       - name: Prepare public static site
         shell: bash
         run: |
@@ -80,6 +90,19 @@ jobs:
           cp -R weather-sky site/
           cp manifest.webmanifest mini.webmanifest sw.js LICENSE README.md site/
           cp -R icons src data docs site/
+          cp -R history site/
+          test -s site/history/index.html
+          test -s site/history/manifest.webmanifest
+          test -s site/history/data/meta.json
+          test -s site/history/data/core/search-index.json
+          test -s site/history/assets/js/app.js
+          test -s site/history/core/graph-engine.js
+          test -s site/history/mini/index.html
+          test -s site/history/mini/manifest.webmanifest
+          test -s site/history/mini/data/eras.json
+          test -s site/history/mini/data/sections.json
+          test -s site/history/mini/js/app.js
+          test -s site/history/mini/modules/home/home.js
           touch site/.nojekyll
           test -s site/maya-mini.html
           test -s site/maya.webmanifest

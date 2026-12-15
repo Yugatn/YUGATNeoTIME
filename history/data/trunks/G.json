@@ -1,0 +1,747 @@
+{
+ "schema": "YUGATNeoTIME.HistoryTrunk/1.0",
+ "id": "G",
+ "title": "Искусство и культура",
+ "subtitle": "изображения, звук, экран, цифровая среда",
+ "description": "История искусства и медиа: первые изображения и музыка, архитектура, литература и театр, живопись и фотография, кино, радио и телевидение, цифровое и генеративное искусство.",
+ "datasetStatus": "research-draft",
+ "lastReviewed": "2026-12-14",
+ "notice": "Магистраль G — выборка ключевых явлений; датировки первых изображений и музыки приблизительны и оспариваются.",
+ "nodes": [
+  {
+   "id": "g-first-images",
+   "type": "artifact",
+   "trunk": "G",
+   "branch": "ancient-art",
+   "title": "Первые изображения и знаки",
+   "date": {
+    "start": 70000,
+    "end": 40000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "ок. 70–40 тыс. лет назад (древнейшие геометрические знаки и фигурки)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "africa",
+    "europe",
+    "southeast-asia"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Древнейшие орнаменты, насечки, фигурки и изображения; свидетельства символической деятельности и эстетического отношения.",
+   "context": "Граница между «украшением», «знаком» и «искусством» условна; интерпретации (ритуал, коммуникация, игра) гипотетичны.",
+   "causes": [],
+   "consequences": [
+    "Наскальное искусство",
+    "Символическая культура"
+   ],
+   "tags": [
+    "символы",
+    "палеолит",
+    "искусство"
+   ],
+   "sources": [
+    "wiki-prehistoric-art"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "low",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-cave-art",
+   "type": "artifact",
+   "trunk": "G",
+   "branch": "ancient-art",
+   "title": "Пещерная живопись: Ласко и другие памятники",
+   "date": {
+    "start": -45000,
+    "end": -12000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 45–12 тыс. лет назад; Ласко — ок. 17 тыс. лет назад"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe",
+    "southeast-asia",
+    "africa"
+   ],
+   "locations": [
+    {
+     "name": "Ласко",
+     "modern": "Франция"
+    },
+    {
+     "name": "Шове",
+     "modern": "Франция"
+    },
+    {
+     "name": "Сулавеси",
+     "modern": "Индонезия"
+    }
+   ],
+   "actors": [],
+   "summary": "Настенные изображения животных и людей; разнообразие техник, использование пещер как особых пространств.",
+   "context": "Древнейшие датированные изображения найдены в Индонезии (Марос, ок. 45,5 тыс. лет) и в Африке; европейские памятники — не единственный и не обязательно первый центр.",
+   "causes": [],
+   "consequences": [
+    "Изобразительное искусство",
+    "Ритуальные практики"
+   ],
+   "tags": [
+    "пещерная живопись",
+    "Ласко",
+    "Шове"
+   ],
+   "sources": [
+    "wiki-lascaux",
+    "wiki-prehistoric-art"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-music",
+   "type": "artifact",
+   "trunk": "G",
+   "branch": "ancient-art",
+   "title": "Древнейшая музыка: флейты и ритуальные практики",
+   "date": {
+    "start": 43000,
+    "end": 30000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "ок. 43–30 тыс. лет назад (находки флейт в пещерах Швабии)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Холе-Фельс",
+     "modern": "Германия"
+    }
+   ],
+   "actors": [],
+   "summary": "Костяные и слоновьи флейты верхнего палеолита; звук и ритуал как ранние формы культурной практики.",
+   "context": "Игровое назначение части находок обсуждается (отверстия могли быть декоративными), но для ряда флейт слуховая интерпретация подкреплена экспериментально.",
+   "causes": [],
+   "consequences": [
+    "Музыкальные традиции",
+    "Ритуал",
+    "Устная культура"
+   ],
+   "tags": [
+    "музыка",
+    "флейты",
+    "палеолит"
+   ],
+   "sources": [
+    "wiki-paleolithic-flutes"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-architecture",
+   "type": "artifact",
+   "trunk": "G",
+   "branch": "architecture",
+   "title": "Монументальная архитектура древности",
+   "date": {
+    "start": -3000,
+    "end": -500,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "пирамиды Гизы — ок. 2560 до н. э.; Парфенон — 447–432 до н. э.; Великая стена — III в. до н. э. и позднее"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "africa",
+    "near-east",
+    "mediterranean",
+    "east-asia"
+   ],
+   "locations": [
+    {
+     "name": "Гиза",
+     "modern": "Египет"
+    },
+    {
+     "name": "Афины",
+     "modern": "Греция"
+    }
+   ],
+   "actors": [],
+   "summary": "Пирамиды, зиккураты, храмы, дворцы и стены; архитектура как выражение власти, религии и инженерии.",
+   "context": "Монументальные сооружения требуют организации труда и ресурсов; в разных цивилизациях они служили разным целям (погребение, культ, оборона, администрация).",
+   "causes": [],
+   "consequences": [
+    "Инженерия",
+    "Городская планировка",
+    "Символическая власть"
+   ],
+   "tags": [
+    "архитектура",
+    "пирамиды",
+    "храмы"
+   ],
+   "sources": [
+    "wiki-history-of-architecture",
+    "wiki-old-kingdom"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-gothic",
+   "type": "artifact",
+   "trunk": "G",
+   "branch": "architecture",
+   "title": "Готическая архитектура",
+   "date": {
+    "start": 1140,
+    "end": 1300,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 1140–1300 (собор Сен-Дени, 1140-е)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Париж",
+     "modern": "Франция"
+    }
+   ],
+   "actors": [],
+   "summary": "Стрельчатые арки, нервюрные своды, контрфорсы и витражи; новый конструктивный язык, позволивший поднять стены и увеличить окна.",
+   "context": "Термин «готика» — позднейшее уничижительное прозвище; стиль распространился по Европе с региональными вариантами.",
+   "causes": [],
+   "consequences": [
+    "Соборная архитектура",
+    "Витражное искусство"
+   ],
+   "tags": [
+    "готика",
+    "соборы",
+    "архитектура"
+   ],
+   "sources": [
+    "wiki-gothic-architecture"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-gilgamesh",
+   "type": "document",
+   "trunk": "G",
+   "branch": "literature",
+   "title": "«Эпос о Гильгамеше»",
+   "date": {
+    "start": -2100,
+    "end": -1100,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ранние шумерские песни — ок. 2100 до н. э.; аккадская версия — ок. XIII–XI вв. до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Ниневия",
+     "modern": "Ирак"
+    }
+   ],
+   "actors": [],
+   "summary": "Древнейшее крупное эпическое произведение: поиски бессмертия, дружба, потоп; сохранилось на клинописных табличках.",
+   "context": "Текст реконструирован по фрагментам разных эпох (таблички из библиотеки Ашшурбанипала, 1853); версия о потопе имеет параллели с библейским сюжетом.",
+   "causes": [],
+   "consequences": [
+    "Эпическая литература",
+    "Миф о потопе"
+   ],
+   "tags": [
+    "Гильгамеш",
+    "эпос",
+    "клинопись"
+   ],
+   "sources": [
+    "wiki-gilgamesh"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-greek-theatre",
+   "type": "institution",
+   "trunk": "G",
+   "branch": "literature",
+   "title": "Древнегреческий театр",
+   "date": {
+    "start": -534,
+    "end": -300,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 534 до н. э. — первые трагедии; V–IV вв. — расцвет"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean"
+   ],
+   "locations": [
+    {
+     "name": "Афины",
+     "modern": "Греция"
+    }
+   ],
+   "actors": [],
+   "summary": "Трагедия и комедия как общественные ритуальные представления; драматурги (Эсхил, Софокл, Еврипид, Аристофан).",
+   "context": "Театр вырос из дионисийских празднеств; «Поэтика» Аристотеля — первая теория драмы. Сохранилась малая часть пьес.",
+   "causes": [],
+   "consequences": [
+    "Драма",
+    "Театральная архитектура",
+    "Литературная теория"
+   ],
+   "tags": [
+    "театр",
+    "трагедия",
+    "Афины"
+   ],
+   "sources": [
+    "wiki-greek-theatre"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-renaissance-art",
+   "type": "artifact",
+   "trunk": "G",
+   "branch": "visual",
+   "title": "Искусство Возрождения",
+   "date": {
+    "start": 1400,
+    "end": 1600,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "XV–XVI века; Флоренция, Рим, Венеция"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Флоренция",
+     "modern": "Италия"
+    }
+   ],
+   "actors": [
+    "Леонардо да Винчи",
+    "Микеланджело",
+    "Рафаэль"
+   ],
+   "summary": "Линейная перспектива, анатомическое изучение, античные образцы; изменение статуса художника и системы заказов.",
+   "context": "Возрождение — не внезапное «перерождение» после «тёмных веков»: средневековая культура была сложной, а истоки Возрождения включают византийские, арабские и античные влияния.",
+   "causes": [],
+   "consequences": [
+    "Академическое искусство",
+    "Перспективная живопись",
+    "Культ художника-творца"
+   ],
+   "tags": [
+    "Возрождение",
+    "перспектива",
+    "Леонардо"
+   ],
+   "sources": [
+    "wiki-renaissance",
+    "wiki-renaissance-art"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-print-culture",
+   "type": "technology",
+   "trunk": "G",
+   "branch": "visual",
+   "title": "Печатная культура и книгопечатание",
+   "date": {
+    "start": 1440,
+    "end": 1500,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 1440–1455 — Гутенберг; к 1500 — печатные книги по всей Европе"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Майнц",
+     "modern": "Германия"
+    }
+   ],
+   "actors": [
+    "Иоганн Гутенберг"
+   ],
+   "summary": "Подвижной металлический шрифт и печатный станок; массовое распространение текстов, стандартизация и новая экономика знаний.",
+   "context": "Восточная Азия использовала ксилографию и подвижной шрифт (Би Шэн, XI век) ранее; европейский вклад — комбинация шрифта, пресса и рынка.",
+   "causes": [],
+   "consequences": [
+    "Реформация",
+    "Научная революция",
+    "Газеты",
+    "Грамотность"
+   ],
+   "tags": [
+    "Гутенберг",
+    "печать",
+    "книга"
+   ],
+   "sources": [
+    "wiki-printing-press",
+    "wiki-printing-in-east-asia"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-photography",
+   "type": "technology",
+   "trunk": "G",
+   "branch": "visual",
+   "title": "Фотография",
+   "date": {
+    "start": 1826,
+    "end": 1839,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1826 — первая сохранившаяся фотография (Ньепс); 1839 — дагерротип"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [],
+   "actors": [
+    "Жозеф Ньепс",
+    "Луи Дагер",
+    "Уильям Талбот"
+   ],
+   "summary": "Технологии фиксации изображения; документальная точность, портрет для масс, новое искусство и наука.",
+   "context": "Несколько линий изобретения (гелиография Ньепса, дагерротип, калотипия Талбота); массовая доступность пришла с негативно-позитивным процессом и сухими пластинками.",
+   "causes": [],
+   "consequences": [
+    "Кино",
+    "Фотожурналистика",
+    "Документальная культура"
+   ],
+   "tags": [
+    "фотография",
+    "Дагер",
+    "изображение"
+   ],
+   "sources": [
+    "wiki-photography"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-sound-recording",
+   "type": "technology",
+   "trunk": "G",
+   "branch": "screen",
+   "title": "Звукозапись и радио",
+   "date": {
+    "start": 1877,
+    "end": 1920,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1877 — фонограф Эдисона; 1920-е — радиовещание"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe",
+    "americas"
+   ],
+   "locations": [],
+   "actors": [
+    "Томас Эдисон",
+    "Гульельмо Маркони"
+   ],
+   "summary": "Запись и беспроводная передача звука; музыка и речь стали воспроизводимыми и массовыми.",
+   "context": "Фонограф Эдисона и независимые работы Шарля Кро; радиовещание началось в 1920-е (KDKA, BBC).",
+   "causes": [],
+   "consequences": [
+    "Музыкальная индустрия",
+    "Радиовещание",
+    "Массовая культура"
+   ],
+   "tags": [
+    "звукозапись",
+    "радио",
+    "вещание"
+   ],
+   "sources": [
+    "wiki-sound-recording",
+    "wiki-broadcasting"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-film",
+   "type": "technology",
+   "trunk": "G",
+   "branch": "screen",
+   "title": "Кинематограф",
+   "date": {
+    "start": 1895,
+    "end": 1927,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1895 — первые сеансы братьев Люмьер; 1927 — звуковое кино"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe",
+    "americas"
+   ],
+   "locations": [
+    {
+     "name": "Париж",
+     "modern": "Франция"
+    }
+   ],
+   "actors": [
+    "братья Люмьер",
+    "Жорж Мельес"
+   ],
+   "summary": "Движущееся изображение как новое искусство и индустрия; монтаж, повествование, звёздная система.",
+   "context": "Кино выросло из фотографии и оптических игрушек; несколько изобретателей и стран претендуют на приоритет.",
+   "causes": [],
+   "consequences": [
+    "Массовое искусство",
+    "Голливуд",
+    "Телевидение"
+   ],
+   "tags": [
+    "кино",
+    "Люмьер",
+    "монтаж"
+   ],
+   "sources": [
+    "wiki-film"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-television",
+   "type": "technology",
+   "trunk": "G",
+   "branch": "screen",
+   "title": "Телевидение",
+   "date": {
+    "start": 1927,
+    "end": 1950,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1927 — первые электронные передачи; массовое распространение — 1950-е"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Домашний экран как главный канал массовой информации и культуры XX века.",
+   "context": "Разработки велись в Великобритании, США, СССР, Германии; стандарты (PAL, NTSC) определили региональные рынки.",
+   "causes": [],
+   "consequences": [
+    "Массовая культура",
+    "Новости",
+    "Реклама"
+   ],
+   "tags": [
+    "телевидение",
+    "вещание",
+    "экран"
+   ],
+   "sources": [
+    "wiki-television"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-digital-art",
+   "type": "concept",
+   "trunk": "G",
+   "branch": "digital",
+   "title": "Цифровое искусство",
+   "date": {
+    "start": 1960,
+    "end": 2000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1960-е — компьютерное искусство; 1980–90-е — цифровая графика и интерактивность"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [
+    "Вера Мольнар",
+    "Харольд Коэн"
+   ],
+   "summary": "Искусство, создаваемое или демонстрируемое с помощью цифровых технологий: графика, инсталляции, интерактивность, нет-арт.",
+   "context": "Границы цифрового искусства размыты: от алгоритмической графики 1960-х до нет-арта и генеративных систем.",
+   "causes": [],
+   "consequences": [
+    "Медиаискусство",
+    "Гейм-арт",
+    "Генеративное искусство"
+   ],
+   "tags": [
+    "цифровое искусство",
+    "медиаискусство"
+   ],
+   "sources": [
+    "wiki-digital-art"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-video-games",
+   "type": "technology",
+   "trunk": "G",
+   "branch": "digital",
+   "title": "Видеоигры",
+   "date": {
+    "start": 1958,
+    "end": 1985,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1958 — Tennis for Two; 1962 — Spacewar!; 1972 — Pong; 1980-е — индустрия"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [
+    {
+     "name": "Бостон",
+     "modern": "США"
+    }
+   ],
+   "actors": [],
+   "summary": "Интерактивные программы как форма развлечения и искусства; от лабораторных экспериментов до крупнейшей медиаиндустрии.",
+   "context": "Ранние игры создавались в университетских лабораториях; индустрия сформировалась в 1970–80-е, а культурная легитимация игр продолжается.",
+   "causes": [],
+   "consequences": [
+    "Гейм-дизайн",
+    "Виртуальная реальность",
+    "Сетевая культура"
+   ],
+   "tags": [
+    "видеоигры",
+    "Pong",
+    "интерактивность"
+   ],
+   "sources": [
+    "wiki-video-game"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "g-generative-art",
+   "type": "concept",
+   "trunk": "G",
+   "branch": "digital",
+   "title": "Генеративное искусство и ИИ-арт",
+   "date": {
+    "start": 1965,
+    "end": 2022,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1965 — первые компьютерные выставки (Бегунова, Нейлор); 2010-е — нейросетевые изображения; 2022 — массовые генеративные модели"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [
+    "Георг Неес",
+    "Харольд Коэн",
+    "Вера Мольнар"
+   ],
+   "summary": "Искусство, создаваемое по алгоритмам и правилам (включая нейросети); вопросы авторства, случайности и творчества.",
+   "context": "Генеративное искусство старше ИИ-арта: алгоритмические картины создавались с 1960-х; нейросетевые изображения 2020-х обострили вопросы об авторстве и обучении на чужих работах.",
+   "causes": [],
+   "consequences": [
+    "ИИ-арт",
+    "Вопросы авторства",
+    "Новые медиа"
+   ],
+   "tags": [
+    "генеративное искусство",
+    "ИИ-арт",
+    "алгоритмы"
+   ],
+   "sources": [
+    "wiki-generative-art"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  }
+ ]
+}

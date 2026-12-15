@@ -1,0 +1,5668 @@
+{
+ "schema": "YUGATNeoTIME.HistoryMiniEras/1.0",
+ "title": "Эпохи истории мира",
+ "notice": "Хронологическая навигация мини-аппа. Границы периодов условны и в разных регионах наступали не одновременно: периоды пересекаются, а последовательность не является универсальной для всех обществ. Объекты отобраны из курируемой базы history/data; список объектов эпохи не является исчерпывающим.",
+ "lastReviewed": "2026-12-14",
+ "eras": [
+  {
+   "id": "early-universe",
+   "title": "Ранняя Вселенная",
+   "icon": "🌌",
+   "display": "ок. 13,8 млрд лет назад",
+   "from_bp": 13800000000,
+   "to_bp": 13600000000,
+   "summary": "Первые мгновения и первые сотни тысяч лет расширения Вселенной: от горячего плотного состояния до рекомбинации и первых атомов.",
+   "highlights": [
+    "Расширение и остывание Вселенной",
+    "Первичный нуклеосинтез и рекомбинация водорода"
+   ],
+   "cultural": "Формирование физических условий, без которых невозможны звёзды, планеты и жизнь.",
+   "transition": "→ Формирование галактик и звёзд",
+   "nodeIds": [
+    "a-big-bang",
+    "a-first-atoms"
+   ],
+   "nodeCount": 2,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "a-big-bang",
+      "a-first-atoms"
+     ],
+     "count": 2
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "a-big-bang",
+      "a-first-atoms"
+     ],
+     "count": 2
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": []
+    }
+   ],
+   "sourceIds": [
+    "nasa-universe-overview",
+    "wiki-big-bang"
+   ]
+  },
+  {
+   "id": "galaxies-stars",
+   "title": "Формирование галактик и звёзд",
+   "icon": "✨",
+   "display": "ок. 13,6–4,6 млрд лет назад",
+   "from_bp": 13600000000,
+   "to_bp": 4600000000,
+   "summary": "Из первичного газа под действием гравитации возникают первые звёзды, галактики и тяжёлые химические элементы.",
+   "highlights": [
+    "Первые звёзды (население III)",
+    "Звёздный нуклеосинтез тяжёлых элементов"
+   ],
+   "cultural": "Химическая сложность Вселенной — предпосылка планет и жизни.",
+   "transition": "→ Формирование Солнечной системы",
+   "nodeIds": [
+    "a-first-stars",
+    "a-solar-system"
+   ],
+   "nodeCount": 2,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "a-first-stars",
+      "a-solar-system"
+     ],
+     "count": 2
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "a-first-stars",
+      "a-solar-system"
+     ],
+     "count": 2
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": []
+    }
+   ],
+   "sourceIds": [
+    "nasa-solar-system-facts",
+    "nasa-universe-overview"
+   ]
+  },
+  {
+   "id": "solar-system",
+   "title": "Формирование Солнечной системы",
+   "icon": "🪐",
+   "display": "ок. 4,6 млрд лет назад",
+   "from_bp": 4600000000,
+   "to_bp": 4540000000,
+   "summary": "Гравитационное сжатие газопылевого облака приводит к образованию Солнца, планет и Земли.",
+   "highlights": [
+    "Аккреция протопланетного диска",
+    "Возраст метеоритов и Земли"
+   ],
+   "cultural": "Появление планеты, пригодной для химической эволюции.",
+   "transition": "→ Геологическая история Земли",
+   "nodeIds": [
+    "a-solar-system",
+    "a-earth"
+   ],
+   "nodeCount": 2,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "a-solar-system",
+      "a-earth"
+     ],
+     "count": 2
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "a-solar-system",
+      "a-earth"
+     ],
+     "count": 2
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": []
+    }
+   ],
+   "sourceIds": [
+    "nasa-solar-system-facts",
+    "nasa-earth-facts",
+    "wiki-history-of-earth"
+   ]
+  },
+  {
+   "id": "earth-geology",
+   "title": "Геологическая история Земли",
+   "icon": "🌍",
+   "display": "ок. 4,54 млрд — 541 млн лет назад",
+   "from_bp": 4540000000,
+   "to_bp": 541000000,
+   "summary": "Формирование и остывание Земли, тектоника плит, геологические циклы и океаны.",
+   "highlights": [
+    "Гадейский эон",
+    "Тектоника плит",
+    "Кислородная катастрофа"
+   ],
+   "cultural": "Стабилизация условий среды, важных для возникновения жизни.",
+   "transition": "→ Возникновение жизни",
+   "nodeIds": [
+    "a-earth",
+    "a-chemistry",
+    "b-first-life",
+    "b-luca",
+    "b-photosynthesis",
+    "b-prokaryotes",
+    "b-great-oxidation",
+    "a-plate-tectonics",
+    "b-eukaryotes",
+    "b-sex",
+    "b-multicellular",
+    "b-nervous"
+   ],
+   "nodeCount": 12,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "a-earth",
+      "a-chemistry",
+      "b-first-life",
+      "b-luca",
+      "b-photosynthesis",
+      "b-prokaryotes",
+      "b-great-oxidation",
+      "a-plate-tectonics",
+      "b-eukaryotes",
+      "b-sex",
+      "b-multicellular",
+      "b-nervous"
+     ],
+     "count": 12
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "a-earth",
+      "a-chemistry",
+      "b-first-life",
+      "b-luca",
+      "b-photosynthesis",
+      "b-prokaryotes",
+      "b-great-oxidation",
+      "a-plate-tectonics",
+      "b-eukaryotes",
+      "b-sex",
+      "b-multicellular",
+      "b-nervous"
+     ],
+     "count": 12
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": []
+    }
+   ],
+   "sourceIds": [
+    "wiki-history-of-earth",
+    "wiki-abiogenesis",
+    "wiki-luca",
+    "wiki-photosynthesis",
+    "wiki-great-oxidation",
+    "nasa-earth-facts",
+    "wiki-earliest-life-forms",
+    "wiki-eukaryote"
+   ]
+  },
+  {
+   "id": "origin-of-life",
+   "title": "Возникновение жизни",
+   "icon": "🧬",
+   "display": "ок. 4,2–3,5 млрд лет назад",
+   "from_bp": 4200000000,
+   "to_bp": 3500000000,
+   "summary": "Пребиотическая химия и древнейшие свидетельства жизни: клетки, LUCA, фотосинтез.",
+   "highlights": [
+    "Пребиотическая химия",
+    "LUCA",
+    "Древнейшие строматолиты"
+   ],
+   "cultural": "Начало биологической эволюции.",
+   "transition": "→ Эволюция живых организмов",
+   "nodeIds": [
+    "a-earth",
+    "a-chemistry",
+    "b-first-life",
+    "b-luca",
+    "b-photosynthesis",
+    "b-prokaryotes"
+   ],
+   "nodeCount": 6,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "a-earth",
+      "a-chemistry",
+      "b-first-life",
+      "b-luca",
+      "b-photosynthesis",
+      "b-prokaryotes"
+     ],
+     "count": 6
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "a-earth",
+      "a-chemistry",
+      "b-first-life",
+      "b-luca",
+      "b-photosynthesis",
+      "b-prokaryotes"
+     ],
+     "count": 6
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": []
+    }
+   ],
+   "sourceIds": [
+    "wiki-abiogenesis",
+    "wiki-luca",
+    "wiki-photosynthesis",
+    "nasa-earth-facts",
+    "wiki-history-of-earth",
+    "wiki-earliest-life-forms",
+    "wiki-great-oxidation"
+   ]
+  },
+  {
+   "id": "life-evolution",
+   "title": "Эволюция живых организмов",
+   "icon": "🦠",
+   "display": "ок. 3,5 млрд — 8 млн лет назад",
+   "from_bp": 3500000000,
+   "to_bp": 8000000,
+   "summary": "Прокариоты, эукариоты, многоклеточность, половое размножение, кембрийский взрыв, позвоночные и приматы.",
+   "highlights": [
+    "Кембрийский взрыв",
+    "Возникновение нервных систем",
+    "Эволюция млекопитающих"
+   ],
+   "cultural": "Биоразнообразие и усложнение организмов.",
+   "transition": "→ Эволюция человека",
+   "nodeIds": [
+    "b-first-life",
+    "b-luca",
+    "b-photosynthesis",
+    "b-prokaryotes",
+    "b-great-oxidation",
+    "a-plate-tectonics",
+    "b-eukaryotes",
+    "b-sex",
+    "b-multicellular",
+    "b-nervous",
+    "b-cambrian",
+    "b-senses",
+    "b-mammals",
+    "b-primates",
+    "b-hominids"
+   ],
+   "nodeCount": 15,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "b-first-life",
+      "b-luca",
+      "b-photosynthesis",
+      "b-prokaryotes",
+      "b-great-oxidation",
+      "a-plate-tectonics",
+      "b-eukaryotes",
+      "b-sex",
+      "b-multicellular",
+      "b-nervous",
+      "b-cambrian",
+      "b-senses",
+      "b-mammals",
+      "b-primates",
+      "b-hominids"
+     ],
+     "count": 15
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "b-first-life",
+      "b-luca",
+      "b-photosynthesis",
+      "b-prokaryotes",
+      "b-great-oxidation",
+      "a-plate-tectonics",
+      "b-eukaryotes",
+      "b-sex",
+      "b-multicellular",
+      "b-nervous",
+      "b-cambrian",
+      "b-senses",
+      "b-mammals",
+      "b-primates",
+      "b-hominids"
+     ],
+     "count": 15
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": []
+    }
+   ],
+   "sourceIds": [
+    "wiki-cambrian",
+    "wiki-luca",
+    "wiki-photosynthesis",
+    "wiki-great-oxidation",
+    "wiki-nervous-evolution",
+    "wiki-hominidae",
+    "wiki-earliest-life-forms",
+    "wiki-abiogenesis"
+   ]
+  },
+  {
+   "id": "human-evolution",
+   "title": "Эволюция человека",
+   "icon": "🧍",
+   "display": "ок. 8 млн — 200 тыс. лет назад",
+   "from_bp": 8000000,
+   "to_bp": 200000,
+   "summary": "Гоминиды, ранние Homo, орудия, освоение огня и появление Homo sapiens.",
+   "highlights": [
+    "Олдувайская индустрия",
+    "Освоение огня",
+    "Возникновение Homo sapiens"
+   ],
+   "cultural": "Становление биологического вида, создавшего культуру.",
+   "transition": "→ Палеолит",
+   "nodeIds": [
+    "b-hominids",
+    "c-oldowan",
+    "c-early-homo",
+    "c-fire",
+    "b-homo-sapiens",
+    "c-language",
+    "c-hunter-gatherers"
+   ],
+   "nodeCount": 7,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "b-hominids",
+      "c-early-homo",
+      "b-homo-sapiens"
+     ],
+     "count": 3
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "b-hominids",
+      "c-early-homo",
+      "b-homo-sapiens"
+     ],
+     "count": 3
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "c-oldowan",
+      "c-fire"
+     ],
+     "count": 2
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "c-hunter-gatherers",
+      "c-language"
+     ],
+     "count": 2
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Джебель Ирхуд",
+       "modern": "Марокко",
+       "nodeIds": [
+        "b-homo-sapiens"
+       ]
+      },
+      {
+       "name": "Олдувайское ущелье",
+       "modern": "Танзания",
+       "nodeIds": [
+        "c-oldowan"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-oldowan",
+    "wiki-homo-sapiens",
+    "wiki-behavioral-modernity",
+    "wiki-hominidae",
+    "wiki-fire",
+    "wiki-recent-african-origin",
+    "wiki-jebel-irhoud",
+    "wiki-origin-of-language"
+   ]
+  },
+  {
+   "id": "paleolithic",
+   "title": "Палеолит",
+   "icon": "🪨",
+   "display": "ок. 2,6 млн — 12 тыс. лет назад",
+   "from_bp": 2600000,
+   "to_bp": 12000,
+   "summary": "Общества охотников и собирателей, язык, погребения, наскальное искусство и музыка.",
+   "highlights": [
+    "Наскальная живопись",
+    "Погребальные практики",
+    "Древнейшая музыка"
+   ],
+   "cultural": "Зарождение символического поведения и искусства.",
+   "transition": "→ Мезолит",
+   "nodeIds": [
+    "c-oldowan",
+    "c-early-homo",
+    "c-fire",
+    "b-homo-sapiens",
+    "c-language",
+    "c-hunter-gatherers",
+    "c-sapiens-dispersal",
+    "c-burials",
+    "g-first-images",
+    "g-music",
+    "c-cave-art",
+    "h-kinship",
+    "g-cave-art",
+    "c-neolithic",
+    "h-property"
+   ],
+   "nodeCount": 15,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "c-early-homo",
+      "b-homo-sapiens",
+      "c-sapiens-dispersal",
+      "c-neolithic"
+     ],
+     "count": 4
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "c-early-homo",
+      "b-homo-sapiens",
+      "c-sapiens-dispersal",
+      "c-neolithic"
+     ],
+     "count": 4
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "c-oldowan",
+      "c-fire",
+      "c-burials",
+      "c-cave-art"
+     ],
+     "count": 4
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-first-images",
+      "g-music",
+      "g-cave-art"
+     ],
+     "count": 3
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "c-hunter-gatherers",
+      "h-kinship",
+      "c-neolithic",
+      "h-property",
+      "c-language"
+     ],
+     "count": 5
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [
+      "h-kinship",
+      "h-property"
+     ],
+     "count": 2
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Ласко",
+       "modern": "Франция",
+       "nodeIds": [
+        "c-cave-art",
+        "g-cave-art"
+       ]
+      },
+      {
+       "name": "Джебель Ирхуд",
+       "modern": "Марокко",
+       "nodeIds": [
+        "b-homo-sapiens"
+       ]
+      },
+      {
+       "name": "Олдувайское ущелье",
+       "modern": "Танзания",
+       "nodeIds": [
+        "c-oldowan"
+       ]
+      },
+      {
+       "name": "Плодородный полумесяц",
+       "modern": "",
+       "nodeIds": [
+        "c-neolithic"
+       ]
+      },
+      {
+       "name": "Сулавеси",
+       "modern": "Индонезия",
+       "nodeIds": [
+        "g-cave-art"
+       ]
+      },
+      {
+       "name": "Холе-Фельс",
+       "modern": "Германия",
+       "nodeIds": [
+        "g-music"
+       ]
+      },
+      {
+       "name": "Шове",
+       "modern": "Франция",
+       "nodeIds": [
+        "g-cave-art"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-homo-sapiens",
+    "wiki-behavioral-modernity",
+    "wiki-prehistoric-art",
+    "wiki-oldowan",
+    "wiki-recent-african-origin",
+    "wiki-neolithic",
+    "wiki-lascaux",
+    "wiki-fire"
+   ]
+  },
+  {
+   "id": "mesolithic",
+   "title": "Мезолит",
+   "icon": "🏹",
+   "display": "ок. 12–8 тыс. лет назад",
+   "from_bp": 12000,
+   "to_bp": 8000,
+   "summary": "Переход между палеолитом и неолитом: изменение климата и адаптация обществ.",
+   "highlights": [
+    "Ранние монументальные памятники (Гёбекли-Тепе)",
+    "Начало доместикации"
+   ],
+   "cultural": "Переход к оседлости и новым формам хозяйства.",
+   "transition": "→ Неолит",
+   "nodeIds": [
+    "c-neolithic",
+    "c-goebekli",
+    "c-jericho",
+    "h-property",
+    "c-pastoralism"
+   ],
+   "nodeCount": 5,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "c-neolithic"
+     ],
+     "count": 1
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [
+      "c-jericho"
+     ],
+     "count": 1
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "c-neolithic"
+     ],
+     "count": 1
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "c-goebekli"
+     ],
+     "count": 1
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "c-neolithic",
+      "c-goebekli",
+      "c-jericho",
+      "h-property",
+      "c-pastoralism"
+     ],
+     "count": 5
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [
+      "h-property"
+     ],
+     "count": 1
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Гёбекли-Тепе",
+       "modern": "Турция",
+       "nodeIds": [
+        "c-goebekli"
+       ]
+      },
+      {
+       "name": "Иерихон",
+       "modern": "Палестина",
+       "nodeIds": [
+        "c-jericho"
+       ]
+      },
+      {
+       "name": "Плодородный полумесяц",
+       "modern": "",
+       "nodeIds": [
+        "c-neolithic"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-goebekli",
+    "wiki-neolithic",
+    "wiki-jericho",
+    "wiki-private-property",
+    "wiki-roman-law",
+    "wiki-pastoralism",
+    "wiki-steppe"
+   ]
+  },
+  {
+   "id": "neolithic",
+   "title": "Неолит",
+   "icon": "🌾",
+   "display": "ок. 10–5 тыс. лет назад",
+   "from_bp": 10000,
+   "to_bp": 5000,
+   "summary": "Неолитический переход: земледелие, скотоводство, первые постоянные поселения.",
+   "highlights": [
+    "Земледелие и доместикация",
+    "Иерихон",
+    "Скотоводство"
+   ],
+   "cultural": "Переход к производящему хозяйству.",
+   "transition": "→ Энеолит и эпоха ранних металлов",
+   "nodeIds": [
+    "c-jericho",
+    "h-property",
+    "c-pastoralism",
+    "c-stratification",
+    "c-uruk",
+    "i-writing",
+    "d-egypt-hieroglyphs",
+    "c-state-formation",
+    "d-mesopotamia-sumer",
+    "d-america-caral",
+    "h-trade-networks",
+    "f-myth",
+    "g-architecture",
+    "i-cuneiform",
+    "i-papyrus-codex",
+    "h-state-power",
+    "h-slavery"
+   ],
+   "nodeCount": 17,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [
+      "c-jericho",
+      "c-uruk",
+      "d-mesopotamia-sumer",
+      "d-america-caral"
+     ],
+     "count": 4
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [
+      "d-mesopotamia-sumer",
+      "h-state-power"
+     ],
+     "count": 2
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "i-writing",
+      "d-egypt-hieroglyphs",
+      "i-cuneiform",
+      "i-papyrus-codex"
+     ],
+     "count": 4
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [
+      "f-myth"
+     ],
+     "count": 1
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [
+      "f-myth"
+     ],
+     "count": 1
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-architecture"
+     ],
+     "count": 1
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "c-jericho",
+      "h-property",
+      "c-pastoralism",
+      "c-stratification",
+      "c-uruk",
+      "c-state-formation"
+     ],
+     "count": 6
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [
+      "h-property",
+      "h-trade-networks",
+      "h-slavery"
+     ],
+     "count": 3
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Урук",
+       "modern": "Ирак",
+       "nodeIds": [
+        "c-uruk",
+        "i-writing",
+        "d-mesopotamia-sumer"
+       ]
+      },
+      {
+       "name": "Афины",
+       "modern": "Греция",
+       "nodeIds": [
+        "g-architecture"
+       ]
+      },
+      {
+       "name": "Гиза",
+       "modern": "Египет",
+       "nodeIds": [
+        "g-architecture"
+       ]
+      },
+      {
+       "name": "Иерихон",
+       "modern": "Палестина",
+       "nodeIds": [
+        "c-jericho"
+       ]
+      },
+      {
+       "name": "Караль",
+       "modern": "Перу",
+       "nodeIds": [
+        "d-america-caral"
+       ]
+      },
+      {
+       "name": "Обсидиан Меланезии",
+       "modern": "Папуа — Новая Гвинея",
+       "nodeIds": [
+        "h-trade-networks"
+       ]
+      },
+      {
+       "name": "Шуруппак",
+       "modern": "Ирак",
+       "nodeIds": [
+        "i-cuneiform"
+       ]
+      },
+      {
+       "name": "Южная Месопотамия",
+       "modern": "Ирак",
+       "nodeIds": [
+        "d-mesopotamia-sumer"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-cuneiform",
+    "wiki-uruk",
+    "wiki-state",
+    "wiki-jericho",
+    "wiki-private-property",
+    "wiki-roman-law",
+    "wiki-pastoralism",
+    "wiki-steppe"
+   ]
+  },
+  {
+   "id": "chalcolithic",
+   "title": "Энеолит и эпоха ранних металлов",
+   "icon": "🔔",
+   "display": "ок. 6–4,6 тыс. лет назад",
+   "from_bp": 6000,
+   "to_bp": 4600,
+   "summary": "Появление металлургии меди и первые социально сложные общества.",
+   "highlights": [
+    "Ранняя металлургия",
+    "Социальное расслоение"
+   ],
+   "cultural": "Начало металлургической эпохи.",
+   "transition": "→ Бронзовый век",
+   "nodeIds": [
+    "h-property",
+    "c-pastoralism",
+    "c-stratification",
+    "c-uruk",
+    "i-writing",
+    "d-egypt-hieroglyphs",
+    "c-state-formation",
+    "d-mesopotamia-sumer",
+    "d-egypt-old-kingdom",
+    "d-america-caral",
+    "d-indus-civilization",
+    "d-aegean-minoan",
+    "h-trade-networks",
+    "f-myth",
+    "g-architecture",
+    "i-cuneiform",
+    "i-papyrus-codex",
+    "i-libraries",
+    "h-state-power",
+    "h-slavery"
+   ],
+   "nodeCount": 20,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [
+      "c-uruk",
+      "d-mesopotamia-sumer",
+      "d-egypt-old-kingdom",
+      "d-america-caral",
+      "d-indus-civilization",
+      "d-aegean-minoan"
+     ],
+     "count": 6
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [
+      "d-mesopotamia-sumer",
+      "d-egypt-old-kingdom",
+      "i-libraries",
+      "h-state-power"
+     ],
+     "count": 4
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "i-writing",
+      "d-egypt-hieroglyphs",
+      "i-cuneiform",
+      "i-papyrus-codex"
+     ],
+     "count": 4
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [
+      "f-myth"
+     ],
+     "count": 1
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [
+      "f-myth"
+     ],
+     "count": 1
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-architecture"
+     ],
+     "count": 1
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "h-property",
+      "c-pastoralism",
+      "c-stratification",
+      "c-uruk",
+      "c-state-formation"
+     ],
+     "count": 5
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [
+      "h-property",
+      "h-trade-networks",
+      "h-slavery"
+     ],
+     "count": 3
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Урук",
+       "modern": "Ирак",
+       "nodeIds": [
+        "c-uruk",
+        "i-writing",
+        "d-mesopotamia-sumer"
+       ]
+      },
+      {
+       "name": "Гиза",
+       "modern": "Египет",
+       "nodeIds": [
+        "d-egypt-old-kingdom",
+        "g-architecture"
+       ]
+      },
+      {
+       "name": "Афины",
+       "modern": "Греция",
+       "nodeIds": [
+        "g-architecture"
+       ]
+      },
+      {
+       "name": "Караль",
+       "modern": "Перу",
+       "nodeIds": [
+        "d-america-caral"
+       ]
+      },
+      {
+       "name": "Кносс",
+       "modern": "Греция",
+       "nodeIds": [
+        "d-aegean-minoan"
+       ]
+      },
+      {
+       "name": "Мемфис",
+       "modern": "Египет",
+       "nodeIds": [
+        "d-egypt-old-kingdom"
+       ]
+      },
+      {
+       "name": "Мохенджо-Даро",
+       "modern": "Пакистан",
+       "nodeIds": [
+        "d-indus-civilization"
+       ]
+      },
+      {
+       "name": "Обсидиан Меланезии",
+       "modern": "Папуа — Новая Гвинея",
+       "nodeIds": [
+        "h-trade-networks"
+       ]
+      },
+      {
+       "name": "Хараппа",
+       "modern": "Пакистан",
+       "nodeIds": [
+        "d-indus-civilization"
+       ]
+      },
+      {
+       "name": "Шуруппак",
+       "modern": "Ирак",
+       "nodeIds": [
+        "i-cuneiform"
+       ]
+      },
+      {
+       "name": "Южная Месопотамия",
+       "modern": "Ирак",
+       "nodeIds": [
+        "d-mesopotamia-sumer"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-cuneiform",
+    "wiki-uruk",
+    "wiki-state",
+    "wiki-old-kingdom",
+    "wiki-private-property",
+    "wiki-roman-law",
+    "wiki-pastoralism",
+    "wiki-steppe"
+   ]
+  },
+  {
+   "id": "bronze-age",
+   "title": "Бронзовый век",
+   "icon": "⚒️",
+   "display": "ок. 5–3,2 тыс. лет назад",
+   "from_bp": 5000,
+   "to_bp": 3200,
+   "summary": "Бронзовые технологии, ранние города и государства, письменность.",
+   "highlights": [
+    "Шумерские города-государства",
+    "Письменность (Урук)",
+    "Иероглифы Египта"
+   ],
+   "cultural": "Ранние цивилизации и первые государства.",
+   "transition": "→ Железный век",
+   "nodeIds": [
+    "c-stratification",
+    "c-state-formation",
+    "d-mesopotamia-sumer",
+    "d-egypt-old-kingdom",
+    "d-america-caral",
+    "d-indus-civilization",
+    "d-mesopotamia-akkad",
+    "d-aegean-minoan",
+    "h-trade-networks",
+    "h-code-hammurabi",
+    "d-mesopotamia-hammurabi",
+    "f-myth",
+    "g-architecture",
+    "g-gilgamesh",
+    "i-cuneiform",
+    "i-alphabet",
+    "d-china-shang",
+    "d-egypt-new-kingdom",
+    "i-papyrus-codex",
+    "i-libraries",
+    "e-babylonian-math",
+    "d-america-olmec",
+    "h-state-power",
+    "h-slavery",
+    "d-america-maya"
+   ],
+   "nodeCount": 25,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [
+      "d-mesopotamia-sumer",
+      "d-egypt-old-kingdom",
+      "d-america-caral",
+      "d-indus-civilization",
+      "d-mesopotamia-akkad",
+      "d-aegean-minoan",
+      "d-china-shang",
+      "d-egypt-new-kingdom",
+      "d-america-olmec",
+      "d-america-maya"
+     ],
+     "count": 10
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [
+      "d-mesopotamia-sumer",
+      "d-egypt-old-kingdom",
+      "d-mesopotamia-akkad",
+      "d-china-shang",
+      "d-egypt-new-kingdom",
+      "i-libraries",
+      "h-code-hammurabi",
+      "d-mesopotamia-hammurabi",
+      "h-state-power"
+     ],
+     "count": 9
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "e-babylonian-math"
+     ],
+     "count": 1
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "i-cuneiform",
+      "i-alphabet",
+      "i-papyrus-codex"
+     ],
+     "count": 3
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [
+      "f-myth"
+     ],
+     "count": 1
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [
+      "f-myth"
+     ],
+     "count": 1
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-architecture",
+      "g-gilgamesh"
+     ],
+     "count": 2
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "c-stratification",
+      "c-state-formation"
+     ],
+     "count": 2
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [
+      "h-trade-networks",
+      "h-slavery"
+     ],
+     "count": 2
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Вавилон",
+       "modern": "Ирак",
+       "nodeIds": [
+        "h-code-hammurabi",
+        "d-mesopotamia-hammurabi",
+        "e-babylonian-math"
+       ]
+      },
+      {
+       "name": "Гиза",
+       "modern": "Египет",
+       "nodeIds": [
+        "d-egypt-old-kingdom",
+        "g-architecture"
+       ]
+      },
+      {
+       "name": "Аньян (Иньсюй)",
+       "modern": "Китай",
+       "nodeIds": [
+        "d-china-shang"
+       ]
+      },
+      {
+       "name": "Афины",
+       "modern": "Греция",
+       "nodeIds": [
+        "g-architecture"
+       ]
+      },
+      {
+       "name": "Библ",
+       "modern": "Ливан",
+       "nodeIds": [
+        "i-alphabet"
+       ]
+      },
+      {
+       "name": "Караль",
+       "modern": "Перу",
+       "nodeIds": [
+        "d-america-caral"
+       ]
+      },
+      {
+       "name": "Кносс",
+       "modern": "Греция",
+       "nodeIds": [
+        "d-aegean-minoan"
+       ]
+      },
+      {
+       "name": "Ла-Вента",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-olmec"
+       ]
+      },
+      {
+       "name": "Мемфис",
+       "modern": "Египет",
+       "nodeIds": [
+        "d-egypt-old-kingdom"
+       ]
+      },
+      {
+       "name": "Мохенджо-Даро",
+       "modern": "Пакистан",
+       "nodeIds": [
+        "d-indus-civilization"
+       ]
+      },
+      {
+       "name": "Ниневия",
+       "modern": "Ирак",
+       "nodeIds": [
+        "g-gilgamesh"
+       ]
+      },
+      {
+       "name": "Обсидиан Меланезии",
+       "modern": "Папуа — Новая Гвинея",
+       "nodeIds": [
+        "h-trade-networks"
+       ]
+      },
+      {
+       "name": "Паленке",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Сан-Лоренсо",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-olmec"
+       ]
+      },
+      {
+       "name": "Тикаль",
+       "modern": "Гватемала",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Ур",
+       "modern": "Ирак",
+       "nodeIds": [
+        "h-code-hammurabi"
+       ]
+      },
+      {
+       "name": "Урук",
+       "modern": "",
+       "nodeIds": [
+        "d-mesopotamia-sumer"
+       ]
+      },
+      {
+       "name": "Фивы",
+       "modern": "Луксор",
+       "nodeIds": [
+        "d-egypt-new-kingdom"
+       ]
+      },
+      {
+       "name": "Хараппа",
+       "modern": "Пакистан",
+       "nodeIds": [
+        "d-indus-civilization"
+       ]
+      },
+      {
+       "name": "Чичен-Ица",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Шуруппак",
+       "modern": "Ирак",
+       "nodeIds": [
+        "i-cuneiform"
+       ]
+      },
+      {
+       "name": "Южная Месопотамия",
+       "modern": "Ирак",
+       "nodeIds": [
+        "d-mesopotamia-sumer"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-cuneiform",
+    "wiki-state",
+    "wiki-sumer",
+    "wiki-ancient-egypt",
+    "wiki-old-kingdom",
+    "wiki-hammurabi",
+    "wiki-babylonia",
+    "wiki-social-stratification"
+   ]
+  },
+  {
+   "id": "iron-age",
+   "title": "Железный век",
+   "icon": "🗡️",
+   "display": "ок. 3,2–2,5 тыс. лет назад",
+   "from_bp": 3200,
+   "to_bp": 2500,
+   "summary": "Железные технологии и рост империй: Ассирия, Ахемениды, греческие полисы.",
+   "highlights": [
+    "Новоассирийская империя",
+    "Держава Ахеменидов",
+    "Древнегреческие полисы"
+   ],
+   "cultural": "Распространение железа и рост империй.",
+   "transition": "→ Древние цивилизации",
+   "nodeIds": [
+    "h-trade-networks",
+    "f-myth",
+    "g-architecture",
+    "g-gilgamesh",
+    "i-cuneiform",
+    "i-alphabet",
+    "d-china-shang",
+    "d-egypt-new-kingdom",
+    "i-papyrus-codex",
+    "i-libraries",
+    "e-babylonian-math",
+    "d-america-olmec",
+    "h-state-power",
+    "d-mesopotamia-neoassyria",
+    "h-money",
+    "h-slavery",
+    "f-confucius",
+    "d-aegean-greece",
+    "f-buddha",
+    "d-persia-achaemenid",
+    "g-greek-theatre",
+    "h-athenian-democracy",
+    "d-rome-republic",
+    "d-america-maya",
+    "h-citizenship-law",
+    "i-postal"
+   ],
+   "nodeCount": 26,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [
+      "d-china-shang",
+      "d-egypt-new-kingdom",
+      "d-america-olmec",
+      "d-mesopotamia-neoassyria",
+      "d-aegean-greece",
+      "d-persia-achaemenid",
+      "d-rome-republic",
+      "d-america-maya"
+     ],
+     "count": 8
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [
+      "d-china-shang",
+      "d-egypt-new-kingdom",
+      "i-libraries",
+      "d-mesopotamia-neoassyria",
+      "d-aegean-greece",
+      "d-persia-achaemenid",
+      "g-greek-theatre",
+      "d-rome-republic",
+      "i-postal",
+      "h-state-power",
+      "h-athenian-democracy",
+      "h-citizenship-law"
+     ],
+     "count": 12
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [
+      "f-confucius",
+      "f-buddha"
+     ],
+     "count": 2
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "e-babylonian-math"
+     ],
+     "count": 1
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "i-cuneiform",
+      "i-alphabet",
+      "i-papyrus-codex",
+      "h-money"
+     ],
+     "count": 4
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [
+      "f-myth",
+      "f-confucius",
+      "f-buddha"
+     ],
+     "count": 3
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [
+      "f-myth",
+      "f-confucius",
+      "f-buddha"
+     ],
+     "count": 3
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-architecture",
+      "g-gilgamesh",
+      "g-greek-theatre"
+     ],
+     "count": 3
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [
+      "h-trade-networks",
+      "h-money",
+      "h-slavery"
+     ],
+     "count": 3
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Афины",
+       "modern": "Греция",
+       "nodeIds": [
+        "g-architecture",
+        "d-aegean-greece",
+        "g-greek-theatre",
+        "h-athenian-democracy"
+       ]
+      },
+      {
+       "name": "Ниневия",
+       "modern": "Ирак",
+       "nodeIds": [
+        "g-gilgamesh",
+        "d-mesopotamia-neoassyria"
+       ]
+      },
+      {
+       "name": "Аньян (Иньсюй)",
+       "modern": "Китай",
+       "nodeIds": [
+        "d-china-shang"
+       ]
+      },
+      {
+       "name": "Библ",
+       "modern": "Ливан",
+       "nodeIds": [
+        "i-alphabet"
+       ]
+      },
+      {
+       "name": "Бодхгая",
+       "modern": "Индия",
+       "nodeIds": [
+        "f-buddha"
+       ]
+      },
+      {
+       "name": "Вавилон",
+       "modern": "Ирак",
+       "nodeIds": [
+        "e-babylonian-math"
+       ]
+      },
+      {
+       "name": "Гиза",
+       "modern": "Египет",
+       "nodeIds": [
+        "g-architecture"
+       ]
+      },
+      {
+       "name": "Ла-Вента",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-olmec"
+       ]
+      },
+      {
+       "name": "Лидия",
+       "modern": "Турция",
+       "nodeIds": [
+        "h-money"
+       ]
+      },
+      {
+       "name": "Лумбини",
+       "modern": "Непал",
+       "nodeIds": [
+        "f-buddha"
+       ]
+      },
+      {
+       "name": "Обсидиан Меланезии",
+       "modern": "Папуа — Новая Гвинея",
+       "nodeIds": [
+        "h-trade-networks"
+       ]
+      },
+      {
+       "name": "Паленке",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Пасаргады",
+       "modern": "",
+       "nodeIds": [
+        "d-persia-achaemenid"
+       ]
+      },
+      {
+       "name": "Персеполь",
+       "modern": "Иран",
+       "nodeIds": [
+        "d-persia-achaemenid"
+       ]
+      },
+      {
+       "name": "Рим",
+       "modern": "Италия",
+       "nodeIds": [
+        "d-rome-republic"
+       ]
+      },
+      {
+       "name": "Сан-Лоренсо",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-olmec"
+       ]
+      },
+      {
+       "name": "Спарта",
+       "modern": "Греция",
+       "nodeIds": [
+        "d-aegean-greece"
+       ]
+      },
+      {
+       "name": "Тикаль",
+       "modern": "Гватемала",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Фивы",
+       "modern": "Луксор",
+       "nodeIds": [
+        "d-egypt-new-kingdom"
+       ]
+      },
+      {
+       "name": "Цюйфу",
+       "modern": "Китай",
+       "nodeIds": [
+        "f-confucius"
+       ]
+      },
+      {
+       "name": "Чичен-Ица",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Шуруппак",
+       "modern": "Ирак",
+       "nodeIds": [
+        "i-cuneiform"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-cuneiform",
+    "wiki-athenian-democracy",
+    "wiki-roman-republic",
+    "wiki-roman-law",
+    "wiki-trade",
+    "wiki-myth",
+    "wiki-history-of-architecture",
+    "wiki-old-kingdom"
+   ]
+  },
+  {
+   "id": "ancient-civilizations",
+   "title": "Древние цивилизации",
+   "icon": "🏛️",
+   "display": "ок. 3,3 тыс. — 500 до н. э.",
+   "from_bp": 5300,
+   "to_bp": 2500,
+   "summary": "Шумер, Аккад, Египет, Инд, Шан, Караль-Супе, ольмеки, минойцы и другие независимые центры.",
+   "highlights": [
+    "Древний Египет",
+    "Хараппская цивилизация",
+    "Шан (Инь)",
+    "Древняя Америка"
+   ],
+   "cultural": "Независимые цивилизационные центры мира.",
+   "transition": "→ Античность",
+   "nodeIds": [
+    "h-property",
+    "c-pastoralism",
+    "c-stratification",
+    "c-uruk",
+    "i-writing",
+    "d-egypt-hieroglyphs",
+    "c-state-formation",
+    "d-mesopotamia-sumer",
+    "d-egypt-old-kingdom",
+    "d-america-caral",
+    "d-indus-civilization",
+    "d-mesopotamia-akkad",
+    "d-aegean-minoan",
+    "h-trade-networks",
+    "h-code-hammurabi",
+    "d-mesopotamia-hammurabi",
+    "f-myth",
+    "g-architecture",
+    "g-gilgamesh",
+    "i-cuneiform",
+    "i-alphabet",
+    "d-china-shang",
+    "d-egypt-new-kingdom",
+    "i-papyrus-codex",
+    "i-libraries",
+    "e-babylonian-math",
+    "d-america-olmec",
+    "h-state-power",
+    "d-mesopotamia-neoassyria",
+    "h-money",
+    "h-slavery",
+    "f-confucius",
+    "d-aegean-greece",
+    "f-buddha",
+    "d-persia-achaemenid",
+    "g-greek-theatre",
+    "h-athenian-democracy",
+    "d-rome-republic",
+    "d-america-maya",
+    "h-citizenship-law",
+    "i-postal"
+   ],
+   "nodeCount": 41,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [
+      "c-uruk",
+      "d-mesopotamia-sumer",
+      "d-egypt-old-kingdom",
+      "d-america-caral",
+      "d-indus-civilization",
+      "d-mesopotamia-akkad",
+      "d-aegean-minoan",
+      "d-china-shang",
+      "d-egypt-new-kingdom",
+      "d-america-olmec",
+      "d-mesopotamia-neoassyria",
+      "d-aegean-greece",
+      "d-persia-achaemenid",
+      "d-rome-republic",
+      "d-america-maya"
+     ],
+     "count": 15
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [
+      "d-mesopotamia-sumer",
+      "d-egypt-old-kingdom",
+      "d-mesopotamia-akkad",
+      "d-china-shang",
+      "d-egypt-new-kingdom",
+      "i-libraries",
+      "d-mesopotamia-neoassyria",
+      "d-aegean-greece",
+      "d-persia-achaemenid",
+      "g-greek-theatre",
+      "d-rome-republic",
+      "i-postal",
+      "h-code-hammurabi",
+      "d-mesopotamia-hammurabi",
+      "h-state-power",
+      "h-athenian-democracy",
+      "h-citizenship-law"
+     ],
+     "count": 17
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [
+      "f-confucius",
+      "f-buddha"
+     ],
+     "count": 2
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "e-babylonian-math"
+     ],
+     "count": 1
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "i-writing",
+      "d-egypt-hieroglyphs",
+      "i-cuneiform",
+      "i-alphabet",
+      "i-papyrus-codex",
+      "h-money"
+     ],
+     "count": 6
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [
+      "f-myth",
+      "f-confucius",
+      "f-buddha"
+     ],
+     "count": 3
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [
+      "f-myth",
+      "f-confucius",
+      "f-buddha"
+     ],
+     "count": 3
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-architecture",
+      "g-gilgamesh",
+      "g-greek-theatre"
+     ],
+     "count": 3
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "h-property",
+      "c-pastoralism",
+      "c-stratification",
+      "c-uruk",
+      "c-state-formation"
+     ],
+     "count": 5
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [
+      "h-property",
+      "h-trade-networks",
+      "h-money",
+      "h-slavery"
+     ],
+     "count": 4
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Афины",
+       "modern": "Греция",
+       "nodeIds": [
+        "g-architecture",
+        "d-aegean-greece",
+        "g-greek-theatre",
+        "h-athenian-democracy"
+       ]
+      },
+      {
+       "name": "Вавилон",
+       "modern": "Ирак",
+       "nodeIds": [
+        "h-code-hammurabi",
+        "d-mesopotamia-hammurabi",
+        "e-babylonian-math"
+       ]
+      },
+      {
+       "name": "Урук",
+       "modern": "Ирак",
+       "nodeIds": [
+        "c-uruk",
+        "i-writing",
+        "d-mesopotamia-sumer"
+       ]
+      },
+      {
+       "name": "Гиза",
+       "modern": "Египет",
+       "nodeIds": [
+        "d-egypt-old-kingdom",
+        "g-architecture"
+       ]
+      },
+      {
+       "name": "Ниневия",
+       "modern": "Ирак",
+       "nodeIds": [
+        "g-gilgamesh",
+        "d-mesopotamia-neoassyria"
+       ]
+      },
+      {
+       "name": "Аньян (Иньсюй)",
+       "modern": "Китай",
+       "nodeIds": [
+        "d-china-shang"
+       ]
+      },
+      {
+       "name": "Библ",
+       "modern": "Ливан",
+       "nodeIds": [
+        "i-alphabet"
+       ]
+      },
+      {
+       "name": "Бодхгая",
+       "modern": "Индия",
+       "nodeIds": [
+        "f-buddha"
+       ]
+      },
+      {
+       "name": "Караль",
+       "modern": "Перу",
+       "nodeIds": [
+        "d-america-caral"
+       ]
+      },
+      {
+       "name": "Кносс",
+       "modern": "Греция",
+       "nodeIds": [
+        "d-aegean-minoan"
+       ]
+      },
+      {
+       "name": "Ла-Вента",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-olmec"
+       ]
+      },
+      {
+       "name": "Лидия",
+       "modern": "Турция",
+       "nodeIds": [
+        "h-money"
+       ]
+      },
+      {
+       "name": "Лумбини",
+       "modern": "Непал",
+       "nodeIds": [
+        "f-buddha"
+       ]
+      },
+      {
+       "name": "Мемфис",
+       "modern": "Египет",
+       "nodeIds": [
+        "d-egypt-old-kingdom"
+       ]
+      },
+      {
+       "name": "Мохенджо-Даро",
+       "modern": "Пакистан",
+       "nodeIds": [
+        "d-indus-civilization"
+       ]
+      },
+      {
+       "name": "Обсидиан Меланезии",
+       "modern": "Папуа — Новая Гвинея",
+       "nodeIds": [
+        "h-trade-networks"
+       ]
+      },
+      {
+       "name": "Паленке",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Пасаргады",
+       "modern": "",
+       "nodeIds": [
+        "d-persia-achaemenid"
+       ]
+      },
+      {
+       "name": "Персеполь",
+       "modern": "Иран",
+       "nodeIds": [
+        "d-persia-achaemenid"
+       ]
+      },
+      {
+       "name": "Рим",
+       "modern": "Италия",
+       "nodeIds": [
+        "d-rome-republic"
+       ]
+      },
+      {
+       "name": "Сан-Лоренсо",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-olmec"
+       ]
+      },
+      {
+       "name": "Спарта",
+       "modern": "Греция",
+       "nodeIds": [
+        "d-aegean-greece"
+       ]
+      },
+      {
+       "name": "Тикаль",
+       "modern": "Гватемала",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Ур",
+       "modern": "Ирак",
+       "nodeIds": [
+        "h-code-hammurabi"
+       ]
+      },
+      {
+       "name": "Фивы",
+       "modern": "Луксор",
+       "nodeIds": [
+        "d-egypt-new-kingdom"
+       ]
+      },
+      {
+       "name": "Хараппа",
+       "modern": "Пакистан",
+       "nodeIds": [
+        "d-indus-civilization"
+       ]
+      },
+      {
+       "name": "Цюйфу",
+       "modern": "Китай",
+       "nodeIds": [
+        "f-confucius"
+       ]
+      },
+      {
+       "name": "Чичен-Ица",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Шуруппак",
+       "modern": "Ирак",
+       "nodeIds": [
+        "i-cuneiform"
+       ]
+      },
+      {
+       "name": "Южная Месопотамия",
+       "modern": "Ирак",
+       "nodeIds": [
+        "d-mesopotamia-sumer"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-cuneiform",
+    "wiki-roman-law",
+    "wiki-uruk",
+    "wiki-state",
+    "wiki-sumer",
+    "wiki-ancient-egypt",
+    "wiki-old-kingdom",
+    "wiki-hammurabi"
+   ]
+  },
+  {
+   "id": "antiquity",
+   "title": "Античность",
+   "icon": "🏺",
+   "display": "ок. 800 до н. э. — 500 н. э.",
+   "from_bp": 2800,
+   "to_bp": 1500,
+   "summary": "Греческие полисы, эллинизм, Рим, Хань, Маурьи, Парфия и Сасаниды, Аксум.",
+   "highlights": [
+    "Афинская демократия",
+    "Римская республика и империя",
+    "Империя Хань",
+    "Империя Маурьев"
+   ],
+   "cultural": "Классическое наследие и имперские традиции.",
+   "transition": "→ Средневековье",
+   "nodeIds": [
+    "f-myth",
+    "g-architecture",
+    "i-cuneiform",
+    "i-papyrus-codex",
+    "i-libraries",
+    "e-babylonian-math",
+    "d-america-olmec",
+    "h-state-power",
+    "d-mesopotamia-neoassyria",
+    "h-money",
+    "h-slavery",
+    "f-confucius",
+    "d-aegean-greece",
+    "f-buddha",
+    "d-persia-achaemenid",
+    "f-socrates",
+    "g-greek-theatre",
+    "h-athenian-democracy",
+    "f-plato",
+    "e-hippocrates",
+    "f-aristotle",
+    "e-euclid",
+    "d-rome-republic",
+    "d-india-maurya",
+    "d-hellenistic",
+    "d-alexandria",
+    "d-america-maya",
+    "d-steppe-xiongnu",
+    "f-stoicism",
+    "h-citizenship-law",
+    "d-china-han",
+    "d-egypt-rosetta",
+    "d-rome-empire",
+    "i-paper",
+    "d-india-gupta",
+    "d-persia-sasanian",
+    "d-rome-fall",
+    "d-africa-aksum",
+    "i-postal",
+    "d-india-nalanda",
+    "d-byzantium-empire"
+   ],
+   "nodeCount": 41,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "d-rome-fall"
+     ],
+     "count": 1
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [
+      "d-america-olmec",
+      "d-mesopotamia-neoassyria",
+      "d-aegean-greece",
+      "d-persia-achaemenid",
+      "d-rome-republic",
+      "d-india-maurya",
+      "d-hellenistic",
+      "d-america-maya",
+      "d-steppe-xiongnu",
+      "d-china-han",
+      "d-rome-empire",
+      "d-india-gupta",
+      "d-persia-sasanian",
+      "d-africa-aksum",
+      "d-byzantium-empire"
+     ],
+     "count": 15
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [
+      "i-libraries",
+      "d-mesopotamia-neoassyria",
+      "d-aegean-greece",
+      "d-persia-achaemenid",
+      "g-greek-theatre",
+      "d-rome-republic",
+      "d-india-maurya",
+      "d-alexandria",
+      "d-steppe-xiongnu",
+      "d-china-han",
+      "d-rome-empire",
+      "d-india-gupta",
+      "d-persia-sasanian",
+      "d-africa-aksum",
+      "i-postal",
+      "d-india-nalanda",
+      "d-byzantium-empire",
+      "h-state-power",
+      "h-athenian-democracy",
+      "h-citizenship-law"
+     ],
+     "count": 20
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [
+      "f-confucius",
+      "f-buddha",
+      "f-socrates",
+      "f-plato",
+      "f-aristotle"
+     ],
+     "count": 5
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "e-babylonian-math",
+      "e-hippocrates",
+      "e-euclid"
+     ],
+     "count": 3
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "i-cuneiform",
+      "i-papyrus-codex",
+      "h-money",
+      "d-egypt-rosetta",
+      "i-paper"
+     ],
+     "count": 5
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [
+      "f-myth",
+      "f-confucius",
+      "f-buddha",
+      "f-socrates",
+      "f-plato",
+      "f-aristotle",
+      "f-stoicism"
+     ],
+     "count": 7
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [
+      "f-myth",
+      "f-confucius",
+      "f-buddha",
+      "d-india-maurya",
+      "d-persia-sasanian",
+      "d-india-nalanda",
+      "d-byzantium-empire"
+     ],
+     "count": 7
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-architecture",
+      "g-greek-theatre"
+     ],
+     "count": 2
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [
+      "h-money",
+      "h-slavery",
+      "d-africa-aksum"
+     ],
+     "count": 3
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Афины",
+       "modern": "Греция",
+       "nodeIds": [
+        "g-architecture",
+        "d-aegean-greece",
+        "f-socrates",
+        "g-greek-theatre",
+        "h-athenian-democracy",
+        "f-plato",
+        "f-aristotle"
+       ]
+      },
+      {
+       "name": "Александрия",
+       "modern": "Египет",
+       "nodeIds": [
+        "e-euclid",
+        "d-alexandria"
+       ]
+      },
+      {
+       "name": "Константинополь",
+       "modern": "Стамбул",
+       "nodeIds": [
+        "d-rome-empire",
+        "d-byzantium-empire"
+       ]
+      },
+      {
+       "name": "Рим",
+       "modern": "Италия",
+       "nodeIds": [
+        "d-rome-republic",
+        "d-rome-empire"
+       ]
+      },
+      {
+       "name": "Аксум",
+       "modern": "Эфиопия",
+       "nodeIds": [
+        "d-africa-aksum"
+       ]
+      },
+      {
+       "name": "Бодхгая",
+       "modern": "Индия",
+       "nodeIds": [
+        "f-buddha"
+       ]
+      },
+      {
+       "name": "Вавилон",
+       "modern": "Ирак",
+       "nodeIds": [
+        "e-babylonian-math"
+       ]
+      },
+      {
+       "name": "Гиза",
+       "modern": "Египет",
+       "nodeIds": [
+        "g-architecture"
+       ]
+      },
+      {
+       "name": "Кос",
+       "modern": "Греция",
+       "nodeIds": [
+        "e-hippocrates"
+       ]
+      },
+      {
+       "name": "Ктесифон",
+       "modern": "Ирак",
+       "nodeIds": [
+        "d-persia-sasanian"
+       ]
+      },
+      {
+       "name": "Ла-Вента",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-olmec"
+       ]
+      },
+      {
+       "name": "Лидия",
+       "modern": "Турция",
+       "nodeIds": [
+        "h-money"
+       ]
+      },
+      {
+       "name": "Лоян",
+       "modern": "",
+       "nodeIds": [
+        "d-china-han"
+       ]
+      },
+      {
+       "name": "Лумбини",
+       "modern": "Непал",
+       "nodeIds": [
+        "f-buddha"
+       ]
+      },
+      {
+       "name": "Наланда",
+       "modern": "Индия",
+       "nodeIds": [
+        "d-india-nalanda"
+       ]
+      },
+      {
+       "name": "Ниневия",
+       "modern": "Ирак",
+       "nodeIds": [
+        "d-mesopotamia-neoassyria"
+       ]
+      },
+      {
+       "name": "Паленке",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Пасаргады",
+       "modern": "",
+       "nodeIds": [
+        "d-persia-achaemenid"
+       ]
+      },
+      {
+       "name": "Паталипутра",
+       "modern": "Индия",
+       "nodeIds": [
+        "d-india-maurya"
+       ]
+      },
+      {
+       "name": "Персеполь",
+       "modern": "Иран",
+       "nodeIds": [
+        "d-persia-achaemenid"
+       ]
+      },
+      {
+       "name": "Розетта (Рашид)",
+       "modern": "Египет",
+       "nodeIds": [
+        "d-egypt-rosetta"
+       ]
+      },
+      {
+       "name": "Сан-Лоренсо",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-olmec"
+       ]
+      },
+      {
+       "name": "Спарта",
+       "modern": "Греция",
+       "nodeIds": [
+        "d-aegean-greece"
+       ]
+      },
+      {
+       "name": "Тикаль",
+       "modern": "Гватемала",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Цюйфу",
+       "modern": "Китай",
+       "nodeIds": [
+        "f-confucius"
+       ]
+      },
+      {
+       "name": "Чанъань",
+       "modern": "Сиань",
+       "nodeIds": [
+        "d-china-han"
+       ]
+      },
+      {
+       "name": "Чичен-Ица",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Шуруппак",
+       "modern": "Ирак",
+       "nodeIds": [
+        "i-cuneiform"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-library-alexandria",
+    "wiki-roman-law",
+    "wiki-cuneiform",
+    "wiki-athenian-democracy",
+    "wiki-roman-republic",
+    "wiki-papermaking",
+    "wiki-myth",
+    "wiki-history-of-architecture"
+   ]
+  },
+  {
+   "id": "middle-ages",
+   "title": "Средневековье",
+   "icon": "🏰",
+   "display": "ок. 500–1500 н. э.",
+   "from_bp": 1500,
+   "to_bp": 500,
+   "summary": "Византия, Арабский халифат, Каролинги, Киевская Русь, Сун, Монголы, Мали, Ангкор.",
+   "highlights": [
+    "Аббасидский халифат",
+    "Византийская империя",
+    "Империя Сун",
+    "Монгольская империя"
+   ],
+   "cultural": "Передача знаний между цивилизациями.",
+   "transition": "→ Возрождение",
+   "nodeIds": [
+    "h-state-power",
+    "h-slavery",
+    "d-america-maya",
+    "i-paper",
+    "d-india-gupta",
+    "d-persia-sasanian",
+    "d-africa-aksum",
+    "d-rome-law",
+    "e-indian-zero",
+    "i-postal",
+    "d-india-nalanda",
+    "e-al-khwarizmi",
+    "d-europe-carolingian",
+    "d-arab-translation-movement",
+    "d-byzantium-empire",
+    "d-arab-abbasid",
+    "i-printing-east",
+    "d-russia-kievan",
+    "d-khmer-angkor",
+    "d-china-song",
+    "d-arab-ibn-rushd",
+    "f-ibn-rushd-philosophy",
+    "d-europe-university",
+    "d-europe-magna-carta",
+    "h-magna-carta-law",
+    "g-gothic",
+    "f-scholasticism",
+    "d-steppe-mongol",
+    "d-africa-mali",
+    "d-byzantium-1453",
+    "g-print-culture",
+    "i-printing-press",
+    "d-america-aztec",
+    "d-america-inca",
+    "g-renaissance-art",
+    "d-ottoman-empire",
+    "d-korea-joseon",
+    "d-colonial-empires",
+    "h-colonialism"
+   ],
+   "nodeCount": 39,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "d-arab-translation-movement",
+      "d-byzantium-1453"
+     ],
+     "count": 2
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [
+      "d-america-maya",
+      "d-india-gupta",
+      "d-persia-sasanian",
+      "d-africa-aksum",
+      "d-europe-carolingian",
+      "d-byzantium-empire",
+      "d-arab-abbasid",
+      "d-russia-kievan",
+      "d-khmer-angkor",
+      "d-china-song",
+      "d-steppe-mongol",
+      "d-africa-mali",
+      "d-america-aztec",
+      "d-america-inca",
+      "d-ottoman-empire",
+      "d-korea-joseon",
+      "d-colonial-empires"
+     ],
+     "count": 17
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [
+      "d-india-gupta",
+      "d-persia-sasanian",
+      "d-africa-aksum",
+      "i-postal",
+      "d-india-nalanda",
+      "d-europe-carolingian",
+      "d-byzantium-empire",
+      "d-khmer-angkor",
+      "d-china-song",
+      "d-europe-university",
+      "d-steppe-mongol",
+      "d-africa-mali",
+      "d-america-aztec",
+      "d-america-inca",
+      "d-ottoman-empire",
+      "d-korea-joseon",
+      "d-colonial-empires",
+      "h-state-power",
+      "d-rome-law",
+      "d-europe-magna-carta",
+      "h-magna-carta-law"
+     ],
+     "count": 21
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [
+      "d-arab-ibn-rushd",
+      "f-ibn-rushd-philosophy"
+     ],
+     "count": 2
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "e-indian-zero",
+      "e-al-khwarizmi"
+     ],
+     "count": 2
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "i-paper",
+      "i-printing-east",
+      "g-print-culture",
+      "i-printing-press"
+     ],
+     "count": 4
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [
+      "f-ibn-rushd-philosophy",
+      "f-scholasticism"
+     ],
+     "count": 2
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [
+      "d-persia-sasanian",
+      "d-india-nalanda",
+      "d-byzantium-empire",
+      "d-russia-kievan",
+      "f-ibn-rushd-philosophy"
+     ],
+     "count": 5
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-gothic",
+      "g-print-culture",
+      "g-renaissance-art"
+     ],
+     "count": 3
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "h-colonialism"
+     ],
+     "count": 1
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [
+      "h-slavery",
+      "d-africa-aksum",
+      "d-china-song",
+      "d-africa-mali"
+     ],
+     "count": 4
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Багдад",
+       "modern": "Ирак",
+       "nodeIds": [
+        "e-al-khwarizmi",
+        "d-arab-translation-movement",
+        "d-arab-abbasid"
+       ]
+      },
+      {
+       "name": "Константинополь",
+       "modern": "Стамбул",
+       "nodeIds": [
+        "d-rome-law",
+        "d-byzantium-empire",
+        "d-byzantium-1453"
+       ]
+      },
+      {
+       "name": "Париж",
+       "modern": "Франция",
+       "nodeIds": [
+        "d-europe-university",
+        "g-gothic",
+        "f-scholasticism"
+       ]
+      },
+      {
+       "name": "Кайфэн",
+       "modern": "Китай",
+       "nodeIds": [
+        "i-printing-east",
+        "d-china-song"
+       ]
+      },
+      {
+       "name": "Кордова",
+       "modern": "Испания",
+       "nodeIds": [
+        "d-arab-ibn-rushd",
+        "f-ibn-rushd-philosophy"
+       ]
+      },
+      {
+       "name": "Майнц",
+       "modern": "Германия",
+       "nodeIds": [
+        "g-print-culture",
+        "i-printing-press"
+       ]
+      },
+      {
+       "name": "Раннимид",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "d-europe-magna-carta",
+        "h-magna-carta-law"
+       ]
+      },
+      {
+       "name": "Аксум",
+       "modern": "Эфиопия",
+       "nodeIds": [
+        "d-africa-aksum"
+       ]
+      },
+      {
+       "name": "Ангкор",
+       "modern": "Камбоджа",
+       "nodeIds": [
+        "d-khmer-angkor"
+       ]
+      },
+      {
+       "name": "Ахен",
+       "modern": "Германия",
+       "nodeIds": [
+        "d-europe-carolingian"
+       ]
+      },
+      {
+       "name": "Болонья",
+       "modern": "Италия",
+       "nodeIds": [
+        "d-europe-university"
+       ]
+      },
+      {
+       "name": "Каракорум",
+       "modern": "Монголия",
+       "nodeIds": [
+        "d-steppe-mongol"
+       ]
+      },
+      {
+       "name": "Киев",
+       "modern": "Украина",
+       "nodeIds": [
+        "d-russia-kievan"
+       ]
+      },
+      {
+       "name": "Корея",
+       "modern": "",
+       "nodeIds": [
+        "i-printing-east"
+       ]
+      },
+      {
+       "name": "Ктесифон",
+       "modern": "Ирак",
+       "nodeIds": [
+        "d-persia-sasanian"
+       ]
+      },
+      {
+       "name": "Куско",
+       "modern": "Перу",
+       "nodeIds": [
+        "d-america-inca"
+       ]
+      },
+      {
+       "name": "Мачу-Пикчу",
+       "modern": "Перу",
+       "nodeIds": [
+        "d-america-inca"
+       ]
+      },
+      {
+       "name": "Наланда",
+       "modern": "Индия",
+       "nodeIds": [
+        "d-india-nalanda"
+       ]
+      },
+      {
+       "name": "Ниани",
+       "modern": "Мали",
+       "nodeIds": [
+        "d-africa-mali"
+       ]
+      },
+      {
+       "name": "Оксфорд",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "f-scholasticism"
+       ]
+      },
+      {
+       "name": "Паленке",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Стамбул",
+       "modern": "Турция",
+       "nodeIds": [
+        "d-ottoman-empire"
+       ]
+      },
+      {
+       "name": "Теночтитлан",
+       "modern": "Мехико",
+       "nodeIds": [
+        "d-america-aztec"
+       ]
+      },
+      {
+       "name": "Тикаль",
+       "modern": "Гватемала",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Тимбукту",
+       "modern": "Мали",
+       "nodeIds": [
+        "d-africa-mali"
+       ]
+      },
+      {
+       "name": "Флоренция",
+       "modern": "Италия",
+       "nodeIds": [
+        "g-renaissance-art"
+       ]
+      },
+      {
+       "name": "Хансон (Сеул)",
+       "modern": "Южная Корея",
+       "nodeIds": [
+        "d-korea-joseon"
+       ]
+      },
+      {
+       "name": "Ханчжоу",
+       "modern": "",
+       "nodeIds": [
+        "d-china-song"
+       ]
+      },
+      {
+       "name": "Чичен-Ица",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "sep-ibn-rushd",
+    "wiki-printing-in-east-asia",
+    "wiki-indian-mathematics",
+    "wiki-abbasid",
+    "wiki-medieval-university",
+    "wiki-history-of-science",
+    "wiki-magna-carta",
+    "wiki-printing-press"
+   ]
+  },
+  {
+   "id": "renaissance",
+   "title": "Возрождение",
+   "icon": "🎨",
+   "display": "ок. XIV–XVI века",
+   "from_bp": 700,
+   "to_bp": 400,
+   "summary": "Возрождение античного наследия, гуманизм, печатная культура, искусство.",
+   "highlights": [
+    "Искусство Возрождения",
+    "Книгопечатание Гутенберга",
+    "Гелиоцентризм Коперника"
+   ],
+   "cultural": "Гуманистический поворот европейской культуры.",
+   "transition": "→ Раннее Новое время",
+   "nodeIds": [
+    "h-state-power",
+    "h-slavery",
+    "d-america-maya",
+    "i-postal",
+    "d-byzantium-empire",
+    "i-printing-east",
+    "d-khmer-angkor",
+    "f-scholasticism",
+    "d-steppe-mongol",
+    "d-africa-mali",
+    "d-byzantium-1453",
+    "g-print-culture",
+    "i-printing-press",
+    "d-america-aztec",
+    "d-america-inca",
+    "g-renaissance-art",
+    "e-copernicus",
+    "e-galileo",
+    "d-ottoman-empire",
+    "f-descartes",
+    "d-korea-joseon",
+    "d-colonial-empires",
+    "h-colonialism",
+    "d-japan-edo",
+    "h-capitalism"
+   ],
+   "nodeCount": 25,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "d-byzantium-1453"
+     ],
+     "count": 1
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [
+      "d-america-maya",
+      "d-byzantium-empire",
+      "d-khmer-angkor",
+      "d-steppe-mongol",
+      "d-africa-mali",
+      "d-america-aztec",
+      "d-america-inca",
+      "d-ottoman-empire",
+      "d-korea-joseon",
+      "d-colonial-empires",
+      "d-japan-edo"
+     ],
+     "count": 11
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [
+      "i-postal",
+      "d-byzantium-empire",
+      "d-khmer-angkor",
+      "d-steppe-mongol",
+      "d-africa-mali",
+      "d-america-aztec",
+      "d-america-inca",
+      "d-ottoman-empire",
+      "d-korea-joseon",
+      "d-colonial-empires",
+      "h-state-power"
+     ],
+     "count": 11
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [
+      "f-descartes"
+     ],
+     "count": 1
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "e-copernicus",
+      "e-galileo"
+     ],
+     "count": 2
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "i-printing-east",
+      "g-print-culture",
+      "i-printing-press"
+     ],
+     "count": 3
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [
+      "f-scholasticism",
+      "f-descartes"
+     ],
+     "count": 2
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [
+      "d-byzantium-empire"
+     ],
+     "count": 1
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-print-culture",
+      "g-renaissance-art"
+     ],
+     "count": 2
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "h-colonialism"
+     ],
+     "count": 1
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [
+      "h-slavery",
+      "d-africa-mali",
+      "h-capitalism"
+     ],
+     "count": 3
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Константинополь",
+       "modern": "Стамбул",
+       "nodeIds": [
+        "d-byzantium-empire",
+        "d-byzantium-1453"
+       ]
+      },
+      {
+       "name": "Майнц",
+       "modern": "Германия",
+       "nodeIds": [
+        "g-print-culture",
+        "i-printing-press"
+       ]
+      },
+      {
+       "name": "Париж",
+       "modern": "Франция",
+       "nodeIds": [
+        "f-scholasticism",
+        "f-descartes"
+       ]
+      },
+      {
+       "name": "Амстердам",
+       "modern": "Нидерланды",
+       "nodeIds": [
+        "h-capitalism"
+       ]
+      },
+      {
+       "name": "Ангкор",
+       "modern": "Камбоджа",
+       "nodeIds": [
+        "d-khmer-angkor"
+       ]
+      },
+      {
+       "name": "Кайфэн",
+       "modern": "Китай",
+       "nodeIds": [
+        "i-printing-east"
+       ]
+      },
+      {
+       "name": "Каракорум",
+       "modern": "Монголия",
+       "nodeIds": [
+        "d-steppe-mongol"
+       ]
+      },
+      {
+       "name": "Корея",
+       "modern": "",
+       "nodeIds": [
+        "i-printing-east"
+       ]
+      },
+      {
+       "name": "Куско",
+       "modern": "Перу",
+       "nodeIds": [
+        "d-america-inca"
+       ]
+      },
+      {
+       "name": "Лейден",
+       "modern": "Нидерланды",
+       "nodeIds": [
+        "f-descartes"
+       ]
+      },
+      {
+       "name": "Лондон",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "h-capitalism"
+       ]
+      },
+      {
+       "name": "Мачу-Пикчу",
+       "modern": "Перу",
+       "nodeIds": [
+        "d-america-inca"
+       ]
+      },
+      {
+       "name": "Ниани",
+       "modern": "Мали",
+       "nodeIds": [
+        "d-africa-mali"
+       ]
+      },
+      {
+       "name": "Оксфорд",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "f-scholasticism"
+       ]
+      },
+      {
+       "name": "Падуя",
+       "modern": "Италия",
+       "nodeIds": [
+        "e-galileo"
+       ]
+      },
+      {
+       "name": "Паленке",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Стамбул",
+       "modern": "Турция",
+       "nodeIds": [
+        "d-ottoman-empire"
+       ]
+      },
+      {
+       "name": "Теночтитлан",
+       "modern": "Мехико",
+       "nodeIds": [
+        "d-america-aztec"
+       ]
+      },
+      {
+       "name": "Тикаль",
+       "modern": "Гватемала",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Тимбукту",
+       "modern": "Мали",
+       "nodeIds": [
+        "d-africa-mali"
+       ]
+      },
+      {
+       "name": "Флоренция",
+       "modern": "Италия",
+       "nodeIds": [
+        "g-renaissance-art"
+       ]
+      },
+      {
+       "name": "Фромборк",
+       "modern": "Польша",
+       "nodeIds": [
+        "e-copernicus"
+       ]
+      },
+      {
+       "name": "Хансон (Сеул)",
+       "modern": "Южная Корея",
+       "nodeIds": [
+        "d-korea-joseon"
+       ]
+      },
+      {
+       "name": "Чичен-Ица",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Эдо",
+       "modern": "Токио",
+       "nodeIds": [
+        "d-japan-edo"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-printing-in-east-asia",
+    "wiki-printing-press",
+    "wiki-colonial-empire",
+    "wiki-scramble-africa",
+    "wiki-state",
+    "wiki-empire",
+    "wiki-history-of-slavery",
+    "wiki-atlantic-slave-trade"
+   ]
+  },
+  {
+   "id": "early-modern",
+   "title": "Раннее Новое время",
+   "icon": "🧭",
+   "display": "ок. 1500–1750 годы",
+   "from_bp": 500,
+   "to_bp": 250,
+   "summary": "Великие географические открытия, Реформация, колониальные империи, научная революция.",
+   "highlights": [
+    "Колониальные империи",
+    "Османская империя",
+    "Ньютон",
+    "Вестфальский мир"
+   ],
+   "cultural": "Формирование глобальных связей и национальных государств.",
+   "transition": "→ Просвещение",
+   "nodeIds": [
+    "h-state-power",
+    "h-slavery",
+    "d-america-maya",
+    "i-postal",
+    "d-africa-mali",
+    "d-america-inca",
+    "g-renaissance-art",
+    "e-copernicus",
+    "e-galileo",
+    "d-ottoman-empire",
+    "f-descartes",
+    "e-harvey",
+    "d-korea-joseon",
+    "h-westphalia",
+    "e-newton",
+    "f-locke-hume",
+    "d-colonial-empires",
+    "h-colonialism",
+    "d-japan-edo",
+    "f-enlightenment",
+    "e-steam-engine",
+    "h-capitalism",
+    "f-kant",
+    "f-hegel",
+    "h-scientific-revolution-politics",
+    "d-russia-empire",
+    "h-nationalism",
+    "h-democracy-modern"
+   ],
+   "nodeCount": 28,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "h-westphalia"
+     ],
+     "count": 1
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [
+      "d-america-maya",
+      "d-africa-mali",
+      "d-america-inca",
+      "d-ottoman-empire",
+      "d-korea-joseon",
+      "d-colonial-empires",
+      "d-japan-edo",
+      "d-russia-empire"
+     ],
+     "count": 8
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [
+      "i-postal",
+      "d-africa-mali",
+      "d-america-inca",
+      "d-ottoman-empire",
+      "d-korea-joseon",
+      "d-colonial-empires",
+      "d-russia-empire",
+      "h-state-power"
+     ],
+     "count": 8
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [
+      "f-descartes",
+      "f-locke-hume",
+      "f-kant",
+      "f-hegel"
+     ],
+     "count": 4
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "e-copernicus",
+      "e-galileo",
+      "e-harvey",
+      "e-newton"
+     ],
+     "count": 4
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "e-steam-engine"
+     ],
+     "count": 1
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [
+      "f-descartes",
+      "f-locke-hume",
+      "f-enlightenment",
+      "f-kant",
+      "f-hegel"
+     ],
+     "count": 5
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-renaissance-art"
+     ],
+     "count": 1
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "h-colonialism",
+      "h-scientific-revolution-politics",
+      "h-nationalism",
+      "h-democracy-modern"
+     ],
+     "count": 4
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [
+      "h-slavery",
+      "d-africa-mali",
+      "h-capitalism"
+     ],
+     "count": 3
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Лондон",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "f-locke-hume",
+        "h-capitalism"
+       ]
+      },
+      {
+       "name": "Амстердам",
+       "modern": "Нидерланды",
+       "nodeIds": [
+        "h-capitalism"
+       ]
+      },
+      {
+       "name": "Берлин",
+       "modern": "Германия",
+       "nodeIds": [
+        "f-hegel"
+       ]
+      },
+      {
+       "name": "Кембридж",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "e-newton"
+       ]
+      },
+      {
+       "name": "Куско",
+       "modern": "Перу",
+       "nodeIds": [
+        "d-america-inca"
+       ]
+      },
+      {
+       "name": "Кёнигсберг",
+       "modern": "Калининград",
+       "nodeIds": [
+        "f-kant"
+       ]
+      },
+      {
+       "name": "Лейден",
+       "modern": "Нидерланды",
+       "nodeIds": [
+        "f-descartes"
+       ]
+      },
+      {
+       "name": "Манчестер",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "h-scientific-revolution-politics"
+       ]
+      },
+      {
+       "name": "Мачу-Пикчу",
+       "modern": "Перу",
+       "nodeIds": [
+        "d-america-inca"
+       ]
+      },
+      {
+       "name": "Мюнстер",
+       "modern": "Германия",
+       "nodeIds": [
+        "h-westphalia"
+       ]
+      },
+      {
+       "name": "Ниани",
+       "modern": "Мали",
+       "nodeIds": [
+        "d-africa-mali"
+       ]
+      },
+      {
+       "name": "Оснабрюк",
+       "modern": "Германия",
+       "nodeIds": [
+        "h-westphalia"
+       ]
+      },
+      {
+       "name": "Падуя",
+       "modern": "Италия",
+       "nodeIds": [
+        "e-galileo"
+       ]
+      },
+      {
+       "name": "Паленке",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Париж",
+       "modern": "Франция",
+       "nodeIds": [
+        "f-descartes"
+       ]
+      },
+      {
+       "name": "Санкт-Петербург",
+       "modern": "Россия",
+       "nodeIds": [
+        "d-russia-empire"
+       ]
+      },
+      {
+       "name": "Стамбул",
+       "modern": "Турция",
+       "nodeIds": [
+        "d-ottoman-empire"
+       ]
+      },
+      {
+       "name": "Тикаль",
+       "modern": "Гватемала",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Тимбукту",
+       "modern": "Мали",
+       "nodeIds": [
+        "d-africa-mali"
+       ]
+      },
+      {
+       "name": "Флоренция",
+       "modern": "Италия",
+       "nodeIds": [
+        "g-renaissance-art"
+       ]
+      },
+      {
+       "name": "Фромборк",
+       "modern": "Польша",
+       "nodeIds": [
+        "e-copernicus"
+       ]
+      },
+      {
+       "name": "Хансон (Сеул)",
+       "modern": "Южная Корея",
+       "nodeIds": [
+        "d-korea-joseon"
+       ]
+      },
+      {
+       "name": "Чичен-Ица",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Эдинбург",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "f-locke-hume"
+       ]
+      },
+      {
+       "name": "Эдо",
+       "modern": "Токио",
+       "nodeIds": [
+        "d-japan-edo"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-colonial-empire",
+    "wiki-scramble-africa",
+    "wiki-industrial-revolution",
+    "wiki-state",
+    "wiki-empire",
+    "wiki-history-of-slavery",
+    "wiki-atlantic-slave-trade",
+    "wiki-maya"
+   ]
+  },
+  {
+   "id": "enlightenment",
+   "title": "Просвещение",
+   "icon": "🕯️",
+   "display": "ок. 1680–1800 годы",
+   "from_bp": 340,
+   "to_bp": 200,
+   "summary": "Разум, права человека, энциклопедии, критика традиции; Французская революция.",
+   "highlights": [
+    "Просвещение",
+    "Кант",
+    "Французская революция",
+    "Современная демократия"
+   ],
+   "cultural": "Идеи разума, прав и свобод.",
+   "transition": "→ Промышленная революция",
+   "nodeIds": [
+    "h-state-power",
+    "h-slavery",
+    "d-america-maya",
+    "i-postal",
+    "d-ottoman-empire",
+    "d-korea-joseon",
+    "e-newton",
+    "f-locke-hume",
+    "d-colonial-empires",
+    "h-colonialism",
+    "d-japan-edo",
+    "f-enlightenment",
+    "e-steam-engine",
+    "h-capitalism",
+    "f-kant",
+    "h-french-revolution",
+    "f-hegel",
+    "h-scientific-revolution-politics",
+    "d-russia-empire",
+    "g-photography",
+    "f-kierkegaard",
+    "h-nationalism",
+    "h-democracy-modern",
+    "e-electricity-grid",
+    "f-marx"
+   ],
+   "nodeCount": 25,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "h-french-revolution"
+     ],
+     "count": 1
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [
+      "d-america-maya",
+      "d-ottoman-empire",
+      "d-korea-joseon",
+      "d-colonial-empires",
+      "d-japan-edo",
+      "d-russia-empire"
+     ],
+     "count": 6
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [
+      "i-postal",
+      "d-ottoman-empire",
+      "d-korea-joseon",
+      "d-colonial-empires",
+      "d-russia-empire",
+      "h-state-power"
+     ],
+     "count": 6
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [
+      "f-locke-hume",
+      "f-kant",
+      "f-hegel",
+      "f-kierkegaard",
+      "f-marx"
+     ],
+     "count": 5
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "e-newton"
+     ],
+     "count": 1
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "e-steam-engine",
+      "g-photography",
+      "e-electricity-grid"
+     ],
+     "count": 3
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [
+      "f-locke-hume",
+      "f-enlightenment",
+      "f-kant",
+      "f-hegel",
+      "f-kierkegaard",
+      "f-marx"
+     ],
+     "count": 6
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [
+      "f-kierkegaard"
+     ],
+     "count": 1
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-photography"
+     ],
+     "count": 1
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "h-colonialism",
+      "h-french-revolution",
+      "h-scientific-revolution-politics",
+      "h-nationalism",
+      "h-democracy-modern"
+     ],
+     "count": 5
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [
+      "h-slavery",
+      "h-capitalism",
+      "f-marx"
+     ],
+     "count": 3
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Лондон",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "f-locke-hume",
+        "h-capitalism",
+        "f-marx"
+       ]
+      },
+      {
+       "name": "Амстердам",
+       "modern": "Нидерланды",
+       "nodeIds": [
+        "h-capitalism"
+       ]
+      },
+      {
+       "name": "Берлин",
+       "modern": "Германия",
+       "nodeIds": [
+        "f-hegel"
+       ]
+      },
+      {
+       "name": "Кембридж",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "e-newton"
+       ]
+      },
+      {
+       "name": "Копенгаген",
+       "modern": "Дания",
+       "nodeIds": [
+        "f-kierkegaard"
+       ]
+      },
+      {
+       "name": "Кёнигсберг",
+       "modern": "Калининград",
+       "nodeIds": [
+        "f-kant"
+       ]
+      },
+      {
+       "name": "Манчестер",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "h-scientific-revolution-politics"
+       ]
+      },
+      {
+       "name": "Паленке",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Париж",
+       "modern": "Франция",
+       "nodeIds": [
+        "h-french-revolution"
+       ]
+      },
+      {
+       "name": "Санкт-Петербург",
+       "modern": "Россия",
+       "nodeIds": [
+        "d-russia-empire"
+       ]
+      },
+      {
+       "name": "Стамбул",
+       "modern": "Турция",
+       "nodeIds": [
+        "d-ottoman-empire"
+       ]
+      },
+      {
+       "name": "Тикаль",
+       "modern": "Гватемала",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Хансон (Сеул)",
+       "modern": "Южная Корея",
+       "nodeIds": [
+        "d-korea-joseon"
+       ]
+      },
+      {
+       "name": "Чичен-Ица",
+       "modern": "Мексика",
+       "nodeIds": [
+        "d-america-maya"
+       ]
+      },
+      {
+       "name": "Эдинбург",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "f-locke-hume"
+       ]
+      },
+      {
+       "name": "Эдо",
+       "modern": "Токио",
+       "nodeIds": [
+        "d-japan-edo"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-colonial-empire",
+    "wiki-scramble-africa",
+    "wiki-industrial-revolution",
+    "wiki-state",
+    "wiki-empire",
+    "wiki-history-of-slavery",
+    "wiki-atlantic-slave-trade",
+    "wiki-maya"
+   ]
+  },
+  {
+   "id": "industrial-revolution",
+   "title": "Промышленная революция",
+   "icon": "🏭",
+   "display": "ок. 1760–1870 годы",
+   "from_bp": 270,
+   "to_bp": 150,
+   "summary": "Паровая машина, фабрики, железные дороги, урбанизация и социальные изменения.",
+   "highlights": [
+    "Паровая машина",
+    "Промышленная революция и социальные изменения",
+    "Капитализм"
+   ],
+   "cultural": "Индустриализация и новое общество.",
+   "transition": "→ XIX век",
+   "nodeIds": [
+    "h-state-power",
+    "h-slavery",
+    "i-postal",
+    "d-ottoman-empire",
+    "d-korea-joseon",
+    "f-locke-hume",
+    "d-colonial-empires",
+    "h-colonialism",
+    "d-japan-edo",
+    "f-enlightenment",
+    "e-steam-engine",
+    "h-capitalism",
+    "f-kant",
+    "h-french-revolution",
+    "f-hegel",
+    "h-scientific-revolution-politics",
+    "d-russia-empire",
+    "g-photography",
+    "f-kierkegaard",
+    "h-nationalism",
+    "h-democracy-modern",
+    "e-telegraph",
+    "e-electricity-grid",
+    "f-marx",
+    "i-telegraph",
+    "e-darwin",
+    "e-maxwell",
+    "e-mendel",
+    "h-socialism-marxism",
+    "i-telephone",
+    "e-telephone-radio",
+    "f-freud",
+    "f-husserl"
+   ],
+   "nodeCount": 33,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "h-french-revolution"
+     ],
+     "count": 1
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [
+      "d-ottoman-empire",
+      "d-korea-joseon",
+      "d-colonial-empires",
+      "d-japan-edo",
+      "d-russia-empire"
+     ],
+     "count": 5
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [
+      "i-postal",
+      "d-ottoman-empire",
+      "d-korea-joseon",
+      "d-colonial-empires",
+      "d-russia-empire",
+      "h-state-power"
+     ],
+     "count": 6
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [
+      "f-locke-hume",
+      "f-kant",
+      "f-hegel",
+      "f-kierkegaard",
+      "f-marx",
+      "f-freud",
+      "f-husserl"
+     ],
+     "count": 7
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "e-darwin",
+      "e-maxwell",
+      "e-mendel"
+     ],
+     "count": 3
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "e-steam-engine",
+      "g-photography",
+      "e-telegraph",
+      "e-electricity-grid",
+      "i-telegraph",
+      "i-telephone",
+      "e-telephone-radio"
+     ],
+     "count": 7
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [
+      "f-locke-hume",
+      "f-enlightenment",
+      "f-kant",
+      "f-hegel",
+      "f-kierkegaard",
+      "f-marx",
+      "f-freud",
+      "f-husserl"
+     ],
+     "count": 8
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [
+      "f-kierkegaard"
+     ],
+     "count": 1
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-photography"
+     ],
+     "count": 1
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "h-colonialism",
+      "h-french-revolution",
+      "h-scientific-revolution-politics",
+      "h-nationalism",
+      "h-democracy-modern",
+      "h-socialism-marxism"
+     ],
+     "count": 6
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [
+      "h-slavery",
+      "h-capitalism",
+      "f-marx"
+     ],
+     "count": 3
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Лондон",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "f-locke-hume",
+        "h-capitalism",
+        "f-marx",
+        "e-darwin"
+       ]
+      },
+      {
+       "name": "Амстердам",
+       "modern": "Нидерланды",
+       "nodeIds": [
+        "h-capitalism"
+       ]
+      },
+      {
+       "name": "Берлин",
+       "modern": "Германия",
+       "nodeIds": [
+        "f-hegel"
+       ]
+      },
+      {
+       "name": "Брно",
+       "modern": "Чехия",
+       "nodeIds": [
+        "e-mendel"
+       ]
+      },
+      {
+       "name": "Вена",
+       "modern": "Австрия",
+       "nodeIds": [
+        "f-freud"
+       ]
+      },
+      {
+       "name": "Копенгаген",
+       "modern": "Дания",
+       "nodeIds": [
+        "f-kierkegaard"
+       ]
+      },
+      {
+       "name": "Кёнигсберг",
+       "modern": "Калининград",
+       "nodeIds": [
+        "f-kant"
+       ]
+      },
+      {
+       "name": "Манчестер",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "h-scientific-revolution-politics"
+       ]
+      },
+      {
+       "name": "Париж",
+       "modern": "Франция",
+       "nodeIds": [
+        "h-french-revolution"
+       ]
+      },
+      {
+       "name": "Санкт-Петербург",
+       "modern": "Россия",
+       "nodeIds": [
+        "d-russia-empire"
+       ]
+      },
+      {
+       "name": "Стамбул",
+       "modern": "Турция",
+       "nodeIds": [
+        "d-ottoman-empire"
+       ]
+      },
+      {
+       "name": "Фрайбург",
+       "modern": "Германия",
+       "nodeIds": [
+        "f-husserl"
+       ]
+      },
+      {
+       "name": "Хансон (Сеул)",
+       "modern": "Южная Корея",
+       "nodeIds": [
+        "d-korea-joseon"
+       ]
+      },
+      {
+       "name": "Эдинбург",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "f-locke-hume"
+       ]
+      },
+      {
+       "name": "Эдо",
+       "modern": "Токио",
+       "nodeIds": [
+        "d-japan-edo"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-colonial-empire",
+    "wiki-scramble-africa",
+    "wiki-industrial-revolution",
+    "wiki-telegraphy",
+    "wiki-telecommunications",
+    "wiki-maxwell",
+    "sep-marx",
+    "wiki-telephone"
+   ]
+  },
+  {
+   "id": "xix-century",
+   "title": "XIX век",
+   "icon": "🚂",
+   "display": "1801–1900 годы",
+   "from_bp": 225,
+   "to_bp": 126,
+   "summary": "Электричество, телеграф, фотография, эволюционная теория, национализм и империализм.",
+   "highlights": [
+    "Телеграф",
+    "Фотография",
+    "Дарвин",
+    "Максвелл",
+    "Мендель"
+   ],
+   "cultural": "Век науки и техники.",
+   "transition": "→ XX век",
+   "nodeIds": [
+    "h-state-power",
+    "h-slavery",
+    "i-postal",
+    "d-ottoman-empire",
+    "d-korea-joseon",
+    "d-colonial-empires",
+    "h-colonialism",
+    "d-japan-edo",
+    "h-capitalism",
+    "f-kant",
+    "f-hegel",
+    "h-scientific-revolution-politics",
+    "d-russia-empire",
+    "g-photography",
+    "f-kierkegaard",
+    "h-nationalism",
+    "h-democracy-modern",
+    "e-telegraph",
+    "e-electricity-grid",
+    "f-marx",
+    "i-telegraph",
+    "e-darwin",
+    "e-maxwell",
+    "e-mendel",
+    "f-wundt",
+    "h-socialism-marxism",
+    "i-telephone",
+    "e-telephone-radio",
+    "f-freud",
+    "f-husserl",
+    "g-sound-recording",
+    "f-sociology",
+    "g-film",
+    "e-quantum",
+    "h-welfare-state",
+    "f-wittgenstein"
+   ],
+   "nodeCount": 36,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [
+      "d-ottoman-empire",
+      "d-korea-joseon",
+      "d-colonial-empires",
+      "d-japan-edo",
+      "d-russia-empire"
+     ],
+     "count": 5
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [
+      "i-postal",
+      "d-ottoman-empire",
+      "d-korea-joseon",
+      "d-colonial-empires",
+      "d-russia-empire",
+      "f-wundt",
+      "f-sociology",
+      "h-state-power"
+     ],
+     "count": 8
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [
+      "f-kant",
+      "f-hegel",
+      "f-kierkegaard",
+      "f-marx",
+      "f-freud",
+      "f-husserl",
+      "f-wittgenstein"
+     ],
+     "count": 7
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "e-darwin",
+      "e-maxwell",
+      "e-mendel",
+      "e-quantum"
+     ],
+     "count": 4
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "g-photography",
+      "e-telegraph",
+      "e-electricity-grid",
+      "i-telegraph",
+      "i-telephone",
+      "e-telephone-radio",
+      "g-sound-recording",
+      "g-film"
+     ],
+     "count": 8
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [
+      "f-kant",
+      "f-hegel",
+      "f-kierkegaard",
+      "f-marx",
+      "f-wundt",
+      "f-freud",
+      "f-husserl",
+      "f-sociology",
+      "f-wittgenstein"
+     ],
+     "count": 9
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [
+      "f-kierkegaard"
+     ],
+     "count": 1
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-photography",
+      "g-sound-recording",
+      "g-film"
+     ],
+     "count": 3
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "h-colonialism",
+      "h-scientific-revolution-politics",
+      "h-nationalism",
+      "h-democracy-modern",
+      "h-socialism-marxism",
+      "h-welfare-state"
+     ],
+     "count": 6
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [
+      "h-slavery",
+      "h-capitalism",
+      "f-marx"
+     ],
+     "count": 3
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Лондон",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "h-capitalism",
+        "f-marx",
+        "e-darwin"
+       ]
+      },
+      {
+       "name": "Амстердам",
+       "modern": "Нидерланды",
+       "nodeIds": [
+        "h-capitalism"
+       ]
+      },
+      {
+       "name": "Берлин",
+       "modern": "Германия",
+       "nodeIds": [
+        "f-hegel"
+       ]
+      },
+      {
+       "name": "Брно",
+       "modern": "Чехия",
+       "nodeIds": [
+        "e-mendel"
+       ]
+      },
+      {
+       "name": "Вена",
+       "modern": "Австрия",
+       "nodeIds": [
+        "f-freud"
+       ]
+      },
+      {
+       "name": "Кембридж",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "f-wittgenstein"
+       ]
+      },
+      {
+       "name": "Копенгаген",
+       "modern": "Дания",
+       "nodeIds": [
+        "f-kierkegaard"
+       ]
+      },
+      {
+       "name": "Кёнигсберг",
+       "modern": "Калининград",
+       "nodeIds": [
+        "f-kant"
+       ]
+      },
+      {
+       "name": "Лейпциг",
+       "modern": "Германия",
+       "nodeIds": [
+        "f-wundt"
+       ]
+      },
+      {
+       "name": "Манчестер",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "h-scientific-revolution-politics"
+       ]
+      },
+      {
+       "name": "Париж",
+       "modern": "Франция",
+       "nodeIds": [
+        "g-film"
+       ]
+      },
+      {
+       "name": "Санкт-Петербург",
+       "modern": "Россия",
+       "nodeIds": [
+        "d-russia-empire"
+       ]
+      },
+      {
+       "name": "Стамбул",
+       "modern": "Турция",
+       "nodeIds": [
+        "d-ottoman-empire"
+       ]
+      },
+      {
+       "name": "Фрайбург",
+       "modern": "Германия",
+       "nodeIds": [
+        "f-husserl"
+       ]
+      },
+      {
+       "name": "Хансон (Сеул)",
+       "modern": "Южная Корея",
+       "nodeIds": [
+        "d-korea-joseon"
+       ]
+      },
+      {
+       "name": "Эдо",
+       "modern": "Токио",
+       "nodeIds": [
+        "d-japan-edo"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-colonial-empire",
+    "wiki-scramble-africa",
+    "wiki-telegraphy",
+    "wiki-telecommunications",
+    "wiki-maxwell",
+    "sep-marx",
+    "wiki-telephone",
+    "wiki-state"
+   ]
+  },
+  {
+   "id": "xx-century",
+   "title": "XX век",
+   "icon": "🚀",
+   "display": "1901–2000 годы",
+   "from_bp": 125,
+   "to_bp": 26,
+   "summary": "Мировые войны, революции, квантовая механика, ДНК, компьютеры, сети, космос.",
+   "highlights": [
+    "Мировые войны",
+    "Квантовая механика и относительность",
+    "ДНК",
+    "ENIAC",
+    "Интернет"
+   ],
+   "cultural": "Век массовых технологий и глобальных конфликтов.",
+   "transition": "→ XXI век",
+   "nodeIds": [
+    "d-ottoman-empire",
+    "d-colonial-empires",
+    "h-colonialism",
+    "d-russia-empire",
+    "h-socialism-marxism",
+    "e-telephone-radio",
+    "f-freud",
+    "f-husserl",
+    "g-sound-recording",
+    "f-sociology",
+    "e-relativity",
+    "g-film",
+    "e-quantum",
+    "h-welfare-state",
+    "i-radio",
+    "h-russian-revolution",
+    "f-wittgenstein",
+    "h-world-wars",
+    "e-turing",
+    "f-heidegger-existentialism",
+    "g-television",
+    "e-eniac",
+    "h-un",
+    "a-information-notion",
+    "e-shannon",
+    "h-udhr",
+    "e-dna",
+    "e-transistor",
+    "d-ussr",
+    "h-international-relations",
+    "d-decolonization",
+    "i-computers",
+    "e-arpanet",
+    "g-video-games",
+    "i-networks",
+    "e-ml",
+    "g-digital-art",
+    "i-ml",
+    "e-www",
+    "i-internet",
+    "g-generative-art",
+    "i-search",
+    "e-search-google",
+    "f-philosophy-information",
+    "i-information-age",
+    "f-consciousness"
+   ],
+   "nodeCount": 46,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [
+      "h-russian-revolution",
+      "h-world-wars",
+      "d-decolonization"
+     ],
+     "count": 3
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [
+      "d-ottoman-empire",
+      "d-colonial-empires",
+      "d-russia-empire",
+      "d-ussr"
+     ],
+     "count": 4
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [
+      "d-ottoman-empire",
+      "d-colonial-empires",
+      "d-russia-empire",
+      "f-sociology",
+      "h-un"
+     ],
+     "count": 5
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [
+      "f-freud",
+      "f-husserl",
+      "f-wittgenstein"
+     ],
+     "count": 3
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "e-relativity",
+      "e-quantum",
+      "e-dna",
+      "e-ml",
+      "e-turing",
+      "a-information-notion",
+      "e-shannon"
+     ],
+     "count": 7
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "e-telephone-radio",
+      "g-sound-recording",
+      "g-film",
+      "i-radio",
+      "g-television",
+      "e-eniac",
+      "e-transistor",
+      "i-computers",
+      "e-arpanet",
+      "g-video-games",
+      "i-networks",
+      "i-ml",
+      "e-www",
+      "i-internet",
+      "i-search",
+      "e-search-google",
+      "i-information-age"
+     ],
+     "count": 17
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [
+      "f-freud",
+      "f-husserl",
+      "f-sociology",
+      "f-wittgenstein",
+      "f-heidegger-existentialism",
+      "f-philosophy-information",
+      "f-consciousness"
+     ],
+     "count": 7
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-sound-recording",
+      "g-film",
+      "g-television",
+      "g-video-games",
+      "g-digital-art",
+      "g-generative-art"
+     ],
+     "count": 6
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "h-colonialism",
+      "h-socialism-marxism",
+      "h-welfare-state",
+      "h-russian-revolution",
+      "h-world-wars",
+      "h-udhr",
+      "h-international-relations"
+     ],
+     "count": 7
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": [
+      {
+       "name": "Париж",
+       "modern": "Франция",
+       "nodeIds": [
+        "g-film",
+        "f-heidegger-existentialism",
+        "h-udhr"
+       ]
+      },
+      {
+       "name": "Кембридж",
+       "modern": "Великобритания",
+       "nodeIds": [
+        "f-wittgenstein",
+        "e-dna"
+       ]
+      },
+      {
+       "name": "Фрайбург",
+       "modern": "Германия",
+       "nodeIds": [
+        "f-husserl",
+        "f-heidegger-existentialism"
+       ]
+      },
+      {
+       "name": "CERN",
+       "modern": "Швейцария",
+       "nodeIds": [
+        "e-www"
+       ]
+      },
+      {
+       "name": "Бостон",
+       "modern": "США",
+       "nodeIds": [
+        "g-video-games"
+       ]
+      },
+      {
+       "name": "Вена",
+       "modern": "Австрия",
+       "nodeIds": [
+        "f-freud"
+       ]
+      },
+      {
+       "name": "Женева",
+       "modern": "Швейцария",
+       "nodeIds": [
+        "h-un"
+       ]
+      },
+      {
+       "name": "Москва",
+       "modern": "Россия",
+       "nodeIds": [
+        "d-ussr"
+       ]
+      },
+      {
+       "name": "Нью-Йорк",
+       "modern": "США",
+       "nodeIds": [
+        "h-un"
+       ]
+      },
+      {
+       "name": "Петроград",
+       "modern": "Россия",
+       "nodeIds": [
+        "h-russian-revolution"
+       ]
+      },
+      {
+       "name": "Санкт-Петербург",
+       "modern": "Россия",
+       "nodeIds": [
+        "d-russia-empire"
+       ]
+      },
+      {
+       "name": "Стамбул",
+       "modern": "Турция",
+       "nodeIds": [
+        "d-ottoman-empire"
+       ]
+      }
+     ]
+    }
+   ],
+   "sourceIds": [
+    "wiki-history-of-internet",
+    "wiki-un",
+    "sep-information",
+    "wiki-colonial-empire",
+    "wiki-scramble-africa",
+    "wiki-radio",
+    "wiki-broadcasting",
+    "wiki-computing-hardware"
+   ]
+  },
+  {
+   "id": "xxi-century",
+   "title": "XXI век",
+   "icon": "🌐",
+   "display": "2001 — настоящее время",
+   "from_bp": 26,
+   "to_bp": 0,
+   "summary": "Большие данные, машинное обучение, генеративный ИИ, социальные сети, информационное общество.",
+   "highlights": [
+    "Большие данные",
+    "Transformer",
+    "Генеративный ИИ",
+    "Социальные сети"
+   ],
+   "cultural": "Информационная цивилизация.",
+   "transition": "→ Современность (продолжается)",
+   "nodeIds": [
+    "h-international-relations",
+    "g-digital-art",
+    "i-ml",
+    "g-generative-art",
+    "i-search",
+    "f-philosophy-information",
+    "i-information-age",
+    "f-consciousness",
+    "i-big-data",
+    "i-social-media",
+    "e-transformer",
+    "i-transformer",
+    "e-generative-ai",
+    "i-generative-ai"
+   ],
+   "nodeCount": 14,
+   "categories": [
+    {
+     "id": "events",
+     "title": "События",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "civilizations",
+     "title": "Цивилизации",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "states",
+     "title": "Государства",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "persons",
+     "title": "Личности",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "science",
+     "title": "Наука",
+     "nodeIds": [
+      "e-transformer"
+     ],
+     "count": 1
+    },
+    {
+     "id": "technologies",
+     "title": "Технологии",
+     "nodeIds": [
+      "i-ml",
+      "i-search",
+      "i-social-media",
+      "e-generative-ai",
+      "i-generative-ai",
+      "i-information-age",
+      "i-big-data",
+      "i-transformer"
+     ],
+     "count": 8
+    },
+    {
+     "id": "philosophy",
+     "title": "Философия",
+     "nodeIds": [
+      "f-philosophy-information",
+      "f-consciousness"
+     ],
+     "count": 2
+    },
+    {
+     "id": "religion",
+     "title": "Религия",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "art",
+     "title": "Искусство",
+     "nodeIds": [
+      "g-digital-art",
+      "g-generative-art"
+     ],
+     "count": 2
+    },
+    {
+     "id": "society",
+     "title": "Общество",
+     "nodeIds": [
+      "h-international-relations"
+     ],
+     "count": 1
+    },
+    {
+     "id": "economy",
+     "title": "Экономика",
+     "nodeIds": [],
+     "count": 0
+    },
+    {
+     "id": "geography",
+     "title": "География",
+     "places": []
+    }
+   ],
+   "sourceIds": [
+    "arxiv-vaswani-2017",
+    "wiki-transformer",
+    "wiki-chatgpt",
+    "wiki-ai",
+    "wiki-international-relations",
+    "wiki-un",
+    "wiki-digital-art",
+    "wiki-ml"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "schema": "YUGATNeoTIME.HistoryRelations/1.0",
+ "trunk": "C",
+ "relations": [
+  {
+   "id": "c-rel-earlyhomo-sapiens",
+   "from": "c-early-homo",
+   "to": "b-homo-sapiens",
+   "type": "chronological",
+   "rationale": "Ранние Homo предшествуют Homo sapiens; связь хронологическая и лишь частично генеалогическая.",
+   "sources": [
+    "wiki-homo-sapiens"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "c-rel-earlyhomo-oldowan",
+   "from": "c-early-homo",
+   "to": "c-oldowan",
+   "type": "developed_from",
+   "rationale": "Олдувайская индустрия связана с ранними Homo.",
+   "sources": [
+    "wiki-oldowan"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "c-rel-earlyhomo-fire",
+   "from": "c-early-homo",
+   "to": "c-fire",
+   "type": "developed_from",
+   "rationale": "Контроль огня осваивается гомининами в плейстоцене.",
+   "sources": [
+    "wiki-fire"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "c-rel-sapiens-dispersal",
+   "from": "b-homo-sapiens",
+   "to": "c-sapiens-dispersal",
+   "type": "developed_from",
+   "rationale": "Расселение Homo sapiens — продолжение истории вида.",
+   "sources": [
+    "wiki-recent-african-origin"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "c-rel-dispersal-hg",
+   "from": "c-sapiens-dispersal",
+   "to": "c-hunter-gatherers",
+   "type": "influenced_by",
+   "rationale": "Расселение по планете сформировало разнообразие обществ охотников-собирателей.",
+   "sources": [
+    "wiki-neolithic"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "c-rel-sapiens-language",
+   "from": "b-homo-sapiens",
+   "to": "c-language",
+   "type": "developed_from",
+   "rationale": "Язык — эволюционная особенность Homo sapiens (оценка времени обсуждается).",
+   "sources": [
+    "wiki-origin-of-language"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "c-rel-language-cave",
+   "from": "c-language",
+   "to": "c-cave-art",
+   "type": "influenced_by",
+   "rationale": "Символическая деятельность и язык связаны; искусство — её материальное свидетельство.",
+   "sources": [
+    "wiki-behavioral-modernity",
+    "wiki-prehistoric-art"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "c-rel-cave-burials",
+   "from": "c-cave-art",
+   "to": "c-burials",
+   "type": "parallel_development",
+   "rationale": "Наскальное искусство и погребальные практики — параллельные проявления символического поведения.",
+   "sources": [
+    "wiki-prehistoric-religion"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "c-rel-hg-neolithic",
+   "from": "c-hunter-gatherers",
+   "to": "c-neolithic",
+   "type": "developed_from",
+   "rationale": "Земледелие возникло из стратегий собирательства и сезонных циклов.",
+   "sources": [
+    "wiki-neolithic"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "c-rel-neolithic-pastoralism",
+   "from": "c-neolithic",
+   "to": "c-pastoralism",
+   "type": "developed_from",
+   "rationale": "Скотоводство — ветвь неолитического перехода, альтернативная земледелию.",
+   "sources": [
+    "wiki-pastoralism"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "c-rel-neolithic-goebekli",
+   "from": "c-neolithic",
+   "to": "c-goebekli",
+   "type": "chronological",
+   "rationale": "Гёбекли-Тепе предшествует земледелию и ставит под вопрос линейную модель перехода.",
+   "sources": [
+    "wiki-goebekli"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "c-rel-goebekli-jericho",
+   "from": "c-goebekli",
+   "to": "c-jericho",
+   "type": "parallel_development",
+   "rationale": "Оба памятника показывают раннюю монументальность в Плодородном полумесяце (связь сравнительная).",
+   "sources": [
+    "wiki-goebekli",
+    "wiki-jericho"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "c-rel-neolithic-jericho",
+   "from": "c-neolithic",
+   "to": "c-jericho",
+   "type": "influenced_by",
+   "rationale": "Иерихон — оседлое поселение в контексте неолитического перехода.",
+   "sources": [
+    "wiki-jericho"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "c-rel-neolithic-strat",
+   "from": "c-neolithic",
+   "to": "c-stratification",
+   "type": "caused_by",
+   "rationale": "Избыток продовольствия и оседлость способствовали социальному расслоению.",
+   "sources": [
+    "wiki-social-stratification"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "c-rel-strat-uruk",
+   "from": "c-stratification",
+   "to": "c-uruk",
+   "type": "influenced_by",
+   "rationale": "Урук — городской центр с выраженной социальной дифференциацией.",
+   "sources": [
+    "wiki-uruk"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "c-rel-uruk-state",
+   "from": "c-uruk",
+   "to": "c-state-formation",
+   "type": "developed_from",
+   "rationale": "Городские центры и администрация стали основой ранних государств.",
+   "sources": [
+    "wiki-state"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "c-rel-strat-state",
+   "from": "c-stratification",
+   "to": "c-state-formation",
+   "type": "caused_by",
+   "rationale": "Расслоение и централизация власти — предпосылки государственности.",
+   "sources": [
+    "wiki-state"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "c-rel-neolithic-state",
+   "from": "c-neolithic",
+   "to": "c-state-formation",
+   "type": "caused_by",
+   "rationale": "Производящее хозяйство создало материальную базу для государств.",
+   "sources": [
+    "wiki-state",
+    "wiki-neolithic"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "c-rel-sapiens-cave",
+   "from": "b-homo-sapiens",
+   "to": "c-cave-art",
+   "type": "developed_from",
+   "rationale": "Символическое поведение Homo sapiens проявилось в наскальном искусстве.",
+   "sources": [
+    "wiki-prehistoric-art"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "schema": "YUGATNeoTIME.HistoryRelations/1.0",
+ "trunk": "A",
+ "relations": [
+  {
+   "id": "a-rel-bb-atoms",
+   "from": "a-big-bang",
+   "to": "a-first-atoms",
+   "type": "developed_from",
+   "rationale": "Расширение и остывание Вселенной привели к рекомбинации и формированию нейтральных атомов.",
+   "sources": [
+    "nasa-universe-overview",
+    "wiki-big-bang"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "a-rel-bb-stars",
+   "from": "a-big-bang",
+   "to": "a-first-stars",
+   "type": "developed_from",
+   "rationale": "Из первичного газа под действием гравитации сформировались первые звёзды.",
+   "sources": [
+    "nasa-universe-overview"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "a-rel-atoms-stars",
+   "from": "a-first-atoms",
+   "to": "a-first-stars",
+   "type": "developed_from",
+   "rationale": "Первичные водород и гелий стали материалом для первых звёзд.",
+   "sources": [
+    "nasa-universe-overview"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "a-rel-stars-solar",
+   "from": "a-first-stars",
+   "to": "a-solar-system",
+   "type": "developed_from",
+   "rationale": "Обогащённая тяжёлыми элементами межзвёздная среда участвовала в формировании Солнечной системы.",
+   "sources": [
+    "nasa-solar-system-facts"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "a-rel-solar-earth",
+   "from": "a-solar-system",
+   "to": "a-earth",
+   "type": "developed_from",
+   "rationale": "Земля сформировалась из протопланетного диска Солнечной системы.",
+   "sources": [
+    "nasa-earth-facts",
+    "wiki-history-of-earth"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "a-rel-earth-tectonics",
+   "from": "a-earth",
+   "to": "a-plate-tectonics",
+   "type": "developed_from",
+   "rationale": "Внутреннее тепло и дифференциация Земли создали условия для тектоники плит.",
+   "sources": [
+    "wiki-history-of-earth"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "a-rel-earth-chem",
+   "from": "a-earth",
+   "to": "a-chemistry",
+   "type": "developed_from",
+   "rationale": "Океаны, атмосфера и минеральные поверхности обеспечили среду для пребиотической химии.",
+   "sources": [
+    "wiki-abiogenesis"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "a-rel-stars-chem",
+   "from": "a-first-stars",
+   "to": "a-chemistry",
+   "type": "caused_by",
+   "rationale": "Химические элементы, необходимые для органики (C, N, O, P, S), синтезированы звёздами.",
+   "sources": [
+    "nasa-universe-overview",
+    "wiki-abiogenesis"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "a-rel-chem-biolink",
+   "from": "a-chemistry",
+   "to": "a-information-notion",
+   "type": "chronological",
+   "rationale": "Понятие информации возникает в науке XX века; связь с пребиотической химией — тематическая, а не причинная.",
+   "sources": [
+    "wiki-shannon-1948"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  }
+ ]
+}

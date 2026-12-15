@@ -1,0 +1,1343 @@
+{
+ "schema": "YUGATNeoTIME.HistoryTrunk/1.0",
+ "id": "E",
+ "title": "Наука и технологии",
+ "subtitle": "от счёта и календаря к вычислениям",
+ "description": "Развитие научного знания и технологий: математика и астрономия, медицина, физика, биология, инженерия, связь, вычислительная техника, сети и искусственный интеллект. Для открытий фиксируются предшественники, независимые параллельные разработки и практические следствия.",
+ "datasetStatus": "research-draft",
+ "lastReviewed": "2026-12-14",
+ "notice": "Магистраль E — выборка ключевых открытий и технологий; приоритеты изобретений в ряде случаев оспариваются и отмечены в описаниях и альтернативах.",
+ "nodes": [
+  {
+   "id": "e-babylonian-math",
+   "type": "discovery",
+   "trunk": "E",
+   "branch": "math-astro",
+   "title": "Вавилонская математика и астрономия",
+   "date": {
+    "start": -1800,
+    "end": -300,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "традиция: ок. XVIII–III вв. до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Вавилон",
+     "modern": "Ирак"
+    }
+   ],
+   "actors": [],
+   "summary": "Шестидесятеричная позиционная система счёта, таблицы умножения, методы решения уравнений и систематические астрономические наблюдения.",
+   "context": "Клинописные математические тексты (ок. 1800–1600 до н. э.) включают задачи, похожие на «пифагоровы тройки»; вавилонская астрономия систематизировала предсказания затмений и планетных явлений.",
+   "causes": [],
+   "consequences": [
+    "Позиционная запись числа",
+    "Астрономические таблицы",
+    "Влияние на греческую астрономию"
+   ],
+   "tags": [
+    "Вавилон",
+    "математика",
+    "астрономия"
+   ],
+   "sources": [
+    "wiki-babylonia",
+    "wiki-cuneiform"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-euclid",
+   "type": "document",
+   "trunk": "E",
+   "branch": "math-astro",
+   "title": "«Начала» Евклида и аксиоматическая геометрия",
+   "date": {
+    "start": -300,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "approximate",
+    "display": "ок. 300 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean"
+   ],
+   "locations": [
+    {
+     "name": "Александрия",
+     "modern": "Египет"
+    }
+   ],
+   "actors": [
+    "Евклид"
+   ],
+   "summary": "Систематическое изложение геометрии и теории чисел на основе определений, постулатов и доказательств; образец дедуктивной науки.",
+   "context": "«Начала» компилируют и организуют более ранние результаты (в том числе Евдокса и Теэтета); биография Евклида почти неизвестна.",
+   "causes": [],
+   "consequences": [
+    "Дедуктивная математика",
+    "Геометрия как учебная дисциплина",
+    "Аксиоматический метод"
+   ],
+   "tags": [
+    "Евклид",
+    "геометрия",
+    "доказательство"
+   ],
+   "sources": [
+    "wiki-euclid",
+    "wiki-library-alexandria"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-indian-zero",
+   "type": "discovery",
+   "trunk": "E",
+   "branch": "math-astro",
+   "title": "Позиционная десятичная запись и нуль",
+   "date": {
+    "start": 628,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "правила действий с нулём — Брахмагупта, 628; более ранние примеры — ок. V–VI вв."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "south-asia"
+   ],
+   "locations": [],
+   "actors": [
+    "Брахмагупта",
+    "Арьябхата"
+   ],
+   "summary": "Индийская десятичная позиционная система с нулём как числом; через арабскую математику распространилась в Европу.",
+   "context": "Нуль как цифра встречается в индийских текстах ранее 628 года; Брахмагупта первым дал систематические правила операций с нулём и отрицательными числами.",
+   "causes": [],
+   "consequences": [
+    "Алгебра",
+    "Арабские цифры",
+    "Арифметика в Европе"
+   ],
+   "tags": [
+    "нуль",
+    "десятичная запись",
+    "Индия"
+   ],
+   "sources": [
+    "wiki-indian-mathematics",
+    "wiki-brahmagupta"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-al-khwarizmi",
+   "type": "document",
+   "trunk": "E",
+   "branch": "math-astro",
+   "title": "Аль-Хорезми: алгебра и алгоритмы",
+   "date": {
+    "start": 820,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "approximate",
+    "display": "ок. 820 (правление аль-Мамуна)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Багдад",
+     "modern": "Ирак"
+    }
+   ],
+   "actors": [
+    "Мухаммад аль-Хорезми"
+   ],
+   "summary": "Трактат «Краткая книга об исчислении аль-джебры и аль-мукабалы» — систематическое изложение методов решения уравнений; от его имени происходит слово «алгоритм».",
+   "context": "Работа опирается на индийскую десятичную систему и греческую геометрию; латинские переводы XII века познакомили Европу с алгеброй и индийскими цифрами.",
+   "causes": [],
+   "consequences": [
+    "Алгебра",
+    "Индийские цифры в Европе",
+    "Понятие алгоритма"
+   ],
+   "tags": [
+    "аль-Хорезми",
+    "алгебра",
+    "Багдад"
+   ],
+   "sources": [
+    "wiki-al-khwarizmi"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-copernicus",
+   "type": "document",
+   "trunk": "E",
+   "branch": "math-astro",
+   "title": "Гелиоцентрическая модель Коперника",
+   "date": {
+    "start": 1543,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "1543 — «О вращениях небесных сфер»"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Фромборк",
+     "modern": "Польша"
+    }
+   ],
+   "actors": [
+    "Николай Коперник"
+   ],
+   "summary": "Модель, помещающая Солнце в центр планетной системы; вызов геоцентрической традиции Птолемея.",
+   "context": "Коперник опирался на идеи арабских астрономов и на несоответствия в птолемеевой системе; его модель не сразу давала более точные предсказания, чем птолемеева.",
+   "causes": [],
+   "consequences": [
+    "Научная революция",
+    "Работы Кеплера и Галилея",
+    "Новая космология"
+   ],
+   "tags": [
+    "Коперник",
+    "гелиоцентризм",
+    "астрономия"
+   ],
+   "sources": [
+    "wiki-copernicus",
+    "wiki-scientific-revolution"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-galileo",
+   "type": "discovery",
+   "trunk": "E",
+   "branch": "math-astro",
+   "title": "Галилей: телескопические открытия и экспериментальный метод",
+   "date": {
+    "start": 1609,
+    "end": 1610,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1609–1610 — телескопические наблюдения; «Звёздный вестник» 1610"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Падуя",
+     "modern": "Италия"
+    }
+   ],
+   "actors": [
+    "Галилео Галилей"
+   ],
+   "summary": "Наблюдения фаз Венеры, спутников Юпитера, гор на Луне и пятен на Солнце; аргументы в пользу гелиоцентризма и экспериментальный подход к механике.",
+   "context": "Галилей не «изобрёл» телескоп, а усовершенствовал его; его процесс 1633 года стал символом конфликта науки и церковной власти, но история сложнее популярного мифа.",
+   "causes": [],
+   "consequences": [
+    "Экспериментальная физика",
+    "Телескопическая астрономия",
+    "Конфликт с инквизицией"
+   ],
+   "tags": [
+    "Галилей",
+    "телескоп",
+    "эксперимент"
+   ],
+   "sources": [
+    "wiki-galileo"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-newton",
+   "type": "document",
+   "trunk": "E",
+   "branch": "math-astro",
+   "title": "Ньютон: «Математические начала натуральной философии»",
+   "date": {
+    "start": 1687,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "1687"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Кембридж",
+     "modern": "Великобритания"
+    }
+   ],
+   "actors": [
+    "Исаак Ньютон"
+   ],
+   "summary": "Законы движения и закон всемирного тяготения; синтез механики и астрономии, математическое исчисление (флюксии).",
+   "context": "Работа опиралась на открытия Кеплера, Галилея и Декарта; спор с Лейбницем о приоритете исчисления — один из самых известных в истории науки.",
+   "causes": [],
+   "consequences": [
+    "Классическая механика",
+    "Небесная механика",
+    "Математический анализ"
+   ],
+   "tags": [
+    "Ньютон",
+    "механика",
+    "тяготение"
+   ],
+   "sources": [
+    "wiki-newton",
+    "wiki-fluxions"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-maxwell",
+   "type": "discovery",
+   "trunk": "E",
+   "branch": "physics",
+   "title": "Максвелл: электромагнетизм и электромагнитные волны",
+   "date": {
+    "start": 1865,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "уравнения — 1865; «Трактат» 1873"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [],
+   "actors": [
+    "Джеймс Клерк Максвелл"
+   ],
+   "summary": "Объединение электричества и магнетизма в систему уравнений, предсказавшей электромагнитные волны; основа электродинамики и радио.",
+   "context": "Экспериментально волны подтверждены Герцем в 1887 году; уравнения Максвелла стали образцом объединения взаимодействий и предвосхитили теорию относительности.",
+   "causes": [],
+   "consequences": [
+    "Радио",
+    "Электродинамика",
+    "Теория относительности"
+   ],
+   "tags": [
+    "Максвелл",
+    "электромагнетизм",
+    "волны"
+   ],
+   "sources": [
+    "wiki-maxwell"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-relativity",
+   "type": "discovery",
+   "trunk": "E",
+   "branch": "physics",
+   "title": "Специальная и общая теория относительности",
+   "date": {
+    "start": 1905,
+    "end": 1915,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1905 (специальная) — 1915 (общая)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [],
+   "actors": [
+    "Альберт Эйнштейн"
+   ],
+   "summary": "Пересмотр пространства, времени и тяготения; предсказания подтверждены наблюдениями (перигелий Меркурия, отклонение света, гравитационные волны).",
+   "context": "Эйнштейн опирался на работы Лоренца, Пуанкаре и Маха; общая теория относительности стала основой современной космологии.",
+   "causes": [],
+   "consequences": [
+    "Космология",
+    "GPS",
+    "Гравитационные волны"
+   ],
+   "tags": [
+    "Эйнштейн",
+    "относительность",
+    "физика"
+   ],
+   "sources": [
+    "wiki-relativity",
+    "nasa-universe-overview"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-quantum",
+   "type": "discovery",
+   "trunk": "E",
+   "branch": "physics",
+   "title": "Квантовая механика",
+   "date": {
+    "start": 1900,
+    "end": 1927,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1900 (квант Планка) — 1927 (Сольвеевский конгресс)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [],
+   "actors": [
+    "Макс Планк",
+    "Нильс Бор",
+    "Вернер Гейзенберг",
+    "Эрвин Шрёдингер"
+   ],
+   "summary": "Теория, описывающая микромир: дискретность энергии, волновые функции, принцип неопределённости; основа физики XX–XXI веков.",
+   "context": "Развитие шло через несколько этапов и школ (копенгагенская интерпретация и альтернативы); философские вопросы об интерпретации остаются открытыми.",
+   "causes": [],
+   "consequences": [
+    "Полупроводники",
+    "Транзисторы",
+    "Лазеры",
+    "Ядерная энергия"
+   ],
+   "tags": [
+    "квант",
+    "физика",
+    "микромир"
+   ],
+   "sources": [
+    "wiki-quantum"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-hippocrates",
+   "type": "concept",
+   "trunk": "E",
+   "branch": "medicine",
+   "title": "Гиппократовский корпус и медицинская традиция",
+   "date": {
+    "start": -420,
+    "end": -350,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "V–IV вв. до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean"
+   ],
+   "locations": [
+    {
+     "name": "Кос",
+     "modern": "Греция"
+    }
+   ],
+   "actors": [],
+   "summary": "Свод медицинских текстов, приписываемых Гиппократу и его школе; идея естественных причин болезней и профессиональной этики.",
+   "context": "Авторство текстов коллективное и спорное; «клятва Гиппократа» — один из текстов корпуса, а не единственный этический кодекс.",
+   "causes": [],
+   "consequences": [
+    "Медицинская этика",
+    "Клиническое наблюдение",
+    "Гален как продолжатель"
+   ],
+   "tags": [
+    "Гиппократ",
+    "медицина",
+    "этика"
+   ],
+   "sources": [
+    "wiki-hippocrates"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-harvey",
+   "type": "discovery",
+   "trunk": "E",
+   "branch": "medicine",
+   "title": "Гарвей: кровообращение",
+   "date": {
+    "start": 1628,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "1628 — «О движении сердца и крови»"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [],
+   "actors": [
+    "Уильям Гарвей"
+   ],
+   "summary": "Доказательство замкнутого кровообращения на основе количественных измерений и вивисекции; пересмотр галеновской физиологии.",
+   "context": "Гарвей опирался на анатомические наблюдения и расчёты объёма крови; его модель дополнили открытием капилляров (Мальпиги, 1661).",
+   "causes": [],
+   "consequences": [
+    "Современная физиология",
+    "Экспериментальная медицина"
+   ],
+   "tags": [
+    "Гарвей",
+    "кровообращение",
+    "физиология"
+   ],
+   "sources": [
+    "wiki-harvey"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-mendel",
+   "type": "discovery",
+   "trunk": "E",
+   "branch": "physics",
+   "title": "Мендель: законы наследственности",
+   "date": {
+    "start": 1866,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "1866 — публикация; признание с 1900 года"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Брно",
+     "modern": "Чехия"
+    }
+   ],
+   "actors": [
+    "Грегор Мендель"
+   ],
+   "summary": "Эксперименты на горохе выявили дискретные единицы наследственности и статистические закономерности их передачи.",
+   "context": "Работа оставалась незамеченной до 1900 года (де Фриз, Корренс, Чермак); детали экспериментов и статистика обсуждаются.",
+   "causes": [],
+   "consequences": [
+    "Генетика",
+    "Селекция",
+    "Синтетическая теория эволюции"
+   ],
+   "tags": [
+    "Мендель",
+    "генетика",
+    "наследственность"
+   ],
+   "sources": [
+    "wiki-mendel"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-darwin",
+   "type": "document",
+   "trunk": "E",
+   "branch": "physics",
+   "title": "Дарвин: «Происхождение видов»",
+   "date": {
+    "start": 1859,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "1859"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Лондон",
+     "modern": "Великобритания"
+    }
+   ],
+   "actors": [
+    "Чарльз Дарвин",
+    "Альфред Уоллес"
+   ],
+   "summary": "Теория эволюции через естественный отбор; синтез биогеографии, палеонтологии и селекции.",
+   "context": "Уоллес пришёл к сходным идеям независимо; механизм наследственности на момент публикации не был известен и был объяснён позже (Мендель, ДНК).",
+   "causes": [],
+   "consequences": [
+    "Эволюционная биология",
+    "Генетика популяций",
+    "Антидарвиновские дискуссии"
+   ],
+   "tags": [
+    "Дарвин",
+    "эволюция",
+    "отбор"
+   ],
+   "sources": [
+    "wiki-origin-of-species"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [
+    "Уоллес как независимый соавтор открытия принципа"
+   ],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-dna",
+   "type": "discovery",
+   "trunk": "E",
+   "branch": "physics",
+   "title": "Открытие структуры ДНК",
+   "date": {
+    "start": 1953,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "25 апреля 1953 — публикация в Nature"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Кембридж",
+     "modern": "Великобритания"
+    }
+   ],
+   "actors": [
+    "Джеймс Уотсон",
+    "Фрэнсис Крик",
+    "Розалинд Франклин",
+    "Морис Уилкинс"
+   ],
+   "summary": "Двойная спираль ДНК как молекулярная основа наследственности; ключ к пониманию репликации и генетического кода.",
+   "context": "Модель опиралась на рентгеновские данные Франклин и Уилкинса; вклад Франклин был недооценён при жизни и пересмотрен историографией.",
+   "causes": [],
+   "consequences": [
+    "Молекулярная биология",
+    "Генетический код",
+    "Биотехнологии",
+    "Геномика"
+   ],
+   "tags": [
+    "ДНК",
+    "Уотсон",
+    "Крик",
+    "Франклин"
+   ],
+   "sources": [
+    "nature-watson-crick-1953",
+    "wiki-dna"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-steam-engine",
+   "type": "technology",
+   "trunk": "E",
+   "branch": "engineering",
+   "title": "Паровая машина и промышленная революция",
+   "date": {
+    "start": 1712,
+    "end": 1781,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1712 — Ньюкомен; 1769–1781 — Уатт"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [],
+   "actors": [
+    "Томас Ньюкомен",
+    "Джеймс Уатт"
+   ],
+   "summary": "Преобразование тепловой энергии в механическую работу; паровые машины стали энергетической основой индустриализации.",
+   "context": "Ньюкомен создал атмосферную машину для откачки воды; Уатт добавил отдельный конденсатор и вращательное движение, что позволило применять машины в промышленности.",
+   "causes": [],
+   "consequences": [
+    "Промышленная революция",
+    "Железные дороги",
+    "Фабричное производство"
+   ],
+   "tags": [
+    "пар",
+    "Уатт",
+    "индустриализация"
+   ],
+   "sources": [
+    "wiki-steam-engine",
+    "wiki-industrial-revolution"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-electricity-grid",
+   "type": "technology",
+   "trunk": "E",
+   "branch": "engineering",
+   "title": "Электричество: от опытов к энергосистемам",
+   "date": {
+    "start": 1800,
+    "end": 1882,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1800 — Вольтов столб; 1831 — индукция Фарадея; 1882 — первая центральная электростанция (Эдисон)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe",
+    "americas"
+   ],
+   "locations": [],
+   "actors": [
+    "Алессандро Вольта",
+    "Майкл Фарадей",
+    "Томас Эдисон",
+    "Никола Тесла"
+   ],
+   "summary": "Открытие электромагнитной индукции и создание систем производства, передачи и использования электроэнергии.",
+   "context": "Переменный ток (Тесла, Вестингауз) победил в «войне токов» из-за удобства передачи на расстояние; электрификация изменила города, производство и быт.",
+   "causes": [],
+   "consequences": [
+    "Электрификация",
+    "Радио",
+    "Электроника"
+   ],
+   "tags": [
+    "электричество",
+    "Фарадей",
+    "Эдисон"
+   ],
+   "sources": [
+    "wiki-maxwell"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-telegraph",
+   "type": "technology",
+   "trunk": "E",
+   "branch": "engineering",
+   "title": "Электрический телеграф",
+   "date": {
+    "start": 1837,
+    "end": 1844,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1837 — патент Кука—Уитстона; 1844 — линия Морзе Вашингтон—Балтимор"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe",
+    "americas"
+   ],
+   "locations": [],
+   "actors": [
+    "Сэмюэл Морзе"
+   ],
+   "summary": "Первая практическая система мгновенной передачи сообщений на расстояние по проводам; начало электросвязи.",
+   "context": "Оптические телеграфы (Шапп) существовали ранее; электрический телеграф сделал связь быстрой и дешёвой, а к 1870-м — глобальной (трансатлантический кабель 1866).",
+   "causes": [],
+   "consequences": [
+    "Телефон",
+    "Новости",
+    "Биржи",
+    "Глобальные сети связи"
+   ],
+   "tags": [
+    "телеграф",
+    "Морзе",
+    "связь"
+   ],
+   "sources": [
+    "wiki-telegraphy",
+    "wiki-telecommunications"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-telephone-radio",
+   "type": "technology",
+   "trunk": "E",
+   "branch": "engineering",
+   "title": "Телефон, радио и беспроводная связь",
+   "date": {
+    "start": 1876,
+    "end": 1901,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1876 — телефон; 1895–1901 — радиопередачи Маркони; Попов, 1895"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe",
+    "americas"
+   ],
+   "locations": [],
+   "actors": [
+    "Александр Белл",
+    "Гульельмо Маркони",
+    "Александр Попов",
+    "Никола Тесла"
+   ],
+   "summary": "Передача голоса по проводам и беспроводная передача сигналов; технологии, создавшие массовую коммуникацию XX века.",
+   "context": "Приоритет в изобретении телефона (Белл, Меуччи, Грей) и радио (Маркони, Попов, Тесла) — предмет длительных споров; коммерциализация принадлежала Беллу и Маркони.",
+   "causes": [],
+   "consequences": [
+    "Радиовещание",
+    "Телевидение",
+    "Мобильная связь"
+   ],
+   "tags": [
+    "телефон",
+    "радио",
+    "Маркони"
+   ],
+   "sources": [
+    "wiki-telephone",
+    "wiki-radio"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-turing",
+   "type": "document",
+   "trunk": "E",
+   "branch": "computing",
+   "title": "Тьюринг: вычислимость и машина Тьюринга",
+   "date": {
+    "start": 1936,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "1936 — «О вычислимых числах»; 1950 — «Вычислительные машины и разум»"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [],
+   "actors": [
+    "Алан Тьюринг"
+   ],
+   "summary": "Формализация понятия алгоритма (машина Тьюринга) и тезис Чёрча—Тьюринга; постановка вопроса об искусственном интеллекте (тест Тьюринга).",
+   "context": "Тьюринг работал в Кембридже и Принстоне; в годы войны — в Блетчли-парке (дешифровка Enigma), что оставалось засекреченным десятилетия.",
+   "causes": [],
+   "consequences": [
+    "Теория вычислимости",
+    "Компьютерная наука",
+    "ИИ"
+   ],
+   "tags": [
+    "Тьюринг",
+    "вычислимость",
+    "тест Тьюринга"
+   ],
+   "sources": [
+    "wiki-church-turing",
+    "wiki-computing-machinery"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-shannon",
+   "type": "document",
+   "trunk": "E",
+   "branch": "computing",
+   "title": "Шеннон: математическая теория связи",
+   "date": {
+    "start": 1948,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "1948"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas"
+   ],
+   "locations": [],
+   "actors": [
+    "Клод Шеннон"
+   ],
+   "summary": "Теория информации: бит, канал, шум, энтропия; математическая основа цифровой связи и хранения данных.",
+   "context": "Работа обобщила задачи кодирования и передачи сигналов; понятие информации Шеннона — техническое (вероятностная мера), не семантическое.",
+   "causes": [],
+   "consequences": [
+    "Цифровая связь",
+    "Сжатие данных",
+    "Криптография",
+    "Информатика"
+   ],
+   "tags": [
+    "Шеннон",
+    "бит",
+    "теория информации"
+   ],
+   "sources": [
+    "wiki-shannon-1948",
+    "sep-information"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-eniac",
+   "type": "technology",
+   "trunk": "E",
+   "branch": "computing",
+   "title": "ENIAC и первые электронные компьютеры",
+   "date": {
+    "start": 1945,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "1945 — завершение ENIAC; 1948 — Манчестерская «Baby»"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas",
+    "europe"
+   ],
+   "locations": [],
+   "actors": [
+    "Джон Мокли",
+    "Джон Эккерт",
+    "Грейс Хоппер",
+    "программистки ENIAC"
+   ],
+   "summary": "Электронные ламповые вычислительные машины общего назначения; программирование как отдельная профессия (женский коллектив ENIAC).",
+   "context": "ENIAC был завершён в 1945 году для баллистических расчётов; архитектура с хранимой программой (фон Нейман, 1945) стала основой последующих компьютеров.",
+   "causes": [],
+   "consequences": [
+    "Компьютерная индустрия",
+    "Программирование",
+    "Научные вычисления"
+   ],
+   "tags": [
+    "ENIAC",
+    "компьютер",
+    "программирование"
+   ],
+   "sources": [
+    "wiki-eniac",
+    "wiki-computing-hardware"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-transistor",
+   "type": "technology",
+   "trunk": "E",
+   "branch": "computing",
+   "title": "Транзистор и интегральная схема",
+   "date": {
+    "start": 1947,
+    "end": 1959,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1947 — транзистор (Bell Labs); 1958–1959 — интегральная схема"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas"
+   ],
+   "locations": [],
+   "actors": [
+    "Уильям Шокли",
+    "Джон Бардин",
+    "Уолтер Браттейн",
+    "Джек Килби",
+    "Роберт Нойс"
+   ],
+   "summary": "Полупроводниковые приборы, заменившие лампы; интегральные схемы разместили множество элементов на одном кристалле — основа микроэлектроники.",
+   "context": "Транзистор изобретён в Bell Labs (1947); интегральная схема — независимо Килби (TI) и Нойсом (Fairchild, планарный процесс). Закон Мура — эмпирическое наблюдение, не физический закон.",
+   "causes": [],
+   "consequences": [
+    "Микропроцессоры",
+    "Персональные компьютеры",
+    "Цифровая революция"
+   ],
+   "tags": [
+    "транзистор",
+    "интегральная схема",
+    "кремний"
+   ],
+   "sources": [
+    "wiki-transistor",
+    "wiki-integrated-circuit"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-arpanet",
+   "type": "technology",
+   "trunk": "E",
+   "branch": "computing",
+   "title": "ARPANET и рождение сетей с коммутацией пакетов",
+   "date": {
+    "start": 1969,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "1969 — первые узлы ARPANET"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas"
+   ],
+   "locations": [],
+   "actors": [
+    "ARPA",
+    "Леонард Клейнрок",
+    "Пол Бэран"
+   ],
+   "summary": "Сеть с коммутацией пакетов, соединившая исследовательские центры; предшественник Интернета.",
+   "context": "Идеи пакетной коммутации разрабатывались независимо (Бэран, Клейнрок, Дэвис); ARPANET стал полигоном протоколов TCP/IP (1983).",
+   "causes": [],
+   "consequences": [
+    "Интернет",
+    "TCP/IP",
+    "Электронная почта"
+   ],
+   "tags": [
+    "ARPANET",
+    "пакетная коммутация",
+    "сеть"
+   ],
+   "sources": [
+    "wiki-arpanet",
+    "wiki-history-of-internet"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-www",
+   "type": "technology",
+   "trunk": "E",
+   "branch": "computing",
+   "title": "World Wide Web",
+   "date": {
+    "start": 1989,
+    "end": 1991,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1989 — предложение; 1991 — первый сайт; 1993 — Mosaic"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "CERN",
+     "modern": "Швейцария"
+    }
+   ],
+   "actors": [
+    "Тим Бернерс-Ли"
+   ],
+   "summary": "Гипертекстовая система поверх Интернета: URL, HTTP, HTML; сделала сеть доступной для массового пользователя.",
+   "context": "Web — не то же самое, что Интернет: Бернерс-Ли предложил систему документов и ссылок в CERN; открытый стандарт способствовал взрывному росту.",
+   "causes": [],
+   "consequences": [
+    "Браузеры",
+    "Поисковые системы",
+    "Электронная коммерция",
+    "Социальные сети"
+   ],
+   "tags": [
+    "Web",
+    "Бернерс-Ли",
+    "гипертекст"
+   ],
+   "sources": [
+    "wiki-www",
+    "wiki-history-of-internet"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-search-google",
+   "type": "technology",
+   "trunk": "E",
+   "branch": "computing",
+   "title": "Поисковые системы и PageRank",
+   "date": {
+    "start": 1998,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "1998 — Google; более ранние поисковики — 1990-е"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas"
+   ],
+   "locations": [],
+   "actors": [
+    "Ларри Пейдж",
+    "Сергей Брин"
+   ],
+   "summary": "Алгоритмы ранжирования, учитывающие ссылки на страницы (PageRank), превратили поиск в основной интерфейс доступа к информации.",
+   "context": "Ранние поисковики (Archie, AltaVista, Yahoo!) существовали до Google; PageRank предложил использовать структуру ссылок как меру авторитетности.",
+   "causes": [],
+   "consequences": [
+    "Информационный поиск",
+    "Рекламные модели",
+    "Цифровая экономика"
+   ],
+   "tags": [
+    "поиск",
+    "PageRank",
+    "Google"
+   ],
+   "sources": [
+    "wiki-google-search",
+    "wiki-search-engine"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-ml",
+   "type": "discovery",
+   "trunk": "E",
+   "branch": "computing",
+   "title": "Машинное обучение: от перцептрона к статистическому обучению",
+   "date": {
+    "start": 1958,
+    "end": 1997,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1958 — перцептрон; 1986 — обратное распространение; 1997 — LSTM; 2012 — AlexNet"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [
+    "Фрэнк Розенблатт",
+    "Джеффри Хинтон",
+    "Ян Лекун",
+    "Юрген Шмидхубер"
+   ],
+   "summary": "Методы, позволяющие системам обучаться на данных: нейронные сети, обратное распространение ошибки, глубокое обучение.",
+   "context": "Идеи нейросетей пережили «зимы ИИ»; прорыв 2012 года (AlexNet) связан с большими наборами данных и GPU-вычислениями.",
+   "causes": [],
+   "consequences": [
+    "Компьютерное зрение",
+    "Распознавание речи",
+    "Генеративный ИИ"
+   ],
+   "tags": [
+    "машинное обучение",
+    "нейросети",
+    "глубокое обучение"
+   ],
+   "sources": [
+    "wiki-ml",
+    "psych-rosenblatt-1958"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-transformer",
+   "type": "document",
+   "trunk": "E",
+   "branch": "computing",
+   "title": "Transformer: архитектура внимания",
+   "date": {
+    "start": 2017,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "2017 — «Attention Is All You Need»"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas"
+   ],
+   "locations": [],
+   "actors": [
+    "Ашиш Васвани и соавторы (Google)"
+   ],
+   "summary": "Архитектура нейронных сетей на основе механизма самовнимания; стала основой больших языковых моделей.",
+   "context": "Transformer заменил рекуррентные модели в обработке языка; масштабирование (GPT, BERT и др.) показало рост качества с увеличением параметров и данных.",
+   "causes": [],
+   "consequences": [
+    "Большие языковые модели",
+    "Генеративный ИИ",
+    "Мультимодальные системы"
+   ],
+   "tags": [
+    "Transformer",
+    "внимание",
+    "LLM"
+   ],
+   "sources": [
+    "arxiv-vaswani-2017",
+    "wiki-transformer"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "e-generative-ai",
+   "type": "technology",
+   "trunk": "E",
+   "branch": "computing",
+   "title": "Массовый генеративный ИИ",
+   "date": {
+    "start": 2020,
+    "end": 2023,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "2020 — GPT-3; ноябрь 2022 — ChatGPT; 2023 — массовое распространение"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [
+    "OpenAI",
+    "Google DeepMind",
+    "Anthropic",
+    "Meta AI"
+   ],
+   "summary": "Большие языковые и мультимодальные модели, генерирующие текст, изображения и код; новый этап взаимодействия человека с информацией.",
+   "context": "Быстро меняющаяся область: оценки возможностей, рисков и влияния предварительны; правовые и этические рамки формируются.",
+   "causes": [],
+   "consequences": [
+    "Автоматизация интеллектуального труда",
+    "Новые риски (дезинформация)",
+    "Регулирование ИИ"
+   ],
+   "tags": [
+    "генеративный ИИ",
+    "ChatGPT",
+    "LLM"
+   ],
+   "sources": [
+    "wiki-chatgpt",
+    "wiki-ai"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  }
+ ]
+}

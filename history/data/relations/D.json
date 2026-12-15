@@ -1,0 +1,744 @@
+{
+ "schema": "YUGATNeoTIME.HistoryRelations/1.0",
+ "trunk": "D",
+ "relations": [
+  {
+   "id": "d-rel-uruk-sumer",
+   "from": "c-uruk",
+   "to": "d-mesopotamia-sumer",
+   "type": "developed_from",
+   "rationale": "Городские центры Урука — часть шумерской цивилизации; Урук — один из её городов.",
+   "sources": [
+    "wiki-uruk",
+    "wiki-sumer"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-sumer-akkad",
+   "from": "d-mesopotamia-sumer",
+   "to": "d-mesopotamia-akkad",
+   "type": "influenced_by",
+   "rationale": "Аккадская империя возникла на основе шумерских городов и их институтов.",
+   "sources": [
+    "wiki-sumer",
+    "wiki-akkad"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-akkad-hammurabi",
+   "from": "d-mesopotamia-akkad",
+   "to": "d-mesopotamia-hammurabi",
+   "type": "chronological",
+   "rationale": "Законы Хаммурапи появились после падения Аккадской империи; хронологическая связь.",
+   "sources": [
+    "wiki-hammurabi"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-sumer-neoassyria",
+   "from": "d-mesopotamia-sumer",
+   "to": "d-mesopotamia-neoassyria",
+   "type": "chronological",
+   "rationale": "Ассирия унаследовала культурное пространство Месопотамии, включая клинопись.",
+   "sources": [
+    "wiki-neo-assyrian"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-mesopotamia-egypt",
+   "from": "d-mesopotamia-sumer",
+   "to": "d-egypt-old-kingdom",
+   "type": "parallel_development",
+   "rationale": "Месопотамия и Египет — независимые ранние центры государственности (сравнение, не причинность).",
+   "sources": [
+    "wiki-ancient-egypt",
+    "wiki-sumer"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "d-rel-egypt-old-new",
+   "from": "d-egypt-old-kingdom",
+   "to": "d-egypt-new-kingdom",
+   "type": "chronological",
+   "rationale": "Новое царство — позднейший период египетской истории.",
+   "sources": [
+    "wiki-ancient-egypt"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-egypt-hieroglyphs",
+   "from": "d-egypt-old-kingdom",
+   "to": "d-egypt-hieroglyphs",
+   "type": "influenced_by",
+   "rationale": "Иероглифика — письменная система Древнего Египта.",
+   "sources": [
+    "wiki-hieroglyphs"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-rosetta",
+   "from": "d-egypt-hieroglyphs",
+   "to": "d-egypt-rosetta",
+   "type": "influenced_by",
+   "rationale": "Дешифровка иероглифов стала возможна благодаря Розеттскому камню.",
+   "sources": [
+    "wiki-rosetta"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-indus-mesopotamia",
+   "from": "d-mesopotamia-sumer",
+   "to": "d-indus-civilization",
+   "type": "trade_contact",
+   "rationale": "Археологические находки (печати Инда в Месопотамии) указывают на торговые контакты; масштаб и характер контактов обсуждаются.",
+   "sources": [
+    "wiki-indus"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-indus-parallel",
+   "from": "d-indus-civilization",
+   "to": "d-egypt-old-kingdom",
+   "type": "parallel_development",
+   "rationale": "Индская цивилизация и Египет Древнего царства — независимые городские общества (сравнение).",
+   "sources": [
+    "wiki-indus"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "d-rel-egypt-han",
+   "from": "d-egypt-hieroglyphs",
+   "to": "d-china-shang",
+   "type": "parallel_development",
+   "rationale": "Египетская иероглифика и китайская письменность — независимые системы письма (сравнение, не влияние).",
+   "sources": [
+    "wiki-hieroglyphs",
+    "wiki-oracle-bone"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "d-rel-shang-han",
+   "from": "d-china-shang",
+   "to": "d-china-han",
+   "type": "chronological",
+   "rationale": "Хань — позднейшая империя в китайской исторической традиции.",
+   "sources": [
+    "wiki-han"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-han-song",
+   "from": "d-china-han",
+   "to": "d-china-song",
+   "type": "chronological",
+   "rationale": "Сун — позднейшая империя; между Хань и Сун — почти тысяча лет.",
+   "sources": [
+    "wiki-song"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-han-silk",
+   "from": "d-china-han",
+   "to": "d-rome-empire",
+   "type": "trade_contact",
+   "rationale": "Шёлковый путь связывал Хань и Рим опосредованно — через посредников Центральной Азии; прямых контактов не зафиксировано.",
+   "sources": [
+    "wiki-silk-road",
+    "wiki-han"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-olmec-maya",
+   "from": "d-america-olmec",
+   "to": "d-america-maya",
+   "type": "influenced_by",
+   "rationale": "Ольмекская культура оказала влияние на последующие культуры Мезоамерики, включая майя (масштаб влияния обсуждается).",
+   "sources": [
+    "wiki-olmecs",
+    "wiki-maya"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-caral-inca",
+   "from": "d-america-caral",
+   "to": "d-america-inca",
+   "type": "chronological",
+   "rationale": "Караль предшествует инкской империи почти на 4 тыс. лет; связь только хронологическая.",
+   "sources": [
+    "wiki-caral",
+    "wiki-inca"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-maya-aztec",
+   "from": "d-america-maya",
+   "to": "d-america-aztec",
+   "type": "influenced_by",
+   "rationale": "Ацтеки унаследовали мезоамериканские календарные и ритуальные традиции, в том числе связанные с наследием майя.",
+   "sources": [
+    "wiki-aztec",
+    "wiki-maya"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "d-rel-aksum-mali",
+   "from": "d-africa-aksum",
+   "to": "d-africa-mali",
+   "type": "chronological",
+   "rationale": "Аксум и Мали — разные эпохи и регионы Африки; связь только хронологическая.",
+   "sources": [
+    "wiki-aksum",
+    "wiki-mali-empire"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-minoan-greece",
+   "from": "d-aegean-minoan",
+   "to": "d-aegean-greece",
+   "type": "chronological",
+   "rationale": "Минойская цивилизация предшествует классической Греции; прямая преемственность не установлена.",
+   "sources": [
+    "wiki-minoan",
+    "wiki-ancient-greece"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-greece-hellenistic",
+   "from": "d-aegean-greece",
+   "to": "d-hellenistic",
+   "type": "developed_from",
+   "rationale": "Эллинистический мир вырос из греческих полисов и походов Александра.",
+   "sources": [
+    "wiki-hellenistic",
+    "wiki-alexander"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-hellenistic-alexandria",
+   "from": "d-hellenistic",
+   "to": "d-alexandria",
+   "type": "developed_from",
+   "rationale": "Александрийская библиотека — институт эллинистической эпохи.",
+   "sources": [
+    "wiki-library-alexandria"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-greece-aristotle",
+   "from": "d-aegean-greece",
+   "to": "d-hellenistic",
+   "type": "teacher_of",
+   "rationale": "Аристотель учил Александра Македонского; связь учителя и ученика (документирована).",
+   "sources": [
+    "sep-aristotle",
+    "wiki-alexander"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-rome-republic-empire",
+   "from": "d-rome-republic",
+   "to": "d-rome-empire",
+   "type": "developed_from",
+   "rationale": "Римская империя выросла из республиканских институтов.",
+   "sources": [
+    "wiki-roman-empire",
+    "wiki-roman-republic"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-rome-empire-fall",
+   "from": "d-rome-empire",
+   "to": "d-rome-fall",
+   "type": "developed_from",
+   "rationale": "Падение Западной империи — финал длительного процесса.",
+   "sources": [
+    "wiki-fall-of-rome"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-rome-law-justinian",
+   "from": "d-rome-empire",
+   "to": "d-rome-law",
+   "type": "developed_from",
+   "rationale": "Кодификация Юстиниана систематизировала римское право.",
+   "sources": [
+    "wiki-roman-law"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-rome-hellenistic",
+   "from": "d-hellenistic",
+   "to": "d-rome-empire",
+   "type": "influenced_by",
+   "rationale": "Римская культура многое восприняла из эллинистического мира.",
+   "sources": [
+    "wiki-roman-empire",
+    "wiki-hellenistic"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-persia-achaemenid-greece",
+   "from": "d-persia-achaemenid",
+   "to": "d-aegean-greece",
+   "type": "conflict",
+   "rationale": "Греко-персидские войны — военные конфликты между Ахеменидами и греческими полисами.",
+   "sources": [
+    "wiki-achaemenid",
+    "wiki-ancient-greece"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-achaemenid-sasanian",
+   "from": "d-persia-achaemenid",
+   "to": "d-persia-sasanian",
+   "type": "chronological",
+   "rationale": "Сасаниды — позднейшая иранская империя, считавшая себя наследницей Ахеменидов.",
+   "sources": [
+    "wiki-sasanian"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-achaemenid-akkad",
+   "from": "d-mesopotamia-akkad",
+   "to": "d-persia-achaemenid",
+   "type": "chronological",
+   "rationale": "Ахемениды завоевали Месопотамию спустя полтора тысячелетия после Аккада.",
+   "sources": [
+    "wiki-achaemenid"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-maurya-gupta",
+   "from": "d-india-maurya",
+   "to": "d-india-gupta",
+   "type": "chronological",
+   "rationale": "Гупты — позднейшая империя Индии.",
+   "sources": [
+    "wiki-gupta"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-gupta-nalanda",
+   "from": "d-india-gupta",
+   "to": "d-india-nalanda",
+   "type": "influenced_by",
+   "rationale": "Наланда основана в эпоху Гуптов.",
+   "sources": [
+    "wiki-nalanda"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-greece-maurya",
+   "from": "d-hellenistic",
+   "to": "d-india-maurya",
+   "type": "influenced_by",
+   "rationale": "Контакты эллинистического мира и Индии (мегасфен, греко-буддийское искусство) документированы.",
+   "sources": [
+    "wiki-maurya",
+    "wiki-hellenistic"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-rome-byzantium",
+   "from": "d-rome-empire",
+   "to": "d-byzantium-empire",
+   "type": "developed_from",
+   "rationale": "Византия — продолжение Восточной Римской империи.",
+   "sources": [
+    "wiki-byzantine"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-byzantium-1453",
+   "from": "d-byzantium-empire",
+   "to": "d-byzantium-1453",
+   "type": "chronological",
+   "rationale": "1453 год — конец Византийской империи.",
+   "sources": [
+    "wiki-constantinople-1453"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-ottoman-1453",
+   "from": "d-ottoman-empire",
+   "to": "d-byzantium-1453",
+   "type": "conflict",
+   "rationale": "Османы завоевали Константинополь в 1453 году.",
+   "sources": [
+    "wiki-constantinople-1453",
+    "wiki-ottoman"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-rome-carolingian",
+   "from": "d-rome-empire",
+   "to": "d-europe-carolingian",
+   "type": "influenced_by",
+   "rationale": "Карл Великий видел себя преемником римских императоров; имперская традиция была воспринята через позднеантичные институты.",
+   "sources": [
+    "wiki-carolingian",
+    "wiki-roman-empire"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-carolingian-university",
+   "from": "d-europe-carolingian",
+   "to": "d-europe-university",
+   "type": "influenced_by",
+   "rationale": "Каролингское возрождение создало школы и письменную культуру, из которых выросли университеты.",
+   "sources": [
+    "wiki-carolingian"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-university-magna",
+   "from": "d-europe-university",
+   "to": "d-europe-magna-carta",
+   "type": "parallel_development",
+   "rationale": "Университеты и Великая хартия — параллельные явления XII–XIII веков (сравнение).",
+   "sources": [
+    "wiki-magna-carta"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "d-rel-rome-magna",
+   "from": "d-rome-law",
+   "to": "d-europe-magna-carta",
+   "type": "influenced_by",
+   "rationale": "Правовая культура средневековой Европы опиралась на римское право и каноническое право.",
+   "sources": [
+    "wiki-magna-carta",
+    "wiki-roman-law"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "d-rel-han-abbasid",
+   "from": "d-china-han",
+   "to": "d-arab-abbasid",
+   "type": "parallel_development",
+   "rationale": "Хань и Аббасиды — крупные империи разных эпох; сравнение, а не влияние.",
+   "sources": [
+    "wiki-han",
+    "wiki-abbasid"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  },
+  {
+   "id": "d-rel-greece-abbasid",
+   "from": "d-aegean-greece",
+   "to": "d-arab-translation-movement",
+   "type": "transmitted_through",
+   "rationale": "Греческие научные и философские тексты были переведены на арабский в VIII–X веках.",
+   "sources": [
+    "wiki-abbasid",
+    "sep-ibn-rushd"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-abbasid-ibnrushd",
+   "from": "d-arab-abbasid",
+   "to": "d-arab-ibn-rushd",
+   "type": "influenced_by",
+   "rationale": "Ибн Рушд — представитель арабоязычной философской традиции, выросшей из переводческого движения.",
+   "sources": [
+    "sep-ibn-rushd"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-ibnrushd-university",
+   "from": "d-arab-ibn-rushd",
+   "to": "d-europe-university",
+   "type": "transmitted_through",
+   "rationale": "Комментарии Ибн Рушда к Аристотелю переводились на латынь и вошли в университетскую схоластику.",
+   "sources": [
+    "sep-ibn-rushd",
+    "wiki-history-of-science"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-rome-arab",
+   "from": "d-rome-empire",
+   "to": "d-arab-abbasid",
+   "type": "chronological",
+   "rationale": "Аббасидский халифат возник после падения Западной Римской империи и завоевания Сасанидского Ирана.",
+   "sources": [
+    "wiki-abbasid"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-steppe-mongol",
+   "from": "d-steppe-xiongnu",
+   "to": "d-steppe-mongol",
+   "type": "parallel_development",
+   "rationale": "Монгольская империя — позднейшая степная империя; генетическая связь с хунну не установлена.",
+   "sources": [
+    "wiki-mongol",
+    "wiki-xiongnu"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-mongol-han",
+   "from": "d-china-han",
+   "to": "d-steppe-mongol",
+   "type": "conflict",
+   "rationale": "Кочевые империи и китайские государства веками воевали и торговали; Монголы завоевали Китай (Юань).",
+   "sources": [
+    "wiki-mongol"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-mongol-abbasid",
+   "from": "d-arab-abbasid",
+   "to": "d-steppe-mongol",
+   "type": "conflict",
+   "rationale": "Монголы разрушили Багдад в 1258 году.",
+   "sources": [
+    "wiki-mongol",
+    "wiki-abbasid"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-mongol-russia",
+   "from": "d-steppe-mongol",
+   "to": "d-russia-kievan",
+   "type": "conflict",
+   "rationale": "Монгольское нашествие 1237–1241 годов разорило русские княжества и установило зависимость.",
+   "sources": [
+    "wiki-mongol",
+    "wiki-kievan-rus"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-byzantium-russia",
+   "from": "d-byzantium-empire",
+   "to": "d-russia-kievan",
+   "type": "influenced_by",
+   "rationale": "Киевская Русь приняла христианство из Византии (988/989).",
+   "sources": [
+    "wiki-kievan-rus",
+    "wiki-byzantine"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-russia-empire-ussr",
+   "from": "d-russia-empire",
+   "to": "d-ussr",
+   "type": "developed_from",
+   "rationale": "СССР возник на территории Российской империи после революции 1917 года.",
+   "sources": [
+    "wiki-soviet-union",
+    "wiki-russian-revolution"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-russia-kievan-empire",
+   "from": "d-russia-kievan",
+   "to": "d-russia-empire",
+   "type": "chronological",
+   "rationale": "Российская империя — позднейшее государство на территории бывшей Киевской Руси (через Московское царство).",
+   "sources": [
+    "wiki-russian-empire"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-india-abbasid",
+   "from": "d-india-gupta",
+   "to": "d-arab-abbasid",
+   "type": "transmitted_through",
+   "rationale": "Индийская десятичная система счёта и математические трактаты были восприняты арабскими учёными и переданы далее в Европу.",
+   "sources": [
+    "wiki-indian-mathematics",
+    "wiki-brahmagupta"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-khmer-india",
+   "from": "d-india-gupta",
+   "to": "d-khmer-angkor",
+   "type": "influenced_by",
+   "rationale": "Кхмерская культура восприняла индуистские и буддийские традиции через торговые и религиозные контакты (индийская культурная сфера).",
+   "sources": [
+    "wiki-khmer"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-china-japan",
+   "from": "d-china-han",
+   "to": "d-japan-edo",
+   "type": "transmitted_through",
+   "rationale": "Китайская письменность, буддизм и административные модели передавались в Японию (через Корею).",
+   "sources": [
+    "wiki-edo"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "d-rel-china-korea",
+   "from": "d-china-han",
+   "to": "d-korea-joseon",
+   "type": "transmitted_through",
+   "rationale": "Конфуцианская учёность и иероглифическая письменность Китая были восприняты в Корее.",
+   "sources": [
+    "wiki-joseon"
+   ],
+   "confidence": "medium",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-rome-colonial",
+   "from": "d-rome-law",
+   "to": "d-colonial-empires",
+   "type": "influenced_by",
+   "rationale": "Европейские колониальные державы опирались на римско-правовые и имперские представления (широкая связь).",
+   "sources": [
+    "wiki-colonial-empire",
+    "wiki-roman-law"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "CLAIMED",
+   "alternatives": [
+    "Интерпретация причинной связи не является общепринятой; уверенность оценки — низкая."
+   ]
+  },
+  {
+   "id": "d-rel-colonial-decol",
+   "from": "d-colonial-empires",
+   "to": "d-decolonization",
+   "type": "caused_by",
+   "rationale": "Деколонизация — следствие колониального господства и сопротивления ему.",
+   "sources": [
+    "wiki-decolonization"
+   ],
+   "confidence": "high",
+   "epistemicStatus": "CLAIMED"
+  },
+  {
+   "id": "d-rel-ottoman-colonial",
+   "from": "d-ottoman-empire",
+   "to": "d-colonial-empires",
+   "type": "parallel_development",
+   "rationale": "Османская империя и европейские колониальные империи — параллельные имперские проекты (сравнение).",
+   "sources": [
+    "wiki-ottoman",
+    "wiki-colonial-empire"
+   ],
+   "confidence": "low",
+   "epistemicStatus": "NOT_TESTED"
+  }
+ ]
+}

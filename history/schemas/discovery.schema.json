@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yugatn.github.io/YUGATNeoTIME/history/schemas/discovery.schema.json",
+  "title": "YUGATNeoTIME History — открытие / изобретение / научный процесс",
+  "description": "Узел типа discovery: научное открытие, изобретение или наблюдаемый природный процесс.",
+  "allOf": [
+    { "$ref": "https://yugatn.github.io/YUGATNeoTIME/history/schemas/event.schema.json" },
+    {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "const": "discovery" } }
+    }
+  ]
+}

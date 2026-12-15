@@ -1,0 +1,720 @@
+{
+ "schema": "YUGATNeoTIME.HistoryTrunk/1.0",
+ "id": "C",
+ "title": "Человеческие общества",
+ "subtitle": "от первых Homo к государствам",
+ "description": "До- и протоистория человечества: ранние представители рода Homo, расселение Homo sapiens, язык и символы, неолитический переход, поселения, стратификация и первые государства.",
+ "datasetStatus": "research-draft",
+ "lastReviewed": "2026-12-14",
+ "notice": "Датировки магистрали C — археологические и антропологические оценки; для ряда сюжетов (происхождение языка, ранний огонь) зафиксирован статус RESIDUAL/CONFLICTED.",
+ "nodes": [
+  {
+   "id": "c-early-homo",
+   "type": "scientific_process",
+   "trunk": "C",
+   "branch": "early-humans",
+   "title": "Ранние представители рода Homo",
+   "date": {
+    "start": 2800000,
+    "end": 1000000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "ок. 2,8–1,0 млн лет назад (границы рода обсуждаются)"
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "africa"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Ранние виды Homo (H. habilis, H. erectus и др.) — увеличение мозга, изготовление орудий, расселение за пределы Африки.",
+   "context": "Таксономия ранних Homo дискуссионна; границы между видами размыты, а датировки окаменелостей имеют широкие интервалы.",
+   "causes": [
+    "Гоминиды",
+    "Homo sapiens"
+   ],
+   "consequences": [
+    "Олдувайские орудия",
+    "Контроль огня",
+    "Расселение"
+   ],
+   "tags": [
+    "Homo",
+    "антропология",
+    "плейстоцен"
+   ],
+   "sources": [
+    "wiki-homo-sapiens",
+    "wiki-oldowan"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "c-oldowan",
+   "type": "technology",
+   "trunk": "C",
+   "branch": "early-humans",
+   "title": "Олдувайская каменная индустрия",
+   "date": {
+    "start": 2600000,
+    "end": 1700000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "ок. 2,6–1,7 млн лет назад"
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "africa"
+   ],
+   "locations": [
+    {
+     "name": "Олдувайское ущелье",
+     "modern": "Танзания"
+    }
+   ],
+   "actors": [],
+   "summary": "Древнейшие известные каменные орудия — расколотая галька; свидетельствуют о планировании и передаче навыков.",
+   "context": "Древнейшие орудия из Гоны (Эфиопия) датируются ок. 2,6 млн лет; атрибуция видам-изготовителям обсуждается.",
+   "causes": [
+    "Ранние Homo"
+   ],
+   "consequences": [
+    "Технологическая эволюция",
+    "Обучение и передача навыков"
+   ],
+   "tags": [
+    "орудия",
+    "палеолит",
+    "технология"
+   ],
+   "sources": [
+    "wiki-oldowan"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "c-fire",
+   "type": "technology",
+   "trunk": "C",
+   "branch": "early-humans",
+   "title": "Освоение огня",
+   "date": {
+    "start": 1000000,
+    "end": 400000,
+    "calendar": "deep-time",
+    "precision": "range",
+    "display": "свидетельства от 1 млн лет; регулярное использование — позднее",
+    "alternatives": [
+     "древнейшие следы — 1,5–1,0 млн лет (Южная Африка); регулярное использование — ок. 400–300 тыс. лет"
+    ]
+   },
+   "dateBasis": "scientific-estimate",
+   "region": [
+    "africa",
+    "near-east",
+    "europe"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Использование огня для приготовления пищи, тепла и защиты; изменило рацион, социальное поведение и среду обитания.",
+   "context": "Древнейшие свидетельства контролируемого огня редки и оспариваются; регулярное использование фиксируется в среднем плейстоцене.",
+   "causes": [
+    "Ранние Homo"
+   ],
+   "consequences": [
+    "Приготовление пищи",
+    "Социальные очаги",
+    "Расширение ареала"
+   ],
+   "tags": [
+    "огонь",
+    "плейстоцен",
+    "технология"
+   ],
+   "sources": [
+    "wiki-fire"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "c-sapiens-dispersal",
+   "type": "scientific_process",
+   "trunk": "C",
+   "branch": "early-humans",
+   "title": "Расселение Homo sapiens по планете",
+   "date": {
+    "start": -70000,
+    "end": -50000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "крупные миграции из Африки ок. 70–50 тыс. лет назад (оценки)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [
+    "Homo sapiens"
+   ],
+   "summary": "Выход из Африки и заселение Евразии, Австралии и позднее Америк; сопровождался скрещиванием с неандертальцами и денисовцами.",
+   "context": "Генетические данные указывают на несколько волн миграций; датировки археологических находок различаются по регионам.",
+   "causes": [
+    "Homo sapiens"
+   ],
+   "consequences": [
+    "Заселение всех континентов",
+    "Культурное разнообразие",
+    "Формирование языков"
+   ],
+   "tags": [
+    "миграция",
+    "палеолит",
+    "генетика"
+   ],
+   "sources": [
+    "wiki-recent-african-origin",
+    "wiki-homo-sapiens"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [
+    "одна большая волна ~60 тыс. лет",
+    "несколько волн и обратные миграции"
+   ],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "c-hunter-gatherers",
+   "type": "concept",
+   "trunk": "C",
+   "branch": "early-humans",
+   "title": "Общества охотников и собирателей",
+   "date": {
+    "start": -200000,
+    "end": -10000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "длительность — сотни тысяч лет; переход к производящему хозяйству — ок. 12–10 тыс. лет назад"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Длительная адаптивная стратегия: мобильность, сезонные циклы, знания о среде, кооперация и обмен.",
+   "context": "«Охотники-собиратели» — не однородная категория; общества различались по среде, размеру групп и социальной организации.",
+   "causes": [
+    "Расселение Homo sapiens"
+   ],
+   "consequences": [
+    "Земледелие",
+    "Социальные нормы",
+    "Знания о природе"
+   ],
+   "tags": [
+    "доистория",
+    "антропология",
+    "общество"
+   ],
+   "sources": [
+    "wiki-neolithic",
+    "wiki-behavioral-modernity"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "c-language",
+   "type": "concept",
+   "trunk": "C",
+   "branch": "symbolic",
+   "title": "Возникновение языка",
+   "date": {
+    "start": -200000,
+    "end": -50000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "оценки сильно расходятся: от 200 тыс. до 50 тыс. лет назад",
+    "alternatives": [
+     "прямых археологических свидетельств языка нет; оценки строятся по анатомии, генетике и символике"
+    ]
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Язык как система символической коммуникации — ключевая адаптация Homo sapiens, позволившая передавать знания и планировать совместные действия.",
+   "context": "Происхождение языка остаётся одной из нерешённых проблем; анатомические предпосылки (гортань, мозг) и символическая деятельность — косвенные свидетельства.",
+   "causes": [
+    "Homo sapiens",
+    "Символическое поведение"
+   ],
+   "consequences": [
+    "Культурная передача",
+    "Письменность",
+    "Социальные институты"
+   ],
+   "tags": [
+    "язык",
+    "символы",
+    "антропология"
+   ],
+   "sources": [
+    "wiki-origin-of-language",
+    "wiki-behavioral-modernity"
+   ],
+   "epistemicStatus": "RESIDUAL",
+   "confidence": "low",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "c-cave-art",
+   "type": "artifact",
+   "trunk": "C",
+   "branch": "symbolic",
+   "title": "Наскальное искусство верхнего палеолита",
+   "date": {
+    "start": -45000,
+    "end": -15000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 45–15 тыс. лет назад; древнейшие датировки ок. 40–45 тыс. лет",
+    "alternatives": [
+     "древнейшие изображения — ок. 45,5 тыс. лет (Сулавеси); Ласко — ок. 17 тыс. лет"
+    ]
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe",
+    "southeast-asia",
+    "africa"
+   ],
+   "locations": [
+    {
+     "name": "Ласко",
+     "modern": "Франция",
+     "historicalNames": [
+      "Lascaux"
+     ]
+    }
+   ],
+   "actors": [],
+   "summary": "Настенные изображения и предметы искусства: свидетельства символического мышления, ритуалов и передачи образов.",
+   "context": "Датировки пещерной живописи и её интерпретация (ритуал, обучение, миф) обсуждаются; древнейшие находки — в Индонезии и Африке.",
+   "causes": [
+    "Язык",
+    "Символическое поведение"
+   ],
+   "consequences": [
+    "Изобразительное искусство",
+    "Ритуальные практики",
+    "Память поколений"
+   ],
+   "tags": [
+    "искусство",
+    "палеолит",
+    "символы"
+   ],
+   "sources": [
+    "wiki-prehistoric-art",
+    "wiki-lascaux"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "c-burials",
+   "type": "artifact",
+   "trunk": "C",
+   "branch": "symbolic",
+   "title": "Погребальные практики",
+   "date": {
+    "start": -100000,
+    "end": -10000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "свидетельства от 100 тыс. лет назад; систематические — в верхнем палеолите"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Захоронения с инвентарём и ритуалом указывают на представления о смерти и социальной идентичности.",
+   "context": "Интерпретация погребений как свидетельства верований осторожна: часть находок может иметь утилитарное объяснение.",
+   "causes": [
+    "Символическое поведение"
+   ],
+   "consequences": [
+    "Религиозные представления",
+    "Социальная память"
+   ],
+   "tags": [
+    "погребения",
+    "ритуал",
+    "антропология"
+   ],
+   "sources": [
+    "wiki-prehistoric-religion",
+    "wiki-behavioral-modernity"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "low",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "c-neolithic",
+   "type": "scientific_process",
+   "trunk": "C",
+   "branch": "neolithic",
+   "title": "Неолитический переход: земледелие",
+   "date": {
+    "start": -10000,
+    "end": -8000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 10 000–8000 до н. э. (Плодородный полумесяц); независимые очаги — в разных регионах"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east",
+    "east-asia",
+    "americas",
+    "africa",
+    "south-asia"
+   ],
+   "locations": [
+    {
+     "name": "Плодородный полумесяц",
+     "historicalNames": [
+      "Fertile Crescent"
+     ]
+    }
+   ],
+   "actors": [],
+   "summary": "Одомашнивание растений и животных — независимое в нескольких регионах — изменило демографию, социальную организацию и отношения с природой.",
+   "context": "Переход был постепенным и нелинейным; земледелие возникло независимо как минимум в нескольких центрах (Ближний Восток, Китай, Мезоамерика, Анды, Новая Гвинея, Африка).",
+   "causes": [
+    "Охотники-собиратели",
+    "Изменения климата"
+   ],
+   "consequences": [
+    "Поселения",
+    "Избыток продовольствия",
+    "Социальное расслоение",
+    "Города"
+   ],
+   "tags": [
+    "неолит",
+    "земледелие",
+    "доместикация"
+   ],
+   "sources": [
+    "wiki-neolithic",
+    "wiki-goebekli"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "c-pastoralism",
+   "type": "concept",
+   "trunk": "C",
+   "branch": "neolithic",
+   "title": "Скотоводство и кочевые общества",
+   "date": {
+    "start": -8000,
+    "end": -3000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "одомашнивание скота — ок. 8–3 тыс. до н. э. в разных регионах"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east",
+    "central-asia",
+    "africa"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Одомашнивание животных и кочевое скотоводство создали альтернативную земледелию стратегию жизни в степях и полупустынях.",
+   "context": "Кочевые общества взаимодействовали с земледельческими через торговлю, набеги и союзы; термин «кочевники» обобщает разнородные группы.",
+   "causes": [
+    "Неолитический переход"
+   ],
+   "consequences": [
+    "Торговые пути",
+    "Степные империи",
+    "Миграции"
+   ],
+   "tags": [
+    "скотоводство",
+    "кочевники",
+    "степь"
+   ],
+   "sources": [
+    "wiki-pastoralism",
+    "wiki-steppe"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "c-goebekli",
+   "type": "artifact",
+   "trunk": "C",
+   "branch": "neolithic",
+   "title": "Гёбекли-Тепе: монументальное строительство до земледелия",
+   "date": {
+    "start": -9500,
+    "end": -8000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 9500–8000 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Гёбекли-Тепе",
+     "modern": "Турция"
+    }
+   ],
+   "actors": [],
+   "summary": "Монументальные каменные сооружения, возведённые охотниками-собирателями до перехода к земледелию.",
+   "context": "Функция комплекса (ритуальная?) и организация строителей обсуждаются; находка ставит под вопрос линейную последовательность «земледелие → город → храм».",
+   "causes": [
+    "Охотники-собиратели"
+   ],
+   "consequences": [
+    "Монументальная архитектура",
+    "Ритуальные центры",
+    "Пересмотр моделей неолита"
+   ],
+   "tags": [
+    "неолит",
+    "археология",
+    "монументы"
+   ],
+   "sources": [
+    "wiki-goebekli"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "c-jericho",
+   "type": "civilization",
+   "trunk": "C",
+   "branch": "neolithic",
+   "title": "Иерихон: древнейшее укреплённое поселение",
+   "date": {
+    "start": -9000,
+    "end": -7000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 9000–7000 до н. э. (докерамический неолит B)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Иерихон",
+     "modern": "Палестина"
+    }
+   ],
+   "actors": [],
+   "summary": "Оседлое поселение с башней, стенами и погребениями под полами жилищ; один из древнейших примеров монументальной архитектуры и оседлости.",
+   "context": "Стратиграфия Иерихона охватывает тысячелетия; ранние слои отражают переход к оседлости до появления керамики.",
+   "causes": [
+    "Неолитический переход"
+   ],
+   "consequences": [
+    "Города",
+    "Укрепления",
+    "Социальная организация"
+   ],
+   "tags": [
+    "Иерихон",
+    "неолит",
+    "поселение"
+   ],
+   "sources": [
+    "wiki-jericho"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "c-stratification",
+   "type": "concept",
+   "trunk": "C",
+   "branch": "states",
+   "title": "Социальное расслоение",
+   "date": {
+    "start": -5000,
+    "end": -2500,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "формирование — в IV–III тыс. до н. э. (в разных регионах по-разному)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Разделение общества на страты по богатству, власти и статусу; археологические признаки — элитные погребения, монументы, различия жилищ.",
+   "context": "Стратификация не была универсальной: часть обществ сохраняла эгалитарные структуры; степень расслоения оценивается по материальным свидетельствам косвенно.",
+   "causes": [
+    "Избыток продовольствия",
+    "Поселения"
+   ],
+   "consequences": [
+    "Государства",
+    "Право",
+    "Империи"
+   ],
+   "tags": [
+    "стратификация",
+    "общество",
+    "археология"
+   ],
+   "sources": [
+    "wiki-social-stratification"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "c-uruk",
+   "type": "civilization",
+   "trunk": "C",
+   "branch": "states",
+   "title": "Урук: ранний город и письменность",
+   "date": {
+    "start": -4000,
+    "end": -3100,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 4000–3100 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Урук",
+     "modern": "Ирак"
+    }
+   ],
+   "actors": [],
+   "summary": "Крупный городской центр Месопотамии; здесь появляются ранние формы учётной письменности (протоклинопись) и храмовая экономика.",
+   "context": "Урук — один из первых примеров урбанизации; оценки населения и границ города различаются, а «урукская экспансия» остаётся предметом дискуссий.",
+   "causes": [
+    "Неолитический переход",
+    "Социальное расслоение"
+   ],
+   "consequences": [
+    "Письменность",
+    "Города-государства",
+    "Администрация"
+   ],
+   "tags": [
+    "Урук",
+    "город",
+    "письменность"
+   ],
+   "sources": [
+    "wiki-uruk",
+    "wiki-cuneiform"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "c-state-formation",
+   "type": "concept",
+   "trunk": "C",
+   "branch": "states",
+   "title": "Формирование государственности",
+   "date": {
+    "start": -3500,
+    "end": -2000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ранние государства — IV–III тыс. до н. э. в Месопотамии и Египте"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east",
+    "africa",
+    "east-asia",
+    "south-asia"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Возникновение централизованных институтов власти: налоги, армия, суд, письменная администрация, монументальная архитектура.",
+   "context": "Теории происхождения государства (гидравлическая, военная, ирригационная, договорная) не универсальны; процессы шли в разных регионах независимо и с разной скоростью.",
+   "causes": [
+    "Социальное расслоение",
+    "Избыток продовольствия"
+   ],
+   "consequences": [
+    "Империи",
+    "Право",
+    "Бюрократия",
+    "Войны"
+   ],
+   "tags": [
+    "государство",
+    "политогенез",
+    "бронзовый век"
+   ],
+   "sources": [
+    "wiki-state"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  }
+ ]
+}

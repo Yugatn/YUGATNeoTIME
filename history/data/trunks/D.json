@@ -1,0 +1,2423 @@
+{
+ "schema": "YUGATNeoTIME.HistoryTrunk/1.0",
+ "id": "D",
+ "title": "Цивилизации мира",
+ "subtitle": "независимые центры и их взаимодействия",
+ "description": "Цивилизации и государства мира: Месопотамия, Египет, Инд, Китай, Америка, Африка, Эгейский мир, Рим, Персия, Индия, арабский мир, Византия, средневековая Европа, степь, Османы, Россия, Восточная Азия, колониализм. Выборка сознательно регионально сбалансирована и не сводит мировую историю к Европе.",
+ "datasetStatus": "research-draft",
+ "lastReviewed": "2026-12-14",
+ "notice": "Магистраль D — стартовая выборка по 18 региональным ветвям. Даты — по принятым академическим хронологиям с указанными альтернативами; связи между разными регионами помечены как сравнение (parallel_development), если они не документированы.",
+ "nodes": [
+  {
+   "id": "d-mesopotamia-sumer",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "mesopotamia",
+   "title": "Шумерские города-государства",
+   "date": {
+    "start": -3500,
+    "end": -2000,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 3500–2000 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Южная Месопотамия",
+     "modern": "Ирак"
+    },
+    {
+     "name": "Урук",
+     "historicalNames": [
+      "Uruk",
+      "Эрех"
+     ]
+    }
+   ],
+   "actors": [],
+   "summary": "Сеть городов-государств (Урук, Ур, Лагаш) с храмовой экономикой, ирригацией, клинописью и первыми сводами законов.",
+   "context": "Шумер — не единая империя, а совокупность городов; хронология ранних династий опирается на «Царские списки» и археологию, и содержит спорные даты.",
+   "causes": [],
+   "consequences": [
+    "Клинопись",
+    "Право",
+    "Ирригация",
+    "Города"
+   ],
+   "tags": [
+    "Шумер",
+    "клинопись",
+    "бронзовый век"
+   ],
+   "sources": [
+    "wiki-sumer",
+    "wiki-cuneiform",
+    "wiki-uruk"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-mesopotamia-akkad",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "mesopotamia",
+   "title": "Аккадская империя",
+   "date": {
+    "start": -2334,
+    "end": -2154,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 2334–2154 до н. э. (традиционная хронология)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east"
+   ],
+   "locations": [],
+   "actors": [
+    "Саргон Аккадский"
+   ],
+   "summary": "Первое крупное территориальное государство Месопотамии; объединило шумерские города под властью Аккада.",
+   "context": "Даты правления Саргона по средней/короткой хронологиям различаются на десятилетия; империя известна по надписям и более поздним источникам.",
+   "causes": [],
+   "consequences": [
+    "Территориальные империи",
+    "Аккадский язык как язык администрации"
+   ],
+   "tags": [
+    "Аккад",
+    "империя",
+    "Саргон"
+   ],
+   "sources": [
+    "wiki-akkad",
+    "wiki-sumer"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [
+    "средняя хронология: 2334–2154 до н. э.",
+    "короткая хронология: на 30–50 лет позже"
+   ],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-mesopotamia-hammurabi",
+   "type": "document",
+   "trunk": "D",
+   "branch": "mesopotamia",
+   "title": "Законы Хаммурапи",
+   "date": {
+    "start": -1750,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "approximate",
+    "display": "ок. 1750 до н. э. (правление Хаммурапи 1792–1750 до н. э.)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Вавилон",
+     "modern": "Ирак"
+    }
+   ],
+   "actors": [
+    "Хаммурапи"
+   ],
+   "summary": "Свод законов Вавилонии, высеченный на стеле; один из наиболее сохранных древних правовых текстов.",
+   "context": "Кодекс не был «первым законом»: более ранние сборники (Ур-Намму, Липит-Иштар) ему предшествуют. Стела хранится в Лувре.",
+   "causes": [],
+   "consequences": [
+    "Правовые системы",
+    "Принцип талиона",
+    "Административное право"
+   ],
+   "tags": [
+    "право",
+    "Вавилон",
+    "стела"
+   ],
+   "sources": [
+    "wiki-hammurabi",
+    "wiki-babylonia"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-mesopotamia-neoassyria",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "mesopotamia",
+   "title": "Новоассирийская империя",
+   "date": {
+    "start": -911,
+    "end": -609,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 911–609 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east",
+    "mediterranean"
+   ],
+   "locations": [
+    {
+     "name": "Ниневия",
+     "modern": "Ирак"
+    }
+   ],
+   "actors": [],
+   "summary": "Военная держава с развитой администрацией и библиотекой Ашшурбанипала; контролировала Месопотамию и Левант.",
+   "context": "Ассирия известна жестокостью репрезентаций и массовыми депортациями; её падение связано с коалицией вавилонян и мидян.",
+   "causes": [],
+   "consequences": [
+    "Библиотека Ашшурбанипала",
+    "Административные практики",
+    "Падение Ниневии (612 до н. э.)"
+   ],
+   "tags": [
+    "Ассирия",
+    "империя",
+    "библиотека"
+   ],
+   "sources": [
+    "wiki-neo-assyrian"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-egypt-old-kingdom",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "egypt",
+   "title": "Древний Египет: Древнее царство",
+   "date": {
+    "start": -2686,
+    "end": -2181,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 2686–2181 до н. э. (традиционная хронология)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "africa"
+   ],
+   "locations": [
+    {
+     "name": "Мемфис",
+     "modern": "Египет"
+    },
+    {
+     "name": "Гиза",
+     "modern": "Египет"
+    }
+   ],
+   "actors": [],
+   "summary": "Эпоха строительства пирамид (Гиза, Саккара), централизованного государства и иероглифической культуры.",
+   "context": "Абсолютные даты Древнего царства различаются на десятилетия между хронологическими школами; пирамида Хеопса — ок. 2560 до н. э.",
+   "causes": [],
+   "consequences": [
+    "Монументальная архитектура",
+    "Иероглифика",
+    "Культ фараона"
+   ],
+   "tags": [
+    "Египет",
+    "пирамиды",
+    "фараон"
+   ],
+   "sources": [
+    "wiki-ancient-egypt",
+    "wiki-old-kingdom"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [
+    "традиционная хронология: 2686–2181 до н. э.",
+    "более короткие варианты на 20–50 лет позже"
+   ],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-egypt-new-kingdom",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "egypt",
+   "title": "Древний Египет: Новое царство",
+   "date": {
+    "start": -1550,
+    "end": -1069,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 1550–1069 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "africa",
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Фивы",
+     "modern": "Луксор"
+    }
+   ],
+   "actors": [],
+   "summary": "Имперский период Египта: экспансия в Нубию и Левант, строительство храмов (Карнак, Луксор), реформы Эхнатона.",
+   "context": "Новое царство — эпоха контактов с Хеттской державой, Митанни и ассирийцами; дипломатическая переписка сохранилась в «Амарнском архиве».",
+   "causes": [],
+   "consequences": [
+    "Имперская администрация",
+    "Амарнский архив",
+    "Культ Атона"
+   ],
+   "tags": [
+    "Египет",
+    "империя",
+    "Амарна"
+   ],
+   "sources": [
+    "wiki-ancient-egypt",
+    "wiki-new-kingdom"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-egypt-hieroglyphs",
+   "type": "technology",
+   "trunk": "D",
+   "branch": "egypt",
+   "title": "Иероглифическая письменность",
+   "date": {
+    "start": -3200,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "approximate",
+    "display": "ок. 3200 до н. э. (древнейшие примеры)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "africa"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Система письма с иероглифами, иератикой и позднее демотикой; использовалась более трёх тысяч лет.",
+   "context": "Древнейшие иероглифические надписи — около 3200 до н. э.; чтение было утрачено и восстановлено после открытия Розеттского камня (1799) и дешифровки Шампольона (1822).",
+   "causes": [],
+   "consequences": [
+    "Административный учёт",
+    "Литература",
+    "Розеттский камень",
+    "Египтология"
+   ],
+   "tags": [
+    "иероглифы",
+    "письменность",
+    "Шампольон"
+   ],
+   "sources": [
+    "wiki-hieroglyphs",
+    "wiki-rosetta"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-egypt-rosetta",
+   "type": "artifact",
+   "trunk": "D",
+   "branch": "egypt",
+   "title": "Розеттский камень и дешифровка иероглифов",
+   "date": {
+    "start": 196,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "196 до н. э. — текст; 1799 — находка; 1822 — дешифровка"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "africa",
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Розетта (Рашид)",
+     "modern": "Египет"
+    }
+   ],
+   "actors": [
+    "Жан-Франсуа Шампольон"
+   ],
+   "summary": "Стела с одним текстом на трёх письменностях; ключ к дешифровке египетских иероглифов.",
+   "context": "Камень найден французскими военными в 1799 году, перешёл к Британии по капитуляции; Шампольон завершил дешифровку в 1822 году, опираясь также на работу Томаса Юнга.",
+   "causes": [],
+   "consequences": [
+    "Рождение египтологии",
+    "Дешифровка древних письменностей"
+   ],
+   "tags": [
+    "Розеттский камень",
+    "дешифровка",
+    "Британский музей"
+   ],
+   "sources": [
+    "wiki-rosetta"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-indus-civilization",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "indus",
+   "title": "Хараппская цивилизация (долина Инда)",
+   "date": {
+    "start": -2600,
+    "end": -1900,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 2600–1900 до н. э. (зрелая фаза)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "south-asia"
+   ],
+   "locations": [
+    {
+     "name": "Хараппа",
+     "modern": "Пакистан"
+    },
+    {
+     "name": "Мохенджо-Даро",
+     "modern": "Пакистан"
+    }
+   ],
+   "actors": [],
+   "summary": "Одна из крупнейших ранних городских цивилизаций: планировка городов, дренаж, стандартизированные меры и веса, письменность Инда.",
+   "context": "Письменность Инда не дешифрована; политическая организация и причин демографические изменения обсуждаются. Цивилизация не оставила явных царских монументов и известных «империй».",
+   "causes": [],
+   "consequences": [
+    "Городское планирование",
+    "Торговля с Месопотамией",
+    "Нерешённая письменность"
+   ],
+   "tags": [
+    "Инд",
+    "Хараппа",
+    "письменность"
+   ],
+   "sources": [
+    "wiki-indus"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [
+    "зрелая фаза: 2600–1900 до н. э.",
+    "расширенная датировка: 3300–1300 до н. э. для всей культуры"
+   ],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-china-shang",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "china",
+   "title": "Шан (Инь): древнейшая документированная династия Китая",
+   "date": {
+    "start": -1600,
+    "end": -1046,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 1600–1046 до н. э. (традиционные даты; ок. 1250–1046 — документированное ядро)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "east-asia"
+   ],
+   "locations": [
+    {
+     "name": "Аньян (Иньсюй)",
+     "modern": "Китай"
+    }
+   ],
+   "actors": [],
+   "summary": "Государство с бронзовым литьём, гадательными надписями (цзягувэнь) и культом предков; древнейшая письменная традиция Китая.",
+   "context": "Ранние даты династии опираются на циклические датировки надписей и «Хроники»; точная хронология Шан уточняется археологией (проект Ся-Шан-Чжоу).",
+   "causes": [],
+   "consequences": [
+    "Китайская письменность",
+    "Бронзовое литьё",
+    "Политеистический пантеон и культ предков"
+   ],
+   "tags": [
+    "Шан",
+    "цзягувэнь",
+    "бронза"
+   ],
+   "sources": [
+    "wiki-shang",
+    "wiki-oracle-bone"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-china-han",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "china",
+   "title": "Империя Хань",
+   "date": {
+    "start": -202,
+    "end": 220,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "202 до н. э. — 220 н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "east-asia"
+   ],
+   "locations": [
+    {
+     "name": "Чанъань",
+     "modern": "Сиань"
+    },
+    {
+     "name": "Лоян"
+    }
+   ],
+   "actors": [],
+   "summary": "Длительная империя с конфуцианской администрацией, бумагой, Шёлковым путём и первой историографией (Сыма Цянь).",
+   "context": "Хань — «классическая» эпоха китайской государственности; империя установила связи с Центральной Азией (Чжан Цянь), что открыло Шёлковый путь.",
+   "causes": [],
+   "consequences": [
+    "Бумага",
+    "Шёлковый путь",
+    "Конфуцианская бюрократия",
+    "Историография"
+   ],
+   "tags": [
+    "Хань",
+    "Шёлковый путь",
+    "бумага"
+   ],
+   "sources": [
+    "wiki-han",
+    "wiki-papermaking",
+    "wiki-silk-road"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-china-song",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "china",
+   "title": "Империя Сун: экономическая и технологическая революция",
+   "date": {
+    "start": 960,
+    "end": 1279,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "960–1279"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "east-asia"
+   ],
+   "locations": [
+    {
+     "name": "Кайфэн",
+     "modern": "Китай"
+    },
+    {
+     "name": "Ханчжоу"
+    }
+   ],
+   "actors": [],
+   "summary": "Эпоха бумажных денег, компаса, пороха, книгопечатания подвижным шрифтом (Би Шэн, ок. 1040-е) и роста городов.",
+   "context": "Сун — период наивысшей для своего времени технологической и коммерческой сложности; часть изобретений (компас, порох, печать) распространилась через Евразию позднее.",
+   "causes": [],
+   "consequences": [
+    "Ксилография и подвижной шрифт",
+    "Компас",
+    "Порох",
+    "Бумажные деньги"
+   ],
+   "tags": [
+    "Сун",
+    "изобретения",
+    "экономика"
+   ],
+   "sources": [
+    "wiki-song",
+    "wiki-printing-in-east-asia"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-america-caral",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "americas",
+   "title": "Караль-Супе (цивилизация Норте-Чико)",
+   "date": {
+    "start": -3000,
+    "end": -1800,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 3000–1800 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas"
+   ],
+   "locations": [
+    {
+     "name": "Караль",
+     "modern": "Перу"
+    }
+   ],
+   "actors": [],
+   "summary": "Доколумбов цивилизационный центр в Андах: монументальные платформы, площади и города до появления керамики.",
+   "context": "Караль показывает независимое возникновение сложного общества в Америке; датировки радиоуглеродные, с диапазонами.",
+   "causes": [],
+   "consequences": [
+    "Андские цивилизации",
+    "Монументальная архитектура"
+   ],
+   "tags": [
+    "Анды",
+    "Норте-Чико",
+    "доколумбова Америка"
+   ],
+   "sources": [
+    "wiki-caral"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-america-olmec",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "americas",
+   "title": "Ольмекская культура",
+   "date": {
+    "start": -1500,
+    "end": -400,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 1500–400 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas"
+   ],
+   "locations": [
+    {
+     "name": "Сан-Лоренсо",
+     "modern": "Мексика"
+    },
+    {
+     "name": "Ла-Вента",
+     "modern": "Мексика"
+    }
+   ],
+   "actors": [],
+   "summary": "Ранняя цивилизация Мезоамерики: колоссальные головы, календарные системы, культовая архитектура; считается «материнской культурой» региона.",
+   "context": "Термин «ольмеки» — позднейший (науатль); самоназвание неизвестно, а представление о едином народе оспаривается.",
+   "causes": [],
+   "consequences": [
+    "Календарь Мезоамерики",
+    "Иконография",
+    "Письменность и нумерация"
+   ],
+   "tags": [
+    "ольмеки",
+    "Мезоамерика",
+    "календарь"
+   ],
+   "sources": [
+    "wiki-olmecs"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-america-maya",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "americas",
+   "title": "Майяская цивилизация",
+   "date": {
+    "start": -2000,
+    "end": 1697,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "города-государства: ок. 2000 до н. э. — 900 н. э.; классический период 250–900"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas"
+   ],
+   "locations": [
+    {
+     "name": "Тикаль",
+     "modern": "Гватемала"
+    },
+    {
+     "name": "Паленке",
+     "modern": "Мексика"
+    },
+    {
+     "name": "Чичен-Ица",
+     "modern": "Мексика"
+    }
+   ],
+   "actors": [],
+   "summary": "Города-государства с письменностью, календарной системой, астрономией и монументальной архитектурой; независимое развитие в Мезоамерике.",
+   "context": "Письменность майя дешифрована в основном к концу XX века; хронология событий опирается на календарь Длинного счёта и корреляцию GMT.",
+   "causes": [],
+   "consequences": [
+    "Письменность майя",
+    "Календарные системы",
+    "Астрономия"
+   ],
+   "tags": [
+    "майя",
+    "письменность",
+    "календарь"
+   ],
+   "sources": [
+    "wiki-maya",
+    "wiki-maya-script"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-america-aztec",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "americas",
+   "title": "Ацтекская держава (Тройственный союз)",
+   "date": {
+    "start": 1428,
+    "end": 1521,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1428–1521"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas"
+   ],
+   "locations": [
+    {
+     "name": "Теночтитлан",
+     "modern": "Мехико"
+    }
+   ],
+   "actors": [],
+   "summary": "Городская империя с даннической системой, развитым рынком и столицей Теночтитлан (ок. 200 тыс. жителей).",
+   "context": "Сведения об ацтеках во многом известны по колониальным источникам и пиктографическим кодексам; численность населения Теночтитлана оценивается с разбросом.",
+   "causes": [],
+   "consequences": [
+    "Система дани",
+    "Имперская экспансия",
+    "Колониальное завоевание"
+   ],
+   "tags": [
+    "ацтеки",
+    "Теночтитлан",
+    "Мезоамерика"
+   ],
+   "sources": [
+    "wiki-aztec"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-america-inca",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "americas",
+   "title": "Империя инков (Тувантинсуйю)",
+   "date": {
+    "start": 1438,
+    "end": 1533,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1438–1533"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "americas"
+   ],
+   "locations": [
+    {
+     "name": "Куско",
+     "modern": "Перу"
+    },
+    {
+     "name": "Мачу-Пикчу",
+     "modern": "Перу"
+    }
+   ],
+   "actors": [],
+   "summary": "Крупнейшая держава доколумбовой Америки: дороги, кипу (узелковое письмо), административная система без письменности в европейском смысле.",
+   "context": "Хронология опирается на устную традицию, записанную после конкисты; «империя» образовалась в короткий срок при Пачакути и его преемниках.",
+   "causes": [],
+   "consequences": [
+    "Дорожная система",
+    "Кипу",
+    "Административные практики"
+   ],
+   "tags": [
+    "инки",
+    "кипу",
+    "Анды"
+   ],
+   "sources": [
+    "wiki-inca"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-africa-aksum",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "africa",
+   "title": "Аксумское царство",
+   "date": {
+    "start": 100,
+    "end": 940,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. I век — 940 н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "africa"
+   ],
+   "locations": [
+    {
+     "name": "Аксум",
+     "modern": "Эфиопия"
+    }
+   ],
+   "actors": [],
+   "summary": "Торговое царство Красного моря с собственной письменностью (геэз), монетами, стелами и связями с Индией и Средиземноморьем.",
+   "context": "Аксум — один из первых африканских государств, принявших христианство (IV век); хронология ранних этапов приблизительна.",
+   "causes": [],
+   "consequences": [
+    "Христианство в Эфиопии",
+    "Монетное дело",
+    "Красноморская торговля"
+   ],
+   "tags": [
+    "Аксум",
+    "геэз",
+    "торговля"
+   ],
+   "sources": [
+    "wiki-aksum"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-africa-mali",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "africa",
+   "title": "Империя Мали",
+   "date": {
+    "start": 1235,
+    "end": 1600,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 1235–1600"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "africa"
+   ],
+   "locations": [
+    {
+     "name": "Ниани",
+     "modern": "Мали"
+    },
+    {
+     "name": "Тимбукту",
+     "modern": "Мали"
+    }
+   ],
+   "actors": [],
+   "summary": "Западноафриканская империя с контролем над золотыми и соляными маршрутами; Манса Муса (ок. 1312–1337) известен паломничеством в Мекку.",
+   "context": "Свидетельства — арабские путешественники (Ибн Баттута, аль-Умари) и устные традиции; хронология правителей приблизительна.",
+   "causes": [],
+   "consequences": [
+    "Транссахарская торговля",
+    "Тимбукту как центр учёности",
+    "Распространение ислама"
+   ],
+   "tags": [
+    "Мали",
+    "Манса Муса",
+    "транссахарская торговля"
+   ],
+   "sources": [
+    "wiki-mali-empire"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-aegean-minoan",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "aegean",
+   "title": "Минойская цивилизация Крита",
+   "date": {
+    "start": -2700,
+    "end": -1450,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 2700–1450 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean"
+   ],
+   "locations": [
+    {
+     "name": "Кносс",
+     "modern": "Греция"
+    }
+   ],
+   "actors": [],
+   "summary": "Ранняя эгейская цивилизация с дворцами, письменностью (линейное A), фресками и морской торговлей.",
+   "context": "Линейное A не дешифровано; датировка катастрофического извержения Санторина (ок. 1600 до н. э.) обсуждается и влияет на всю хронологию региона.",
+   "causes": [],
+   "consequences": [
+    "Дворцовая экономика",
+    "Эгейская торговля",
+    "Линейное A"
+   ],
+   "tags": [
+    "минойцы",
+    "Кносс",
+    "линейное A"
+   ],
+   "sources": [
+    "wiki-minoan"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [
+    "извержение Санторина ок. 1620 до н. э.",
+    "ок. 1530 до н. э. по другим оценкам"
+   ],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-aegean-greece",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "aegean",
+   "title": "Древнегреческие полисы",
+   "date": {
+    "start": -800,
+    "end": -146,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. VIII–II вв. до н. э.; классический период V–IV вв."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean"
+   ],
+   "locations": [
+    {
+     "name": "Афины",
+     "modern": "Греция"
+    },
+    {
+     "name": "Спарта",
+     "modern": "Греция"
+    }
+   ],
+   "actors": [],
+   "summary": "Мир городов-государств (полисов) с институтами народного собрания, философией, театром и колонизацией Средиземноморья.",
+   "context": "«Древняя Греция» — не единое государство, а совокупность полисов и царств с разными политическими системами; афинская демократия — один из вариантов, а не норма.",
+   "causes": [],
+   "consequences": [
+    "Философия",
+    "Демократия",
+    "Театр",
+    "Историография"
+   ],
+   "tags": [
+    "полисы",
+    "Афины",
+    "демократия"
+   ],
+   "sources": [
+    "wiki-ancient-greece",
+    "wiki-athenian-democracy"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-hellenistic",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "aegean",
+   "title": "Эллинистический мир",
+   "date": {
+    "start": -323,
+    "end": -31,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "323–31 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean",
+    "near-east",
+    "central-asia"
+   ],
+   "locations": [],
+   "actors": [
+    "Александр Македонский"
+   ],
+   "summary": "После походов Александра Македонского греческая культура и наука распространились от Средиземноморья до Центральной Азии; возникли крупные эллинистические царства.",
+   "context": "Эллинизм — период синтеза греческих и местных традиций; границы периода условны, а «эллинизация» не была односторонней.",
+   "causes": [],
+   "consequences": [
+    "Александрийская библиотека",
+    "Научные школы",
+    "Греко-буддийские контакты"
+   ],
+   "tags": [
+    "эллинизм",
+    "Александр",
+    "Александрия"
+   ],
+   "sources": [
+    "wiki-hellenistic",
+    "wiki-alexander"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-alexandria",
+   "type": "institution",
+   "trunk": "D",
+   "branch": "aegean",
+   "title": "Александрийская библиотека и Мусейон",
+   "date": {
+    "start": -300,
+    "end": -48,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. III век до н. э. — римский период"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean",
+    "africa"
+   ],
+   "locations": [
+    {
+     "name": "Александрия",
+     "modern": "Египет"
+    }
+   ],
+   "actors": [],
+   "summary": "Крупнейший исследовательский центр эллинистического мира: библиотека, систематизация текстов, математика, астрономия, география.",
+   "context": "Размеры фонда и обстоятельства его утраты известны фрагментарно; часть утрат связана с войнами, часть — с отсутствием копий.",
+   "causes": [],
+   "consequences": [
+    "Текстуальная критика",
+    "Геометрия Евклида",
+    "География Эратосфена"
+   ],
+   "tags": [
+    "Александрия",
+    "библиотека",
+    "наука"
+   ],
+   "sources": [
+    "wiki-library-alexandria"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-rome-republic",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "rome",
+   "title": "Римская республика",
+   "date": {
+    "start": -509,
+    "end": -27,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "509–27 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean"
+   ],
+   "locations": [
+    {
+     "name": "Рим",
+     "modern": "Италия"
+    }
+   ],
+   "actors": [],
+   "summary": "Республиканский Рим с сенатом, магистратами и системой права, ставший средиземноморской державой после Пунических войн.",
+   "context": "Ранняя история республики реконструируется по поздним источникам (Ливий); датировки ранних событий приблизительны.",
+   "causes": [],
+   "consequences": [
+    "Римское право",
+    "Имперская экспансия",
+    "Республиканские институты"
+   ],
+   "tags": [
+    "Рим",
+    "республика",
+    "право"
+   ],
+   "sources": [
+    "wiki-roman-republic",
+    "wiki-roman-law"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-rome-empire",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "rome",
+   "title": "Римская империя",
+   "date": {
+    "start": -27,
+    "end": 476,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "27 до н. э. — 476 н. э. (Запад); Восток — до 1453)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean",
+    "europe",
+    "near-east",
+    "africa"
+   ],
+   "locations": [
+    {
+     "name": "Рим",
+     "modern": "Италия"
+    },
+    {
+     "name": "Константинополь",
+     "modern": "Стамбул"
+    }
+   ],
+   "actors": [],
+   "summary": "Средиземноморская держава с единой правовой системой, дорогами, городами и гражданством; долговременный культурный ориентир для последующих обществ.",
+   "context": "Империя — не статичная единица: кризис III века, реформы Диоклетиана и Константина, разделение на Запад и Восток изменили её природу.",
+   "causes": [],
+   "consequences": [
+    "Романские языки",
+    "Римское право",
+    "Христианизация",
+    "Византия"
+   ],
+   "tags": [
+    "Рим",
+    "империя",
+    "право"
+   ],
+   "sources": [
+    "wiki-roman-empire",
+    "wiki-roman-law"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-rome-fall",
+   "type": "historical_event",
+   "trunk": "D",
+   "branch": "rome",
+   "title": "Падение Западной Римской империи",
+   "date": {
+    "start": 476,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "476 н. э. (Одоакр смещает Ромула Августула)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe",
+    "mediterranean"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Символическая дата конца Западной империи; результат длительного процесса политической фрагментации, миграций и экономических изменений.",
+   "context": "«Падение Рима» — упрощение; историография (Гиббон → современные исследования) предлагает разные объяснения: миграции, фискальный кризис, климат, эпидемии.",
+   "causes": [],
+   "consequences": [
+    "Варварские королевства",
+    "Византия как продолжение Востока",
+    "Феодальная Европа"
+   ],
+   "tags": [
+    "476",
+    "поздняя античность",
+    "миграции"
+   ],
+   "sources": [
+    "wiki-fall-of-rome"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-rome-law",
+   "type": "document",
+   "trunk": "D",
+   "branch": "rome",
+   "title": "Кодификация Юстиниана (Corpus Juris Civilis)",
+   "date": {
+    "start": 529,
+    "end": 534,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "529–534 н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean",
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Константинополь",
+     "modern": "Стамбул"
+    }
+   ],
+   "actors": [
+    "Юстиниан I"
+   ],
+   "summary": "Систематизация римского права; основа правовых традиций Европы и многих стран мира.",
+   "context": "Кодификация опиралась на труды классических юристов; её рецепция в Европе началась с XI–XII веков в Болонье.",
+   "causes": [],
+   "consequences": [
+    "Правовые традиции Европы",
+    "Рецепция римского права",
+    "Каноническое право"
+   ],
+   "tags": [
+    "Юстиниан",
+    "право",
+    "кодекс"
+   ],
+   "sources": [
+    "wiki-roman-law"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-persia-achaemenid",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "persia",
+   "title": "Держава Ахеменидов",
+   "date": {
+    "start": -550,
+    "end": -330,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 550–330 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east",
+    "central-asia"
+   ],
+   "locations": [
+    {
+     "name": "Персеполь",
+     "modern": "Иран"
+    },
+    {
+     "name": "Пасаргады"
+    }
+   ],
+   "actors": [
+    "Кир II",
+    "Дарий I"
+   ],
+   "summary": "Первая мировая империя: сатрапии, «царская дорога», почтовая служба и веротерпимая политика в отношении покорённых народов.",
+   "context": "Империя известна по греческим источникам и собственным надписям (Бехистунская, Персеполь); образ «Персии» у греков тенденциозен.",
+   "causes": [],
+   "consequences": [
+    "Сатрапии",
+    "Почтовая служба",
+    "Греко-персидские войны",
+    "Иудеи и возвращение из плена"
+   ],
+   "tags": [
+    "Ахемениды",
+    "Кир",
+    "Дарий"
+   ],
+   "sources": [
+    "wiki-achaemenid",
+    "wiki-cyrus-cylinder"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-persia-sasanian",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "persia",
+   "title": "Держава Сасанидов",
+   "date": {
+    "start": 224,
+    "end": 651,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "224–651 н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east",
+    "central-asia"
+   ],
+   "locations": [
+    {
+     "name": "Ктесифон",
+     "modern": "Ирак"
+    }
+   ],
+   "actors": [],
+   "summary": "Иранская империя, соперник Рима и Византии; центр зороастрийской культуры, науки и администрации.",
+   "context": "Сасаниды — посредник в передаче знаний между Индией, Китаем и Средиземноморьем; арабское завоевание VII века завершило династию.",
+   "causes": [],
+   "consequences": [
+    "Зороастризм",
+    "Академия Гундишапура",
+    "Влияние на исламскую культуру"
+   ],
+   "tags": [
+    "Сасаниды",
+    "зороастризм",
+    "Ктесифон"
+   ],
+   "sources": [
+    "wiki-sasanian"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-india-maurya",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "india",
+   "title": "Империя Маурьев",
+   "date": {
+    "start": -322,
+    "end": -185,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 322–185 до н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "south-asia"
+   ],
+   "locations": [
+    {
+     "name": "Паталипутра",
+     "modern": "Индия"
+    }
+   ],
+   "actors": [
+    "Чандрагупта",
+    "Ашока"
+   ],
+   "summary": "Первая крупная империя Индии; при Ашоке — распространение буддизма и система эдиктов на скалах и колоннах.",
+   "context": "Хронология Ашоки имеет расхождения; его эдикты — ранние примеры царских надписей, обращённых к подданным.",
+   "causes": [],
+   "consequences": [
+    "Распространение буддизма",
+    "Эдикты Ашоки",
+    "Административная традиция"
+   ],
+   "tags": [
+    "Маурьи",
+    "Ашока",
+    "буддизм"
+   ],
+   "sources": [
+    "wiki-maurya"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-india-gupta",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "india",
+   "title": "Империя Гуптов",
+   "date": {
+    "start": 320,
+    "end": 550,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 320–550 н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "south-asia"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "«Золотой век» индийской науки и культуры: математика (нуль, десятичная позиционная запись), астрономия, литература.",
+   "context": "Термин «золотой век» — позднейшая оценка; империя не была централизованной и распалась к VI веку.",
+   "causes": [],
+   "consequences": [
+    "Десятичная запись",
+    "Понятие нуля",
+    "Астрономия Арьябхаты"
+   ],
+   "tags": [
+    "Гупты",
+    "математика",
+    "нуль"
+   ],
+   "sources": [
+    "wiki-gupta",
+    "wiki-indian-mathematics"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-india-nalanda",
+   "type": "institution",
+   "trunk": "D",
+   "branch": "india",
+   "title": "Наланда: буддийский университетский центр",
+   "date": {
+    "start": 427,
+    "end": 1197,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. V век — 1197 н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "south-asia"
+   ],
+   "locations": [
+    {
+     "name": "Наланда",
+     "modern": "Индия"
+    }
+   ],
+   "actors": [],
+   "summary": "Крупный монастырский университет, привлекавший паломников и учёных из Китая, Тибета и Юго-Восточной Азии; центр буддийской учёности.",
+   "context": "Основание датируется ок. 427 г. при Гуптах; разрушен в 1190-е годы. Сведения — по записям паломников (Сюаньцзан, Ицзин).",
+   "causes": [],
+   "consequences": [
+    "Передача буддизма в Восточную Азию",
+    "Университетская традиция"
+   ],
+   "tags": [
+    "Наланда",
+    "буддизм",
+    "университет"
+   ],
+   "sources": [
+    "wiki-nalanda"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-arab-abbasid",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "arab",
+   "title": "Аббасидский халифат и «Дом мудрости»",
+   "date": {
+    "start": 750,
+    "end": 1258,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "750–1258"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east",
+    "africa",
+    "central-asia"
+   ],
+   "locations": [
+    {
+     "name": "Багдад",
+     "modern": "Ирак"
+    }
+   ],
+   "actors": [],
+   "summary": "Халифат с центром в Багдаде; переводческое движение греческих, персидских и индийских текстов, расцвет математики, медицины и астрономии.",
+   "context": "«Дом мудрости» — институт, известный по поздним источникам; масштабы переводческого движения были значительными, но детали институциональной организации обсуждаются.",
+   "causes": [],
+   "consequences": [
+    "Алгебра",
+    "Переводы Аристотеля и Галена",
+    "Цифры и алгоритмы",
+    "Медицинские энциклопедии"
+   ],
+   "tags": [
+    "Аббасиды",
+    "Багдад",
+    "переводы"
+   ],
+   "sources": [
+    "wiki-abbasid"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-arab-translation-movement",
+   "type": "historical_event",
+   "trunk": "D",
+   "branch": "arab",
+   "title": "Переводческое движение VIII–X веков",
+   "date": {
+    "start": 750,
+    "end": 950,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "VIII–X века"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Багдад",
+     "modern": "Ирак"
+    }
+   ],
+   "actors": [],
+   "summary": "Систематический перевод греческих, сирийских, персидских и индийских научных и философских текстов на арабский язык.",
+   "context": "Переводчики разных религий и языков (христиане, иудеи, мусульмане) работали при дворах и в академиях; часть текстов дошла до Европы через арабо-латинские переводы XII–XIII веков.",
+   "causes": [],
+   "consequences": [
+    "Сохранение античной науки",
+    "Арабо-латинская передача",
+    "Развитие математики и медицины"
+   ],
+   "tags": [
+    "переводы",
+    "греческая наука",
+    "арабский"
+   ],
+   "sources": [
+    "wiki-abbasid",
+    "sep-ibn-rushd"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-arab-ibn-rushd",
+   "type": "person",
+   "trunk": "D",
+   "branch": "arab",
+   "title": "Ибн Рушд (Аверроэс)",
+   "date": {
+    "start": 1126,
+    "end": 1198,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1126–1198"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean",
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Кордова",
+     "modern": "Испания"
+    }
+   ],
+   "actors": [],
+   "summary": "Андалусский философ и врач, комментатор Аристотеля; его труды стали важным каналом аристотелизма в латинской Европе.",
+   "context": "Ибн Рушд работал в Аль-Андалусе и при дворе Альмохадов; его комментарии переведены на латынь и иврит, что обеспечило их рецепцию в схоластике.",
+   "causes": [],
+   "consequences": [
+    "Латинский аристотелизм",
+    "Аверроизм",
+    "Схоластика"
+   ],
+   "tags": [
+    "Ибн Рушд",
+    "Аристотель",
+    "схоластика"
+   ],
+   "sources": [
+    "sep-ibn-rushd"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-byzantium-empire",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "byzantium",
+   "title": "Византийская империя",
+   "date": {
+    "start": 330,
+    "end": 1453,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "330–1453"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean",
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Константинополь",
+     "modern": "Стамбул"
+    }
+   ],
+   "actors": [],
+   "summary": "Восточная Римская империя с центром в Константинополе: сохранение и переработка греко-римского наследия, православие, право Юстиниана.",
+   "context": "Самоназвание — «ромейская» империя; термин «Византия» введён позднейшими историками. Империя пережила кризисы VII–VIII вв. и латинское завоевание 1204 года.",
+   "causes": [],
+   "consequences": [
+    "Православная традиция",
+    "Сохранение греческих текстов",
+    "Кирилло-мефодиевская традиция"
+   ],
+   "tags": [
+    "Византия",
+    "Константинополь",
+    "православие"
+   ],
+   "sources": [
+    "wiki-byzantine"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-byzantium-1453",
+   "type": "historical_event",
+   "trunk": "D",
+   "branch": "byzantium",
+   "title": "Завоевание Константинополя османами",
+   "date": {
+    "start": 1453,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "29 мая 1453"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "mediterranean",
+    "near-east"
+   ],
+   "locations": [
+    {
+     "name": "Константинополь",
+     "modern": "Стамбул"
+    }
+   ],
+   "actors": [
+    "Османская империя",
+    "Византийская империя"
+   ],
+   "summary": "Падение Константинополя — конец Восточной Римской империи; одна из дат, часто принимаемая за границу Средневековья.",
+   "context": "Событие имело последствия для торговых путей и миграции греческих учёных в Италию, но степень их вклада в Возрождение обсуждается.",
+   "causes": [],
+   "consequences": [
+    "Расширение Османской империи",
+    "Конец Византии",
+    "Пересмотр торговых путей"
+   ],
+   "tags": [
+    "1453",
+    "Османы",
+    "Византия"
+   ],
+   "sources": [
+    "wiki-constantinople-1453"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-europe-carolingian",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "medieval-europe",
+   "title": "Империя Каролингов",
+   "date": {
+    "start": 800,
+    "end": 888,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "800–888"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Ахен",
+     "modern": "Германия"
+    }
+   ],
+   "actors": [
+    "Карл Великий"
+   ],
+   "summary": "Франкская империя, коронование Карла Великого (800), «каролингское возрождение» и распространение латинской учёности.",
+   "context": "Империя распалась при внуках Карла; термин «каролингское возрождение» описывает культурный подъём, связанный с двором и монастырями.",
+   "causes": [],
+   "consequences": [
+    "Латинская письменность и школы",
+    "Феодальные институты",
+    "Священная Римская империя"
+   ],
+   "tags": [
+    "Каролинги",
+    "Карл Великий",
+    "латинская учёность"
+   ],
+   "sources": [
+    "wiki-carolingian"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-europe-magna-carta",
+   "type": "document",
+   "trunk": "D",
+   "branch": "medieval-europe",
+   "title": "Великая хартия вольностей (Magna Carta)",
+   "date": {
+    "start": 1215,
+    "end": null,
+    "calendar": "bce_ce",
+    "precision": "year",
+    "display": "1215"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Раннимид",
+     "modern": "Великобритания"
+    }
+   ],
+   "actors": [],
+   "summary": "Хартия, ограничившая королевскую власть и закрепившая некоторые права знати и церкви; позднее — символ правового государства.",
+   "context": "Первоначальный документ был узким политическим компромиссом; его современное значение — результат многовековой интерпретации.",
+   "causes": [],
+   "consequences": [
+    "Правовое государство",
+    "Парламентская традиция",
+    "Ограничение власти"
+   ],
+   "tags": [
+    "Magna Carta",
+    "право",
+    "Англия"
+   ],
+   "sources": [
+    "wiki-magna-carta"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-europe-university",
+   "type": "institution",
+   "trunk": "D",
+   "branch": "medieval-europe",
+   "title": "Средневековые университеты",
+   "date": {
+    "start": 1088,
+    "end": 1300,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "Болонья (1088), Париж (ок. 1150), Оксфорд (ок. 1096); расцвет XII–XIII вв."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe"
+   ],
+   "locations": [
+    {
+     "name": "Болонья",
+     "modern": "Италия"
+    },
+    {
+     "name": "Париж",
+     "modern": "Франция"
+    }
+   ],
+   "actors": [],
+   "summary": "Корпорации преподавателей и студентов с автономией, степенями и программами (свободные искусства, право, медицина, теология).",
+   "context": "Университеты выросли из соборных и монастырских школ; их программы опирались на аристотелевскую логику и римское право.",
+   "causes": [],
+   "consequences": [
+    "Схоластика",
+    "Академические степени",
+    "Рецепция Аристотеля"
+   ],
+   "tags": [
+    "университеты",
+    "схоластика",
+    "средневековье"
+   ],
+   "sources": [
+    "wiki-medieval-university",
+    "wiki-history-of-science"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-steppe-xiongnu",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "steppe",
+   "title": "Кочевые империи степи (хунну)",
+   "date": {
+    "start": -209,
+    "end": 48,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 209 до н. э. — 48 н. э."
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "central-asia",
+    "east-asia"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Конфедерация кочевых племён, противостоявшая империи Хань; одна из первых степных империй.",
+   "context": "Сведения о хунну известны главным образом по китайским источникам; отождествление хунну с европейскими гуннами спорно.",
+   "causes": [],
+   "consequences": [
+    "Степные империи",
+    "Шёлковый путь и его охрана",
+    "Великое переселение народов (косвенно)"
+   ],
+   "tags": [
+    "хунну",
+    "степь",
+    "кочевники"
+   ],
+   "sources": [
+    "wiki-xiongnu",
+    "wiki-steppe"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "low",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-steppe-mongol",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "steppe",
+   "title": "Монгольская империя",
+   "date": {
+    "start": 1206,
+    "end": 1368,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1206–1368 (в отдельных регионах дольше)"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "central-asia",
+    "east-asia",
+    "eurasia"
+   ],
+   "locations": [
+    {
+     "name": "Каракорум",
+     "modern": "Монголия"
+    }
+   ],
+   "actors": [
+    "Чингисхан",
+    "Хубилай"
+   ],
+   "summary": "Крупнейшая континентальная империя в истории; соединила Евразию торговыми и почтовыми путями, обеспечив относительную безопасность маршрутов (Pax Mongolica).",
+   "context": "Оценки потерь и численности спорны; империя быстро разделилась на улусы, каждый из которых развивался самостоятельно.",
+   "causes": [],
+   "consequences": [
+    "Pax Mongolica",
+    "Распространение чумы",
+    "Евразийская торговля",
+    "Юань в Китае"
+   ],
+   "tags": [
+    "Монголы",
+    "Чингисхан",
+    "Евразия"
+   ],
+   "sources": [
+    "wiki-mongol"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-ottoman-empire",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "ottoman",
+   "title": "Османская империя",
+   "date": {
+    "start": 1299,
+    "end": 1922,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 1299–1922"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "near-east",
+    "mediterranean",
+    "europe",
+    "africa"
+   ],
+   "locations": [
+    {
+     "name": "Стамбул",
+     "modern": "Турция"
+    }
+   ],
+   "actors": [],
+   "summary": "Межконтинентальная империя, контролировавшая Восточное Средиземноморье, Балканы и Северную Африку; система миллетов и правовая поливалентность.",
+   "context": "Дата основания (1299) — традиционная; расцвет XV–XVI вв. при Мехмеде II и Сулеймане I, реформы XIX века — попытка модернизации.",
+   "causes": [],
+   "consequences": [
+    "Падение Византии",
+    "Торговые пути и Великие географические открытия (косвенно)",
+    "Турция как преемница"
+   ],
+   "tags": [
+    "Османы",
+    "Стамбул",
+    "империя"
+   ],
+   "sources": [
+    "wiki-ottoman"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-russia-kievan",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "russia",
+   "title": "Киевская Русь",
+   "date": {
+    "start": 882,
+    "end": 1240,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "ок. 882–1240"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "europe",
+    "eurasia"
+   ],
+   "locations": [
+    {
+     "name": "Киев",
+     "modern": "Украина"
+    }
+   ],
+   "actors": [],
+   "summary": "Полития восточных славян с центром в Киеве; принятие христианства (988/989) и письменная культура на церковнославянском.",
+   "context": "Ранняя хронология опирается на «Повесть временных лет» и спорна; термин «Киевская Русь» — историографический.",
+   "causes": [],
+   "consequences": [
+    "Православие в Восточной Европе",
+    "Письменность",
+    "Русские княжества"
+   ],
+   "tags": [
+    "Русь",
+    "Киев",
+    "христианство"
+   ],
+   "sources": [
+    "wiki-kievan-rus"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-russia-empire",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "russia",
+   "title": "Российская империя",
+   "date": {
+    "start": 1721,
+    "end": 1917,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1721–1917"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "eurasia"
+   ],
+   "locations": [
+    {
+     "name": "Санкт-Петербург",
+     "modern": "Россия"
+    }
+   ],
+   "actors": [
+    "Пётр I"
+   ],
+   "summary": "Империя, возникшая в результате реформ Петра I; крупнейшая по территории держава Евразии с флотом, регулярной армией и академией наук (1724).",
+   "context": "Модернизация Петра была радикальной и неоднородной; крепостное право сохранялось до 1861 года, индустриализация шла неравномерно.",
+   "causes": [],
+   "consequences": [
+    "Академия наук",
+    "Реформы",
+    "Революция 1917 года"
+   ],
+   "tags": [
+    "Россия",
+    "Пётр I",
+    "империя"
+   ],
+   "sources": [
+    "wiki-russian-empire"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-ussr",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "russia",
+   "title": "СССР",
+   "date": {
+    "start": 1922,
+    "end": 1991,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1922–1991"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "eurasia"
+   ],
+   "locations": [
+    {
+     "name": "Москва",
+     "modern": "Россия"
+    }
+   ],
+   "actors": [],
+   "summary": "Социалистическое государство с плановой экономикой, индустриализацией, победой в Великой Отечественной войне и космической программой.",
+   "context": "История СССР включает массовые репрессии и голод, а также достижения в образовании, науке и космосе; оценки противоречивы и идеологически оспариваются.",
+   "causes": [],
+   "consequences": [
+    "Индустриализация",
+    "Космическая программа",
+    "Холодная война",
+    "Постсоветские государства"
+   ],
+   "tags": [
+    "СССР",
+    "плановая экономика",
+    "космос"
+   ],
+   "sources": [
+    "wiki-soviet-union"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-khmer-angkor",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "asia-pacific",
+   "title": "Кхмерская империя и Ангкор",
+   "date": {
+    "start": 802,
+    "end": 1431,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "802–1431"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "southeast-asia"
+   ],
+   "locations": [
+    {
+     "name": "Ангкор",
+     "modern": "Камбоджа"
+    }
+   ],
+   "actors": [],
+   "summary": "Империя с центром в Ангкоре: крупнейшая доиндустриальная городская агломерация, гидравлические сооружения, храмы (Ангкор-Ват).",
+   "context": "Хронология известна по эпиграфике и китайским источникам; причины упадка (климат, войны, торговые изменения) обсуждаются.",
+   "causes": [],
+   "consequences": [
+    "Ангкор-Ват",
+    "Гидравлическая инфраструктура",
+    "Кхмерская культура"
+   ],
+   "tags": [
+    "Ангкор",
+    "Кхмеры",
+    "Юго-Восточная Азия"
+   ],
+   "sources": [
+    "wiki-khmer"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-japan-edo",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "asia-pacific",
+   "title": "Япония эпохи Эдо",
+   "date": {
+    "start": 1603,
+    "end": 1868,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1603–1868"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "east-asia"
+   ],
+   "locations": [
+    {
+     "name": "Эдо",
+     "modern": "Токио"
+    }
+   ],
+   "actors": [],
+   "summary": "Период правления сёгуната Токугава: урбанизация, коммерческая экономика, развитие искусств и ограниченные внешние контакты.",
+   "context": "«Сакоку» не была полной изоляцией: торговля велась через Нагасаки, Цусиму и Мацумаэ; контакты с голландцами и китайцами сохранялись.",
+   "causes": [],
+   "consequences": [
+    "Урбанизация",
+    "Культура Эдо",
+    "Реставрация Мэйдзи"
+   ],
+   "tags": [
+    "Эдо",
+    "Токугава",
+    "Япония"
+   ],
+   "sources": [
+    "wiki-edo"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-korea-joseon",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "asia-pacific",
+   "title": "Государство Чосон",
+   "date": {
+    "start": 1392,
+    "end": 1897,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "1392–1897"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "east-asia"
+   ],
+   "locations": [
+    {
+     "name": "Хансон (Сеул)",
+     "modern": "Южная Корея"
+    }
+   ],
+   "actors": [],
+   "summary": "Корейская династия с конфуцианской администрацией, созданием хангыля (1443–1446) и экзаменационной системой.",
+   "context": "Хангыль был создан при Седжоне Великом для записи корейского языка; конфуцианство вытеснило буддизм как государственную идеологию.",
+   "causes": [],
+   "consequences": [
+    "Хангыль",
+    "Конфуцианская бюрократия",
+    "Корейская письменная культура"
+   ],
+   "tags": [
+    "Чосон",
+    "хангыль",
+    "Корея"
+   ],
+   "sources": [
+    "wiki-joseon"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "medium",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-colonial-empires",
+   "type": "civilization",
+   "trunk": "D",
+   "branch": "colonial",
+   "title": "Колониальные империи (1492–XX век)",
+   "date": {
+    "start": 1492,
+    "end": 1945,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "конец XV — середина XX века"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global",
+    "americas",
+    "africa",
+    "south-asia",
+    "southeast-asia"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Экспансия европейских держав, установившая торгово-политическое господство над большей частью мира; включала работорговлю, извлечение ресурсов и культурную ассимиляцию.",
+   "context": "«Колониализм» охватывает разнородные формы (поселения, протектораты, компании); сопротивление и адаптация местных обществ были существенной частью процесса.",
+   "causes": [],
+   "consequences": [
+    "Мировая торговля",
+    "Работорговля",
+    "Независимость государств XX века",
+    "Глобальное неравенство"
+   ],
+   "tags": [
+    "колониализм",
+    "империализм",
+    "глобализация"
+   ],
+   "sources": [
+    "wiki-colonial-empire",
+    "wiki-scramble-africa"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  },
+  {
+   "id": "d-decolonization",
+   "type": "historical_event",
+   "trunk": "D",
+   "branch": "colonial",
+   "title": "Деколонизация",
+   "date": {
+    "start": 1945,
+    "end": 1975,
+    "calendar": "bce_ce",
+    "precision": "range",
+    "display": "основная волна: 1945–1975"
+   },
+   "dateBasis": "scholarly-estimate",
+   "region": [
+    "global",
+    "south-asia",
+    "africa",
+    "east-asia",
+    "southeast-asia"
+   ],
+   "locations": [],
+   "actors": [],
+   "summary": "Образование независимых государств в Азии и Африке после Второй мировой войны; более 100 новых государств.",
+   "context": "Деколонизация — не единый процесс: Индия (1947), Индонезия (1945–1949), африканские государства (1950–1960-е). Границы часто сохраняли колониальные линии.",
+   "causes": [],
+   "consequences": [
+    "Новые государства",
+    "Движение неприсоединения",
+    "Постколониальная политика"
+   ],
+   "tags": [
+    "деколонизация",
+    "независимость",
+    "XX век"
+   ],
+   "sources": [
+    "wiki-decolonization"
+   ],
+   "epistemicStatus": "CLAIMED",
+   "confidence": "high",
+   "alternatives": [],
+   "lastReviewed": "2026-12-14"
+  }
+ ]
+}
