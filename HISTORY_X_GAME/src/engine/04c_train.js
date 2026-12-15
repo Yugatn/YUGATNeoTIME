@@ -21,8 +21,8 @@ const TrainFX = {
     for (let i = -1; i < W / 176 + 2; i++) {
       const x = i * 176 + off;
       const h = 28 + Math.floor(hash(i + seg, 4) * 30);
-      rr(x, horizon - h, 128, h, m ? '#071a0d' : '#15121d');
-      rr(x + 18, horizon - h - 8, 62, 8, m ? '#0a2e14' : '#1c1726');
+      rr(x, horizon - h, 128, h, vc('rail', 'far', m));
+      rr(x + 18, horizon - h - 8, 62, 8, vc('rail', 'far2', m));
     }
     // Средний план: лес и редкие станции.
     off = layer(0.26, 0.42, 112);
@@ -31,37 +31,37 @@ const TrainFX = {
       const x = i * 112 + off, n = i + seg;
       if (hash(n, 8) < 0.44) {
         const hh = 20 + Math.floor(hash(n, 9) * 22);
-        rr(x + 12, horizon - hh, 3, hh, m ? '#0a3a18' : '#24202b');
-        pcircle(DC, x + 13, horizon - hh, 10, m ? '#0a3a18' : '#292331');
-        pcircle(DC, x + 5, horizon - hh + 7, 7, m ? '#0a3a18' : '#241f2b');
+        rr(x + 12, horizon - hh, 3, hh, vc('rail', 'line', m));
+        pcircle(DC, x + 13, horizon - hh, 10, vc('rail', 'far2', m));
+        pcircle(DC, x + 5, horizon - hh + 7, 7, vc('rail', 'far', m));
       } else {
-        rr(x + 12, horizon - 22, 38, 22, m ? '#071a0d' : '#211a24');
-        rr(x + 8, horizon - 26, 46, 5, m ? '#0a2e14' : '#362432');
-        rr(x + 18, horizon - 14, 7, 8, m ? '#178a3c' : '#b07062');
-        rr(x + 34, horizon - 15, 6, 6, m ? '#178a3c' : '#8b6050');
+        rr(x + 12, horizon - 22, 38, 22, vc('rail', 'far', m));
+        rr(x + 8, horizon - 26, 46, 5, vc('rail', 'edge', m));
+        rr(x + 18, horizon - 14, 7, 8, vc('rail', 'window', m));
+        rr(x + 34, horizon - 15, 6, 6, vc('rail', 'window', m));
       }
     }
     // Телеграфные столбы пролетают быстрее домов.
     off = layer(0.72, 1.02, 92);
     for (let i = -1; i < W / 92 + 2; i++) {
       const x = i * 92 + off;
-      rr(x, 48, 3, base - 48, m ? '#0a3a18' : '#33222e');
-      rr(x - 10, 58, 24, 2, m ? '#0f5c28' : '#684052');
-      rr(x - 7, 64, 18, 1, m ? '#0f5c28' : '#4d3040');
+      rr(x, 48, 3, base - 48, vc('rail', 'line', m));
+      rr(x - 10, 58, 24, 2, vc('rail', 'edge', m));
+      rr(x - 7, 64, 18, 1, vc('rail', 'line', m));
     }
     // Полотно и шпалы: самый быстрый слой, заметный даже на месте.
-    rr(0, base - 3, W, 34, m ? '#06130a' : '#160e16');
-    rr(0, base - 2, W, 1, m ? '#178a3c' : '#9b5264');
+    rr(0, base - 3, W, 34, vc('rail', 'groundDeep', m));
+    rr(0, base - 2, W, 1, vc('rail', 'edge', m));
     const tieOff = layer(1.15, 1.45, 18);
-    for (let i = -1; i < W / 18 + 2; i++) rr(i * 18 + tieOff, base + 6, 11, 3, m ? '#0a3a18' : '#442334');
-    rr(0, base + 15, W, 2, m ? '#178a3c' : '#a44c64');
-    rr(0, base + 23, W, 1, m ? '#0a3a18' : '#5a2a3c');
+    for (let i = -1; i < W / 18 + 2; i++) rr(i * 18 + tieOff, base + 6, 11, 3, vc('rail', 'line', m));
+    rr(0, base + 15, W, 2, vc('rail', 'edge', m));
+    rr(0, base + 23, W, 1, vc('rail', 'line', m));
     // Ветер и дым паровоза.
-    DC.globalAlpha = 0.25;
+    DC.globalAlpha = 0.12;
     const smoke = -((travel * 0.8) % 140);
     for (let i = 0; i < 5; i++) {
       const x = ((i * 83 + smoke) % (W + 100) + W + 100) % (W + 100) - 50;
-      rr(x, 28 + i * 9, 24 + i * 3, 2, m ? '#3dff7a' : '#a3a3b8');
+      rr(x, 28 + i * 9, 24 + i * 3, 2, vc('rail', 'fog', m));
     }
     DC.globalAlpha = 1;
   },
@@ -77,16 +77,16 @@ const TrainFX = {
         }
         Font.draw('ОГОНЬ', b.x + b.w / 2, b.y - 9, m ? '#7dff8e' : '#ff9a7a', { align: 'center', scale: 1 });
       } else {
-        rr(b.x, b.y, b.w, b.h, m ? '#0a2e14' : '#273043');
-        rr(b.x, b.y, b.w, 2, m ? '#178a3c' : '#7a8aa8');
+        rr(b.x, b.y, b.w, b.h, vc('rail', 'ground', m));
+        rr(b.x, b.y, b.w, 2, vc('rail', 'platformTop', m));
       }
     }
     for (const l of Level.ladders || []) {
       const top = l.top * 16, bottom = l.bottom * 16;
-      rr(l.x - 6, top, 2, bottom - top, m ? '#178a3c' : '#78809a');
-      rr(l.x + 5, top, 2, bottom - top, m ? '#178a3c' : '#78809a');
-      for (let y = top + 4; y < bottom; y += 7) rr(l.x - 5, y, 11, 2, m ? '#3dff7a' : '#b0b8cc');
-      rr(l.x - 8, top - 2, 17, 3, m ? '#3dff7a' : '#d8deed');
+      rr(l.x - 6, top, 2, bottom - top, vc('rail', 'platformTop', m));
+      rr(l.x + 5, top, 2, bottom - top, vc('rail', 'platformTop', m));
+      for (let y = top + 4; y < bottom; y += 7) rr(l.x - 5, y, 11, 2, vc('rail', 'platformLine', m));
+      rr(l.x - 8, top - 2, 17, 3, vc('rail', 'platformTop', m));
       Font.draw('ЛЮК', l.x, top - 12, m ? '#7dff8e' : '#c9c9e0', { align: 'center', scale: 1 });
     }
   },

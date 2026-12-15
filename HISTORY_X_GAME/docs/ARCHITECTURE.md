@@ -18,8 +18,9 @@
 |---|---|---|
 | Runtime | `src/runtime/sx.js` | Реестры уровней/эпизодов, граф, URL, ветви, save API |
 | Story canon | `src/content/story.js` | Вирус, знание Югатна, Закон развития Амбивалентного Солипсизма, результат исцеления |
-| Engine | `src/engine/*.js` | Физика, клавиатура/touch/gamepad, выбор героев и локальный co-op (`04e_coop.js`), бой, стелс, хакинг, Бронепоезд, Москва, сцены |
-| Levels | `src/content/levels/**/*.js` | Только данные конкретного уровня |
+| Cinema | `src/content/cinema.js` | Каталог 14 плёнок + «Обливион», ветки A/B/C, кинематографические швы |
+| Engine | `src/engine/*.js` | Физика, клавиатура/touch/gamepad, выбор героев и локальный co-op (`04e_coop.js`), единая спокойная палитра (`04a_visual.js`), бой, стелс, хакинг, Бронепоезд, Москва, сцены и кино-перерождения (`07a_realities.js`) |
+| Levels | `src/content/levels/**/*.js` | Только данные конкретного уровня: main, rifts, cinema |
 | Episodes | `src/content/episodes/*.js` | Состав, URL, ветвление, hackStory, финальные choices |
 | Campaign | `src/content/campaign.js` | Узлы и рёбра: fork, parallel, merge, return |
 | Shells | `src/shell/*.html` | Общая оболочка игры и хаба |
@@ -32,17 +33,33 @@
 inline SX_ROOT + SX_EPISODE_ID
 → src/runtime/sx.js
 → src/content/story.js
+→ src/content/heroes.js
+→ src/content/cinema.js
 → src/content/episodes/*.js
 → src/content/campaign.js
 → только levels[] текущего эпизода
-→ src/engine/01_core.js … 08_main.js (включая 04e_coop.js)
+→ src/engine/01_core.js … 08_main.js (включая 04e_coop.js и 07a_realities.js)
 ```
 
-`04_level.js` вызывает `SX.resolveLevels()` и получает уровни текущего эпизода. Поэтому основной HTML содержит 13 уровней, а Эхо-А — один. При добавлении файла уровня сборщик сам находит его регистрацию `SX.levels.register(...)`.
+`04_level.js` вызывает `SX.resolveLevels()` и получает уровни текущего эпизода. Поэтому основной HTML содержит 13 уровней, Эхо-А — один, кино — зал и 14 плёнок, а «Обливион» — уровень Джека. При добавлении файла уровня сборщик сам находит его регистрацию `SX.levels.register(...)`.
 
-`heroes.js` содержит два selectable-силуэта: Югатн в круглых очках и с бородой,
-БРОцкий в круглых очках без бороды. Выбор пишется в общее save и влияет на
-`heroPalKey()`, поэтому используется и на титуле, и в gameplay-кадрах.
+`heroes.js` содержит selectable-силуэты Югатна, БРОцкого и отдельного Джека. Выбор пишется в общее save и влияет на `heroPalKey()`, поэтому используется и на титуле, и в gameplay-кадрах. Джек задан полем `hero: 'jack'` эпизода/уровня, а не изменяет `save.hero`.
+
+### Кино-компьютер и смерть
+
+`cinema.js` хранит 14 фильмов и отдельный `oblivion`: у каждой записи три названия ветки, особая плёнка-уровень и `shiftTo`. Движок не дублирует каталог: компьютер, HUD, сохранения и переходы читают `SX.CINEMA`.
+
+Компьютер первого основного уровня (`main-01`) и кинозала (`cinema-00`) открывает `Cinema.open()`. Это игровое действие `↑`, а не автоматический запуск. В каталоге `↑/↓` выбирают плёнку, `←/→` — ветку A/B/C, `Enter`/`A` запускает её.
+
+Правило частых смертей едино:
+
+1. Смерть P1 в плёнке увеличивает `save.vr.deaths[film]`; обычная кампания использует прежнее перерождение.
+2. На третьей смерти `planRealityShift()` выбирает целевую реальность, увеличивает ветку назначения, сбрасывает счётчик и сохраняет `pending`.
+3. `restartLife()` запускает целевой уровень; если цель в другом HTML, `save.vr.autoplay` переносит её через `SX.goToEpisode()`.
+4. Матрица явно ведёт в «Начало», «13 этаж» — за пределы модели в «Ванильное небо».
+5. «Обливион» особый: смерть меняет только ветку патруля, а герой остаётся Джеком.
+
+`07a_realities.js` оборачивает `killPlayer()`, `restartLife()` и `advanceAfterLevel()`. В основной кампании обёртки вызывают прежние правила, поэтому 13 уровней, исцеление и сюжетные ветви сохраняются.
 
 `story.js` загружается до движка и содержит единый канон: вирус «Единственный
 субъект», лекарство Югатна, точную формулу Закона, четыре его положения и
@@ -74,10 +91,12 @@ url: 'episodes/echo-a/index.html'
 
 ```js
 {
-  episodes: ['main', 'echo-a', 'echo-b', 'echo-bridge'],
+  episodes: ['main', 'echo-a', 'echo-b', 'echo-bridge', 'cinema', 'oblivion'],
   edges: [
     { from: 'echo-a', to: 'echo-b', kind: 'fork', when: { key: 'echoA', value: 'opened' } },
     { from: 'echo-b', to: 'echo-bridge', kind: 'merge', when: { key: 'bridge', value: 'linked' } },
+    { from: 'main', to: 'cinema', kind: 'fork' },
+    { from: 'cinema', to: 'oblivion', kind: 'fork' },
   ],
 }
 ```
@@ -95,7 +114,11 @@ url: 'episodes/echo-a/index.html'
 - `lastEpisode` — последний контур;
 - `memories`, `weapons`, `best`, `cycle` — общий прогресс кампании;
 - `lawInstalled`, `matrixCured`, `warsEnded`, `law`, `cures` — исцеление как причинная цепочка;
-- `branches.law/matrix/wars` — состояние Закона, Матрицы и войн для карты и эпизодов.
+- `branches.law/matrix/wars` — состояние Закона, Матрицы и войн для карты и эпизодов;
+- `vr.deaths[film]` — смерти текущей попытки в плёнке;
+- `vr.branches[film]` — выбранная ветка 0/1/2;
+- `vr.pending` / `vr.autoplay` — сдвиг, который нужно применить после перерождения или смены HTML;
+- `vr.history`, `vr.shifts`, `vr.loops`, `cinema.completed`, `cinema.lastFilm` — память кино-контура.
 
 В Telegram дополнительно используется CloudStorage. В браузере — localStorage.
 

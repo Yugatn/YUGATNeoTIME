@@ -190,6 +190,20 @@ Object.assign(PBR, {
   pants: '#22252b', pantsHi: '#41454e', shoe: '#0b0b0d', lens: '#030306', glint: '#ffe7a3',
 });
 Object.assign(PBM, { lens: '#001a06', glint: '#f2ffe8' });
+// Джек Харпер: светлый патрульный комбинезон, короткие волосы, без бороды.
+const PJ = {}, PJM = {}, PJF = {}, PJB = {};
+for (const k in PN) {
+  PJ[k] = PN[k];
+  PJM[k] = toMatrix(PN[k], 0.08);
+  PJF[k] = '#ffffff';
+  PJB[k] = mixHex(PN[k], '#7ae8ff', 0.55);
+}
+Object.assign(PJ, {
+  hair: '#3a2a1c', hairHi: '#78604a', skin: '#e8b18a', skinSh: '#b97b58', beard: '#3a2a1c',
+  shirt: '#dce8ee', shirtSh: '#a7bdc9', jacket: '#8299a8', jacketHi: '#c4d8e2',
+  pants: '#526878', pantsHi: '#8299a8', shoe: '#20262c', lens: '#101820', glint: '#d8f4ff',
+});
+Object.assign(PJM, { lens: '#001a06', glint: '#e8ffe8' });
 
 function palFor(x, y) {
   if (G.matrix) return PM;
@@ -219,7 +233,7 @@ const Glyphs = (() => {
     if (r() < 0.5) for (let y = 0; y < 6; y++) { let m = 0; for (let x = 0; x < 4; x++) if (g[y] & (1 << x)) m |= 1 << (3 - x); g[y] = m; }
     set.push(g);
   }
-  const LV = { head: '#eaffea', bright: '#6dff8a', mid: '#22c04a', dim: '#0e6b28', dark: '#073f17' };
+  const LV = { head: '#d7f5df', bright: '#8fd3a5', mid: '#4c9a6b', dim: '#285f43', dark: '#163b2a' };
   const atl = {};
   for (const lv in LV) {
     const c = document.createElement('canvas'); c.width = GLYPH_N * 5; c.height = 6;
@@ -233,8 +247,16 @@ const Glyphs = (() => {
 // ---------------------- ЦИФРОВОЙ ДОЖДЬ ----------------------
 const Rain = {
   cols: [], n: 0,
-  init() { this.n = Math.ceil(W / 6) + 2; this.cols = []; for (let i = 0; i < this.n; i++) this.cols.push(this.mk(true)); },
-  mk(first) { const rh = (typeof G !== 'undefined' && G.viewH) || H; return { y: first ? rnd(-rh, rh) : rnd(-90, -10), sp: rnd(0.7, 2.4), len: rndi(5, 20), g: Array.from({ length: 48 }, () => rndi(0, GLYPH_N - 1)) }; },
+  init() {
+    const div = (typeof VISUAL_COMFORT !== 'undefined' && VISUAL_COMFORT.matrixRainDivisor) || 6;
+    this.n = Math.ceil(W / div) + 2; this.cols = [];
+    for (let i = 0; i < this.n; i++) this.cols.push(this.mk(true));
+  },
+  mk(first) {
+    const rh = (typeof G !== 'undefined' && G.viewH) || H;
+    const maxLen = (typeof VISUAL_COMFORT !== 'undefined' && VISUAL_COMFORT.matrixRainMaxLen) || 20;
+    return { y: first ? rnd(-rh, rh) : rnd(-90, -10), sp: rnd(0.6, 1.9), len: rndi(5, maxLen), g: Array.from({ length: 48 }, () => rndi(0, GLYPH_N - 1)) };
+  },
   update(ts) {
     const rh = (typeof G !== 'undefined' && G.viewH) || H;
     for (let i = 0; i < this.n; i++) {

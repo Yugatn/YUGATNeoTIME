@@ -103,6 +103,7 @@ const Level = {
   foldT: 0, foldPhase: 0, foldPulse: 0, foldHold: 0, checkpoint: null, interaction: null,
   layer: 0, layerPulse: 0, channeling: null, chaseX: 0, terminals: [],
   ladders: [], blocks: [], rescue: null, rally: null, booksRead: 0, trainDistance: 0,
+  computers: [],
   load(i) {
     this.def = LEVELS[i % LEVELS.length];
     this.cur = i;
@@ -139,6 +140,7 @@ const Level = {
       if (gy > 0) this.terminals.push({ x: tx, y: gy, hacked: false });
     }
     this.ladders = (this.def.ladders || []).map((l, idx) => ({ ...l, idx }));
+    this.computers = this.def.computer ? [{ ...this.def.computer }] : [];
     this.rescue = this.def.rescue ? { ...this.def.rescue, done: false, t: 0 } : null;
     this.rally = this.def.rally ? { ...this.def.rally, joined: false, t: 0, announced: false } : null;
     this.booksRead = 0; this.trainDistance = 0;
@@ -251,6 +253,14 @@ const Level = {
     toast('ХОР ОТВЕЧАЕТ ВОЛНОЙ', 1, '#ff8b7a');
   },
   tryInteract() {
+    // Компьютер кинозала: запускает выбор плёнки, не меняя текущий HTML.
+    for (const c of this.computers) {
+      const gy = this.groundTopAt(c.x + 12);
+      if (gy < 0) continue;
+      if (Math.abs(Player.x - (c.x + 12)) < 42 && Math.abs(Player.y - gy) < 56) {
+        if (typeof Cinema !== 'undefined') { Cinema.open(); return true; }
+      }
+    }
     // Бронепоезд: люк между вагоном и крышей, затем освобождение Троцкого.
     for (const l of this.ladders) {
       if (Math.abs(Player.x - l.x) > 18) continue;
@@ -385,6 +395,11 @@ const Level = {
     // Подсказка взаимодействия всегда относится к ближайшему объекту.
     this.interaction = null;
     let bd = 34;
+    for (const c of this.computers) {
+      const gy = this.groundTopAt(c.x + 12);
+      if (gy < 0) continue;
+      if (Math.abs(Player.x - (c.x + 12)) < 42 && Math.abs(Player.y - gy) < 56) this.interaction = { computer: c };
+    }
     for (const l of this.ladders) {
       if (Math.abs(Player.x - l.x) > 18) continue;
       const top = l.top * 16, bottom = l.bottom * 16;
@@ -454,135 +469,140 @@ function moveBody(e, dt) {
 }
 
 // ---------------------- ФОНОВЫЕ ТЕМЫ (параллакс) ----------------------
-function bgFill(theme) {
-  // Портретный Telegram-экран выше логических 224 px. Заливаем весь текущий
-  // canvas, иначе нижняя полоса хранит прошлые кадры: за героем и пулями
-  // тянется «млечный путь» из дождя, звёзд и вспышек.
+function bgFill(theme, matrixOverride) {
+  // Спокойная многослойная заливка: не чисто чёрный фон и не резкая
+  // горизонтальная граница. Заливаем весь canvas, включая портретный Telegram.
   const vh = (typeof G !== 'undefined' && G.viewH) || H;
-  if (theme === 'city') { rr(0, 0, W, vh, '#020208'); rr(0, 110, W, vh - 110, '#050510'); }
-  else if (theme === 'construct') { rr(0, 0, W, vh, '#03000a'); rr(0, 100, W, vh - 100, '#080013'); }
-  else if (theme === 'fold') { rr(0, 0, W, vh, '#090313'); rr(0, 96, W, vh - 96, '#120622'); }
-  else if (theme === 'hotel') { rr(0, 0, W, vh, '#100508'); rr(0, 92, W, vh - 92, '#1b0b12'); }
-  else if (theme === 'limbo') { rr(0, 0, W, vh, '#08090c'); rr(0, 86, W, vh - 86, '#111218'); }
-  else if (theme === 'quiet') { rr(0, 0, W, vh, '#020409'); rr(0, 90, W, vh - 90, '#070a12'); }
-  else if (theme === 'dream') { rr(0, 0, W, vh, '#070313'); rr(0, 92, W, vh - 92, '#110725'); }
-  else if (theme === 'rail') { rr(0, 0, W, vh, '#08050a'); rr(0, 96, W, vh - 96, '#180910'); }
-  else if (theme === 'moscow') { rr(0, 0, W, vh, '#11101c'); rr(0, 96, W, vh - 96, '#241a2a'); }
-  else if (theme === 'dawn') { rr(0, 0, W, vh, '#090912'); rr(0, 94, W, vh - 94, '#181321'); }
-  else { rr(0, 0, W, vh, '#000000'); rr(0, 120, W, vh - 120, '#020203'); }
+  const m = matrixOverride !== undefined ? !!matrixOverride : (typeof G !== 'undefined' && G.matrix);
+  rr(0, 0, W, vh, vc(theme, 'top', m));
+  const horizonY = Math.min(118, vh);
+  rr(0, horizonY, W, Math.max(0, vh - horizonY), vc(theme, 'bottom', m));
+  const glowY = Math.min(150, vh);
+  rr(0, glowY, W, Math.max(0, vh - glowY), vc(theme, 'horizon', m));
 }
+
 function bgSky(theme, m, camX, camY) {
-  const ox = Math.floor(-camX * 0.12) % 480;
+  const vh = (typeof G !== 'undefined' && G.viewH) || H;
+  // Редкие звёзды живут только в небе. Прозрачный слой не затемняет фон
+  // и не оставляет прямоугольных швов при портретной прокрутке.
   if (!m) {
-    const vh = (typeof G !== 'undefined' && G.viewH) || H;
+    DC.save();
+    DC.beginPath(); DC.rect(0, 0, W, Math.min(vh, 172)); DC.clip();
+    DC.globalAlpha = VISUAL_COMFORT.starAlpha;
+    const ox = Math.floor(-camX * 0.12) % 480;
     const oy = Math.round(-camY * 0.1) % (H + 96);
-    for (let j = oy - (H + 96); j < vh + H; j += H + 96) for (let i = ox - 480; i < W + 480; i += 480) DC.drawImage(Sprites.star, i, j, 480, H + 96);
+    for (let j = oy - (H + 96); j < vh + H; j += H + 96) {
+      for (let i = ox - 480; i < W + 480; i += 480) DC.drawImage(Sprites.star, i, j, 480, H + 96);
+    }
+    DC.restore();
   }
+  const horizon = 166 - Math.round(camY * 0.12);
   if (theme === 'city') {
-    // далёкий город
+    // Крупный силуэт города; окна редкие и приглушённые.
     const off = -((camX * 0.3) % 96), base = 168 - Math.round(camY);
+    const segment = Math.floor(camX * 0.3 / 96);
     for (let i = -1; i < W / 96 + 2; i++) {
-      const bx = i * 96 + off, bh = 30 + Math.floor(hash(i + Math.floor(camX * 0.3 / 96) + 7, 3) * 60);
-      rr(bx, base - bh, 90, bh + 30, m ? '#030c06' : '#07070f');
-      rr(bx, base - bh, 90, 1, m ? '#0a2a14' : '#14142a');
-      for (let wy = base - bh + 6; wy < base; wy += 9) for (let wx = 8; wx < 86; wx += 14) {
-        const on = hash(i * 31 + wx + Math.floor(camX * 0.3 / 96), wy) < 0.22;
-        if (on) rr(bx + wx, wy, 3, 4, m ? '#0f5c28' : '#33305a');
+      const bx = i * 96 + off, n = i + segment;
+      const bh = 30 + Math.floor(hash(n + 7, 3) * 58);
+      rr(bx, base - bh, 90, bh + 30, vc('city', 'far', m));
+      rr(bx, base - bh, 90, 2, vc('city', 'edge', m));
+      rr(bx + 7, base - bh + 2, 1, bh + 28, vc('city', 'line', m));
+      for (let wy = base - bh + 10; wy < base; wy += 13) {
+        for (let wx = 13; wx < 84; wx += 19) {
+          if (hash(n * 31 + wx, wy) < 0.11) rr(bx + wx, wy, 3, 3, vc('city', 'window', m));
+        }
       }
     }
-    // дождь
+    // Медленный редкий дождь вместо плотной мерцающей сетки.
     if (!m) {
-      const ry = Math.floor(G.time * 260), dx = Math.floor(G.time * 90);
-      DC.fillStyle = '#7a88b8';
-      for (let i = 0; i < Math.floor(W / 3) + 4; i++) {
-        const x = (i * 29 - dx) % (W + 40), yy = (i * 71 + ry) % 250 - 14;
-        const sx = x < 0 ? x + W + 40 : x;
-        rr(sx, yy - Math.round(camY), 1, 3, 'rgba(130,150,220,0.35)');
+      const ry = Math.floor(G.time * 175), dx = Math.floor(G.time * 55);
+      const count = Math.floor(W / VISUAL_COMFORT.cityRainCount) + 2;
+      DC.globalAlpha = VISUAL_COMFORT.rainAlpha;
+      DC.fillStyle = vc('city', 'fog', false);
+      for (let i = 0; i < count; i++) {
+        const x = (i * 53 - dx) % (W + 40), yy = (i * 83 + ry) % 250 - 14;
+        rr(x < 0 ? x + W + 40 : x, yy - Math.round(camY), 1, 2, vc('city', 'fog', false));
       }
+      DC.globalAlpha = 1;
     }
   } else if (theme === 'construct') {
-    // сетка и плавающие контуры
-    const off = -((camX * 0.25) % 64), base = -Math.round(camY * 0.5) % 64;
-    DC.fillStyle = m ? '#071a0d' : '#120827';
-    for (let x = off; x < W; x += 64) rr(x, 0, 1, H, m ? '#071a0d' : '#120827');
-    for (let y = base; y < H; y += 64) rr(0, y, W, 1, m ? '#071a0d' : '#120827');
-    const off2 = -((camX * 0.5) % 211);
+    // Редкая сетка и несколько крупных контуров — без «цифрового шума».
+    const off = -((camX * 0.25) % 80), base = -Math.round(camY * 0.5) % 80;
+    DC.fillStyle = vc('construct', 'line', m);
+    for (let x = off; x < W; x += 80) rr(x, 0, 1, H, vc('construct', 'line', m));
+    for (let y = base; y < H; y += 80) rr(0, y, W, 1, vc('construct', 'line', m));
+    const off2 = -((camX * 0.5) % 211), segment = Math.floor(camX * 0.5 / 211);
     for (let i = -1; i < W / 211 + 2; i++) {
-      const x = Math.floor(i * 211 + off2 + 40), y = 36 + Math.floor(hash(i + Math.floor(camX * 0.5 / 211), 9) * 80);
-      const s = 8 + Math.floor(hash(i, 4) * 16);
-      DC.strokeStyle = m ? '#0a3a18' : '#26134d';
+      const x = Math.floor(i * 211 + off2 + 40), n = i + segment;
+      const y = 38 + Math.floor(hash(n, 9) * 76), s = 10 + Math.floor(hash(n, 4) * 14);
+      DC.strokeStyle = vc('construct', 'edge', m);
       DC.strokeRect(x, y, s, s);
-      rr(x + s / 2, y - 3, 1, 2, m ? '#0a3a18' : '#26134d');
+      rr(x + s / 2, y - 3, 1, 3, vc('construct', 'edge', m));
     }
   } else if (theme === 'fold') {
-    // Складка: второй город висит над первым и движется в противофазе.
     const off = -((camX * 0.28) % 112), base = 166 - Math.round(camY);
     for (let i = -1; i < W / 112 + 2; i++) {
-      const x = i * 112 + off, h = 28 + Math.floor(hash(i + 4, 8) * 58);
-      rr(x, base - h, 82, h, m ? '#04140a' : '#10071e');
-      rr(x + 6, base - h - 12, 68, 12, m ? '#062412' : '#1b0b2c');
-      rr(x + 12, base - h - 20, 48, 8, m ? '#0a3a18' : '#29103d');
-      rr(x, base - h, 82, 1, m ? '#178a3c' : '#7a3ad1');
-      for (let wy = base - h + 8; wy < base; wy += 12) rr(x + 9, wy, 64, 1, m ? '#0a2e14' : '#241038');
+      const x = i * 112 + off, h = 30 + Math.floor(hash(i + 4, 8) * 54);
+      rr(x, base - h, 82, h, vc('fold', 'far', m));
+      rr(x + 6, base - h - 10, 68, 10, vc('fold', 'far2', m));
+      rr(x, base - h, 82, 2, vc('fold', 'edge', m));
+      for (let wy = base - h + 12; wy < base; wy += 15) rr(x + 10, wy, 62, 1, vc('fold', 'line', m));
     }
-    const seam = (Math.sin(G.time * 0.8) * 0.5 + 0.5) * 18;
-    rr(0, 54 + seam - Math.round(camY * 0.1), W, 1, m ? '#0f5c28' : '#5b2a88');
+    const seam = (Math.sin(G.time * 0.8) * 0.5 + 0.5) * 12;
+    rr(0, 60 + seam - Math.round(camY * 0.1), W, 1, vc('fold', 'accent', m));
   } else if (theme === 'hotel') {
-    // Отель: тёплые этажи, уходящие в темноту.
     const off = -((camX * 0.22) % 96);
     for (let i = -1; i < W / 96 + 2; i++) {
       const x = i * 96 + off;
-      rr(x, 0, 70, 168, m ? '#04140a' : '#180911');
-      for (let y = 20; y < 155; y += 24) {
-        rr(x + 7, y, 56, 2, m ? '#0a2e14' : '#3a1b2a');
-        rr(x + 12, y + 6, 8, 10, m ? '#0a3a18' : '#572036');
-        rr(x + 48, y + 6, 8, 10, m ? '#0a3a18' : '#572036');
+      rr(x, 0, 70, 168, vc('hotel', 'far', m));
+      rr(x, 0, 2, 168, vc('hotel', 'edge', m));
+      for (let y = 24; y < 155; y += 28) {
+        rr(x + 8, y, 54, 1, vc('hotel', 'line', m));
+        rr(x + 13, y + 7, 7, 8, vc('hotel', 'window', m));
+        rr(x + 50, y + 7, 7, 8, vc('hotel', 'window', m));
       }
-      rr(x + 34, 0, 1, 168, m ? '#0a2e14' : '#4a2030');
     }
-    rr(0, 168 - Math.round(camY), W, 2, m ? '#0f5c28' : '#7a3a4a');
+    rr(0, 168 - Math.round(camY), W, 2, vc('hotel', 'edge', m));
   } else if (theme === 'limbo') {
-    // Лимб: монолиты несостоявшихся жизней и низкий туман.
     const off = -((camX * 0.18) % 132);
     for (let i = -1; i < W / 132 + 2; i++) {
-      const x = i * 132 + off, h = 40 + Math.floor(hash(i, 3) * 96);
-      rr(x, 168 - h, 22, h, m ? '#04140a' : '#15161c');
-      rr(x + 3, 168 - h + 5, 16, 1, m ? '#0a2e14' : '#292a33');
-      rr(x + 26, 168 - h * 0.55, 8, h * 0.55, m ? '#062412' : '#1b1c24');
+      const x = i * 132 + off, h = 42 + Math.floor(hash(i, 3) * 88);
+      rr(x, 168 - h, 22, h, vc('limbo', 'far', m));
+      rr(x + 3, 168 - h + 6, 16, 1, vc('limbo', 'edge', m));
+      rr(x + 27, 168 - h * 0.55, 8, h * 0.55, vc('limbo', 'far2', m));
     }
-    DC.globalAlpha = 0.18;
-    for (let j = 0; j < 3; j++) rr(0, 120 + j * 20 + Math.sin(G.time + j) * 4, W, 8, m ? '#3dff7a' : '#c9c9e0');
+    DC.globalAlpha = VISUAL_COMFORT.fogAlpha;
+    for (let j = 0; j < 2; j++) rr(0, 132 + j * 24 + Math.sin(G.time * 0.6 + j) * 3, W, 6, vc('limbo', 'fog', m));
     DC.globalAlpha = 1;
   } else if (theme === 'quiet') {
-    // Тишина: дождь висит в воздухе, пока игрок не действует.
-    const off = -((camX * 0.15) % 80), flow = G.playerAction ? G.time * 170 : 0;
-    DC.fillStyle = m ? '#0a2e14' : '#111827';
-    for (let i = 0; i < 54; i++) {
-      const x = (i * 47 + off) % (W + 30), y = (i * 37 + flow) % 210;
-      rr(x < 0 ? x + W + 30 : x, y, 1, 3 + (i % 3), m ? '#0a3a18' : '#1c2638');
+    const off = -((camX * 0.15) % 80), flow = G.playerAction ? G.time * 120 : 0;
+    for (let i = 0; i < 32; i++) {
+      const x = (i * 67 + off) % (W + 30), y = (i * 47 + flow) % 210;
+      rr(x < 0 ? x + W + 30 : x, y, 1, 2 + (i % 3), vc('quiet', 'edge', m));
     }
-    DC.strokeStyle = m ? '#0a2e14' : '#141c2a';
-    for (let r = 28; r < 150; r += 28) { DC.beginPath(); DC.arc(W * 0.5, 100, r + Math.sin(G.time) * 2, 0, Math.PI * 2); DC.stroke(); }
+    DC.strokeStyle = vc('quiet', 'line', m);
+    for (let r = 34; r < 146; r += 34) {
+      DC.beginPath(); DC.arc(W * 0.5, 100, r + Math.sin(G.time * 0.6) * 1.5, 0, Math.PI * 2); DC.stroke();
+    }
   } else if (theme === 'dream') {
-    // Общий сон: два города движутся в противофазе, между ними — швы.
     const off = -((camX * 0.22) % 120), base = 166 - Math.round(camY);
     for (let i = -1; i < W / 120 + 2; i++) {
-      const x = i * 120 + off, h = 30 + Math.floor(hash(i + 11, 2) * 62);
-      rr(x, base - h, 86, h, m ? '#04140a' : '#100824');
-      rr(x + 9, base - h - 10, 62, 10, m ? '#072412' : '#1a0c32');
-      rr(x, base - h, 86, 1, m ? '#178a3c' : '#8a5ad1');
-      for (let wy = base - h + 10; wy < base - 4; wy += 14) {
-        rr(x + 10, wy, 18, 2, m ? '#0a3a18' : '#3a205c');
-        rr(x + 48, wy, 26, 2, m ? '#0a3a18' : '#2a1748');
+      const x = i * 120 + off, h = 32 + Math.floor(hash(i + 11, 2) * 58);
+      rr(x, base - h, 86, h, vc('dream', 'far', m));
+      rr(x + 9, base - h - 9, 62, 9, vc('dream', 'far2', m));
+      rr(x, base - h, 86, 2, vc('dream', 'edge', m));
+      for (let wy = base - h + 12; wy < base - 4; wy += 16) {
+        rr(x + 11, wy, 18, 2, vc('dream', 'line', m));
+        rr(x + 50, wy, 24, 2, vc('dream', 'line', m));
       }
-      const eyeY = base - h - 24;
-      DC.strokeStyle = m ? '#0f5c28' : '#5a388c';
-      DC.beginPath(); DC.ellipse(x + 42, eyeY, 13, 5, 0, 0, Math.PI * 2); DC.stroke();
-      rr(x + 41, eyeY - 2, 3, 4, m ? '#178a3c' : '#b88aff');
+      const eyeY = base - h - 20;
+      DC.strokeStyle = vc('dream', 'edge', m);
+      DC.beginPath(); DC.ellipse(x + 42, eyeY, 12, 4, 0, 0, Math.PI * 2); DC.stroke();
+      rr(x + 41, eyeY - 1, 2, 3, vc('dream', 'accent', m));
     }
-    const drift = (G.tick * 9) % 96;
-    DC.globalAlpha = 0.16;
-    for (let i = -1; i < W / 96 + 2; i++) rr(i * 96 + drift, 54 + Math.sin(i + G.tick * 0.4) * 8, 54, 1, m ? '#3dff7a' : '#c9b8ff');
+    const drift = (G.tick * 6) % 120;
+    DC.globalAlpha = 0.09;
+    for (let i = -1; i < W / 120 + 2; i++) rr(i * 120 + drift, 58 + Math.sin(i + G.tick * 0.3) * 6, 64, 1, vc('dream', 'fog', m));
     DC.globalAlpha = 1;
   } else if (theme === 'moscow') {
     if (typeof MoscowFX !== 'undefined') MoscowFX.drawBackground(m, camX, camY);
@@ -591,211 +611,154 @@ function bgSky(theme, m, camX, camY) {
       TrainFX.drawBackground(m, camX, camY);
       return;
     }
-    // Поезд-кик: рельсы, столбы и приближающийся разрыв.
-    const off = -((camX * 0.4) % 88);
-    for (let i = -1; i < W / 88 + 2; i++) {
-      const x = i * 88 + off;
-      rr(x, 30, 3, 142, m ? '#0a3a18' : '#30202c');
-      rr(x - 8, 42, 19, 2, m ? '#0f5c28' : '#573044');
-      rr(x + 1, 43, 1, 1, m ? '#3dff7a' : '#ff9a7a');
+    const off = -((camX * 0.4) % 104);
+    for (let i = -1; i < W / 104 + 2; i++) {
+      const x = i * 104 + off;
+      rr(x, 34, 3, 134, vc('rail', 'line', m));
+      rr(x - 9, 46, 21, 2, vc('rail', 'edge', m));
+      rr(x - 6, 52, 16, 1, vc('rail', 'line', m));
+      rr(x + 1, 47, 1, 1, vc('rail', 'accent', m));
     }
-    rr(0, 164 - Math.round(camY), W, 2, m ? '#0f5c28' : '#6a344d');
-    const roff = -((camX * 1.2) % 24);
-    for (let i = -1; i < W / 24 + 2; i++) rr(i * 24 + roff, 169 - Math.round(camY), 14, 2, m ? '#0a3a18' : '#39222e');
-    rr(0, 174 - Math.round(camY), W, 1, m ? '#178a3c' : '#a44c64');
+    rr(0, 166 - Math.round(camY), W, 2, vc('rail', 'edge', m));
+    const roff = -((camX * 1.2) % 28);
+    for (let i = -1; i < W / 28 + 2; i++) rr(i * 28 + roff, 172 - Math.round(camY), 15, 2, vc('rail', 'line', m));
+    rr(0, 178 - Math.round(camY), W, 1, vc('rail', 'edge', m));
   } else if (theme === 'dawn') {
-    // Сад согласия: тёплый свет не решает, каким будет день.
     const sunX = W * 0.74, sunY = 54 - Math.round(camY * 0.08);
-    DC.globalAlpha = 0.2;
-    pcircle(DC, sunX, sunY, 28 + Math.sin(G.tick) * 2, m ? '#3dff7a' : '#ffd7a0');
+    DC.globalAlpha = 0.14;
+    pcircle(DC, sunX, sunY, 25 + Math.sin(G.tick * 0.5) * 1.5, vc('dawn', 'sun', m));
     DC.globalAlpha = 1;
     const off = -((camX * 0.16) % 150);
     for (let i = -1; i < W / 150 + 2; i++) {
-      const x = i * 150 + off, h = 40 + Math.floor(hash(i, 6) * 40);
-      rr(x + 10, 166 - h, 3, h, m ? '#0a3a18' : '#2d2331');
-      DC.globalAlpha = 0.5;
-      pcircle(DC, x + 12, 160 - h, 19, m ? '#0a3a18' : '#3b2b42');
-      pcircle(DC, x + 2, 166 - h, 13, m ? '#0a3a18' : '#34263b');
+      const x = i * 150 + off, h = 40 + Math.floor(hash(i, 6) * 36);
+      rr(x + 10, 166 - h, 3, h, vc('dawn', 'line', m));
+      DC.globalAlpha = 0.65;
+      pcircle(DC, x + 12, 160 - h, 18, vc('dawn', 'far2', m));
+      pcircle(DC, x + 2, 166 - h, 12, vc('dawn', 'far', m));
       DC.globalAlpha = 1;
     }
-    rr(0, 167 - Math.round(camY), W, 1, m ? '#0f5c28' : '#705064');
+    rr(0, 168 - Math.round(camY), W, 1, vc('dawn', 'edge', m));
   } else {
-    // порог: две реальности
     const off = -((camX * 0.2) % 128);
     for (let i = -1; i < W / 128 + 2; i++) {
       const x = i * 128 + off;
-      rr(x, 0, 1, H, m ? '#071a0d' : '#0a0a0d');
-      DC.fillStyle = m ? '#082a12' : '#0d0d12';
-      const y = 60 + hash(i + Math.floor(camX * 0.2 / 128), 2) * 80;
-      DC.fillRect(x - 30, y, 60, 1);
-      DC.fillRect(x - 20, y + 4, 40, 1);
+      rr(x, 0, 1, H, vc('threshold', 'line', m));
+      DC.fillStyle = vc('threshold', 'far2', m);
+      const y = 64 + hash(i + Math.floor(camX * 0.2 / 128), 2) * 76;
+      DC.fillRect(x - 26, y, 52, 1);
+      DC.fillRect(x - 16, y + 5, 32, 1);
     }
-    // тонкая белая линия горизонта
-    rr(0, 148 - Math.round(camY), W, 1, m ? '#0a2a14' : '#15151c');
+    rr(0, 150 - Math.round(camY), W, 1, vc('threshold', 'edge', m));
   }
 }
 
 // ---------------------- ТАЙЛЫ И ДЕКОР ----------------------
 function drawGround(s, m, camX) {
+  const theme = Level.theme();
   const x0 = Math.max(s.x, Math.floor(camX / 16) * 16 - 16), x1 = Math.min(s.x + s.w, camX + W + 32);
+  const base = vc(theme, 'ground', m), top = vc(theme, 'groundTop', m);
+  const deep = vc(theme, 'groundDeep', m), line = vc(theme, 'groundLine', m);
+  const detail = vc(theme, 'detail', m);
   for (let x = x0; x < x1; x += 16) {
-    const row = s.y, depth = Math.min(3, ROWS - Math.floor(row / 16));
+    const row = s.y;
     const armoredTrain = !!(Level.def && Level.def.train);
-    if (Level.theme() === 'moscow') {
+    rr(x, row, 16, 16, base);
+    // Две спокойные кромки: маршрут читается без белой обводки.
+    rr(x, row, 16, 2, top);
+    rr(x, row + 2, 16, 1, line);
+    rr(x, row + 15, 16, 1, deep);
+
+    if (theme === 'moscow') {
       if (x < 790) {
-        rr(x, row, 16, 16, m ? '#06130a' : '#272733');
-        rr(x, row, 16, 2, m ? '#178a3c' : '#b5a897');
-        rr(x, row + 2, 16, 14, m ? '#08240f' : '#1a1a24');
-        rr(x + 7, row + 2, 1, 14, m ? '#0f5c28' : '#3b3b48');
-        rr(x + 2, row + 6, 2, 2, m ? '#3dff7a' : '#d2c39e');
+        // Перрон: крупные плиты; городская часть: тёмный тёплый асфальт.
+        rr(x + 7, row + 3, 1, 12, line);
+        rr(x + 2, row + 7, 2, 2, detail);
       } else {
-        rr(x, row, 16, 16, m ? '#05130a' : '#29212b');
-        rr(x, row, 16, 3, m ? '#178a3c' : '#8b7180');
-        rr(x, row + 3, 16, 13, m ? '#08240f' : '#1b1720');
-        rr(x + 7, row + 3, 1, 13, m ? '#0a2e14' : '#3a2d39');
-        rr(x, row + 9, 16, 1, m ? '#0a2e14' : '#342835');
+        rr(x, row + 8, 16, 1, line);
+        rr(x + 7, row + 3, 1, 12, deep);
       }
     } else if (armoredTrain) {
-      rr(x, row, 16, 16, m ? '#06130a' : '#252532');
-      rr(x, row, 16, 2, m ? '#178a3c' : '#9a92a8');
-      rr(x, row + 2, 16, 14, m ? '#08240f' : '#191923');
-      rr(x + 7, row + 2, 1, 14, m ? '#0f5c28' : '#363648');
-      rr(x + 2, row + 5, 2, 2, m ? '#3dff7a' : '#b5a88a');
-      rr(x + 12, row + 11, 2, 2, m ? '#3dff7a' : '#b5a88a');
-      if (((x / 16) | 0) % 5 === 0) Font.draw('БРО', x + 1, row + 7, m ? '#178a3c' : '#705064', { scale: 1 });
-    } else if (Level.theme() === 'city') {
-      rr(x, row, 16, 3, m ? '#0c3a1a' : '#3c3c52');
-      rr(x, row, 16, 1, m ? '#176a30' : '#7a7a98');
-      rr(x, row + 3, 16, 13, m ? '#08240f' : '#1b1b2c');
-      for (let y = row + 16; y < row + 40; y += 16) { rr(x, y, 16, 1, m ? '#0a3a18' : '#232338'); }
-      rr(x + 7, row + 3, 1, 13, m ? '#0a2e14' : '#101020');
-      for (let ty = 0; ty < depth; ty++) {
-        const yy = row + ty * 16;
-        if (hash(x / 16, ty) < 0.3) { rr(x, yy, 1, 3, m ? '#116b2a' : '#3a3a55'); rr(x + 1, yy + 1, 1, 4, m ? '#0a4a1c' : '#2a2a44'); }
-      }
-    } else if (Level.theme() === 'construct') {
-      rr(x, row, 16, 16, m ? '#05130a' : '#0a0513');
-      rr(x, row, 16, 1, m ? '#178a3c' : '#7a3ad1');
-      rr(x, row, 1, 16, m ? '#0b2e16' : '#2a1044');
-      rr(x + 8, row + 4, 1, 1, m ? '#1c8c3c' : '#4d2a80');
-      rr(x + 4, row + 8, 2, 1, m ? '#116b2a' : '#3a1a60');
-      rr(x, row + 15, 16, 1, m ? '#071a0d' : '#160a28');
-    } else if (Level.theme() === 'fold') {
-      rr(x, row, 16, 16, m ? '#05130a' : '#130922');
-      rr(x, row, 16, 1, m ? '#178a3c' : '#7a3ad1');
-      rr(x + 7, row, 1, 16, m ? '#0a2e14' : '#2b1245');
-      rr(x, row + 8, 16, 1, m ? '#0a2e14' : '#211036');
-      if (hash(x / 16, row) < 0.35) rr(x + 3, row + 3, 5, 1, m ? '#178a3c' : '#a06bff');
-    } else if (Level.theme() === 'hotel') {
-      rr(x, row, 16, 16, m ? '#05130a' : '#211018');
-      rr(x, row, 16, 2, m ? '#178a3c' : '#9a5a64');
-      rr(x + 7, row + 2, 1, 14, m ? '#0a2e14' : '#381824');
-      rr(x, row + 9, 16, 1, m ? '#0a2e14' : '#4a2030');
-    } else if (Level.theme() === 'limbo') {
-      rr(x, row, 16, 16, m ? '#05130a' : '#171820');
-      rr(x, row, 16, 1, m ? '#178a3c' : '#62636d');
-      rr(x + 7, row, 1, 16, m ? '#0a2e14' : '#202129');
-      rr(x, row + 8, 16, 1, m ? '#0a2e14' : '#24252d');
-    } else if (Level.theme() === 'quiet') {
-      rr(x, row, 16, 16, m ? '#05130a' : '#0c111b');
-      rr(x, row, 16, 1, m ? '#178a3c' : '#344157');
-      rr(x + 7, row, 1, 16, m ? '#0a2e14' : '#161e2b');
-      rr(x, row + 8, 16, 1, m ? '#0a2e14' : '#121927');
-    } else if (Level.theme() === 'dream') {
-      rr(x, row, 16, 16, m ? '#05130a' : '#160b2b');
-      rr(x, row, 16, 1, m ? '#178a3c' : '#a06ae0');
-      rr(x + 7, row, 1, 16, m ? '#0a2e14' : '#2a1448');
-      rr(x, row + 8, 16, 1, m ? '#0a2e14' : '#211039');
-      if (hash(x / 16, row) < 0.35) rr(x + 3, row + 3, 5, 1, m ? '#178a3c' : '#d19aff');
-    } else if (Level.theme() === 'rail') {
-      rr(x, row, 16, 16, m ? '#05130a' : '#211018');
-      rr(x, row, 16, 2, m ? '#178a3c' : '#a44c64');
-      rr(x + 3, row + 4, 10, 2, m ? '#0a2e14' : '#3d202d');
-      rr(x + 7, row + 6, 1, 10, m ? '#0a2e14' : '#170b12');
-    } else if (Level.theme() === 'dawn') {
-      rr(x, row, 16, 16, m ? '#05130a' : '#211a25');
-      rr(x, row, 16, 2, m ? '#178a3c' : '#a67c82');
-      rr(x + 7, row + 2, 1, 14, m ? '#0a2e14' : '#342636');
-      rr(x, row + 9, 16, 1, m ? '#0a2e14' : '#3a2b3d');
+      rr(x + 7, row + 3, 1, 12, line);
+      rr(x + 3, row + 6, 2, 2, detail);
+      rr(x + 12, row + 11, 2, 2, detail);
+      if (((x / 16) | 0) % 8 === 0) Font.draw('БРО', x + 1, row + 8, vc('rail', 'edge', m), { scale: 1 });
+    } else if (theme === 'city') {
+      rr(x + 7, row + 3, 1, 12, line);
+      if (hash(x / 16, 17) < 0.12) rr(x + 3, row + 9, 3, 1, detail);
+    } else if (theme === 'construct') {
+      rr(x, row + 8, 16, 1, line);
+      rr(x + 8, row + 3, 1, 1, detail);
+      rr(x + 4, row + 12, 2, 1, detail);
+    } else if (theme === 'fold' || theme === 'dream') {
+      rr(x + 7, row + 3, 1, 12, line);
+      rr(x, row + 9, 16, 1, deep);
+      if (hash(x / 16, row) < 0.14) rr(x + 3, row + 5, 4, 1, detail);
+    } else if (theme === 'hotel') {
+      rr(x + 7, row + 3, 1, 12, line);
+      rr(x, row + 10, 16, 1, deep);
+    } else if (theme === 'limbo' || theme === 'quiet') {
+      rr(x + 7, row + 3, 1, 12, line);
+      rr(x, row + 9, 16, 1, deep);
+    } else if (theme === 'rail') {
+      rr(x + 3, row + 5, 10, 2, line);
+      rr(x + 7, row + 7, 1, 8, deep);
+    } else if (theme === 'dawn') {
+      rr(x + 7, row + 3, 1, 12, line);
+      rr(x, row + 10, 16, 1, deep);
     } else {
-      rr(x, row, 16, 16, m ? '#05130a' : '#050505');
-      rr(x, row, 16, 1, m ? '#178a3c' : '#2a2a31');
-      rr(x + 7, row, 1, 16, m ? '#0a2e16' : '#0a0a0d');
-      rr(x, row + 8, 16, 1, m ? '#0a2e16' : '#0a0a0d');
+      rr(x + 7, row + 3, 1, 12, line);
+      rr(x, row + 9, 16, 1, deep);
     }
   }
-  // травинки/мусор по кромке
-  if (!m && Level.theme() === 'city') {
+  // Одинокие травинки оставлены только у города и не образуют шумной кромки.
+  if (!m && theme === 'city') {
     for (let x = Math.max(s.x, x0); x < x1; x += 16) {
       const h = hash(x / 16, 77);
-      if (h < 0.3) { rr(x + 3, s.y - 2, 1, 2, '#2b3d2a'); rr(x + 4, s.y - 3, 1, 3, '#2b3d2a'); }
-      else if (h < 0.4) rr(x + 9, s.y - 1, 4, 1, '#4a4a5e');
+      if (h < 0.10) {
+        rr(x + 3, s.y - 2, 1, 2, vc('city', 'edge', false));
+        rr(x + 4, s.y - 3, 1, 3, vc('city', 'edge', false));
+      }
     }
   }
 }
+
 function drawPlatform(p, m) {
   const theme = Level.theme();
   if (!Level.platActive(p)) {
-    DC.globalAlpha = 0.22 + Math.sin(G.tick * 5 + p.x) * 0.08;
-    rr(p.x, p.y, p.w, 2, G.matrix ? '#3dff7a' : '#a06bff');
-    for (let x = p.x + 4; x < p.x + p.w; x += 10) rr(x, p.y + 4, 4, 1, G.matrix ? '#3dff7a' : '#7a3ad1');
+    DC.globalAlpha = VISUAL_COMFORT.inactivePlatformAlpha + Math.sin(G.tick * 3 + p.x) * 0.025;
+    const ghost = theme === 'dream' ? vc('dream', 'accent', m) : vc(theme, 'accent', m);
+    rr(p.x, p.y, p.w, 2, ghost);
+    for (let x = p.x + 5; x < p.x + p.w; x += 12) rr(x, p.y + 4, 5, 1, ghost);
     DC.globalAlpha = 1;
     return;
   }
-  if (theme === 'moscow') {
-    rr(p.x, p.y, p.w, 2, m ? '#178a3c' : '#b7a0ad');
-    rr(p.x, p.y + 2, p.w, 4, m ? '#08240f' : '#352936');
-    for (let x = p.x + 5; x < p.x + p.w; x += 10) rr(x, p.y + 2, 2, 4, m ? '#0b2e16' : '#6b4d60');
-  } else if (theme === 'rail' && Level.def && Level.def.train) {
-    rr(p.x, p.y, p.w, 3, m ? '#178a3c' : '#b0a8b5');
-    rr(p.x, p.y + 3, p.w, 3, m ? '#08240f' : '#2b2b39');
-    for (let x = p.x + 4; x < p.x + p.w; x += 10) {
-      rr(x, p.y + 1, 2, 2, m ? '#7dff8e' : '#e0d6bd');
-      rr(x + 3, p.y + 3, 1, 3, m ? '#0f5c28' : '#44445a');
-    }
-  } else if (theme === 'fold') {
-    rr(p.x, p.y, p.w, 2, m ? '#178a3c' : (p.phase === 1 ? '#7a3ad1' : '#b05ac8'));
-    rr(p.x, p.y + 2, p.w, 4, m ? '#08240f' : '#1c0b30');
-    for (let x = p.x + 4; x < p.x + p.w; x += 8) rr(x, p.y + 2, 1, 4, m ? '#0b2e16' : '#3d1758');
-  } else if (theme === 'hotel') {
-    rr(p.x, p.y, p.w, 2, m ? '#178a3c' : '#b06a72');
-    rr(p.x, p.y + 2, p.w, 4, m ? '#08240f' : '#3a1825');
-    for (let x = p.x + 6; x < p.x + p.w; x += 12) rr(x, p.y + 2, 1, 4, m ? '#0b2e16' : '#6a3240');
-  } else if (theme === 'limbo') {
-    rr(p.x, p.y, p.w, 2, m ? '#178a3c' : '#777884');
-    rr(p.x, p.y + 2, p.w, 4, m ? '#08240f' : '#24252d');
-    for (let x = p.x + 4; x < p.x + p.w; x += 8) rr(x, p.y + 2, 1, 4, m ? '#0b2e16' : '#3a3b45');
-  } else if (theme === 'quiet') {
-    rr(p.x, p.y, p.w, 2, m ? '#178a3c' : '#42516b');
-    rr(p.x, p.y + 2, p.w, 4, m ? '#08240f' : '#101724');
+  let top = vc(theme, 'platformTop', m);
+  let body = vc(theme, 'platform', m);
+  let line = vc(theme, 'platformLine', m);
+  // Цвет по-прежнему несёт игровую информацию о фазе/слое, но без неона.
+  if (theme === 'fold') {
+    const c = p.phase === 1 ? '#806399' : '#a47cae';
+    top = m ? toComfortMatrix(c) : c;
   } else if (theme === 'dream') {
-    const c = p.layer === 1 ? '#c084fc' : p.layer === 0 ? '#7ae8ff' : '#a9c8ff';
-    rr(p.x, p.y, p.w, 2, m ? '#178a3c' : c);
-    rr(p.x, p.y + 2, p.w, 4, m ? '#08240f' : '#1b1033');
-    for (let x = p.x + 5; x < p.x + p.w; x += 9) rr(x, p.y + 2, 1, 4, m ? '#0b2e16' : c);
-  } else if (theme === 'rail') {
-    rr(p.x, p.y, p.w, 2, m ? '#178a3c' : '#d06a7e');
-    rr(p.x, p.y + 2, p.w, 4, m ? '#08240f' : '#321522');
-    for (let x = p.x + 5; x < p.x + p.w; x += 10) rr(x, p.y + 2, 2, 4, m ? '#0b2e16' : '#6e3145');
-  } else if (theme === 'dawn') {
-    rr(p.x, p.y, p.w, 2, m ? '#178a3c' : '#d0a0a8');
-    rr(p.x, p.y + 2, p.w, 4, m ? '#08240f' : '#332337');
-    for (let x = p.x + 6; x < p.x + p.w; x += 12) rr(x, p.y + 2, 1, 4, m ? '#0b2e16' : '#705064');
-  } else if (theme === 'city') {
-    rr(p.x, p.y, p.w, 2, m ? '#178a3c' : '#8a8aa5');
-    rr(p.x, p.y + 2, p.w, 4, m ? '#0b3a18' : '#2e2e48');
-    rr(p.x, p.y + 6, 2, 1, m ? '#0a2e14' : '#1a1a2e');
-    rr(p.x + p.w - 2, p.y + 6, 2, 1, m ? '#0a2e14' : '#1a1a2e');
-    for (let x = p.x + 8; x < p.x + p.w - 2; x += 16) rr(x, p.y + 2, 1, 2, m ? '#0a2e14' : '#1a1a2e');
-  } else if (theme === 'construct') {
-    rr(p.x, p.y, p.w, 2, m ? '#178a3c' : '#7a3ad1');
-    rr(p.x, p.y + 2, p.w, 4, m ? '#08240f' : '#160a28');
-    for (let x = p.x + 6; x < p.x + p.w - 2; x += 12) rr(x, p.y + 2, 1, 4, m ? '#0b2e16' : '#2a1044');
+    const c = p.layer === 1 ? '#ad8ac0' : p.layer === 0 ? '#78a4b5' : '#91a6c0';
+    top = m ? toComfortMatrix(c) : c;
+  }
+  rr(p.x, p.y, p.w, 2, top);
+  rr(p.x, p.y + 2, p.w, 4, body);
+  rr(p.x, p.y + 6, p.w, 1, line);
+  if (theme === 'rail' && Level.def && Level.def.train) {
+    for (let x = p.x + 5; x < p.x + p.w; x += 11) {
+      rr(x, p.y + 1, 2, 2, top);
+      rr(x + 3, p.y + 3, 1, 3, line);
+    }
   } else {
-    rr(p.x, p.y, p.w, 2, m ? '#178a3c' : '#2a2a31');
-    rr(p.x, p.y + 2, p.w, 4, m ? '#08240f' : '#0a0a0d');
+    for (let x = p.x + 8; x < p.x + p.w - 2; x += 16) {
+      rr(x, p.y + 3, 1, 3, line);
+      rr(x + 1, p.y + 1, 1, 1, body);
+    }
   }
 }
+
 function drawProp(p, m, camX) {
   const x = p.x, gy = Level.groundTopAt(x + 8);
   if (gy < 0 && p.t !== 'eye') return;
@@ -899,6 +862,19 @@ function drawProp(p, m, camX) {
     rr(x + 30, y + 10, 4, 4, m ? '#0f5c28' : '#5a5a6e');
     if ((G.tick * 2 | 0) % 2 === 0) rr(x + 16, y - 13, 2, 2, '#ff3b4a');
     Font.draw('ПУСК', x + 7, gy - 4, m ? '#0f5c28' : '#5a2a30', { scale: 1 });
+  } else if (t === 'computer') {
+    // Домашний проектор: большой спокойный экран, без агрессивного неона.
+    const y = gy - 40;
+    rr(x - 5, gy - 3, 42, 3, m ? '#0a2e14' : '#1d1d26');
+    rr(x, y + 12, 32, 5, m ? '#0a3a18' : '#343446');
+    rr(x + 3, y, 26, 22, m ? '#04140a' : '#14141f');
+    rr(x + 5, y + 2, 22, 15, m ? '#0a3a18' : '#243049');
+    rr(x + 6, y + 3, 20, 1, m ? '#3dff7a' : '#7ae8ff');
+    for (let i = 0; i < 3; i++) rr(x + 7, y + 6 + i * 3, 15 - i * 3, 1, m ? '#178a3c' : '#5a6f9a');
+    rr(x + 13, y + 22, 6, 5, m ? '#0f5c28' : '#4a4a60');
+    rr(x + 8, y + 27, 16, 2, m ? '#0f5c28' : '#4a4a60');
+    rr(x + 36, y + 8, 3, 3, m ? '#3dff7a' : '#ffd84a');
+    Font.draw('КИНО', x + 8, y - 8, m ? '#3dff7a' : '#a9c8ff', { scale: 1 });
   } else if (t === 'terminal') {
     const y = gy - 30;
     rr(x, y, 28, 30, m ? '#04140a' : '#0a0a12');
@@ -981,30 +957,36 @@ function drawProp(p, m, camX) {
 }
 function drawWater(camX, m) {
   const y = 200;
-  for (const g of Level.solids) {
-    const x0 = Math.max(0, g.x - camX), x1 = Math.min(W, g.x + g.w - camX);
-    if (x1 <= 0 || x0 >= W) continue;
-  }
-  // вода только в ямах: рисуем полосу снизу и обрезаем по участкам земли
-  rr(0, y, W, H - y, m ? '#02160a' : '#071026');
-  for (let i = 0; i < 3; i++) {
-    const yy = y + i * 7;
-    DC.fillStyle = m ? (i === 0 ? '#12a344' : '#0a4a20') : (i === 0 ? '#3a5a9a' : '#162a52');
-    for (let x = 0; x < W; x += 8) {
-      const ph = Math.sin((x + camX) * 0.08 + G.tick * (2.2 + i * 0.5) + i) * 2;
-      DC.fillRect(x, yy + Math.round(ph), 8, 1);
+  const theme = Level.theme();
+  // Вода остаётся движением в глубине, но не перетягивает внимание с маршрута.
+  rr(0, y, W, H - y, vc(theme, 'water', m));
+  for (let i = 0; i < 2; i++) {
+    const yy = y + 4 + i * 10;
+    DC.fillStyle = vc(theme, 'waterLine', m);
+    DC.globalAlpha = i === 0 ? 0.62 : 0.38;
+    for (let x = 0; x < W; x += 12) {
+      const ph = Math.sin((x + camX) * 0.06 + G.tick * (1.2 + i * 0.3) + i) * 1.5;
+      DC.fillRect(x, yy + Math.round(ph), 9, 1);
     }
   }
-  // закрываем воду там, где есть земля (её рисует уровень), оставляем блики в ямах
+  DC.globalAlpha = 1;
+  // Земля закрывает воду; в ямах остаются только мягкие блики.
   for (const g of Level.solids) {
     const sx = g.x - camX;
     if (sx > W || sx + g.w < 0) continue;
-    rr(sx, g.y + 16, g.w, 40, m ? '#05130a' : '#1b1b2c');
+    rr(sx, g.y + 16, g.w, 40, vc(theme, 'groundDeep', m));
   }
 }
 
 // ---------------------- ШВЫ, ТОТЕМЫ И КИКИ ----------------------
 function drawLevelMechanics() {
+  for (const c of Level.computers) {
+    const gy = Level.groundTopAt(c.x + 12);
+    if (gy < 0) continue;
+    if (Level.interaction && Level.interaction.computer === c && !Player.dead) {
+      Font.draw('↑: ВКЛЮЧИТЬ КИНО', c.x + 12, gy - 66, '#fff3c4', { align: 'center', scale: 1 });
+    }
+  }
   if (Level.interaction && Level.interaction.ladder && !Player.dead) {
     const l = Level.interaction.ladder;
     const top = l.top * 16, bottom = l.bottom * 16;

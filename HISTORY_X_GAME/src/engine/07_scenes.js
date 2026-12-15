@@ -680,6 +680,11 @@ function startLevel(i, fromCheckpoint) {
   G.stage = i;
   Level.load(i);
   G.identity = Level.def.identity || 'yugatn';
+  // В «Обливионе» игрок управляет Джеком. Обычные эпизоды сохраняют
+  // выбранного Югатна/БРОцкого и кооперативного P1.
+  const episodeHero = Level.def.hero || (SX.currentEpisode() && SX.currentEpisode().hero);
+  if (episodeHero === 'jack') G.hero = 'jack';
+  else if (!(typeof Coop !== 'undefined' && Coop.active)) G.hero = (window.SX && SX.normalizeHeroId) ? SX.normalizeHeroId(save.hero) : save.hero;
   if (typeof Phone !== 'undefined') Phone.reset();
   let ck = null;
   if (fromCheckpoint && G.checkpoint && G.checkpoint.stage === i) ck = G.checkpoint;
@@ -735,7 +740,7 @@ function startLevel(i, fromCheckpoint) {
     toast('ПАМЯТЬ ПЛОЩАДИ: ТЫ БЫЛ В ТОЛПЕ · ПОДВАЛЬНЫЙ НЕ ОСТАЛСЯ ОДИН', 4.8, '#ffe9a8');
   } else if (i === 0 && episode.id === 'main' && SX.getBranch('merged') === 'linked') {
     toast('ПАМЯТЬ МОСТА: ДВА НЕБА ОСТАЛИСЬ В ПОЛЕ', 4.5, '#7dff8e');
-  } else if (i === 0 && memoryCount() === 0) {
+  } else if (i === 0 && episode && episode.memories !== false && memoryCount() === 0) {
     toast('ОСКОЛКИ ПАМЯТИ РАСКРЫВАЮТ ИСТОРИЮ ПОЛЯ', 3.8, '#ff8ad8');
   }
   if (typeof Coop !== 'undefined') Coop.levelStart(true);
@@ -832,11 +837,12 @@ function interludeScene(dt) {
   const vh = G.viewH, data = currentInterludes()[SCENES.interludeStage];
   if (!data) { startLevel(SCENES.interludeStage + 1); return; }
   const page = data.pages[SCENES.interludePage] || data.pages[0];
-  rr(0, 0, W, vh, '#010106');
-  DC.globalAlpha = 0.3; Rain.draw(DC, SCENES.interludeT * 18, true); DC.globalAlpha = 1;
+  bgFill('threshold', false);
+  DC.globalAlpha = 0.18; Rain.draw(DC, SCENES.interludeT * 18, true); DC.globalAlpha = 1;
   const compact = vh < 280;
+  const titleScale = compact || Font.width(data.title, 2) > W - 20 ? 1 : 2;
   Font.draw('ПОЛЕ // ДИАЛОГ', W / 2, compact ? 10 : Math.max(14, vh * 0.07), '#3a6a48', { align: 'center', scale: 1 });
-  Font.draw(data.title, W / 2, compact ? 22 : Math.max(26, vh * 0.07 + 14), '#a9c8ff', { align: 'center', scale: compact ? 1 : 2 });
+  Font.draw(data.title, W / 2, compact ? 22 : Math.max(26, vh * 0.07 + 14), '#a9c8ff', { align: 'center', scale: titleScale });
   Font.draw((SCENES.interludePage + 1) + '/' + data.pages.length, W - 12, compact ? 10 : 16, '#5a5a78', { align: 'right', scale: 1 });
   let yy = compact ? 42 : Math.max(62, vh * 0.22);
   for (const entry of page) {
@@ -1084,6 +1090,7 @@ function showEnding(kind) {
   G.lawInstalled = cured;
   G.matrixCured = cured;
   G.warsEnded = cured;
+  save.lastEnding = G.endingType;
   if (cured) {
     save.wins = (save.wins || 0) + 1; save.peace = true;
     save.lawInstalled = true;
@@ -1095,6 +1102,16 @@ function showEnding(kind) {
     save.branches.law = 'installed';
     save.branches.matrix = 'cured';
     save.branches.wars = 'ended';
+  } else {
+    // Контрастный финал — состояние текущего цикла, а не достижение навсегда.
+    save.peace = false;
+    save.lawInstalled = false;
+    save.matrixCured = false;
+    save.warsEnded = false;
+    save.law = null;
+    delete save.branches.law;
+    delete save.branches.matrix;
+    delete save.branches.wars;
   }
   if (G.endingType === 'true' || G.endingType === 'liberate') save.trueEnding = true;
   if (G.endingType === 'liberate') save.liberated = true;
@@ -1138,6 +1155,8 @@ function onBackButton() {
   else if (G.mode === 'help') G.mode = SCENES.helpFrom || 'title';
   else if (G.mode === 'heroSelect') closeHeroSelect();
   else if (G.mode === 'weapon') { G.mode = SCENES.weaponFrom || 'pause'; Sound.sfx.select(); }
+  else if (G.mode === 'cinema') { if (typeof Cinema !== 'undefined') Cinema.close(); }
+  else if (G.mode === 'realityComplete') { if (typeof Cinema !== 'undefined') Cinema.openHubLevel(); }
   else if (G.mode === 'episodeComplete') SX.goToHub();
   else if (G.mode === 'hack') Hack.abort();
   else if (G.mode === 'phone') Phone.close();
@@ -1313,57 +1332,85 @@ function titleScene(dt) {
   SCENES.titleT += dt;
   const m = (SCENES.titleT % 12) > 6;   // мир «дышит»: половина времени код
   const vh = G.viewH;
-  rr(0, 0, W, vh, '#000');
-  // фон: дождь и силуэт города
-  DC.globalAlpha = m ? 0.5 : 0.9;
+  bgFill('city', m);
+  // Редкий дождь и спокойный силуэт города не спорят с логотипом.
+  DC.globalAlpha = m ? 0.26 : 0.42;
   Rain.draw(DC, SCENES.titleT * 20, !m);
   DC.globalAlpha = 1;
   const base = vh * 0.72;
-  rr(0, base, W, vh - base, '#020204');
+  rr(0, base, W, vh - base, vc('city', 'groundDeep', m));
   for (let i = 0; i < W / 32 + 1; i++) {
-    const bh = 18 + hash(i, 1) * 44, x = i * 32;
-    rr(x, base - bh, 29, bh, m ? '#03130a' : '#05050c');
-    for (let wy = base - bh + 5; wy < base - 3; wy += 8) for (let wx = 4; wx < 26; wx += 8) if (hash(i * 7 + wx, wy) < 0.25) rr(x + wx, wy, 2, 3, m ? '#0a3a18' : '#262640');
+    const bh = 18 + hash(i, 1) * 38, x = i * 32;
+    rr(x, base - bh, 29, bh, vc('city', 'far', m));
+    rr(x, base - bh, 29, 1, vc('city', 'edge', m));
+    for (let wy = base - bh + 7; wy < base - 3; wy += 11) {
+      for (let wx = 6; wx < 26; wx += 10) if (hash(i * 7 + wx, wy) < 0.10) rr(x + wx, wy, 2, 2, vc('city', 'window', m));
+    }
   }
-  rr(0, base, W, 1, m ? '#0f5c28' : '#26263c');
+  rr(0, base, W, 1, vc('city', 'edge', m));
+  const episode = SX.currentEpisode();
+  const sideEpisode = episode && episode.id !== 'main';
   // герой на переднем плане
-  const fr = Sprites.heroFrame(heroPalKeyFor(save.hero, m ? 'matrix' : 'normal'), '0');
+  const titleHero = sideEpisode && episode && episode.hero ? episode.hero : save.hero;
+  const fr = Sprites.heroFrame(heroPalKeyFor(titleHero, m ? 'matrix' : 'normal'), '0');
   const hx = W * 0.22, hy = base;
   const img = fr.f['wk:' + (Math.floor(SCENES.titleT * 3) % 4)];
   drawAt(img, hx, hy);
   // Кот / Мира на другом краю
   drawAt(Sprites.cat[m ? 'M' : 'N'][Math.floor(SCENES.titleT * 2) % 2], W * 0.8, base);
   // логотип
-  const y0 = Math.max(14, vh * 0.12);
+  const touchReserve = touchBottomReserve();
+  const shortTitle = vh < 280;
+  const compactTitle = shortTitle && touchReserve > 0;
+  const y0 = compactTitle ? 8 : Math.max(14, vh * 0.12);
   const s1 = W < 280 ? 'СЮЖЕТ' : 'С Ю Ж Е Т';
-  drawTextBands(s1, W / 2, y0, 3, m ? ['#eaffea', '#7dff8e', '#1fae46'] : ['#fff', '#d8d8ea', '#9a9ab8'], '#000', 'center');
-  const sc = W < 280 ? 6 : 7;
+  drawTextBands(s1, W / 2, y0, compactTitle ? 2 : 3, m ? ['#eaffea', '#7dff8e', '#1fae46'] : ['#fff', '#d8d8ea', '#9a9ab8'], '#000', 'center');
+  const sc = compactTitle ? 4 : (W < 280 ? 6 : 7);
   drawTextBands('ИКС', W / 2, y0 + 26, sc, m ? ['#eaffea', '#7dff8e', '#22c04a'] : ['#fff', '#a9c8ff', '#4a5aa8'], '#000', 'center');
-  Font.draw('ТРАНСПЕРСОНАЛЬНЫЕ РЕВОЛЮЦИОНЕРЫ', W / 2, y0 + 26 + sc * 7 + 5, m ? '#3dff7a' : '#9a9ab0', { align: 'center', scale: 1 });
-  Font.draw('ДО ПРЕДЕЛА. ЧТОБЫ МИР НЕ СТАЛ ПОЛЕМ БОЯ.', W / 2, y0 + 26 + sc * 7 + 15, m ? '#3dff7a' : '#7a7a98', { align: 'center', scale: 1 });
+  if (!shortTitle) {
+    Font.draw('ТРАНСПЕРСОНАЛЬНЫЕ РЕВОЛЮЦИОНЕРЫ', W / 2, y0 + 26 + sc * 7 + 5, m ? '#3dff7a' : '#9a9ab0', { align: 'center', scale: 1 });
+    Font.draw('ДО ПРЕДЕЛА. ЧТОБЫ МИР НЕ СТАЛ ПОЛЕМ БОЯ.', W / 2, y0 + 26 + sc * 7 + 15, m ? '#3dff7a' : '#7a7a98', { align: 'center', scale: 1 });
+  }
 
-  const episode = SX.currentEpisode();
-  const sideEpisode = episode && episode.id !== 'main';
-  const heroItem = 'ГЕРОЙ: ' + heroName(save.hero);
+  const heroItem = 'ГЕРОЙ: ' + heroName(titleHero);
+  const fixedSideHero = sideEpisode && episode && episode.hero === 'jack';
   const items = sideEpisode
-    ? ['НАЧАТЬ РЕВОЛЮЦИЮ', '2 ИГРОКА · КООП', heroItem, 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')]
-    : ['НАЧАТЬ РЕВОЛЮЦИЮ', '2 ИГРОКА · КООП', heroItem, 'АРХИВ ПОЛЯ ' + memoryCount() + '/' + MEMORIES.length, 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')];
-  const my = vh * (vh < 280 ? 0.50 : 0.55);
-  const menuStep = vh < 280 ? 12 : 15;
+    ? (fixedSideHero
+      ? ['НАЧАТЬ ЗА ДЖЕКА', '2 ИГРОКА · КООП', 'ДЖЕК ХАРПЕР · ПАТРУЛЬ 49', 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')]
+      : ['НАЧАТЬ РЕВОЛЮЦИЮ', '2 ИГРОКА · КООП', heroItem, 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')])
+    : ['НАЧАТЬ РЕВОЛЮЦИЮ', '2 ИГРОКА · КООП', heroItem, 'АРХИВ ПОЛЯ ' + memoryCount() + '/' + MEMORIES.length, 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ'), 'КИНО // РЕАЛЬНОСТИ'];
+
+  // Меню никогда не заезжает под сенсорную панель. В низком landscape
+  // сенсорные пункты раскладываются в две колонки, а клавиатурные подсказки
+  // внизу не дублируются: на экране и так есть настоящие кнопки.
+  const by = touchReserve ? (vh - touchReserve + 12) : (vh - 22);
+  const twoCol = shortTitle && touchReserve > 0;
+  const cols = twoCol ? 2 : 1;
+  const rows = Math.ceil(items.length / cols);
+  const menuStep = shortTitle ? (twoCol ? 11 : 12) : 15;
+  const menuHeight = (rows - 1) * menuStep;
+  const menuBottom = by - (save.warsEnded ? 24 : 13);
+  let my = (shortTitle || touchReserve) ? (menuBottom - menuHeight) : vh * 0.55;
+  my = Math.max(my, compactTitle ? 68 : (shortTitle ? 112 : 0));
   if (sideEpisode) Font.draw(episode.title, W / 2, my - 12, '#a9c8ff', { align: 'center', scale: 1 });
   for (let i = 0; i < items.length; i++) {
     const sel = G.titleSel === i;
-    const y = my + i * menuStep;
+    const col = twoCol ? (i < rows ? 0 : 1) : 0;
+    const row = twoCol ? (i < rows ? i : i - rows) : i;
+    const x = twoCol ? W * (col ? 0.73 : 0.27) : W / 2;
+    const y = my + row * menuStep;
     if (sel) {
-      rr(W / 2 - 62, y - 2, 124, 11, m ? 'rgba(61,255,122,0.12)' : 'rgba(255,255,255,0.06)');
-      Font.draw('▶', W / 2 - 58, y, m ? '#7dff8e' : '#a9c8ff', { scale: 1 });
+      rr(x - 62, y - 2, 124, 11, m ? 'rgba(61,255,122,0.12)' : 'rgba(255,255,255,0.06)');
+      Font.draw('▶', x - 58, y, m ? '#7dff8e' : '#a9c8ff', { scale: 1 });
     }
-    Font.draw(items[i], W / 2, y, sel ? (m ? '#eaffea' : '#fff') : (m ? '#1f8c3e' : '#5a5a78'), { align: 'center', scale: 1 });
+    Font.draw(items[i], x, y, sel ? (m ? '#eaffea' : '#fff') : (m ? '#1f8c3e' : '#5a5a78'), { align: 'center', scale: 1 });
   }
-  const by = vh - (touchBottomReserve() || 22);
   if (save.warsEnded) Font.draw('МАТРИЦА ИСЦЕЛЕНА · ВОЙНЫ ОКОНЧЕНЫ', W / 2, by - 10, m ? '#7dff8e' : '#a9c8ff', { align: 'center', scale: 1 });
-  Font.draw('РЕКОРД ' + String(save.best).padStart(6, '0') + '  ·  ЦИКЛ ' + (save.cycle || 1) + (save.trueEnding ? '  ·  ПРЕДЕЛ' : save.peace ? '  ·  МИР СПАСЁН' : ''), W / 2, by, m ? '#1f8c3e' : '#5a5a70', { align: 'center', scale: 1 });
-  if (Input.padInfo && !Input.touchUsed) {
+  const titleEnding = save.warsEnded ? (save.trueEnding ? '  ·  ПРЕДЕЛ' : '  ·  МИР СПАСЁН') : '';
+  Font.draw('РЕКОРД ' + String(save.best).padStart(6, '0') + '  ·  ЦИКЛ ' + (save.cycle || 1) + titleEnding, W / 2, by, m ? '#1f8c3e' : '#5a5a70', { align: 'center', scale: 1 });
+  if (touchReserve) {
+    // Сенсорные кнопки уже подписаны; не кладём подсказки клавиатуры под них.
+  } else if (Input.padInfo && !Input.touchUsed) {
     Font.draw('ГЕЙМПАД: A — ПРЫЖОК · X — ОГОНЬ · START — ПАУЗА', W / 2, by + 6, '#3a6a48', { align: 'center', scale: 1 });
     Font.draw('LB/RB — ОРУЖИЕ · B — ВОЛНА · Y — ВРЕМЯ', W / 2, by + 14, '#3a6a48', { align: 'center', scale: 1 });
   } else if (!Input.touchUsed) {
@@ -1376,14 +1423,24 @@ function titleScene(dt) {
   if (!menuHeld('up') && !menuHeld('down')) G._menuLatch = 0;
   if (!RENDER_ONLY && (Input.startPressed || Input.pressed.jump || Input.pressed.fire)) {
     Sound.init();
-    if (G.titleSel === 0) openHeroSelect('start');
+    if (G.titleSel === 0) {
+      const ep = SX.currentEpisode();
+      if (ep && ep.hero === 'jack') {
+        if (typeof Coop !== 'undefined') Coop.stop();
+        SCENES.coopPending = null;
+        G.hero = 'jack';
+        startNewGame();
+      } else openHeroSelect('start');
+    }
     else if (G.titleSel === 1) openHeroSelect('coop1');
-    else if (G.titleSel === 2) openHeroSelect('change');
+    else if (G.titleSel === 2 && !(sideEpisode && episode.hero === 'jack')) openHeroSelect('change');
     else if (sideEpisode && G.titleSel === 3) { SCENES.helpFrom = 'title'; G.mode = 'help'; Sound.sfx.confirm(); }
     else if (sideEpisode && G.titleSel === 4) { toggleMute(); Sound.sfx.select(); }
     else if (!sideEpisode && G.titleSel === 3) openArchive('title');
     else if (!sideEpisode && G.titleSel === 4) { SCENES.helpFrom = 'title'; G.mode = 'help'; Sound.sfx.confirm(); }
-    else { toggleMute(); Sound.sfx.select(); }
+    else if (!sideEpisode && G.titleSel === 5) { toggleMute(); Sound.sfx.select(); }
+    else if (!sideEpisode && G.titleSel === 6) { Sound.sfx.confirm(); Cinema.goHub(); }
+    else if (!sideEpisode) { toggleMute(); Sound.sfx.select(); }
   }
 }
 
@@ -1458,8 +1515,8 @@ function heroSelectCardAt(point) {
 function heroSelectScene(dt) {
   if (!RENDER_ONLY) SCENES.heroSelectT += dt;
   const vh = G.viewH;
-  rr(0, 0, W, vh, '#02030a');
-  DC.globalAlpha = 0.35; Rain.draw(DC, SCENES.titleT * 16, true); DC.globalAlpha = 1;
+  bgFill('city', false);
+  DC.globalAlpha = 0.24; Rain.draw(DC, SCENES.titleT * 16, true); DC.globalAlpha = 1;
   const order = (SX.HERO_ORDER && SX.HERO_ORDER.length) ? SX.HERO_ORDER : ['yugatn', 'brotsky'];
   const touchCompact = document.body.classList.contains('touch') && vh < 280;
   const top = Math.max(10, vh * 0.055);
@@ -1529,8 +1586,8 @@ function heroSelectScene(dt) {
 function introScene(dt) {
   SCENES.introT += dt;
   const vh = G.viewH;
-  rr(0, 0, W, vh, '#000');
-  DC.globalAlpha = 0.35; Rain.draw(DC, SCENES.titleT * 20, true); DC.globalAlpha = 1;
+  bgFill('city', false);
+  DC.globalAlpha = 0.24; Rain.draw(DC, SCENES.titleT * 20, true); DC.globalAlpha = 1;
   const p = INTRO[SCENES.introPage];
   const y = vh * 0.35;
   Font.draw('СЮЖЕТ ИКС', W / 2, vh * 0.16, '#7dff8e', { align: 'center', scale: 2 });
@@ -1767,13 +1824,19 @@ function helpScene(dt) {
 }
 function briefScene(dt) {
   SCENES.briefT += dt;
-  rr(0, 0, W, G.viewH, '#000');
+  bgFill(Level.theme() || 'threshold', false);
   const d = Level.def;
   const y = G.viewH * 0.38;
   Font.draw(d.name, W / 2, y, '#7a7a98', { align: 'center', scale: 2 });
   Font.draw(d.sub, W / 2, y + 20, '#a9c8ff', { align: 'center', scale: 1 });
   Font.draw('ЦИКЛ ' + G.cycle + (G.cycle > 1 ? ' · ВРАГИ ЗЛЕЕ' : '') + ' · ПЕРЕРОЖДЕНИЙ ' + save.rebirths, W / 2, y + 34, '#5a5a70', { align: 'center', scale: 1 });
   let yy = y + 50;
+  if (d.realityId && d.realityId !== 'cinema' && window.SX && SX.CINEMA) {
+    const film = SX.CINEMA.get(d.realityId);
+    const branch = (save.vr && save.vr.branches && save.vr.branches[d.realityId]) || 0;
+    Font.draw('ПЛЁНКА: ' + (film ? film.title : d.realityId) + ' · ВЕТКА ' + String.fromCharCode(65 + branch), W / 2, yy, film ? film.color : '#a9c8ff', { align: 'center', scale: 1 });
+    yy += 12;
+  }
   if (d.identity === 'zelenin') {
     Font.draw('ПРОБУЖДЕНИЕ В ПРОШЛОМ', W / 2, yy, '#ffd84a', { align: 'center', scale: 1 }); yy += 11;
     for (const ln of Font.wrap('СОЗНАНИЕ ЮГАТНА · ТЕЛО ЗЕЛЕНИНА', W - 34, 1)) { Font.draw(ln, W / 2, yy, '#eaffea', { align: 'center', scale: 1 }); yy += 10; }
@@ -1887,11 +1950,19 @@ function endingScene(dt) {
     'ЗЕЛЕНИН СНОВА ДЕРЖИТ ВРЕМЯ — ТЕПЕРЬ ДЛЯ ТВОЕЙ ИМПЕРИИ.',
     'БРОЦКИЙ МОЛЧИТ. В СЛЕДУЮЩЕМ ЦИКЛЕ ВЫБЕРИ ИСЦЕЛЕНИЕ.',
   ];
-  const lines = lawLines.concat(endingLines);
+  // Решения уровней и соседних реальностей не исчезают в эпилоге.
+  const echoParts = [];
+  if (SX.getBranch('trainTrotsky') === 'rescued') echoParts.push('1918: ТРОЦКИЙ СВОБОДЕН');
+  if (SX.getBranch('moscowRally') === 'present') echoParts.push('МОСКВА: ПЛОЩАДЬ НЕ ПУСТА');
+  if (SX.getBranch('merged') === 'linked') echoParts.push('МОСТ: ДВА НЕБА');
+  const echoLine = echoParts.length ? 'ПАМЯТЬ ПОЛЯ · ' + echoParts.join(' · ') : '';
+  const lines = lawLines.concat(echoLine ? [echoLine] : [], endingLines);
   for (let i = 0; i < lines.length; i++) {
     const wrapped = Font.wrap(lines[i], W - 24, 1);
+    const color = i < lawLines.length ? '#a9c8ff'
+      : (echoLine && i === lawLines.length ? '#7dff8e' : '#c9c9e0');
     for (const ln of wrapped) {
-      Font.draw(ln, W / 2, yy, i < lawLines.length ? '#a9c8ff' : '#c9c9e0', { align: 'center', scale: 1 });
+      Font.draw(ln, W / 2, yy, color, { align: 'center', scale: 1 });
       yy += compact ? 8 : 10;
     }
   }
@@ -1899,8 +1970,11 @@ function endingScene(dt) {
   Font.draw('СЧЁТ ' + G.score, W / 2, yy, '#ffd84a', { align: 'center', scale: 1 }); yy += compact ? 8 : 11;
   Font.draw('ПЕРЕРОЖДЕНИЙ ' + save.rebirths, W / 2, yy, '#9a9ab0', { align: 'center', scale: 1 }); yy += compact ? 8 : 11;
   Font.draw('ПОБЕД ' + save.wins + (save.peace ? ' · МИР СПАСЁН' : ''), W / 2, yy, '#9a9ab0', { align: 'center', scale: 1 }); yy += compact ? 8 : 10;
-  Font.draw(cured ? 'ПОЛЕ: ЮГАТН · МИРА · ЗЕЛЕНИН · БРОЦКИЙ · ПРОТОКОЛ' : 'ПОЛЕ: ЮГАТН · МИРА · ЗЕЛЕНИН · БРОЦКИЙ',
-    W / 2, yy, '#7dff8e', { align: 'center', scale: 1 }); yy += compact ? 9 : 14;
+  const fieldLine = cured ? 'ПОЛЕ: ЮГАТН · МИРА · ЗЕЛЕНИН · БРОЦКИЙ · ПРОТОКОЛ' : 'ПОЛЕ: ЮГАТН · МИРА · ЗЕЛЕНИН · БРОЦКИЙ';
+  for (const ln of Font.wrap(fieldLine, W - 24, 1)) {
+    Font.draw(ln, W / 2, yy, '#7dff8e', { align: 'center', scale: 1 }); yy += compact ? 8 : 10;
+  }
+  yy += compact ? 1 : 4;
   const items = [cured ? 'НОВЫЙ ЦИКЛ · ПАМЯТЬ МИРА' : 'ЕЩЁ ОДИН ЦИКЛ', 'ПОДЕЛИТЬСЯ', 'НА ГЛАВНУЮ'];
   const menuStep = compact ? 11 : 14;
   const menuBottom = vh - 6;
@@ -2076,13 +2150,13 @@ function render() {
     DC.save(); DC.translate(-sx, -sy);
     bgSky(Level.theme(), m, sx, sy);
     DC.restore();
-    if (m) { DC.globalAlpha = 0.5; Rain.draw(DC, sx, true); DC.globalAlpha = 1; }
+    if (m) { DC.globalAlpha = 0.28; Rain.draw(DC, sx, true); DC.globalAlpha = 1; }
     drawWorld(sx, sy);
-    if (m) { DC.globalAlpha = 0.34; Rain.draw(DC, sx + 120, false); DC.globalAlpha = 1; }
+    if (m) { DC.globalAlpha = 0.14; Rain.draw(DC, sx + 120, false); DC.globalAlpha = 1; }
     if (G.wipeR > 0 && !G.matrix) {
       // волна кода, расходящаяся от портала
       DC.save(); DC.beginPath(); DC.arc(G.wipeX - sx, G.wipeY - sy, G.wipeR, 0, Math.PI * 2); DC.clip();
-      DC.globalAlpha = 0.7; Rain.draw(DC, sx, false); DC.globalAlpha = 1;
+      DC.globalAlpha = 0.42; Rain.draw(DC, sx, false); DC.globalAlpha = 1;
       DC.restore();
     }
     if (G.waveAnim > 0) {

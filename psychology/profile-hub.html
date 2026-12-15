@@ -1,0 +1,1647 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="Локальный кабинет самонаблюдения PSY-TOOLS: карта исследованных методик, явный Остаток (UNKNOWN), резервное копирование и восстановление JSON.">
+<title>Кабинет самонаблюдения · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--panel2:#151f19;--line:#31583e;--text:#eef6f1;--muted:#9da9bb;--accent:#83e9a5;--warn:#f5c57a;--soft:#7cc8f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15.5px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:20px 14px 56px}
+main{max-width:1060px;margin:auto}
+header.kicker{font-size:11px;letter-spacing:.15em;color:var(--accent);font-weight:700;text-transform:uppercase}
+nav.topnav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+nav.topnav a{padding:9px 14px;border:1px solid var(--line);border-radius:11px;text-decoration:none;color:var(--text);background:var(--panel2);font-size:14px}
+nav.topnav a:hover{border-color:var(--accent)}
+nav.topnav a[aria-current=page]{background:#204b30;border-color:transparent;font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;letter-spacing:-.03em;margin:12px 0 10px}
+h2{font-size:clamp(19px,3vw,24px);margin:26px 0 10px}
+p{color:var(--muted);max-width:82ch;margin:0 0 12px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:18px;margin:14px 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat small{display:block;color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:22px;color:var(--text);margin-top:2px}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:14px 0}
+button,.btn-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+button.primary{background:#204b30;border-color:var(--accent);color:#fff}
+button.danger{border-color:#7c3a3a;color:#ffb4b4}
+button:hover,.btn-link:hover{border-color:var(--accent)}
+button:disabled{opacity:.55;cursor:default}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:13px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:#204b30;color:#fff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.m-card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:15px;display:flex;flex-direction:column;gap:8px}
+.m-card.has-data{border-left:4px solid var(--accent)}
+.m-card.has-draft{border-left:4px solid var(--warn)}
+.m-card.unknown{border-left:4px solid #485b52}
+.m-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.m-title{font-weight:700;font-size:15.5px;color:var(--text)}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:#183a26;color:#83e9a5;border:1px solid #35744b}
+.badge.draft{background:#3a2f15;color:#f5c57a;border:1px solid #745b25}
+.badge.unk{background:#1a2220;color:#9da9bb;border:1px solid #374642}
+.m-meta{font-size:13px;color:var(--muted)}
+.m-summary{font-size:13.5px;color:#d6e5dc;background:var(--panel2);border:1px solid #264331;border-radius:10px;padding:9px 11px}
+.m-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.m-actions a,.m-actions button{min-height:34px;padding:6px 11px;font-size:13px;border-radius:9px}
+.notice{border-left:3px solid var(--accent);background:var(--panel2);padding:12px 15px;border-radius:0 12px 12px 0;color:#d2e0d8;font-size:14px;margin:12px 0}
+.status-msg{min-height:22px;font-size:13.5px;color:var(--accent)}
+.svg-wrap{display:flex;justify-content:center;align-items:center}
+footer{margin:32px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--accent)}
+@media(max-width:740px){.hero-grid{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#111;padding:0}.card,.m-card,.stat,.m-summary{background:#fff;color:#111;border-color:#999}.toolbar,.filters,.m-actions,nav.topnav{display:none}p,.m-meta{color:#333}}
+</style>
+<link rel="stylesheet" href="../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+  <header class="kicker">PSY-TOOLS / LOCAL PROFILE HUB</header>
+  <nav class="topnav" aria-label="Навигация">
+    <a href="../">← Главная PSY-TOOLS</a>
+    <a href="./batteries.html">🧭 Батареи методик</a>
+    <a href="./">Каталог методик</a>
+    <a href="./profile-hub.html" aria-current="page">Кабинет самонаблюдения</a>
+    <a href="../wheel/cabinet.html">◉ Кабинет колёс баланса</a>
+    <a href="./qa.html">Проверка публикации (QA)</a>
+  </nav>
+
+  <h1>Кабинет самонаблюдения</h1>
+  <p>Многомерный обзор всех локально сохранённых замеров по психологическим методикам PSY-TOOLS. Кабинет <strong>не сводит человека к единому баллу</strong>: каждая методика остаётся отдельной линзой, а не пройденные разделы явно отмечены как <strong>Остаток (UNKNOWN ≠ ABSENT)</strong>.</p>
+
+  <section class="card">
+    <div class="hero-grid">
+      <div>
+        <h2 style="margin-top:0">Карта охвата: Модель + Остаток</h2>
+        <p id="overviewText">Загрузка локальных данных браузера…</p>
+        <div class="stats" id="statsGrid"></div>
+      </div>
+      <div class="svg-wrap" id="ringWrap" aria-label="Диаграмма охвата методик"></div>
+    </div>
+    <div class="notice">
+      <strong>Принципы обработки данных:</strong> все записи хранятся только в <code>localStorage</code> текущего профиля браузера и никуда не отправляются. Единый резервный файл JSON позволяет перенести ваши заметки на другое устройство или сохранить архив.
+    </div>
+    <div class="toolbar">
+      <button id="refreshBtn" type="button">Обновить сводку</button>
+      <button id="exportAllBtn" type="button" class="primary">Экспорт всей резервной копии (JSON)</button>
+      <button id="importAllBtn" type="button">Восстановить из JSON</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+      <button id="expPngBtn" type="button">Скачать PNG-карту</button>
+      <button id="expPdfBtn" type="button">Скачать PDF-отчёт</button>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="clearAllBtn" type="button" class="danger">Удалить все локальные данные методик</button>
+    </div>
+    <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="crossAnalysisPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0">Кросс-анализ профиля (многомерный срез)</h2>
+      <a href="./batteries.html" style="padding:6px 11px;border-radius:9px;border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:13px;font-weight:700">🧭 Готовые батареи →</a>
+    </div>
+    <p style="font-size:13.5px;margin:8px 0 10px">Сопоставление независимых линз без редукции к одному числу (<code>Reality = Model + Residual</code> · <code>UNKNOWN != ABSENT</code> · <strong>Другой — реален</strong>).</p>
+    <div id="crossAnalysisBody" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px"></div>
+  </section>
+
+  <section class="card" id="beforeAfterPanel">
+    <h2 style="margin-top:0">Сравнение «Было / Стало» (динамика повторных замеров)</h2>
+    <p style="font-size:13.5px;margin:0 0 10px">Как только вы пройдёте любую методику повторно (2+ замера), здесь автоматически появится дельта между первым и последним результатом.</p>
+    <div id="beforeAfterBody" style="overflow-x:auto"></div>
+  </section>
+
+  <section>
+    <h2>Методики и локальные записи</h2>
+    <div class="filters" role="group" aria-label="Фильтр методик">
+      <button class="chip" data-filter="all" aria-pressed="true" type="button">Все (<span id="cntAll">0</span>)</button>
+      <button class="chip" data-filter="data" aria-pressed="false" type="button">Есть замеры (<span id="cntData">0</span>)</button>
+      <button class="chip" data-filter="draft" aria-pressed="false" type="button">Только черновик (<span id="cntDraft">0</span>)</button>
+      <button class="chip" data-filter="unknown" aria-pressed="false" type="button">Остаток / не пройдено (<span id="cntUnk">0</span>)</button>
+      <button class="chip" data-filter="wheels" aria-pressed="false" type="button">Колёса баланса (<span id="cntWheels">0</span>)</button>
+    </div>
+    <div id="cardsRoot" class="grid"></div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">Методологическая заметка (Модель ≠ Реальность)</h2>
+    <p>Наличие или отсутствие замеров в этом кабинете не описывает личность целиком. Каждый опросник, кейс или колесо фиксирует лишь срез в конкретном контексте и в определённый момент времени. То, что не измерялось (Остаток), не равно отсутствию качества или проблемы.</p>
+    <p style="margin-bottom:0">Если вы пользуетесь общим компьютером, используйте экспорт JSON и кнопку очистки локальных данных после завершения сессии.</p>
+  </section>
+
+  <footer>
+    PSY-TOOLS · Локальный кабинет самонаблюдения · Нулевая отправка данных в сеть.<br>
+    <a href="./">← Вернуться в каталог психологических методик</a>
+  </footer>
+</main>
+
+<script src="../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+
+const REGISTRY = [
+  {
+    id: "burnout-energy",
+    group: "Новые актуальные",
+    title: "Баланс ресурсов и выгорания (JD-R)",
+    href: "./burnout-energy/",
+    historyKeys: ["psy_burnout_history_v1"],
+    draftKeys: ["psy_burnout_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      const zone = latest.zone || "срез сохранён";
+      return `Последняя зона: ${zone} · Нагрузка ${latest.loadIndex ?? "—"}% / Ресурсы ${latest.resourceIndex ?? "—"}%`;
+    }
+  },
+  {
+    id: "conflict-styles",
+    group: "Новые актуальные",
+    title: "Стили поведения в конфликте",
+    href: "./conflict-styles/",
+    historyKeys: ["psy_conflict_history_v1"],
+    draftKeys: ["psy_conflict_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ведущая стратегия: ${latest.top || "сохранена"} · контекстный профиль`;
+    }
+  },
+  {
+    id: "big-five-facets",
+    group: "Новые актуальные",
+    title: "Пятифакторный профиль (OCEAN)",
+    href: "./big-five-facets/",
+    historyKeys: ["psy_big5_history_v1"],
+    draftKeys: ["psy_big5_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest || !latest.factors) return "Пятифакторный срез сохранён";
+      const f = latest.factors;
+      return `O:${f.O?.pct ?? "—"}% · C:${f.C?.pct ?? "—"}% · E:${f.E?.pct ?? "—"}% · A:${f.A?.pct ?? "—"}% · N:${f.N?.pct ?? "—"}%`;
+    }
+  },
+  {
+    id: "emotional-compass",
+    group: "Новые актуальные",
+    title: "Эмоциональный компас",
+    href: "./emotional-compass/",
+    historyKeys: ["psy_emo_compass_hist_v1"],
+    draftKeys: ["psy_emo_compass_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Сохранён гибридный профиль (самонаблюдение + 8 кейсов)`;
+    }
+  },
+  {
+    id: "values-compass",
+    group: "Новые актуальные",
+    title: "Компас ценностей и действий",
+    href: "./values-compass/",
+    historyKeys: ["psy_values_compass_hist_v1"],
+    draftKeys: ["psy_values_compass_state_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      const unk = Array.isArray(latest.itemsState) ? latest.itemsState.filter((x) => x && x.unk).length : 0;
+      return `Согласованность: ${latest.congruence ?? "—"}% · отмечено Остатков: ${unk}`;
+    }
+  },
+  {
+    id: "coping-strategies",
+    group: "Новые актуальные",
+    title: "Копинг-стратегии в стрессе",
+    href: "./coping-strategies/",
+    historyKeys: ["psy_coping_hist_v1"],
+    draftKeys: ["psy_coping_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Контекст: ${latest.contextLabel || "общий"} · ведущая опора: ${latest.top || "сохранена"}`;
+    }
+  },
+  {
+    id: "cognitive-traps",
+    group: "Новые актуальные",
+    title: "Когнитивные искажения и рефрейминг",
+    href: "./cognitive-traps/",
+    historyKeys: ["psy_cog_traps_hist_v1", "psy_cog_traps_reframes_v1"],
+    draftKeys: ["psy_cog_traps_draft_v1"],
+    summarize: (hist, extra) => {
+      const top = hist[0] && hist[0].top ? `Частый паттерн: ${hist[0].top}` : "Срез искажений";
+      const refCount = Array.isArray(extra) ? extra.length : 0;
+      return `${top} · записей рефрейминга: ${refCount}`;
+    }
+  },
+  {
+    id: "attachment-boundaries",
+    group: "Новые актуальные",
+    title: "Привязанность и личные границы",
+    href: "./attachment-boundaries/",
+    historyKeys: ["psy_attach_bounds_hist_v1"],
+    draftKeys: ["psy_attach_bounds_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Тревога ${latest.anxiety ?? "—"}% · Избегание ${latest.avoidance ?? "—"}% · Границы ${latest.boundsMean ?? "—"}%`;
+    }
+  },
+  {
+    id: "procrastination-focus",
+    group: "Новые актуальные",
+    title: "Прокрастинация и архитектура внимания",
+    href: "./procrastination-focus/",
+    historyKeys: ["psy_procrast_hist_v1"],
+    draftKeys: ["psy_procrast_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ведущий механизм: ${latest.top || "сохранён"} (${latest.topPct ?? "—"}%) · план 5-мин старта`;
+    }
+  },
+  {
+    id: "resilience-adaptability",
+    group: "Новые актуальные",
+    title: "Психологическая устойчивость и адаптивность",
+    href: "./resilience-adaptability/",
+    historyKeys: ["psy_resilience_hist_v1", "psy_resilience_proto_v1"],
+    draftKeys: ["psy_resilience_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "Сохранён локальный протокол опоры";
+      return `Опора: ${latest.strongest || "—"} · Точка роста: ${latest.growth || "—"}`;
+    }
+  },
+  {
+    id: "decision-biases",
+    group: "Новые актуальные",
+    title: "Архитектура решений и искажения выбора",
+    href: "./decision-biases/",
+    historyKeys: ["psy_decision_biases_hist_v1", "psy_decision_premortem_v1"],
+    draftKeys: ["psy_decision_biases_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "Сохранён локальный премортем-чеклист";
+      return `Ведущая эвристика: ${latest.top || "—"} (${latest.topPct ?? "—"}%)`;
+    }
+  },
+  {
+    id: "sleep-recovery",
+    group: "Новые актуальные",
+    title: "Ритм восстановления, сна и цифровой нагрузки",
+    href: "./sleep-recovery/",
+    historyKeys: ["psy_sleep_recovery_hist_v1", "psy_sleep_recovery_plan_v1"],
+    draftKeys: ["psy_sleep_recovery_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "Сохранён 7-дневный план восстановления";
+      return `Точка внимания: ${latest.bottleneck || "—"}`;
+    }
+  },
+  {
+    id: "communication-compass",
+    group: "Новые актуальные",
+    title: "Компас диалога, эмпатии и обратной связи",
+    href: "./communication-compass/",
+    historyKeys: ["psy_comm_compass_hist_v1"],
+    draftKeys: ["psy_comm_compass_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Сильный контур диалога: ${latest.top || "—"}`;
+    }
+  },
+  {
+    id: "gerchikov-modern",
+    group: "Новые актуальные",
+    title: "Трудовая мотивация по Герчикову (совр., %)",
+    href: "./gerchikov-modern/",
+    historyKeys: ["psy_gerchikov_modern_hist_v1"],
+    draftKeys: ["psy_gerchikov_modern_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ведущий тип: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%) + ${latest.second || "—"}`;
+    }
+  },
+  {
+    id: "belov-modern",
+    group: "Новые актуальные",
+    title: "Формула темперамента А. Белова (совр., %)",
+    href: "./belov-modern/",
+    historyKeys: ["psy_belov_modern_hist_v1"],
+    draftKeys: ["psy_belov_modern_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return latest.formula || `Ведущий: ${latest.top || "—"}`;
+    }
+  },
+  {
+    id: "psychotypes",
+    group: "Новые актуальные",
+    title: "Профиль психотипов (8 радикалов характера)",
+    href: "./psychotypes/",
+    historyKeys: ["psy_psychotypes_hist_v1"],
+    draftKeys: ["psy_psychotypes_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ведущие радикалы: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%) + ${latest.second || "—"}`;
+    }
+  },
+  {
+    id: "cognitive-rigidity",
+    group: "Новые актуальные",
+    title: "Уровень ригидности и гибкости мышления",
+    href: "./cognitive-rigidity/",
+    historyKeys: ["psy_cog_rigidity_hist_v1"],
+    draftKeys: ["psy_cog_rigidity_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ригидность: ${latest.rigidityPct ?? "Ост."}% / Гибкость: ${latest.flexibilityPct ?? "Ост."}% · ${latest.top || "—"}`;
+    }
+  },
+  {
+    id: "impostor-calibration",
+    group: "Новые актуальные",
+    title: "Синдром самозванца и калибровка компетентности",
+    href: "./impostor-calibration/",
+    historyKeys: ["psy_impostor_hist_v1"],
+    draftKeys: ["psy_impostor_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс самозванца: ${latest.impostorPct ?? "Ост."}% · ${latest.top || "—"}`;
+    }
+  },
+  {
+    id: "locus-control",
+    group: "Новые актуальные",
+    title: "Локус контроля и зона влияния",
+    href: "./locus-control/",
+    historyKeys: ["psy_locus_hist_v1"],
+    draftKeys: ["psy_locus_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Интернальность: ${latest.intShare === null || latest.intShare === undefined ? "Ост." : Number(latest.intShare).toFixed(1) + "%"} / Экстернальность: ${latest.extShare === null || latest.extShare === undefined ? "Ост." : Number(latest.extShare).toFixed(1) + "%"}`;
+    }
+  },
+  {
+    id: "stress-triggers",
+    group: "Новые актуальные",
+    title: "Карта триггеров стресса и телесных сигналов",
+    href: "./stress-triggers/",
+    historyKeys: ["psy_stress_triggers_hist_v1"],
+    draftKeys: ["psy_stress_triggers_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Нагрузка: ${latest.loadPct ?? "Ост."}% · Ведущий канал: ${latest.top || "—"}`;
+    }
+  },
+  {
+    id: "perfectionism-profile",
+    group: "Новые актуальные",
+    title: "Профиль перфекционизма (адаптивный vs дезадаптивный)",
+    href: "./perfectionism-profile/",
+    historyKeys: ["psy_perfectionism_hist_v1"],
+    draftKeys: ["psy_perfectionism_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "attention-executive",
+    group: "Новые актуальные",
+    title: "Исполнительные функции и рабочая память",
+    href: "./attention-executive/",
+    historyKeys: ["psy_exec_func_hist_v1"],
+    draftKeys: ["psy_exec_func_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "critical-thinking",
+    group: "Новые актуальные",
+    title: "Критическое мышление и информационная гигиена",
+    href: "./critical-thinking/",
+    historyKeys: ["psy_crit_think_hist_v1"],
+    draftKeys: ["psy_crit_think_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "learning-styles",
+    group: "Новые актуальные",
+    title: "Метапознание и стратегии обучения",
+    href: "./learning-styles/",
+    historyKeys: ["psy_learning_meta_hist_v1"],
+    draftKeys: ["psy_learning_meta_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "creativity-divergent",
+    group: "Новые актуальные",
+    title: "Творческий стиль и дивергентное мышление",
+    href: "./creativity-divergent/",
+    historyKeys: ["psy_creativity_hist_v1"],
+    draftKeys: ["psy_creativity_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "uncertainty-tolerance",
+    group: "Новые актуальные",
+    title: "Толерантность к неопределённости",
+    href: "./uncertainty-tolerance/",
+    historyKeys: ["psy_uncertainty_hist_v1"],
+    draftKeys: ["psy_uncertainty_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "rumination-worry",
+    group: "Новые актуальные",
+    title: "Руминация, тревожные циклы и выход в действие",
+    href: "./rumination-worry/",
+    historyKeys: ["psy_rumination_hist_v1"],
+    draftKeys: ["psy_rumination_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "digital-wellbeing",
+    group: "Новые актуальные",
+    title: "Цифровая гигиена и дофаминовая нагрузка",
+    href: "./digital-wellbeing/",
+    historyKeys: ["psy_digital_well_hist_v1"],
+    draftKeys: ["psy_digital_well_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "habit-architecture",
+    group: "Новые актуальные",
+    title: "Архитектура привычек и автоматизмов",
+    href: "./habit-architecture/",
+    historyKeys: ["psy_habit_arch_hist_v1"],
+    draftKeys: ["psy_habit_arch_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "chronotype-energy",
+    group: "Новые актуальные",
+    title: "Хронотип и суточные окна продуктивности",
+    href: "./chronotype-energy/",
+    historyKeys: ["psy_chronotype_hist_v1"],
+    draftKeys: ["psy_chronotype_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "self-compassion",
+    group: "Новые актуальные",
+    title: "Самосострадание vs внутренний критик (К. Нефф)",
+    href: "./self-compassion/",
+    historyKeys: ["psy_self_compassion_hist_v1"],
+    draftKeys: ["psy_self_compassion_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "time-perspective",
+    group: "Новые актуальные",
+    title: "Временная перспектива (Ф. Зимбардо, совр.)",
+    href: "./time-perspective/",
+    historyKeys: ["psy_time_persp_hist_v1"],
+    draftKeys: ["psy_time_persp_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "flow-engagement",
+    group: "Новые актуальные",
+    title: "Поток и вовлечённость в деятельность",
+    href: "./flow-engagement/",
+    historyKeys: ["psy_flow_eng_hist_v1"],
+    draftKeys: ["psy_flow_eng_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "assertiveness-rights",
+    group: "Новые актуальные",
+    title: "Ассертивность и уверенная коммуникация",
+    href: "./assertiveness-rights/",
+    historyKeys: ["psy_assertiveness_hist_v1"],
+    draftKeys: ["psy_assertiveness_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "trust-safety",
+    group: "Новые актуальные",
+    title: "Психологическая безопасность и доверие в команде",
+    href: "./trust-safety/",
+    historyKeys: ["psy_trust_safety_hist_v1"],
+    draftKeys: ["psy_trust_safety_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "empathy-contours",
+    group: "Новые актуальные",
+    title: "Контуры эмпатии и защита от эмоционального заражения",
+    href: "./empathy-contours/",
+    historyKeys: ["psy_empathy_hist_v1"],
+    draftKeys: ["psy_empathy_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "social-energy",
+    group: "Новые актуальные",
+    title: "Социальная батарейка и баланс интро-/экстраверсии",
+    href: "./social-energy/",
+    historyKeys: ["psy_social_energy_hist_v1"],
+    draftKeys: ["psy_social_energy_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "manipulation-shield",
+    group: "Новые актуальные",
+    title: "Устойчивость к манипуляциям и газлайтингу",
+    href: "./manipulation-shield/",
+    historyKeys: ["psy_manip_shield_hist_v1"],
+    draftKeys: ["psy_manip_shield_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "love-care-languages",
+    group: "Новые актуальные",
+    title: "Языки заботы, поддержки и признания",
+    href: "./love-care-languages/",
+    historyKeys: ["psy_care_lang_hist_v1"],
+    draftKeys: ["psy_care_lang_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "negotiation-style",
+    group: "Новые актуальные",
+    title: "Переговорный профиль и поиск взаимовыгодных решений",
+    href: "./negotiation-style/",
+    historyKeys: ["psy_negotiation_hist_v1"],
+    draftKeys: ["psy_negotiation_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "career-anchors",
+    group: "Новые актуальные",
+    title: "Якоря карьеры (Э. Шейн, современная редакция)",
+    href: "./career-anchors/",
+    historyKeys: ["psy_career_anchors_hist_v1"],
+    draftKeys: ["psy_career_anchors_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "leadership-styles",
+    group: "Новые актуальные",
+    title: "Современные стили лидерства и влияния",
+    href: "./leadership-styles/",
+    historyKeys: ["psy_leadership_hist_v1"],
+    draftKeys: ["psy_leadership_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "team-roles",
+    group: "Новые актуальные",
+    title: "Командные роли (в традиции Белбина, совр.)",
+    href: "./team-roles/",
+    historyKeys: ["psy_team_roles_hist_v1"],
+    draftKeys: ["psy_team_roles_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "self-efficacy",
+    group: "Новые актуальные",
+    title: "Самоэффективность и агентность (А. Бандура)",
+    href: "./self-efficacy/",
+    historyKeys: ["psy_self_efficacy_hist_v1"],
+    draftKeys: ["psy_self_efficacy_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "meaning-purpose",
+    group: "Новые актуальные",
+    title: "Осмысленность жизни и горизонт целей",
+    href: "./meaning-purpose/",
+    historyKeys: ["psy_meaning_hist_v1"],
+    draftKeys: ["psy_meaning_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "change-readiness",
+    group: "Новые актуальные",
+    title: "Готовность к переменам и навигация переходов",
+    href: "./change-readiness/",
+    historyKeys: ["psy_change_ready_hist_v1"],
+    draftKeys: ["psy_change_ready_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "financial-psychology",
+    group: "Новые актуальные",
+    title: "Финансовая психология и денежные сценарии",
+    href: "./financial-psychology/",
+    historyKeys: ["psy_fin_psy_hist_v1"],
+    draftKeys: ["psy_fin_psy_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "boundary-audit",
+    group: "Новые актуальные",
+    title: "Аудит 5 контуров личных границ",
+    href: "./boundary-audit/",
+    historyKeys: ["psy_boundary_audit_hist_v1"],
+    draftKeys: ["psy_boundary_audit_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "inner-roles-transactional",
+    group: "Новые актуальные",
+    title: "Внутренние эго-состояния (Родитель / Взрослый / Ребёнок)",
+    href: "./inner-roles-transactional/",
+    historyKeys: ["psy_ego_states_hist_v1"],
+    draftKeys: ["psy_ego_states_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "life-satisfaction",
+    group: "Новые актуальные",
+    title: "Индекс субъективного благополучия (PERMA+)",
+    href: "./life-satisfaction/",
+    historyKeys: ["psy_perma_hist_v1"],
+    draftKeys: ["psy_perma_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "iq-test",
+    group: "IQ и проективные",
+    title: "Тест на определение уровня IQ (32 задания)",
+    href: "./iq-test/",
+    historyKeys: ["psy_iq_test_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `IQ: ${latest.iq ?? "—"} (${latest.correct ?? 0}/${latest.total ?? 32}) · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "susan-dellinger",
+    group: "IQ и проективные",
+    title: "Тест Сьюзен Деллингер (Психогеометрия)",
+    href: "./susan-dellinger/",
+    historyKeys: ["psy_susan_dellinger_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ведущая фигура: ${latest.leadName || "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "rorschach-inkblots",
+    group: "IQ и проективные",
+    title: "Проективный тест Роршаха (10 пятен)",
+    href: "./rorschach-inkblots/",
+    historyKeys: ["psy_rorschach_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Детерминанта: ${latest.topDet || "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "tat-stories",
+    group: "IQ и проективные",
+    title: "Тематический апперцептивный тест (ТАТ)",
+    href: "./tat-stories/",
+    historyKeys: ["psy_tat_stories_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ведущий мотив: ${latest.topMotive || "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "szondi-portraits",
+    group: "IQ и проективные",
+    title: "Проективный тест Сонди (8 факторов)",
+    href: "./szondi-portraits/",
+    historyKeys: ["psy_szondi_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Притяжение (+): ${latest.topLike || "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "metaphor-cards",
+    group: "IQ и проективные",
+    title: "Метафорические ассоциативные карты (МАК)",
+    href: "./metaphor-cards/",
+    historyKeys: ["psy_metaphor_cards_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `${latest.spreadName || "Расклад"} · ${latest.topTone || "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "cactus-tree-test",
+    group: "IQ и проективные",
+    title: "Проективный тест «Кактус» и «Дерево Коха»",
+    href: "./cactus-tree-test/",
+    historyKeys: ["psy_cactus_tree_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `${latest.subjectName || "Рисунок"} · ${latest.topTheme || "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "schulte-tables",
+    group: "Когнитивные тесты (мс)",
+    title: "Таблицы Шульте и Горбова-Шульте",
+    href: "./schulte-tables/",
+    historyKeys: ["psy_schulte_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `ЭР ${latest.effSec ?? "—"}с · ВР ${latest.warmup ?? "—"} · ПУ ${latest.stability ?? "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "stroop-test",
+    group: "Когнитивные тесты (мс)",
+    title: "Тест Струпа (интерференция)",
+    href: "./stroop-test/",
+    historyKeys: ["psy_stroop_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Интерференция +${latest.interferenceMs ?? 0}мс · Точн. ${latest.accuracyPct ?? 0}% · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "n-back",
+    group: "Когнитивные тесты (мс)",
+    title: "Тест N-back (рабочая память)",
+    href: "./n-back/",
+    historyKeys: ["psy_nback_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `${latest.nLevel || 2}-back · d'=${latest.dPrime ?? "—"} · Точн. ${latest.accuracyPct ?? 0}% · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "rosenzweig-frustration",
+    group: "IQ и проективные",
+    title: "Фрустрационный тест Розенцвейга (12 сцен)",
+    href: "./rosenzweig-frustration/",
+    historyKeys: ["psy_rosenzweig_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `${latest.leadDir ? latest.leadDir.id + " (" + latest.leadDir.share + "%)" : "—"} · GCR ${latest.gcrPct ?? "—"}% · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "luria-pictogram",
+    group: "IQ и проективные",
+    title: "Пиктограмма А. Р. Лурии (память и образы)",
+    href: "./luria-pictogram/",
+    historyKeys: ["psy_luria_pictogram_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Память ${latest.recallPct ?? "—"}% · Стиль: ${latest.leadType || "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "anxiety-mood-screening",
+    group: "Скрининги и личность",
+    title: "Скрининг тревоги, настроения и стресса (GAD/PHQ/PSS)",
+    href: "./anxiety-mood-screening/",
+    historyKeys: ["psy_anxiety_mood_hist_v1"],
+    draftKeys: ["psy_anxiety_mood_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Пик: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "eq-intelligence",
+    group: "Скрининги и личность",
+    title: "Эмоциональный интеллект (EQ · 5 компетенций)",
+    href: "./eq-intelligence/",
+    historyKeys: ["psy_eq_intel_hist_v1"],
+    draftKeys: ["psy_eq_intel_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `EQ: ${latest.overallPct ?? "Ост."}% · Опора: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "young-schemas",
+    group: "Скрининги и личность",
+    title: "Профиль ранних схем (Дж. Янг · 5 доменов)",
+    href: "./young-schemas/",
+    historyKeys: ["psy_young_schemas_hist_v1"],
+    draftKeys: ["psy_young_schemas_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущий домен: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "leary-interpersonal",
+    group: "Скрининги и личность",
+    title: "Межличностный октант (Т. Лири · 8 стилей)",
+    href: "./leary-interpersonal/",
+    historyKeys: ["psy_leary_octant_hist_v1"],
+    draftKeys: ["psy_leary_octant_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ведущий октант: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "addictions-habits",
+    group: "Скрининги и личность",
+    title: "Карта зависимостей и привычек (24 фактора)",
+    href: "./addictions-habits/",
+    historyKeys: ["psy_addictions_hist_v1"],
+    draftKeys: ["psy_addictions_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      const idx = latest.overallPct === null || latest.overallPct === undefined ? "Остаток" : latest.overallPct + "%";
+      return `Индекс частоты: ${idx} · Высоких: ${latest.highFreqCount || 0} · Тяга: ${latest.cravingCount || 0} · >3 лет: ${latest.remissionCount || 0}`;
+    }
+  },
+  {
+    id: "cattell",
+    group: "Базовые PSY-TOOLS",
+    title: "Опросник Кеттелла (16PF)",
+    href: "../cattell/",
+    historyKeys: ["cattell_history_v1", "cattell_saved_v2"],
+    draftKeys: ["cattell_draft_v3"],
+    summarize: (hist) => {
+      if (hist.length) return `Сохранено попыток: ${hist.length} · 16 первичных + 5 вторичных факторов`;
+      return "Сохранён локальный результат 16PF";
+    }
+  },
+  {
+    id: "gerchikov",
+    group: "Базовые PSY-TOOLS",
+    title: "Мотивация по Герчикову (25 п.)",
+    href: "../gerchikov/",
+    historyKeys: ["gerchikov_history_v1"],
+    draftKeys: ["psyGerbV4"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ведущий тип: ${latest.dominant || latest.topType || "сохранён"} · попыток: ${hist.length}`;
+    }
+  },
+  {
+    id: "dellinger",
+    group: "Базовые PSY-TOOLS",
+    title: "Психогеометрия Деллингер",
+    href: "../dellinger/",
+    historyKeys: ["dellinger_history_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ранжирование фигур сохранено (${hist.length})`;
+    }
+  },
+  {
+    id: "color-temperament",
+    group: "Базовые PSY-TOOLS",
+    title: "Цветовой тест + Темперамент Белова",
+    href: "../color-temperament-test/",
+    historyKeys: ["color_temp_history_v1"],
+    draftKeys: ["eugene_color_temp_test_v3"],
+    summarize: (hist) => `Сохранённых замеров: ${hist.length}`
+  },
+  {
+    id: "candidate-wheel",
+    group: "Базовые PSY-TOOLS",
+    title: "Колесо оценки кандидата",
+    href: "../candidate-wheel/",
+    historyKeys: ["candidate_wheel_records_v1"],
+    draftKeys: [],
+    summarize: (hist) => `Сохранённых профилей: ${hist.length} (с учётом Остатка)`
+  },
+  {
+    id: "skills",
+    group: "Колёса и развитие",
+    title: "Рефлексия гибких навыков",
+    href: "../skills/",
+    historyKeys: ["psyV6A", "psyV6"],
+    draftKeys: ["psyV6C", "psyV6V", "psyV6R"],
+    summarize: () => "Сохранены оценки и заметки по гибким навыкам"
+  },
+  {
+    id: "activity-health",
+    group: "Колёса и развитие",
+    title: "Активность и здоровье",
+    href: "../activity-health/",
+    historyKeys: ["activityHealthWheelV1Journal", "activityHealthWheelV1Values"],
+    draftKeys: ["activityHealthWheelV1Improvements", "activityHealthWheelV1Reflections"],
+    summarize: (hist) => hist.length ? `Записей дневника: ${hist.length}` : "Сохранены оценки колеса здоровья"
+  },
+  {
+    id: "work-relations",
+    group: "Колёса и развитие",
+    title: "Трудовая деятельность и отношения",
+    href: "../work-relations/",
+    historyKeys: ["workRelationsWheelV1Journal", "workRelationsWheelV1Values"],
+    draftKeys: ["workRelationsWheelV1Improvements", "workRelationsWheelV1Reflections"],
+    summarize: (hist) => hist.length ? `Записей дневника: ${hist.length}` : "Сохранены оценки рабочего колеса"
+  },
+  {
+    id: "iq-lab",
+    group: "Тренажёры YUGATNEO",
+    title: "IQ Lab — тест мышления",
+    href: "./iq-lab/",
+    historyKeys: ["yugatneo-iq-v2-history"],
+    draftKeys: ["yugatneo-iq-v2"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Последняя тренировка: ${latest.right}/${latest.total} · попыток: ${hist.length}`;
+    }
+  },
+  {
+    id: "life-quest",
+    group: "Тренажёры YUGATNEO",
+    title: "Тренажер Югатна — возрастная психология",
+    href: "./life-quest/",
+    historyKeys: ["yugatna-life-quest-experiments-v1"],
+    draftKeys: ["yugatneo.lifeQuest.prefs.v1"],
+    summarize: (hist) => `Сохранённых системных экспериментов: ${hist.length}`
+  },
+  {
+    id: "motivation-wheel",
+    group: "Тренажёры YUGATNEO",
+    title: "Мотивация по Герчикову (30 п.)",
+    href: "./motivation-wheel/",
+    historyKeys: [],
+    draftKeys: ["yugatneo-motivation-wheel-v2"],
+    summarize: () => "Сохранён локальный прогресс ответов"
+  },
+  ...[
+    ["wheel-main", "Основное колесо баланса", "../wheel/", "wheelBalanceV3Values", ["wheelBalanceV3Values:history", "wheelBalanceV3Journal", "wheelBalanceV3Improvements"]],
+    ["wheel-health", "Колесо: Здоровье", "../wheel/health/", "wheelNestedV2_health_Values", ["wheelNestedV2_health_Values:history", "wheelNestedV2_health_Journal"]],
+    ["wheel-work", "Колесо: Работа и карьера", "../wheel/work/", "wheelNestedV2_work_Values", ["wheelNestedV2_work_Values:history", "wheelNestedV2_work_Journal"]],
+    ["wheel-finance", "Колесо: Финансы", "../wheel/finance/", "wheelNestedV2_finance_Values", ["wheelNestedV2_finance_Values:history", "wheelNestedV2_finance_Journal"]],
+    ["wheel-relationships", "Колесо: Отношения и семья", "../wheel/relationships/", "wheelNestedV2_relationships_Values", ["wheelNestedV2_relationships_Values:history", "wheelNestedV2_relationships_Journal"]],
+    ["wheel-social", "Колесо: Друзья и общение", "../wheel/social/", "wheelNestedV2_social_Values", ["wheelNestedV2_social_Values:history", "wheelNestedV2_social_Journal"]],
+    ["wheel-development", "Колесо: Личное развитие", "../wheel/development/", "wheelNestedV2_development_Values", ["wheelNestedV2_development_Values:history", "wheelNestedV2_development_Journal"]],
+    ["wheel-rest", "Колесо: Отдых и восстановление", "../wheel/rest/", "wheelNestedV2_rest_Values", ["wheelNestedV2_rest_Values:history", "wheelNestedV2_rest_Journal"]],
+    ["wheel-creativity", "Колесо: Творчество и самореализация", "../wheel/creativity/", "wheelNestedV2_creativity_Values", ["wheelNestedV2_creativity_Values:history", "wheelNestedV2_creativity_Journal"]],
+    ["wheel-self-awareness", "Колесо: Самоосознание и рефлексия", "../wheel/self_awareness/", "wheelBalanceSelfAwarenessValues", ["wheelBalanceSelfAwarenessValues:history", "wheelNestedV2_self_awareness_Journal"]],
+    ["wheel-fear", "Колесо страхов", "../wheel/fear/", "wheelFearV3Values", ["wheelFearV3Values:history"]],
+    ["wheel-sexuality", "Колесо сексуальности", "../wheel/sexuality/", "wheelSexualityV3Values", ["wheelSexualityV3Values:history"]],
+    ["wheel-destructiveness", "Колесо деструктивности", "../wheel/destructiveness/", "wheelDestructivenessV3Values", ["wheelDestructivenessV3Values:history"]]
+  ].map(([id, title, href, valKey, extraKeys]) => ({
+    id,
+    group: "Колёса баланса",
+    title,
+    href,
+    historyKeys: [valKey],
+    draftKeys: extraKeys,
+    summarize: (arr) => {
+      if (!Array.isArray(arr)) return "Локальные оценки колеса сохранены";
+      const rated = arr.filter((v) => v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v))).map(Number);
+      if (!rated.length) return "Остаток (UNKNOWN): лучи ещё не оценены";
+      const avg = (rated.reduce((a, b) => a + b, 0) / rated.length).toFixed(1);
+      const unk = arr.length - rated.length;
+      return `Оценено лучей: ${rated.length}/${arr.length} · среднее ${avg}` + (unk ? ` · Остаток: ${unk}` : "");
+    }
+  })),
+  {
+    id: "wheel-custom",
+    group: "Колёса баланса",
+    title: "Конструктор своего колеса",
+    href: "../wheel/custom/",
+    historyKeys: ["wheelBalanceCustomV1"],
+    draftKeys: [],
+    summarize: (_hist, _sec, rawObj) => {
+      const wheels = rawObj && Array.isArray(rawObj.wheels) ? rawObj.wheels : [];
+      const active = wheels.filter((w) => w && Array.isArray(w.rays) && w.rays.some((r) => r && r.value !== null && r.value !== undefined));
+      return active.length ? `Собственных колёс с оценками: ${active.length}` : "Сохранена конфигурация конструктора";
+    }
+  },
+  {
+    id: "wheel-dependencies",
+    group: "Колёса баланса",
+    title: "Колесо привычек и зависимостей",
+    href: "../wheel/dependencies/",
+    historyKeys: ["psyToolsHabitFrequencyV1"],
+    draftKeys: [],
+    summarize: (_hist, _sec, rawObj) => {
+      const n = rawObj && rawObj.entries && typeof rawObj.entries === "object" ? Object.keys(rawObj.entries).length : 0;
+      return `Заполнено областей частоты: ${n} · без диагнозов`;
+    }
+  },
+  {
+    id: "wheel-virtues",
+    group: "Колёса баланса",
+    title: "Колесо добродетелей · этика и VIA",
+    href: "../wheel/virtues/",
+    historyKeys: ["wheelBalanceVirtuesV1"],
+    draftKeys: [],
+    summarize: (_hist, _sec, rawObj) => {
+      const n = rawObj && rawObj.records && typeof rawObj.records === "object" ? Object.keys(rawObj.records).length : 0;
+      return `Активных этических моделей: ${n}`;
+    }
+  },
+  {
+    id: "wheel-soft-skills",
+    group: "Колёса баланса",
+    title: "Гибкие навыки детей (6–16 лет)",
+    href: "../wheel/soft-skills/",
+    historyKeys: ["psyToolsSoftSkillsV1"],
+    draftKeys: [],
+    summarize: (_hist, _sec, rawObj) => {
+      const n = rawObj && rawObj.records && typeof rawObj.records === "object" ? Object.keys(rawObj.records).length : 0;
+      return `Профилей наблюдений: ${n}`;
+    }
+  }
+];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+let currentFilter = "all";
+
+function readRaw(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+
+function readJson(key) {
+  const raw = readRaw(key);
+  if (raw === null) return null;
+  try { return JSON.parse(raw); } catch (e) { return raw; }
+}
+
+function allManagedKeys() {
+  const keys = new Set();
+  for (const item of REGISTRY) {
+    for (const k of item.historyKeys) keys.add(k);
+    for (const k of item.draftKeys) keys.add(k);
+  }
+  return [...keys];
+}
+
+function extractDate(entry) {
+  if (!entry || typeof entry !== "object") return null;
+  const candidate = entry.date || entry.ts || entry.timestamp || entry.createdAt || entry.savedAt;
+  if (!candidate) return null;
+  const parsed = new Date(candidate);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+function inspectRegistry() {
+  let totalBytes = 0;
+  const items = REGISTRY.map((meta) => {
+    const primaryKey = meta.historyKeys[0];
+    const primaryVal = primaryKey ? readJson(primaryKey) : null;
+    const secondaryVal = meta.historyKeys[1] ? readJson(meta.historyKeys[1]) : null;
+    const histArray = Array.isArray(primaryVal) ? primaryVal : [];
+    let hasData = false;
+    let count = 0;
+    let lastDate = null;
+
+    for (const k of meta.historyKeys) {
+      const raw = readRaw(k);
+      if (raw !== null) {
+        totalBytes += raw.length * 2;
+        const parsed = readJson(k);
+        if (Array.isArray(parsed)) {
+          const nonEmpty = parsed.filter((v) => v !== null && v !== undefined && v !== "");
+          if (nonEmpty.length > 0) {
+            hasData = true;
+            const isScalarScores = nonEmpty.every((v) => typeof v === "number" || typeof v === "string");
+            count += isScalarScores ? 1 : nonEmpty.length;
+            const d = extractDate(nonEmpty[0]);
+            if (d && (!lastDate || d > lastDate)) lastDate = d;
+          }
+        } else if (parsed && typeof parsed === "object") {
+          let objHasData = false;
+          if (Array.isArray(parsed.wheels)) {
+            objHasData = parsed.wheels.some((w) => w && Array.isArray(w.rays) && w.rays.some((r) => r && r.value !== null && r.value !== undefined));
+          } else if (parsed.records && typeof parsed.records === "object") {
+            objHasData = Object.keys(parsed.records).length > 0;
+          } else if (parsed.entries && typeof parsed.entries === "object") {
+            objHasData = Object.keys(parsed.entries).length > 0;
+          } else {
+            objHasData = Object.keys(parsed).length > 0;
+          }
+          if (objHasData) {
+            hasData = true;
+            count = Math.max(count, 1);
+            const d = extractDate(parsed);
+            if (d && (!lastDate || d > lastDate)) lastDate = d;
+          }
+        }
+      }
+    }
+
+    let hasDraft = false;
+    for (const k of meta.draftKeys) {
+      const raw = readRaw(k);
+      if (raw !== null) {
+        totalBytes += raw.length * 2;
+        if (raw.length > 2 && raw !== "[]" && raw !== "{}") hasDraft = true;
+      }
+    }
+
+    const state = hasData ? "data" : (hasDraft ? "draft" : "unknown");
+    let summary = "";
+    if (hasData) {
+      try { summary = meta.summarize(histArray, secondaryVal, primaryVal) || "Локальные данные сохранены"; }
+      catch (e) { summary = "Локальные данные сохранены"; }
+    } else if (hasDraft) {
+      summary = "Есть незавершённый черновик — можно продолжить с места остановки.";
+    } else {
+      summary = "Остаток (UNKNOWN): методика ещё не проходилась в этом браузере.";
+    }
+
+    return { meta, state, count, lastDate, summary };
+  });
+
+  const dataCount = items.filter((i) => i.state === "data").length;
+  const draftCount = items.filter((i) => i.state === "draft").length;
+  const unkCount = items.filter((i) => i.state === "unknown").length;
+  const totalRecords = items.reduce((acc, i) => acc + i.count, 0);
+  return { items, dataCount, draftCount, unkCount, totalRecords, totalKb: Math.round((totalBytes / 1024) * 10) / 10 };
+}
+
+function renderCoverageRing(dataCount, draftCount, unkCount) {
+  const total = Math.max(1, dataCount + draftCount + unkCount);
+  const r = 74;
+  const circ = 2 * Math.PI * r;
+  const dataLen = (dataCount / total) * circ;
+  const draftLen = (draftCount / total) * circ;
+  const unkLen = Math.max(0, circ - dataLen - draftLen);
+  const pct = Math.round((dataCount / total) * 100);
+  return `<svg viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Исследовано ${dataCount} из ${total}">
+    <circle cx="100" cy="100" r="${r}" fill="none" stroke="#24332b" stroke-width="18"/>
+    <circle cx="100" cy="100" r="${r}" fill="none" stroke="#83e9a5" stroke-width="18" stroke-dasharray="${dataLen} ${circ}" transform="rotate(-90 100 100)"/>
+    <circle cx="100" cy="100" r="${r}" fill="none" stroke="#f5c57a" stroke-width="18" stroke-dasharray="${draftLen} ${circ}" stroke-dashoffset="${-dataLen}" transform="rotate(-90 100 100)"/>
+    <text x="100" y="93" text-anchor="middle" fill="#eef6f1" font-size="28" font-weight="800">${dataCount}/${total}</text>
+    <text x="100" y="114" text-anchor="middle" fill="#9da9bb" font-size="12">охвачено (${pct}%)</text>
+    <text x="100" y="132" text-anchor="middle" fill="#7aa08a" font-size="11">Остаток: ${unkCount}</text>
+  </svg>`;
+}
+
+function buildBackupPayload() {
+  const keys = allManagedKeys();
+  const data = {};
+  for (const k of keys) {
+    const raw = readRaw(k);
+    if (raw !== null) data[k] = raw;
+  }
+  return {
+    schema: "psy-tools-local-hub-v1",
+    exportedAt: new Date().toISOString(),
+    keyCount: Object.keys(data).length,
+    note: "Локальная резервная копия данных самонаблюдения PSY-TOOLS. Не является клинической картой.",
+    data
+  };
+}
+
+function applyBackupPayload(payload) {
+  if (!payload || payload.schema !== "psy-tools-local-hub-v1" || !payload.data || typeof payload.data !== "object") {
+    throw new Error("Неверный формат резервной копии (ожидается schema: psy-tools-local-hub-v1).");
+  }
+  const allowed = new Set(allManagedKeys());
+  let restored = 0;
+  let skipped = 0;
+  for (const [k, v] of Object.entries(payload.data)) {
+    if (!allowed.has(k) || typeof v !== "string") {
+      skipped++;
+      continue;
+    }
+    localStorage.setItem(k, v);
+    restored++;
+  }
+  return { restored, skipped };
+}
+
+function clearMethodology(id) {
+  const meta = REGISTRY.find((r) => r.id === id);
+  if (!meta) return;
+  if (!confirm(`Удалить локальные данные методики «${meta.title}» в этом браузере?`)) return;
+  for (const k of [...meta.historyKeys, ...meta.draftKeys]) {
+    try { localStorage.removeItem(k); } catch (e) {}
+  }
+  $("statusMsg").textContent = `Данные методики «${meta.title}» удалены локально.`;
+  renderHub();
+}
+
+function renderHub() {
+  const report = inspectRegistry();
+  $("overviewText").textContent = `В этом браузере зафиксированы замеры по ${report.dataCount} из ${report.items.length} методик (черновиков: ${report.draftCount}). Остальные ${report.unkCount} отмечены как «Остаток» — неизвестное, которое ещё не исследовалось.`;
+  $("statsGrid").innerHTML = `
+    <div class="stat"><small>Исследовано методик</small><strong>${report.dataCount}</strong></div>
+    <div class="stat"><small>Незавершённых черновиков</small><strong>${report.draftCount}</strong></div>
+    <div class="stat"><small>Остаток (UNKNOWN)</small><strong>${report.unkCount}</strong></div>
+    <div class="stat"><small>Записей / объём</small><strong>${report.totalRecords} · ${report.totalKb} КБ</strong></div>
+  `;
+  $("ringWrap").innerHTML = renderCoverageRing(report.dataCount, report.draftCount, report.unkCount);
+  $("cntAll").textContent = String(report.items.length);
+  $("cntData").textContent = String(report.dataCount);
+  $("cntDraft").textContent = String(report.draftCount);
+  $("cntUnk").textContent = String(report.unkCount);
+  const wheelsCnt = report.items.filter((it) => it.meta.group === "Колёса баланса").length;
+  if ($("cntWheels")) $("cntWheels").textContent = String(wheelsCnt);
+
+  const visible = report.items.filter((it) => {
+    if (currentFilter === "all") return true;
+    if (currentFilter === "wheels") return it.meta.group === "Колёса баланса";
+    return it.state === currentFilter;
+  });
+  const root = $("cardsRoot");
+  if (!visible.length) {
+    root.innerHTML = `<div class="card"><p style="margin:0">По выбранному фильтру пока нет методик.</p></div>`;
+    return;
+  }
+  root.innerHTML = visible.map(({ meta, state, count, lastDate, summary }) => {
+    const cls = state === "data" ? "has-data" : (state === "draft" ? "has-draft" : "unknown");
+    const badge = state === "data"
+      ? `<span class="badge ok">Есть замеры (${count})</span>`
+      : state === "draft"
+      ? `<span class="badge draft">Черновик</span>`
+      : `<span class="badge unk">Остаток</span>`;
+    const dateLine = lastDate ? ` · последний: ${lastDate.toLocaleDateString("ru-RU")}` : "";
+    const clearBtn = state !== "unknown"
+      ? `<button type="button" class="danger" data-clear="${esc(meta.id)}">Очистить</button>`
+      : "";
+    return `<article class="m-card ${cls}">
+      <div class="m-head">
+        <div class="m-title">${esc(meta.title)}</div>
+        ${badge}
+      </div>
+      <div class="m-meta">${esc(meta.group)}${esc(dateLine)}</div>
+      <div class="m-summary">${esc(summary)}</div>
+      <div class="m-actions">
+        <a class="btn-link" href="${esc(meta.href)}">${state === "unknown" ? "Открыть методику →" : "Открыть / продолжить →"}</a>
+        ${clearBtn}
+      </div>
+    </article>`;
+  }).join("");
+
+  root.querySelectorAll("[data-clear]").forEach((btn) => {
+    btn.addEventListener("click", () => clearMethodology(btn.getAttribute("data-clear")));
+  });
+
+  renderCrossAndDelta(report);
+}
+
+function extractNumericMetric(entry) {
+  if (!entry || typeof entry !== "object") return null;
+  if (typeof entry.iq === "number") return { val: entry.iq, unit: " IQ" };
+  if (typeof entry.overallPct === "number") return { val: entry.overallPct, unit: "%" };
+  if (typeof entry.effSec === "number") return { val: entry.effSec, unit: " с" };
+  if (typeof entry.interferenceMs === "number") return { val: entry.interferenceMs, unit: " мс" };
+  if (typeof entry.dPrime === "number") return { val: entry.dPrime, unit: " d'" };
+  if (typeof entry.recallPct === "number") return { val: entry.recallPct, unit: "%" };
+  if (typeof entry.gcrPct === "number") return { val: entry.gcrPct, unit: "% GCR" };
+  if (typeof entry.rigidityPct === "number") return { val: entry.rigidityPct, unit: "%" };
+  if (typeof entry.topShare === "number") return { val: entry.topShare, unit: "%" };
+  return null;
+}
+
+function buildCrossAnalysis(report) {
+  const byId = Object.create(null);
+  (report && report.items ? report.items : []).forEach((it) => { byId[it.meta.id] = it; });
+  const clusters = [
+    {
+      title: "1. Ядро личности и мотивации",
+      ids: ["belov-modern", "psychotypes", "gerchikov-modern", "susan-dellinger", "big-five-facets", "young-schemas"],
+      fallback: "Пройдите хотя бы 2 методики (например, Белов + Герчиков или Психотипы), чтобы увидеть связку ядра личности."
+    },
+    {
+      title: "2. Когнитивная форма и внимание",
+      ids: ["iq-test", "schulte-tables", "stroop-test", "n-back", "luria-pictogram", "cognitive-rigidity"],
+      fallback: "Запустите IQ-тест, Таблицы Шульте или Струп — здесь соберётся профиль скорости, памяти и точности."
+    },
+    {
+      title: "3. Ресурс, стресс и эмоциональный фон",
+      ids: ["anxiety-mood-screening", "addictions-habits", "burnout-energy", "sleep-recovery", "stress-triggers", "self-compassion"],
+      fallback: "Пройдите Скрининг тревоги/стресса или Выгорание (JD-R), чтобы оценить баланс нагрузки и восстановления."
+    },
+    {
+      title: "4. Отношения, EQ и реакции в контакте",
+      ids: ["eq-intelligence", "leary-interpersonal", "rosenzweig-frustration", "attachment-boundaries", "conflict-styles"],
+      fallback: "Пройдите EQ, Октант Лири или Розенцвейга для карты вашего стиля общения и границ."
+    }
+  ];
+  return clusters.map((cl) => {
+    const filled = cl.ids.map((id) => byId[id]).filter((x) => x && x.state === "data");
+    return {
+      title: cl.title,
+      done: filled.length,
+      total: cl.ids.length,
+      residual: cl.ids.length - filled.length,
+      lines: filled.map((f) => ({ title: f.meta.title, summary: f.summary, href: f.meta.href })),
+      fallback: cl.fallback
+    };
+  });
+}
+
+function buildBeforeAfterRows() {
+  const rows = [];
+  REGISTRY.forEach((meta) => {
+    const key = meta.historyKeys && meta.historyKeys[0];
+    if (!key) return;
+    const arr = readJson(key);
+    if (!Array.isArray(arr) || arr.length < 2) return;
+    if (typeof arr[0] !== "object" || !arr[0]) return;
+    const latest = arr[0];
+    const earliest = arr[arr.length - 1];
+    const mNew = extractNumericMetric(latest);
+    const mOld = extractNumericMetric(earliest);
+    const dNew = extractDate(latest);
+    const dOld = extractDate(earliest);
+    const delta = (mNew && mOld && mNew.unit === mOld.unit)
+      ? Math.round((mNew.val - mOld.val) * 10) / 10
+      : null;
+    rows.push({
+      id: meta.id,
+      title: meta.title,
+      href: meta.href,
+      runs: arr.length,
+      beforeDate: dOld ? dOld.toLocaleDateString("ru-RU") : "—",
+      afterDate: dNew ? dNew.toLocaleDateString("ru-RU") : "—",
+      beforeVal: mOld ? (mOld.val + mOld.unit) : "—",
+      afterVal: mNew ? (mNew.val + mNew.unit) : "—",
+      delta: delta,
+      unit: mNew ? mNew.unit : ""
+    });
+  });
+  return rows;
+}
+
+function renderCrossAndDelta(report) {
+  const crossEl = $("crossAnalysisBody");
+  if (crossEl) {
+    const blocks = buildCrossAnalysis(report);
+    crossEl.innerHTML = blocks.map((b) => {
+      const listHtml = b.lines.length
+        ? b.lines.map((l) => `<div style="margin:6px 0;font-size:13px"><a href="${l.href}" style="color:var(--accent);text-decoration:none;font-weight:700">${l.title}</a><div style="color:var(--muted)">${l.summary}</div></div>`).join("")
+        : `<p style="font-size:13px;color:var(--muted);margin:6px 0 0">${b.fallback}</p>`;
+      return `<div style="padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0b1716"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong style="font-size:14.5px">${b.title}</strong><span style="font-size:11.5px;color:var(--accent)">${b.done}/${b.total} · Ост: ${b.residual}</span></div>${listHtml}</div>`;
+    }).join("");
+  }
+
+  const baEl = $("beforeAfterBody");
+  if (baEl) {
+    const rows = buildBeforeAfterRows();
+    if (!rows.length) {
+      baEl.innerHTML = '<p style="font-size:13.5px;color:var(--muted);margin:0">Пока нет методик с двумя и более замерами. Пройдите любой тест повторно через несколько дней, чтобы увидеть динамику «Было / Стало».</p>';
+    } else {
+      baEl.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:13.5px"><thead><tr style="border-bottom:1px solid var(--line);color:var(--accent)"><th style="text-align:left;padding:8px">Методика</th><th style="text-align:left;padding:8px">Было</th><th style="text-align:left;padding:8px">Стало</th><th style="text-align:left;padding:8px">Дельта</th><th style="text-align:left;padding:8px">Замеров</th></tr></thead><tbody>` +
+        rows.map((r) => {
+          const arrow = r.delta === null ? "—" : (r.delta > 0 ? `▲ +${r.delta}${r.unit}` : (r.delta < 0 ? `▼ ${r.delta}${r.unit}` : `= 0${r.unit}`));
+          return `<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px"><a href="${r.href}" style="color:var(--text);font-weight:600;text-decoration:none">${r.title}</a></td><td style="padding:8px;color:var(--muted)">${r.beforeVal} <small>(${r.beforeDate})</small></td><td style="padding:8px;font-weight:700">${r.afterVal} <small style="color:var(--muted)">(${r.afterDate})</small></td><td style="padding:8px;color:var(--accent);font-weight:700">${arrow}</td><td style="padding:8px">${r.runs}</td></tr>`;
+        }).join("") +
+        '</tbody></table>';
+    }
+  }
+}
+
+document.querySelectorAll(".chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    currentFilter = chip.getAttribute("data-filter") || "all";
+    document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+    renderHub();
+  });
+});
+
+$("refreshBtn").addEventListener("click", () => {
+  renderHub();
+  $("statusMsg").textContent = "Сводка обновлена из локального хранилища браузера.";
+});
+
+$("exportAllBtn").addEventListener("click", () => {
+  const payload = buildBackupPayload();
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `psy-tools-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $("statusMsg").textContent = `Экспортировано ключей: ${payload.keyCount}. Файл сохранён на устройство.`;
+});
+
+$("importAllBtn").addEventListener("click", () => $("importFile").click());
+$("importFile").addEventListener("change", (event) => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || "{}"));
+      if (!confirm(`Восстановить ключи (${parsed.keyCount || "неизвестно"}) из резервной копии? Совпадающие локальные ключи будут обновлены.`)) return;
+      const res = applyBackupPayload(parsed);
+      $("statusMsg").textContent = `Восстановлено ключей: ${res.restored} (пропущено сторонних: ${res.skipped}).`;
+      renderHub();
+    } catch (err) {
+      $("statusMsg").textContent = `Ошибка импорта: ${err.message}`;
+    } finally {
+      $("importFile").value = "";
+    }
+  };
+  reader.readAsText(file, "utf-8");
+});
+
+$("printBtn").addEventListener("click", () => window.print());
+function buildHubExportCfg() {
+  const report = inspectRegistry();
+  const explored = report.items.filter((i) => i.state === "data");
+  return {
+    filename: "psy-tools-profile-hub-" + new Date().toISOString().slice(0, 10),
+    title: "Кабинет самонаблюдения PSY-TOOLS",
+    subtitle: `Охвачено методик: ${report.dataCount}/${report.items.length} · Черновиков: ${report.draftCount} · Остаток (UNKNOWN): ${report.unkCount}`,
+    charts: [{ el: "#ringWrap svg", caption: "Карта охвата: исследовано vs Остаток (UNKNOWN ≠ ABSENT)" }],
+    metrics: explored.slice(0, 10).map((it) => ({
+      label: it.meta.title,
+      value: `${it.count} зап.`,
+      pct: Math.min(100, it.count * 20)
+    })),
+    notes: [
+      explored.length
+        ? "Сводка по последним замерам: " + explored.slice(0, 5).map((e) => `${e.meta.title} (${e.summary})`).join(" | ")
+        : "Пока нет завершённых замеров в этом браузере — все методики находятся в зоне Остатка (UNKNOWN).",
+      "Кабинет не сводит человека к единому баллу; каждая методика остаётся отдельной контекстной линзой."
+    ]
+  };
+}
+$("expPngBtn").addEventListener("click", () => window.PsyExport && PsyExport.exportPng(buildHubExportCfg()));
+$("expPdfBtn").addEventListener("click", () => window.PsyExport && PsyExport.exportPdf(buildHubExportCfg()));
+
+$("clearAllBtn").addEventListener("click", () => {
+  if (!confirm("Удалить локальные данные ВСЕХ психологических методик в этом браузере?")) return;
+  if (!confirm("Подтвердите повторно: несохранённые в JSON записи будут удалены безвозвратно.")) return;
+  for (const k of allManagedKeys()) {
+    try { localStorage.removeItem(k); } catch (e) {}
+  }
+  $("statusMsg").textContent = "Все управляемые локальные данные методик удалены.";
+  renderHub();
+});
+
+renderHub();
+</script>
+<script defer src="../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,5861 @@
+{
+ "schema": "psy-tools-registry-v1",
+ "generated": "2026-12-14",
+ "source_commit": "778df5b77204926c1eba2286acf9496875df386f",
+ "sections": null,
+ "tools": [
+  {
+   "id": "hub.html",
+   "path": "./wheel/hub.html",
+   "path_clean": "wheel/hub.html",
+   "title": "Колёса баланса (18 инструментов)",
+   "desc_short": "Основное колесо, конструктор, 9 сфер жизни, 6 тематических колёс, кабинет и экспорт PNG/PDF.",
+   "old_cat": "wheels",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колёса баланса (18 инструментов)",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Основное колесо, конструктор, 9 сфер жизни, 6 тематических колёс, кабинет и экспорт PNG/PDF.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "nine-streams",
+   "path": "./research/nine-streams/",
+   "path_clean": "research/nine-streams/",
+   "title": "Матрица девяти потоков",
+   "desc_short": "Исследовательские материалы о субъективном восприятии.",
+   "old_cat": "practice",
+   "new_section": "07",
+   "new_section_title": "Исследовательская лаборатория",
+   "new_subsection": null,
+   "kind": "academy_or_research",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Матрица девяти потоков",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Исследовательские материалы о субъективном восприятии.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "academy_or_research",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "psychologist-lab",
+   "path": "./psychology/psychologist-lab/",
+   "path_clean": "psychology/psychologist-lab/",
+   "title": "Когнитивный тренажёр психолога",
+   "desc_short": "Учебные кейсы, консультации и саморефлексия на бумаге.",
+   "old_cat": "classic",
+   "new_section": "04",
+   "new_section_title": "Развитие навыков",
+   "new_subsection": null,
+   "kind": "educational_simulator",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Когнитивный тренажёр психолога",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Учебные кейсы, консультации и саморефлексия на бумаге.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "educational_simulator",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "burnout-energy",
+   "path": "./psychology/burnout-energy/",
+   "path_clean": "psychology/burnout-energy/",
+   "title": "Баланс ресурсов и выгорания",
+   "desc_short": "24 пункта · модель JD-R · матрица «Нагрузка × Ресурс».",
+   "old_cat": "modern energy",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Эмоции и стресс",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Баланс ресурсов и выгорания",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "24 пункта · модель JD-R · матрица «Нагрузка × Ресурс».",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [
+     "psy_burnout_draft_v1",
+     "psy_burnout_history_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_burnout_history_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_burnout_draft_v1"
+   ]
+  },
+  {
+   "id": "conflict-styles",
+   "path": "./psychology/conflict-styles/",
+   "path_clean": "psychology/conflict-styles/",
+   "title": "Стили поведения в конфликте",
+   "desc_short": "30 дилемм · 5 стратегий · срез по 3 контекстам.",
+   "old_cat": "modern relations",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Отношения и коммуникация",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Стили поведения в конфликте",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "30 дилемм · 5 стратегий · срез по 3 контекстам.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 30,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [
+     "psy_conflict_draft_v1",
+     "psy_conflict_history_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_conflict_history_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_conflict_draft_v1"
+   ]
+  },
+  {
+   "id": "big-five-facets",
+   "path": "./psychology/big-five-facets/",
+   "path_clean": "psychology/big-five-facets/",
+   "title": "Пятифакторный профиль (OCEAN)",
+   "desc_short": "50 утверждений · 5 факторов и 10 граней · биполярный спектр.",
+   "old_cat": "modern identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Пятифакторный профиль (OCEAN)",
+    "author": "автор адаптации не указан; прототип: Big Five / OCEAN (5 факторов, 10 граней)",
+    "year_version": "UNKNOWN",
+    "goal": "50 утверждений · 5 факторов и 10 граней · биполярный спектр.",
+    "theoretical_model": "Big Five / OCEAN (5 факторов, 10 граней)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 50,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [
+     "psy_big5_draft_v1",
+     "psy_big5_history_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_big5_history_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_big5_draft_v1"
+   ]
+  },
+  {
+   "id": "emotional-compass",
+   "path": "./psychology/emotional-compass/",
+   "path_clean": "psychology/emotional-compass/",
+   "title": "Эмоциональный компас",
+   "desc_short": "Самонаблюдение + 8 кейсов · словарь 36 оттенков чувств.",
+   "old_cat": "modern relations",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Эмоции и стресс",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Эмоциональный компас",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Самонаблюдение + 8 кейсов · словарь 36 оттенков чувств.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 28,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [
+     "psy_emo_compass_draft_v1",
+     "psy_emo_compass_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_emo_compass_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_emo_compass_draft_v1"
+   ]
+  },
+  {
+   "id": "values-compass",
+   "path": "./psychology/values-compass/",
+   "path_clean": "psychology/values-compass/",
+   "title": "Компас ценностей и действий",
+   "desc_short": "Круг Шварца × ACT-согласованность · карта разрывов.",
+   "old_cat": "modern identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Компас ценностей и действий",
+    "author": "автор адаптации не указан; прототип: круг ценностей Ш. Шварца (10 ценностей) + ACT-оценка",
+    "year_version": "UNKNOWN",
+    "goal": "Круг Шварца × ACT-согласованность · карта разрывов.",
+    "theoretical_model": "круг ценностей Ш. Шварца (10 ценностей) + ACT-оценка",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 10,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [
+     "psy_values_compass_hist_v1",
+     "psy_values_compass_state_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_values_compass_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_values_compass_state_v1"
+   ]
+  },
+  {
+   "id": "coping-strategies",
+   "path": "./psychology/coping-strategies/",
+   "path_clean": "psychology/coping-strategies/",
+   "title": "Копинг-стратегии в стрессе",
+   "desc_short": "32 пункта · 8 стратегий совладания · роза копинга.",
+   "old_cat": "modern energy",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Эмоции и стресс",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Копинг-стратегии в стрессе",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "32 пункта · 8 стратегий совладания · роза копинга.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 32,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [
+     "psy_coping_draft_v1",
+     "psy_coping_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_coping_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_coping_draft_v1"
+   ]
+  },
+  {
+   "id": "cognitive-traps",
+   "path": "./psychology/cognitive-traps/",
+   "path_clean": "psychology/cognitive-traps/",
+   "title": "Когнитивные искажения и рефрейминг",
+   "desc_short": "12 ловушек мышления КПТ и журнал «Мысль → Факты → Остаток».",
+   "old_cat": "modern mind",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мышление и решения",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Когнитивные искажения и рефрейминг",
+    "author": "автор адаптации не указан; прототип: КПТ: 12 когнитивных искажений (традиция А. Бека)",
+    "year_version": "UNKNOWN",
+    "goal": "12 ловушек мышления КПТ и журнал «Мысль → Факты → Остаток».",
+    "theoretical_model": "КПТ: 12 когнитивных искажений (традиция А. Бека)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [
+     "psy_cog_traps_draft_v1",
+     "psy_cog_traps_hist_v1",
+     "psy_cog_traps_reframes_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_cog_traps_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_cog_traps_draft_v1"
+   ]
+  },
+  {
+   "id": "attachment-boundaries",
+   "path": "./psychology/attachment-boundaries/",
+   "path_clean": "psychology/attachment-boundaries/",
+   "title": "Привязанность и личные границы",
+   "desc_short": "Карта тревоги × избегания, 4 контура границ и формулы диалога.",
+   "old_cat": "modern relations",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Отношения и коммуникация",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Привязанность и личные границы",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Карта тревоги × избегания, 4 контура границ и формулы диалога.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 28,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [
+     "psy_attach_bounds_draft_v1",
+     "psy_attach_bounds_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_attach_bounds_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_attach_bounds_draft_v1"
+   ]
+  },
+  {
+   "id": "procrastination-focus",
+   "path": "./psychology/procrastination-focus/",
+   "path_clean": "psychology/procrastination-focus/",
+   "title": "Прокрастинация и фокус",
+   "desc_short": "6 механизмов откладывания и встроенный 5-минутный таймер старта.",
+   "old_cat": "modern mind",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мышление и решения",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Прокрастинация и фокус",
+    "author": "автор адаптации не указан; прототип: модели откладывания (Steel / Pychyl, заявлено)",
+    "year_version": "UNKNOWN",
+    "goal": "6 механизмов откладывания и встроенный 5-минутный таймер старта.",
+    "theoretical_model": "модели откладывания (Steel / Pychyl, заявлено)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [
+     "psy_procrast_draft_v1",
+     "psy_procrast_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_procrast_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_procrast_draft_v1"
+   ]
+  },
+  {
+   "id": "resilience-adaptability",
+   "path": "./psychology/resilience-adaptability/",
+   "path_clean": "psychology/resilience-adaptability/",
+   "title": "Устойчивость и адаптивность",
+   "desc_short": "6 опор восстановления, Остаток и личный протокол опоры в шторм.",
+   "old_cat": "modern energy",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Эмоции и стресс",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Устойчивость и адаптивность",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "6 опор восстановления, Остаток и личный протокол опоры в шторм.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_resilience_draft_v1",
+     "psy_resilience_hist_v1",
+     "psy_resilience_proto_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_resilience_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_resilience_draft_v1"
+   ]
+  },
+  {
+   "id": "decision-biases",
+   "path": "./psychology/decision-biases/",
+   "path_clean": "psychology/decision-biases/",
+   "title": "Архитектура решений",
+   "desc_short": "12 поведенческих дилемм, 6 эвристик выбора и премортем-чеклист.",
+   "old_cat": "modern mind",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мышление и решения",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Архитектура решений",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "12 поведенческих дилемм, 6 эвристик выбора и премортем-чеклист.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_decision_biases_draft_v1",
+     "psy_decision_biases_hist_v1",
+     "psy_decision_premortem_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_decision_biases_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_decision_biases_draft_v1"
+   ]
+  },
+  {
+   "id": "sleep-recovery",
+   "path": "./psychology/sleep-recovery/",
+   "path_clean": "psychology/sleep-recovery/",
+   "title": "Ритм сна и восстановления",
+   "desc_short": "Модель Ru-SATED, циркадный круг и мягкий 7-дневный эксперимент.",
+   "old_cat": "modern energy",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Эмоции и стресс",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Ритм сна и восстановления",
+    "author": "автор адаптации не указан; прототип: Ru-SATED (заявлено) + цифровая гигиена",
+    "year_version": "UNKNOWN",
+    "goal": "Модель Ru-SATED, циркадный круг и мягкий 7-дневный эксперимент.",
+    "theoretical_model": "Ru-SATED (заявлено) + цифровая гигиена",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_sleep_recovery_draft_v1",
+     "psy_sleep_recovery_hist_v1",
+     "psy_sleep_recovery_plan_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_sleep_recovery_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_sleep_recovery_draft_v1"
+   ]
+  },
+  {
+   "id": "communication-compass",
+   "path": "./psychology/communication-compass/",
+   "path_clean": "psychology/communication-compass/",
+   "title": "Компас диалога и обратной связи",
+   "desc_short": "16 пунктов + 8 кейсов и конструктор бережного сообщения.",
+   "old_cat": "modern relations",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Отношения и коммуникация",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Компас диалога и обратной связи",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "16 пунктов + 8 кейсов и конструктор бережного сообщения.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_comm_compass_draft_v1",
+     "psy_comm_compass_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_comm_compass_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_comm_compass_draft_v1"
+   ]
+  },
+  {
+   "id": "gerchikov-modern",
+   "path": "./psychology/gerchikov-modern/",
+   "path_clean": "psychology/gerchikov-modern/",
+   "title": "Мотивация по Герчикову (совр., %)",
+   "desc_short": "25 современных ситуаций, круговая диаграмма 100%, радар и PNG/PDF.",
+   "old_cat": "modern identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мотивация и карьера",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Мотивация по Герчикову (совр., %)",
+    "author": "автор адаптации не указан; прототип: типология трудовой мотивации В. И. Герчикова (авторская редакция)",
+    "year_version": "UNKNOWN",
+    "goal": "25 современных ситуаций, круговая диаграмма 100%, радар и PNG/PDF.",
+    "theoretical_model": "типология трудовой мотивации В. И. Герчикова (авторская редакция)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 25,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy-gerchikov-modern-v1",
+     "psy_gerchikov_modern_draft_v1",
+     "psy_gerchikov_modern_hist_v1",
+     "psy_gerchikov_modern_note_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_gerchikov_modern_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_gerchikov_modern_draft_v1"
+   ],
+   "scale_type": "interval"
+  },
+  {
+   "id": "belov-modern",
+   "path": "./psychology/belov-modern/",
+   "path_clean": "psychology/belov-modern/",
+   "title": "Формула темперамента Белова (%)",
+   "desc_short": "80 современных утверждений, формула Т = Х%+С%+Ф%+М% = 100% и круговая диаграмма.",
+   "old_cat": "modern identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Формула темперамента Белова (%)",
+    "author": "автор адаптации не указан; прототип: формула темперамента А. Белова (авторская редакция)",
+    "year_version": "UNKNOWN",
+    "goal": "80 современных утверждений, формула Т = Х%+С%+Ф%+М% = 100% и круговая диаграмма.",
+    "theoretical_model": "формула темперамента А. Белова (авторская редакция)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 80,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": true,
+    "storage_keys": [
+     "psy-belov-modern-v1",
+     "psy_belov_modern_draft_v1",
+     "psy_belov_modern_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_belov_modern_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_belov_modern_draft_v1"
+   ],
+   "scale_type": "interval"
+  },
+  {
+   "id": "psychotypes",
+   "path": "./psychology/psychotypes/",
+   "path_clean": "psychology/psychotypes/",
+   "title": "Профиль психотипов (8 радикалов)",
+   "desc_short": "40 утверждений, 8 характерологических радикалов в % и 8-осевой радар.",
+   "old_cat": "modern identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Профиль психотипов (8 радикалов)",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "40 утверждений, 8 характерологических радикалов в % и 8-осевой радар.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 40,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": true,
+    "storage_keys": [
+     "psy-psychotypes-v1",
+     "psy_psychotypes_draft_v1",
+     "psy_psychotypes_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_psychotypes_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_psychotypes_draft_v1"
+   ]
+  },
+  {
+   "id": "cognitive-rigidity",
+   "path": "./psychology/cognitive-rigidity/",
+   "path_clean": "psychology/cognitive-rigidity/",
+   "title": "Ригидность и гибкость мышления",
+   "desc_short": "30 утверждений + 4 мини-кейса, 5 измерений в % и тренажёр «Разморозка правила».",
+   "old_cat": "modern mind",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мышление и решения",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Ригидность и гибкость мышления",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "30 утверждений + 4 мини-кейса, 5 измерений в % и тренажёр «Разморозка правила».",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 30,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy-cog-rigidity-v1",
+     "psy_cog_rigidity_draft_v1",
+     "psy_cog_rigidity_hist_v1",
+     "psy_cog_rigidity_reframe_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_cog_rigidity_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_cog_rigidity_draft_v1"
+   ]
+  },
+  {
+   "id": "impostor-calibration",
+   "path": "./psychology/impostor-calibration/",
+   "path_clean": "psychology/impostor-calibration/",
+   "title": "Синдром самозванца и компетентность",
+   "desc_short": "4 механизма в %, круговая диаграмма и дневник фактов компетентности.",
+   "old_cat": "modern mind",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Синдром самозванца и компетентность",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "4 механизма в %, круговая диаграмма и дневник фактов компетентности.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": true,
+    "storage_keys": [
+     "psy-impostor-v1",
+     "psy_impostor_draft_v1",
+     "psy_impostor_facts_v1",
+     "psy_impostor_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_impostor_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_impostor_draft_v1"
+   ]
+  },
+  {
+   "id": "locus-control",
+   "path": "./psychology/locus-control/",
+   "path_clean": "psychology/locus-control/",
+   "title": "Локус контроля и зона влияния",
+   "desc_short": "Интернальность vs экстернальность (100%), 6 сфер и матрица кругов влияния.",
+   "old_cat": "modern mind",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Локус контроля и зона влияния",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Интернальность vs экстернальность (100%), 6 сфер и матрица кругов влияния.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy-locus-v1",
+     "psy_locus_draft_v1",
+     "psy_locus_hist_v1",
+     "psy_locus_matrix_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_locus_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_locus_draft_v1"
+   ]
+  },
+  {
+   "id": "stress-triggers",
+   "path": "./psychology/stress-triggers/",
+   "path_clean": "psychology/stress-triggers/",
+   "title": "Карта триггеров стресса и тела",
+   "desc_short": "4 канала стресса в %, круговая диаграмма и 3-минутный план стабилизации.",
+   "old_cat": "modern energy",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Эмоции и стресс",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Карта триггеров стресса и тела",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "4 канала стресса в %, круговая диаграмма и 3-минутный план стабилизации.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy-stress-triggers-v1",
+     "psy_stress_plan_v1",
+     "psy_stress_triggers_draft_v1",
+     "psy_stress_triggers_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_stress_triggers_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_stress_triggers_draft_v1"
+   ]
+  },
+  {
+   "id": "perfectionism-profile",
+   "path": "./psychology/perfectionism-profile/",
+   "path_clean": "psychology/perfectionism-profile/",
+   "title": "Профиль перфекционизма (адаптивный vs дезадаптивный)",
+   "desc_short": "20 пунктов · 4 оси перфекционизма в % и круговая диаграмма · разграничение стандартов и страха ошибки · PNG/PDF",
+   "old_cat": "modern mind",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Профиль перфекционизма (адаптивный vs дезадаптивный)",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 оси перфекционизма в % и круговая диаграмма · разграничение стандартов и страха ошибки · PNG/PDF",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_perfectionism_draft_v1",
+     "psy_perfectionism_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_perfectionism_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_perfectionism_draft_v1"
+   ]
+  },
+  {
+   "id": "attention-executive",
+   "path": "./psychology/attention-executive/",
+   "path_clean": "psychology/attention-executive/",
+   "title": "Исполнительные функции и рабочая память",
+   "desc_short": "20 пунктов · 5 контуров самоорганизации в % · круговая диаграмма + радар · тренажёр опоры внимания",
+   "old_cat": "modern mind",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мышление и решения",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Исполнительные функции и рабочая память",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 5 контуров самоорганизации в % · круговая диаграмма + радар · тренажёр опоры внимания",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_exec_func_draft_v1",
+     "psy_exec_func_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_exec_func_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_exec_func_draft_v1"
+   ]
+  },
+  {
+   "id": "critical-thinking",
+   "path": "./psychology/critical-thinking/",
+   "path_clean": "psychology/critical-thinking/",
+   "title": "Критическое мышление и информационная гигиена",
+   "desc_short": "20 пунктов · 5 опор критического анализа в % · круговая диаграмма + радар · протокол проверки новости",
+   "old_cat": "modern mind",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мышление и решения",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Критическое мышление и информационная гигиена",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 5 опор критического анализа в % · круговая диаграмма + радар · протокол проверки новости",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_crit_think_draft_v1",
+     "psy_crit_think_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_crit_think_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_crit_think_draft_v1"
+   ]
+  },
+  {
+   "id": "learning-styles",
+   "path": "./psychology/learning-styles/",
+   "path_clean": "psychology/learning-styles/",
+   "title": "Метапознание и стратегии обучения",
+   "desc_short": "20 пунктов · 4 научно-обоснованных контура обучения в % · круговая диаграмма + радар · план освоения навыка",
+   "old_cat": "modern mind",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мышление и решения",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Метапознание и стратегии обучения",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 научно-обоснованных контура обучения в % · круговая диаграмма + радар · план освоения навыка",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_learning_meta_draft_v1",
+     "psy_learning_meta_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_learning_meta_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_learning_meta_draft_v1"
+   ]
+  },
+  {
+   "id": "creativity-divergent",
+   "path": "./psychology/creativity-divergent/",
+   "path_clean": "psychology/creativity-divergent/",
+   "title": "Творческий стиль и дивергентное мышление",
+   "desc_short": "20 пунктов · 4 контура креативности в % · круговая диаграмма + радар · инкубатор одной идеи",
+   "old_cat": "modern mind",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мышление и решения",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Творческий стиль и дивергентное мышление",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 контура креативности в % · круговая диаграмма + радар · инкубатор одной идеи",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_creativity_draft_v1",
+     "psy_creativity_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_creativity_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_creativity_draft_v1"
+   ]
+  },
+  {
+   "id": "uncertainty-tolerance",
+   "path": "./psychology/uncertainty-tolerance/",
+   "path_clean": "psychology/uncertainty-tolerance/",
+   "title": "Толерантность к неопределённости",
+   "desc_short": "20 пунктов · 4 опоры в неизвестности в % · круговая диаграмма + радар · карта известных и неизвестных",
+   "old_cat": "modern mind",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Толерантность к неопределённости",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 опоры в неизвестности в % · круговая диаграмма + радар · карта известных и неизвестных",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_uncertainty_draft_v1",
+     "psy_uncertainty_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_uncertainty_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_uncertainty_draft_v1"
+   ]
+  },
+  {
+   "id": "rumination-worry",
+   "path": "./psychology/rumination-worry/",
+   "path_clean": "psychology/rumination-worry/",
+   "title": "Руминация, тревожные циклы и выход в действие",
+   "desc_short": "20 пунктов · 4 контура мысленной жвачки в % · круговая диаграмма + радар · протокол «Стоп-цикл»",
+   "old_cat": "modern mind",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Эмоции и стресс",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Руминация, тревожные циклы и выход в действие",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 контура мысленной жвачки в % · круговая диаграмма + радар · протокол «Стоп-цикл»",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_rumination_draft_v1",
+     "psy_rumination_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_rumination_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_rumination_draft_v1"
+   ]
+  },
+  {
+   "id": "digital-wellbeing",
+   "path": "./psychology/digital-wellbeing/",
+   "path_clean": "psychology/digital-wellbeing/",
+   "title": "Цифровая гигиена и дофаминовая нагрузка",
+   "desc_short": "20 пунктов · 4 контура цифровой нагрузки в % · круговая диаграмма + радар · протокол офлайн-границ",
+   "old_cat": "modern energy",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мотивация и карьера",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Цифровая гигиена и дофаминовая нагрузка",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 контура цифровой нагрузки в % · круговая диаграмма + радар · протокол офлайн-границ",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_digital_well_draft_v1",
+     "psy_digital_well_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_digital_well_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_digital_well_draft_v1"
+   ]
+  },
+  {
+   "id": "habit-architecture",
+   "path": "./psychology/habit-architecture/",
+   "path_clean": "psychology/habit-architecture/",
+   "title": "Архитектура привычек и автоматизмов",
+   "desc_short": "20 пунктов · 4 опоры устойчивых привычек в % · круговая диаграмма + радар · конструктор петли привычки",
+   "old_cat": "modern energy",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мотивация и карьера",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Архитектура привычек и автоматизмов",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 опоры устойчивых привычек в % · круговая диаграмма + радар · конструктор петли привычки",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_habit_arch_draft_v1",
+     "psy_habit_arch_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_habit_arch_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_habit_arch_draft_v1"
+   ]
+  },
+  {
+   "id": "chronotype-energy",
+   "path": "./psychology/chronotype-energy/",
+   "path_clean": "psychology/chronotype-energy/",
+   "title": "Хронотип и суточные окна продуктивности",
+   "desc_short": "20 пунктов · 4 контура суточной энергии в % · круговая диаграмма + радар · карта дня по биоритму",
+   "old_cat": "modern energy",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мотивация и карьера",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Хронотип и суточные окна продуктивности",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 контура суточной энергии в % · круговая диаграмма + радар · карта дня по биоритму",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_chronotype_draft_v1",
+     "psy_chronotype_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_chronotype_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_chronotype_draft_v1"
+   ]
+  },
+  {
+   "id": "self-compassion",
+   "path": "./psychology/self-compassion/",
+   "path_clean": "psychology/self-compassion/",
+   "title": "Самосострадание vs внутренний критик (К. Нефф)",
+   "desc_short": "20 пунктов · 4 опоры самосострадания в % · круговая диаграмма + радар · письмо поддержки себе",
+   "old_cat": "modern energy",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Самосострадание vs внутренний критик (К. Нефф)",
+    "author": "автор адаптации не указан; прототип: шкала самосострадания К. Нефф (заявлено)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 опоры самосострадания в % · круговая диаграмма + радар · письмо поддержки себе",
+    "theoretical_model": "шкала самосострадания К. Нефф (заявлено)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_self_compassion_draft_v1",
+     "psy_self_compassion_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_self_compassion_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_self_compassion_draft_v1"
+   ]
+  },
+  {
+   "id": "time-perspective",
+   "path": "./psychology/time-perspective/",
+   "path_clean": "psychology/time-perspective/",
+   "title": "Временная перспектива (Ф. Зимбардо, совр.)",
+   "desc_short": "20 пунктов · 5 ориентаций во времени в % · круговая диаграмма + радар · калибровка горизонта",
+   "old_cat": "modern energy",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Временная перспектива (Ф. Зимбардо, совр.)",
+    "author": "автор адаптации не указан; прототип: временная перспектива Ф. Зимбардо (заявлено)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 5 ориентаций во времени в % · круговая диаграмма + радар · калибровка горизонта",
+    "theoretical_model": "временная перспектива Ф. Зимбардо (заявлено)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_time_persp_draft_v1",
+     "psy_time_persp_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_time_persp_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_time_persp_draft_v1"
+   ]
+  },
+  {
+   "id": "flow-engagement",
+   "path": "./psychology/flow-engagement/",
+   "path_clean": "psychology/flow-engagement/",
+   "title": "Поток и вовлечённость в деятельность",
+   "desc_short": "20 пунктов · 4 условия состояния потока в % · круговая диаграмма + радар · рецепт входа в поток",
+   "old_cat": "modern energy",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мотивация и карьера",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Поток и вовлечённость в деятельность",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 условия состояния потока в % · круговая диаграмма + радар · рецепт входа в поток",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_flow_eng_draft_v1",
+     "psy_flow_eng_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_flow_eng_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_flow_eng_draft_v1"
+   ]
+  },
+  {
+   "id": "assertiveness-rights",
+   "path": "./psychology/assertiveness-rights/",
+   "path_clean": "psychology/assertiveness-rights/",
+   "title": "Ассертивность и уверенная коммуникация",
+   "desc_short": "20 пунктов · 4 опоры ассертивности в % · круговая диаграмма + радар · тренажёр спокойного «нет»",
+   "old_cat": "modern relations",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Отношения и коммуникация",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Ассертивность и уверенная коммуникация",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 опоры ассертивности в % · круговая диаграмма + радар · тренажёр спокойного «нет»",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_assertiveness_draft_v1",
+     "psy_assertiveness_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_assertiveness_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_assertiveness_draft_v1"
+   ]
+  },
+  {
+   "id": "trust-safety",
+   "path": "./psychology/trust-safety/",
+   "path_clean": "psychology/trust-safety/",
+   "title": "Психологическая безопасность и доверие в команде",
+   "desc_short": "20 пунктов · 4 опоры безопасности в % · круговая диаграмма + радар · шаг укрепления доверия",
+   "old_cat": "modern relations",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Отношения и коммуникация",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Психологическая безопасность и доверие в команде",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 опоры безопасности в % · круговая диаграмма + радар · шаг укрепления доверия",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_trust_safety_draft_v1",
+     "psy_trust_safety_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_trust_safety_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_trust_safety_draft_v1"
+   ]
+  },
+  {
+   "id": "empathy-contours",
+   "path": "./psychology/empathy-contours/",
+   "path_clean": "psychology/empathy-contours/",
+   "title": "Контуры эмпатии и защита от эмоционального заражения",
+   "desc_short": "20 пунктов · 4 контура эмпатии в % · круговая диаграмма + радар · практика «Моё / Чужое»",
+   "old_cat": "modern relations",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Отношения и коммуникация",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Контуры эмпатии и защита от эмоционального заражения",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 контура эмпатии в % · круговая диаграмма + радар · практика «Моё / Чужое»",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_empathy_draft_v1",
+     "psy_empathy_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_empathy_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_empathy_draft_v1"
+   ]
+  },
+  {
+   "id": "social-energy",
+   "path": "./psychology/social-energy/",
+   "path_clean": "psychology/social-energy/",
+   "title": "Социальная батарейка и баланс интро-/экстраверсии",
+   "desc_short": "20 пунктов · 4 режима социальной энергии в % · круговая диаграмма + радар · расписание контактов",
+   "old_cat": "modern relations",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Отношения и коммуникация",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Социальная батарейка и баланс интро-/экстраверсии",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 режима социальной энергии в % · круговая диаграмма + радар · расписание контактов",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_social_energy_draft_v1",
+     "psy_social_energy_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_social_energy_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_social_energy_draft_v1"
+   ]
+  },
+  {
+   "id": "manipulation-shield",
+   "path": "./psychology/manipulation-shield/",
+   "path_clean": "psychology/manipulation-shield/",
+   "title": "Устойчивость к манипуляциям и газлайтингу",
+   "desc_short": "20 пунктов · 4 опоры психологической защиты в % · круговая диаграмма + радар · протокол проверки фактов",
+   "old_cat": "modern relations",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Отношения и коммуникация",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Устойчивость к манипуляциям и газлайтингу",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 опоры психологической защиты в % · круговая диаграмма + радар · протокол проверки фактов",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_manip_shield_draft_v1",
+     "psy_manip_shield_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_manip_shield_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_manip_shield_draft_v1"
+   ]
+  },
+  {
+   "id": "love-care-languages",
+   "path": "./psychology/love-care-languages/",
+   "path_clean": "psychology/love-care-languages/",
+   "title": "Языки заботы, поддержки и признания",
+   "desc_short": "20 пунктов · 5 каналов заботы в % · круговая диаграмма + радар · памятка для близких",
+   "old_cat": "modern relations",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Отношения и коммуникация",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Языки заботы, поддержки и признания",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 5 каналов заботы в % · круговая диаграмма + радар · памятка для близких",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_care_lang_draft_v1",
+     "psy_care_lang_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_care_lang_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_care_lang_draft_v1"
+   ]
+  },
+  {
+   "id": "negotiation-style",
+   "path": "./psychology/negotiation-style/",
+   "path_clean": "psychology/negotiation-style/",
+   "title": "Переговорный профиль и поиск взаимовыгодных решений",
+   "desc_short": "20 пунктов · 4 опоры сильных переговоров в % · круговая диаграмма + радар · лист подготовки к переговорам",
+   "old_cat": "modern relations",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Отношения и коммуникация",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Переговорный профиль и поиск взаимовыгодных решений",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 опоры сильных переговоров в % · круговая диаграмма + радар · лист подготовки к переговорам",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_negotiation_draft_v1",
+     "psy_negotiation_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_negotiation_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_negotiation_draft_v1"
+   ]
+  },
+  {
+   "id": "career-anchors",
+   "path": "./psychology/career-anchors/",
+   "path_clean": "psychology/career-anchors/",
+   "title": "Якоря карьеры (Э. Шейн, современная редакция)",
+   "desc_short": "24 пункта · 6 карьерных якорей в % · круговая диаграмма + 6-осевой радар · фильтр вакансий и проектов",
+   "old_cat": "modern identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мотивация и карьера",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Якоря карьеры (Э. Шейн, современная редакция)",
+    "author": "автор адаптации не указан; прототип: карьерные якоря Э. Шейна (заявлено)",
+    "year_version": "UNKNOWN",
+    "goal": "24 пункта · 6 карьерных якорей в % · круговая диаграмма + 6-осевой радар · фильтр вакансий и проектов",
+    "theoretical_model": "карьерные якоря Э. Шейна (заявлено)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_career_anchors_draft_v1",
+     "psy_career_anchors_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_career_anchors_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_career_anchors_draft_v1"
+   ]
+  },
+  {
+   "id": "leadership-styles",
+   "path": "./psychology/leadership-styles/",
+   "path_clean": "psychology/leadership-styles/",
+   "title": "Современные стили лидерства и влияния",
+   "desc_short": "20 пунктов · 5 стилей лидерства в % · круговая диаграмма + 5-осевой радар · выбор стиля под контекст",
+   "old_cat": "modern identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мотивация и карьера",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Современные стили лидерства и влияния",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 5 стилей лидерства в % · круговая диаграмма + 5-осевой радар · выбор стиля под контекст",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_leadership_draft_v1",
+     "psy_leadership_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_leadership_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_leadership_draft_v1"
+   ]
+  },
+  {
+   "id": "team-roles",
+   "path": "./psychology/team-roles/",
+   "path_clean": "psychology/team-roles/",
+   "title": "Командные роли (в традиции Белбина, совр.)",
+   "desc_short": "24 пункта · 6 современных командных ролей в % · круговая диаграмма + 6-осевой радар · профиль роли",
+   "old_cat": "modern identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мотивация и карьера",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Командные роли (в традиции Белбина, совр.)",
+    "author": "автор адаптации не указан; прототип: командные роли (традиция Белбина, заявлено)",
+    "year_version": "UNKNOWN",
+    "goal": "24 пункта · 6 современных командных ролей в % · круговая диаграмма + 6-осевой радар · профиль роли",
+    "theoretical_model": "командные роли (традиция Белбина, заявлено)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_team_roles_draft_v1",
+     "psy_team_roles_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_team_roles_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_team_roles_draft_v1"
+   ]
+  },
+  {
+   "id": "self-efficacy",
+   "path": "./psychology/self-efficacy/",
+   "path_clean": "psychology/self-efficacy/",
+   "title": "Самоэффективность и агентность (А. Бандура)",
+   "desc_short": "20 пунктов · 4 опоры агентности в % · круговая диаграмма + радар · копилка преодолений",
+   "old_cat": "modern identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Самоэффективность и агентность (А. Бандура)",
+    "author": "автор адаптации не указан; прототип: конструкт самоэффективности А. Бандуры",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 опоры агентности в % · круговая диаграмма + радар · копилка преодолений",
+    "theoretical_model": "конструкт самоэффективности А. Бандуры",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_self_efficacy_draft_v1",
+     "psy_self_efficacy_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_self_efficacy_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_self_efficacy_draft_v1"
+   ]
+  },
+  {
+   "id": "meaning-purpose",
+   "path": "./psychology/meaning-purpose/",
+   "path_clean": "psychology/meaning-purpose/",
+   "title": "Осмысленность жизни и горизонт целей",
+   "desc_short": "20 пунктов · 4 опоры осмысленности в % · круговая диаграмма + радар · карта живых смыслов",
+   "old_cat": "modern identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Осмысленность жизни и горизонт целей",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 опоры осмысленности в % · круговая диаграмма + радар · карта живых смыслов",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_meaning_draft_v1",
+     "psy_meaning_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_meaning_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_meaning_draft_v1"
+   ]
+  },
+  {
+   "id": "change-readiness",
+   "path": "./psychology/change-readiness/",
+   "path_clean": "psychology/change-readiness/",
+   "title": "Готовность к переменам и навигация переходов",
+   "desc_short": "20 пунктов · 4 опоры в переменах в % · круговая диаграмма + радар · карта личного перехода",
+   "old_cat": "modern identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мотивация и карьера",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Готовность к переменам и навигация переходов",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 опоры в переменах в % · круговая диаграмма + радар · карта личного перехода",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_change_ready_draft_v1",
+     "psy_change_ready_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_change_ready_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_change_ready_draft_v1"
+   ]
+  },
+  {
+   "id": "financial-psychology",
+   "path": "./psychology/financial-psychology/",
+   "path_clean": "psychology/financial-psychology/",
+   "title": "Финансовая психология и денежные сценарии",
+   "desc_short": "20 пунктов · 4 денежных паттерна в % · круговая диаграмма + радар · личное правило спокойных финансов",
+   "old_cat": "modern practice",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мотивация и карьера",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Финансовая психология и денежные сценарии",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 4 денежных паттерна в % · круговая диаграмма + радар · личное правило спокойных финансов",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_fin_psy_draft_v1",
+     "psy_fin_psy_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_fin_psy_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_fin_psy_draft_v1"
+   ]
+  },
+  {
+   "id": "boundary-audit",
+   "path": "./psychology/boundary-audit/",
+   "path_clean": "psychology/boundary-audit/",
+   "title": "Аудит 5 контуров личных границ",
+   "desc_short": "20 пунктов · 5 контуров границ в % · круговая диаграмма + 5-осевой радар · план защиты границ",
+   "old_cat": "modern practice",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Отношения и коммуникация",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Аудит 5 контуров личных границ",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 5 контуров границ в % · круговая диаграмма + 5-осевой радар · план защиты границ",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_boundary_audit_draft_v1",
+     "psy_boundary_audit_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_boundary_audit_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_boundary_audit_draft_v1"
+   ]
+  },
+  {
+   "id": "inner-roles-transactional",
+   "path": "./psychology/inner-roles-transactional/",
+   "path_clean": "psychology/inner-roles-transactional/",
+   "title": "Внутренние эго-состояния (Родитель / Взрослый / Ребёнок)",
+   "desc_short": "20 пунктов · 5 эго-состояний в % · круговая диаграмма + 5-осевой радар · переключение во Взрослого",
+   "old_cat": "modern practice",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Внутренние эго-состояния (Родитель / Взрослый / Ребёнок)",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 5 эго-состояний в % · круговая диаграмма + 5-осевой радар · переключение во Взрослого",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_ego_states_draft_v1",
+     "psy_ego_states_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_ego_states_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_ego_states_draft_v1"
+   ]
+  },
+  {
+   "id": "life-satisfaction",
+   "path": "./psychology/life-satisfaction/",
+   "path_clean": "psychology/life-satisfaction/",
+   "title": "Индекс субъективного благополучия (PERMA+)",
+   "desc_short": "20 пунктов · 5 опор благополучия в % · круговая диаграмма + 5-осевой радар · план «Маленький плюс»",
+   "old_cat": "modern practice",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Индекс субъективного благополучия (PERMA+)",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "20 пунктов · 5 опор благополучия в % · круговая диаграмма + 5-осевой радар · план «Маленький плюс»",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 20,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_perma_draft_v1",
+     "psy_perma_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_perma_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_perma_draft_v1"
+   ]
+  },
+  {
+   "id": "iq-test",
+   "path": "./psychology/iq-test/",
+   "path_clean": "psychology/iq-test/",
+   "title": "Тест на определение уровня IQ (32 задания + матрицы 3×3)",
+   "desc_short": "Визуальные матрицы Равена, числа, вербалика, логика · шкала IQ 70–145 · секундомер · PNG/PDF",
+   "old_cat": "modern mind",
+   "new_section": "05",
+   "new_section_title": "Тренажёры",
+   "new_subsection": null,
+   "kind": "cognitive_test",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Тест на определение уровня IQ (32 задания + матрицы 3×3)",
+    "author": "автор адаптации не указан; прототип: задания типа матриц Равена; ориентировочная локальная оценка, НЕ WAIS",
+    "year_version": "UNKNOWN",
+    "goal": "Визуальные матрицы Равена, числа, вербалика, логика · шкала IQ 70–145 · секундомер · PNG/PDF",
+    "theoretical_model": "задания типа матриц Равена; ориентировочная локальная оценка, НЕ WAIS",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "cognitive_test",
+    "items": 32,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": false,
+    "psy_export": true,
+    "timer": true,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [
+     "psy-iq-test-v1",
+     "psy_iq_test_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "also_in": [
+    "03 Психология · Память и внимание"
+   ],
+   "menu_keys": [
+    "psy_iq_test_v1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "susan-dellinger",
+   "path": "./psychology/susan-dellinger/",
+   "path_clean": "psychology/susan-dellinger/",
+   "title": "Тест Сьюзен Деллингер (Психогеометрия)",
+   "desc_short": "5 геометрических фигур + 15 ситуаций · круговая диаграмма 100% · секундомер · PNG/PDF",
+   "old_cat": "modern projective identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Проективные методики",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Тест Сьюзен Деллингер (Психогеометрия)",
+    "author": "автор адаптации не указан; прототип: психогеометрия С. Деллингер",
+    "year_version": "UNKNOWN",
+    "goal": "5 геометрических фигур + 15 ситуаций · круговая диаграмма 100% · секундомер · PNG/PDF",
+    "theoretical_model": "психогеометрия С. Деллингер",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 15,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": true,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_sd_v2_migrated",
+     "psy_susan_dellinger_v1",
+     "psy_susan_dellinger_v1_ex",
+     "psy_susan_dellinger_v2_hist",
+     "psy_susan_dellinger_v2_notes"
+    ],
+    "in_profile_hub": true
+   },
+   "also_in": [
+    "03 Психология · Проективные методики"
+   ],
+   "menu_keys": [
+    "psy_susan_dellinger_v1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "rorschach-inkblots",
+   "path": "./psychology/rorschach-inkblots/",
+   "path_clean": "psychology/rorschach-inkblots/",
+   "title": "Проективный тест Роршаха (10 симметричных пятен)",
+   "desc_short": "10 авторских пятен · латентность отклика · детерминанты и локализация (%) · секундомер · PNG/PDF",
+   "old_cat": "projective practice",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Проективные методики",
+   "kind": "projective",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Проективный тест Роршаха (10 симметричных пятен)",
+    "author": "автор адаптации не указан; прототип: проективная методика Г. Роршаха (учебная демонстрация)",
+    "year_version": "UNKNOWN",
+    "goal": "10 авторских пятен · латентность отклика · детерминанты и локализация (%) · секундомер · PNG/PDF",
+    "theoretical_model": "проективная методика Г. Роршаха (учебная демонстрация)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "projective",
+    "items": 10,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": false,
+    "psy_export": true,
+    "timer": true,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [
+     "psy-rorschach-v1",
+     "psy_rorschach_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "also_in": [
+    "03 Психология · Проективные методики"
+   ],
+   "menu_keys": [
+    "psy_rorschach_v1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "tat-stories",
+   "path": "./psychology/tat-stories/",
+   "path_clean": "psychology/tat-stories/",
+   "title": "Тематический апперцептивный тест (ТАТ — 8 сцен)",
+   "desc_short": "8 сюжетных иллюстраций · карта мотивов и исходов (%) · секундомер · PNG/PDF",
+   "old_cat": "projective practice",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Проективные методики",
+   "kind": "projective",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Тематический апперцептивный тест (ТАТ — 8 сцен)",
+    "author": "автор адаптации не указан; прототип: тематический апперцептивный тест (учебная демонстрация)",
+    "year_version": "UNKNOWN",
+    "goal": "8 сюжетных иллюстраций · карта мотивов и исходов (%) · секундомер · PNG/PDF",
+    "theoretical_model": "тематический апперцептивный тест (учебная демонстрация)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "projective",
+    "items": 8,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": false,
+    "psy_export": true,
+    "timer": true,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [
+     "psy-tat-stories-v1",
+     "psy_tat_stories_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "also_in": [
+    "03 Психология · Проективные методики"
+   ],
+   "menu_keys": [
+    "psy_tat_stories_v1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "szondi-portraits",
+   "path": "./psychology/szondi-portraits/",
+   "path_clean": "psychology/szondi-portraits/",
+   "title": "Проективный тест Сонди (симпатии и антипатии)",
+   "desc_short": "4 серии × 8 архетипических образов · 8-факторный баланс (+/−/±) · секундомер · PNG/PDF",
+   "old_cat": "projective practice",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Проективные методики",
+   "kind": "projective",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Проективный тест Сонди (симпатии и антипатии)",
+    "author": "автор адаптации не указан; прототип: метод портретных выборов Л. Сонди (8 факторов)",
+    "year_version": "UNKNOWN",
+    "goal": "4 серии × 8 архетипических образов · 8-факторный баланс (+/−/±) · секундомер · PNG/PDF",
+    "theoretical_model": "метод портретных выборов Л. Сонди (8 факторов)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "projective",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": false,
+    "psy_export": true,
+    "timer": true,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [
+     "psy-szondi-v1",
+     "psy_szondi_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "also_in": [
+    "03 Психология · Проективные методики"
+   ],
+   "menu_keys": [
+    "psy_szondi_v1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "metaphor-cards",
+   "path": "./psychology/metaphor-cards/",
+   "path_clean": "psychology/metaphor-cards/",
+   "title": "Метафорические ассоциативные карты (МАК — 24 карты)",
+   "desc_short": "24 художественные SVG-карты + слова-подсказки · 3 расклада в открытую/вслепую · секундомер · PNG/PDF",
+   "old_cat": "projective practice",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Проективные методики",
+   "kind": "projective",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Метафорические ассоциативные карты (МАК — 24 карты)",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "24 художественные SVG-карты + слова-подсказки · 3 расклада в открытую/вслепую · секундомер · PNG/PDF",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "projective",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": false,
+    "psy_export": true,
+    "timer": true,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [
+     "psy-metaphor-cards-v1",
+     "psy_metaphor_cards_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "also_in": [
+    "03 Психология · Проективные методики"
+   ],
+   "menu_keys": [
+    "psy_metaphor_cards_v1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "cactus-tree-test",
+   "path": "./psychology/cactus-tree-test/",
+   "path_clean": "psychology/cactus-tree-test/",
+   "title": "Проективный тест «Кактус» и «Дерево Коха» (Холст)",
+   "desc_short": "Встроенный холст для рисования + протокол признаков · секундомер · экспорт рисунка и отчёта PNG/PDF",
+   "old_cat": "projective practice",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Проективные методики",
+   "kind": "projective",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Проективный тест «Кактус» и «Дерево Коха» (Холст)",
+    "author": "автор адаптации не указан; прототип: проективный протокол «Кактус» / «Дерево Коха»",
+    "year_version": "UNKNOWN",
+    "goal": "Встроенный холст для рисования + протокол признаков · секундомер · экспорт рисунка и отчёта PNG/PDF",
+    "theoretical_model": "проективный протокол «Кактус» / «Дерево Коха»",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "projective",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": false,
+    "psy_export": true,
+    "timer": true,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [
+     "psy-cactus-tree-v1",
+     "psy_cactus_tree_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "also_in": [
+    "03 Психология · Проективные методики"
+   ],
+   "menu_keys": [
+    "psy_cactus_tree_v1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "house-tree-person",
+   "path": "./psychology/house-tree-person/?v=2.1",
+   "path_clean": "psychology/house-tree-person/",
+   "title": "Дом, дерево, человек (проективный протокол)",
+   "desc_short": "82 признака · первичная интерпретация · Остаток · экспорт",
+   "old_cat": "projective classic",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Проективные методики",
+   "kind": "projective",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Дом, дерево, человек (проективный протокол)",
+    "author": "автор адаптации не указан; прототип: проективный протокол Дом-Дерево-Человек (не стандартный бланк HTP)",
+    "year_version": "UNKNOWN",
+    "goal": "82 признака · первичная интерпретация · Остаток · экспорт",
+    "theoretical_model": "проективный протокол Дом-Дерево-Человек (не стандартный бланк HTP)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "projective",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "also_in": [
+    "03 Психология · Проективные методики"
+   ],
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "imaginary-animal",
+   "path": "./psychology/imaginary-animal/?v=1.0",
+   "path_clean": "psychology/imaginary-animal/",
+   "title": "Несуществующее животное",
+   "desc_short": "30 признаков рисунка · проективный разбор · экспорт",
+   "old_cat": "projective classic",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Проективные методики",
+   "kind": "projective",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Несуществующее животное",
+    "author": "автор адаптации не указан; прототип: проективный протокол «Несуществующее животное»",
+    "year_version": "UNKNOWN",
+    "goal": "30 признаков рисунка · проективный разбор · экспорт",
+    "theoretical_model": "проективный протокол «Несуществующее животное»",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "projective",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "also_in": [
+    "03 Психология · Проективные методики"
+   ],
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "person-in-rain",
+   "path": "./psychology/person-in-rain/?v=1.0",
+   "path_clean": "psychology/person-in-rain/",
+   "title": "Человек под дождём",
+   "desc_short": "30 признаков ресурса в стрессе · первичная интерпретация",
+   "old_cat": "projective classic",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Проективные методики",
+   "kind": "projective",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Человек под дождём",
+    "author": "автор адаптации не указан; прототип: проективный протокол «Человек под дождём»",
+    "year_version": "UNKNOWN",
+    "goal": "30 признаков ресурса в стрессе · первичная интерпретация",
+    "theoretical_model": "проективный протокол «Человек под дождём»",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "projective",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "also_in": [
+    "03 Психология · Проективные методики"
+   ],
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "family-drawing",
+   "path": "./psychology/family-drawing/?v=1.0",
+   "path_clean": "psychology/family-drawing/",
+   "title": "Рисунок семьи",
+   "desc_short": "30 признаков семейных ролей и дистанции · проективный протокол",
+   "old_cat": "projective classic",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Проективные методики",
+   "kind": "projective",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Рисунок семьи",
+    "author": "автор адаптации не указан; прототип: проективный протокол «Рисунок семьи»",
+    "year_version": "UNKNOWN",
+    "goal": "30 признаков семейных ролей и дистанции · проективный протокол",
+    "theoretical_model": "проективный протокол «Рисунок семьи»",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "projective",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "also_in": [
+    "03 Психология · Проективные методики"
+   ],
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "sentence-completion",
+   "path": "./psychology/sentence-completion/?v=1.0",
+   "path_clean": "psychology/sentence-completion/",
+   "title": "Незаконченные предложения",
+   "desc_short": "24 тематических импульса · письменная проективная рефлексия",
+   "old_cat": "projective classic",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Проективные методики",
+   "kind": "projective",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Незаконченные предложения",
+    "author": "автор адаптации не указан; прототип: метод незаконченных предложений",
+    "year_version": "UNKNOWN",
+    "goal": "24 тематических импульса · письменная проективная рефлексия",
+    "theoretical_model": "метод незаконченных предложений",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "projective",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "also_in": [
+    "03 Психология · Проективные методики"
+   ],
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "profile-hub.html",
+   "path": "./psychology/profile-hub.html",
+   "path_clean": "psychology/profile-hub.html",
+   "title": "Кабинет самонаблюдения",
+   "desc_short": "Единый локальный обзор методик («Модель + Остаток») и JSON-архив.",
+   "old_cat": "classic",
+   "new_section": "08",
+   "new_section_title": "Личный кабинет",
+   "new_subsection": null,
+   "kind": "navigation_or_service",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Кабинет самонаблюдения",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Единый локальный обзор методик («Модель + Остаток») и JSON-архив.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "navigation_or_service",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "moreno-sociometry",
+   "path": "./psychology/moreno-sociometry/",
+   "path_clean": "psychology/moreno-sociometry/",
+   "title": "Социометрия Морено",
+   "desc_short": "Социоматрица, интерактивная социограмма и сравнение волн.",
+   "old_cat": "classic",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Отношения и коммуникация",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Социометрия Морено",
+    "author": "автор адаптации не указан; прототип: социометрия Дж. Морено",
+    "year_version": "UNKNOWN",
+    "goal": "Социоматрица, интерактивная социограмма и сравнение волн.",
+    "theoretical_model": "социометрия Дж. Морено",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": [],
+   "scale_type": "nominal"
+  },
+  {
+   "id": "life-quest",
+   "path": "./psychology/life-quest/",
+   "path_clean": "psychology/life-quest/",
+   "title": "Тренажер Югатна",
+   "desc_short": "Возрастная психология · 30 уровней · 6 мини-игр и рефлексия.",
+   "old_cat": "classic",
+   "new_section": "04",
+   "new_section_title": "Развитие навыков",
+   "new_subsection": null,
+   "kind": "educational_simulator",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Тренажер Югатна",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Возрастная психология · 30 уровней · 6 мини-игр и рефлексия.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "educational_simulator",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": false,
+    "timer": false,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "yugatna-life-quest-experiments-v1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "skills",
+   "path": "./skills/",
+   "path_clean": "skills/",
+   "title": "Гибкие навыки",
+   "desc_short": "Практика навыков и наблюдение за развитием.",
+   "old_cat": "classic",
+   "new_section": "04",
+   "new_section_title": "Развитие навыков",
+   "new_subsection": null,
+   "kind": "utility_app",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Гибкие навыки",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Практика навыков и наблюдение за развитием.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "utility_app",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psyV6A",
+    "psyV6"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "time-perception",
+   "path": "./time-perception/",
+   "path_clean": "time-perception/",
+   "title": "Восприятие времени",
+   "desc_short": "Исследование субъективной оценки времени.",
+   "old_cat": "classic",
+   "new_section": "05",
+   "new_section_title": "Тренажёры",
+   "new_subsection": null,
+   "kind": "utility_app",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Восприятие времени",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Исследование субъективной оценки времени.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "utility_app",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "also_in": [
+    "03 Психология · Память и внимание"
+   ],
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "trainer",
+   "path": "./trainer/",
+   "path_clean": "trainer/",
+   "title": "Тренажёр",
+   "desc_short": "Упражнения для самостоятельной практики.",
+   "old_cat": "classic",
+   "new_section": "04",
+   "new_section_title": "Развитие навыков",
+   "new_subsection": null,
+   "kind": "educational_simulator",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Тренажёр",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Упражнения для самостоятельной практики.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "educational_simulator",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "cattell",
+   "path": "./cattell/",
+   "path_clean": "cattell/",
+   "title": "Опросник Кеттелла",
+   "desc_short": "Инструмент психологического исследования с методическими ограничениями.",
+   "old_cat": "classic",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Опросник Кеттелла",
+    "author": "автор адаптации не указан; прототип: опросник Кеттелла 16PF (заявлено; сокращённая онлайн-версия)",
+    "year_version": "UNKNOWN",
+    "goal": "Инструмент психологического исследования с методическими ограничениями.",
+    "theoretical_model": "опросник Кеттелла 16PF (заявлено; сокращённая онлайн-версия)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "cattell_history_v1",
+    "cattell_saved_v2"
+   ],
+   "menu_draft_keys": [
+    "cattell_draft_v3"
+   ]
+  },
+  {
+   "id": "gerchikov",
+   "path": "./gerchikov/",
+   "path_clean": "gerchikov/",
+   "title": "Мотивация по Герчикову",
+   "desc_short": "Саморефлексия о трудовой мотивации.",
+   "old_cat": "classic",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мотивация и карьера",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Мотивация по Герчикову",
+    "author": "автор адаптации не указан; прототип: типология трудовой мотивации В. И. Герчикова",
+    "year_version": "UNKNOWN",
+    "goal": "Саморефлексия о трудовой мотивации.",
+    "theoretical_model": "типология трудовой мотивации В. И. Герчикова",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "gerchikov_history_v1"
+   ],
+   "menu_draft_keys": [
+    "psyGerbV4"
+   ]
+  },
+  {
+   "id": "dellinger",
+   "path": "./dellinger/",
+   "path_clean": "dellinger/",
+   "title": "Психогеометрия",
+   "desc_short": "Рефлексия о предпочтениях; не диагностический вывод.",
+   "old_cat": "classic",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Психогеометрия",
+    "author": "автор адаптации не указан; прототип: психогеометрия (расширенная версия PSY-TOOLS)",
+    "year_version": "UNKNOWN",
+    "goal": "Рефлексия о предпочтениях; не диагностический вывод.",
+    "theoretical_model": "психогеометрия (расширенная версия PSY-TOOLS)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "dellinger_history_v1"
+   ],
+   "menu_draft_keys": [],
+   "scale_type": "ordinal"
+  },
+  {
+   "id": "color-temperament-test",
+   "path": "./color-temperament-test/",
+   "path_clean": "color-temperament-test/",
+   "title": "Цветовые предпочтения",
+   "desc_short": "Упражнение для исследования предпочтений.",
+   "old_cat": "classic",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "utility_app",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Цветовые предпочтения",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Упражнение для исследования предпочтений.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "utility_app",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "color_temp_history_v1"
+   ],
+   "menu_draft_keys": [
+    "eugene_color_temp_test_v3"
+   ]
+  },
+  {
+   "id": "candidate-wheel",
+   "path": "./candidate-wheel/",
+   "path_clean": "candidate-wheel/",
+   "title": "Колесо кандидата",
+   "desc_short": "Структурирование самооценки и профессиональных целей.",
+   "old_cat": "classic",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "utility_app",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо кандидата",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Структурирование самооценки и профессиональных целей.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "utility_app",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "candidate_wheel_records_v1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "activity-health",
+   "path": "./activity-health/",
+   "path_clean": "activity-health/",
+   "title": "Здоровье и активность",
+   "desc_short": "Наблюдение за собственными привычками и активностью.",
+   "old_cat": "classic",
+   "new_section": "04",
+   "new_section_title": "Развитие навыков",
+   "new_subsection": null,
+   "kind": "utility_app",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Здоровье и активность",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Наблюдение за собственными привычками и активностью.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "utility_app",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "activityHealthWheelV1Journal",
+    "activityHealthWheelV1Values"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "work-relations",
+   "path": "./work-relations/",
+   "path_clean": "work-relations/",
+   "title": "Рабочие отношения",
+   "desc_short": "Инструмент исследования профессионального взаимодействия.",
+   "old_cat": "classic",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Отношения и коммуникация",
+   "kind": "utility_app",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Рабочие отношения",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Инструмент исследования профессионального взаимодействия.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "utility_app",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "workRelationsWheelV1Journal",
+    "workRelationsWheelV1Values"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "batteries.html",
+   "path": "./psychology/batteries.html",
+   "path_clean": "psychology/batteries.html",
+   "title": "Батареи и маршруты методик (6 пакетов)",
+   "desc_short": "Готовые подборки из 4–5 связанных тестов с автопрогрессом и общим PDF-отчётом.",
+   "old_cat": "practice",
+   "new_section": "08",
+   "new_section_title": "Личный кабинет",
+   "new_subsection": null,
+   "kind": "navigation_or_service",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Батареи и маршруты методик (6 пакетов)",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Готовые подборки из 4–5 связанных тестов с автопрогрессом и общим PDF-отчётом.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "navigation_or_service",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "schulte-tables",
+   "path": "./psychology/schulte-tables/",
+   "path_clean": "psychology/schulte-tables/",
+   "title": "Таблицы Шульте и Горбова-Шульте (мс)",
+   "desc_short": "5×5 классика + красно-чёрная таблица · расчёт ЭР, ВР и ПУ с миллисекундным секундомером.",
+   "old_cat": "modern mind",
+   "new_section": "05",
+   "new_section_title": "Тренажёры",
+   "new_subsection": null,
+   "kind": "cognitive_test",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Таблицы Шульте и Горбова-Шульте (мс)",
+    "author": "автор адаптации не указан; прототип: таблицы Шульте и Горбова–Шульте (экспериментальные пробы)",
+    "year_version": "UNKNOWN",
+    "goal": "5×5 классика + красно-чёрная таблица · расчёт ЭР, ВР и ПУ с миллисекундным секундомером.",
+    "theoretical_model": "таблицы Шульте и Горбова–Шульте (экспериментальные пробы)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "cognitive_test",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": true,
+    "residual": false,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [
+     "psy_schulte_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "also_in": [
+    "03 Психология · Память и внимание"
+   ],
+   "menu_keys": [
+    "psy_schulte_v1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "stroop-test",
+   "path": "./psychology/stroop-test/",
+   "path_clean": "psychology/stroop-test/",
+   "title": "Тест Струпа (интерференция, мс)",
+   "desc_short": "3 этапа: нейтральные, конгруэнтные и конфликтные слова · индекс интерференции в мс.",
+   "old_cat": "modern mind",
+   "new_section": "05",
+   "new_section_title": "Тренажёры",
+   "new_subsection": null,
+   "kind": "cognitive_test",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Тест Струпа (интерференция, мс)",
+    "author": "автор адаптации не указан; прототип: эффект Струпа (экспериментальная проба)",
+    "year_version": "UNKNOWN",
+    "goal": "3 этапа: нейтральные, конгруэнтные и конфликтные слова · индекс интерференции в мс.",
+    "theoretical_model": "эффект Струпа (экспериментальная проба)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "cognitive_test",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": true,
+    "residual": false,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [
+     "psy_stroop_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "also_in": [
+    "03 Психология · Память и внимание"
+   ],
+   "menu_keys": [
+    "psy_stroop_v1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "n-back",
+   "path": "./psychology/n-back/",
+   "path_clean": "psychology/n-back/",
+   "title": "Тест N-back (рабочая память · Dual)",
+   "desc_short": "1-back / 2-back / 3-back (позиция 3×3 или Dual позиция+буква) · индекс d-prime и RT.",
+   "old_cat": "modern mind",
+   "new_section": "05",
+   "new_section_title": "Тренажёры",
+   "new_subsection": null,
+   "kind": "cognitive_test",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Тест N-back (рабочая память · Dual)",
+    "author": "автор адаптации не указан; прототип: парадигма N-back (рабочая память)",
+    "year_version": "UNKNOWN",
+    "goal": "1-back / 2-back / 3-back (позиция 3×3 или Dual позиция+буква) · индекс d-prime и RT.",
+    "theoretical_model": "парадигма N-back (рабочая память)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "cognitive_test",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": true,
+    "residual": false,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [
+     "psy_nback_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "also_in": [
+    "03 Психология · Память и внимание"
+   ],
+   "menu_keys": [
+    "psy_nback_v1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "rosenzweig-frustration",
+   "path": "./psychology/rosenzweig-frustration/",
+   "path_clean": "psychology/rosenzweig-frustration/",
+   "title": "Фрустрационный тест Розенцвейга (12 сцен)",
+   "desc_short": "12 иллюстрированных SVG-ситуаций · матрица E/I/M × OD/ED/NP и индекс адаптации GCR.",
+   "old_cat": "projective practice",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Проективные методики",
+   "kind": "projective",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Фрустрационный тест Розенцвейга (12 сцен)",
+    "author": "автор адаптации не указан; прототип: фрустрационный тест С. Розенцвейга (12 сцен)",
+    "year_version": "UNKNOWN",
+    "goal": "12 иллюстрированных SVG-ситуаций · матрица E/I/M × OD/ED/NP и индекс адаптации GCR.",
+    "theoretical_model": "фрустрационный тест С. Розенцвейга (12 сцен)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "projective",
+    "items": 12,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": true,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [
+     "psy_rosenzweig_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "also_in": [
+    "03 Психология · Проективные методики"
+   ],
+   "menu_keys": [
+    "psy_rosenzweig_v1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "luria-pictogram",
+   "path": "./psychology/luria-pictogram/",
+   "path_clean": "psychology/luria-pictogram/",
+   "title": "Пиктограмма А. Р. Лурии (холст + память)",
+   "desc_short": "Рисование символов для 12 понятий и фаза воспроизведения · опосредованная память в %.",
+   "old_cat": "projective practice",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Память и внимание",
+   "kind": "projective",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Пиктограмма А. Р. Лурии (холст + память)",
+    "author": "автор адаптации не указан; прототип: пиктограмма А. Р. Лурии (опосредованная память)",
+    "year_version": "UNKNOWN",
+    "goal": "Рисование символов для 12 понятий и фаза воспроизведения · опосредованная память в %.",
+    "theoretical_model": "пиктограмма А. Р. Лурии (опосредованная память)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "projective",
+    "items": 12,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": true,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [
+     "psy_luria_pictogram_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "also_in": [
+    "03 Психология · Память и внимание"
+   ],
+   "menu_keys": [
+    "psy_luria_pictogram_v1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "anxiety-mood-screening",
+   "path": "./psychology/anxiety-mood-screening/",
+   "path_clean": "psychology/anxiety-mood-screening/",
+   "title": "Скрининг тревоги, настроения и стресса (GAD/PHQ/PSS)",
+   "desc_short": "24 пункта за 2 недели · 3 шкалы в % · круговая диаграмма + радар · не диагноз.",
+   "old_cat": "modern energy",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Эмоции и стресс",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Скрининг тревоги, настроения и стресса (GAD/PHQ/PSS)",
+    "author": "автор адаптации не указан; прототип: GAD-7 / PHQ-9 / PSS-10 (заявленная адаптация, 24 пункта, не исходные шкалы)",
+    "year_version": "UNKNOWN",
+    "goal": "24 пункта за 2 недели · 3 шкалы в % · круговая диаграмма + радар · не диагноз.",
+    "theoretical_model": "GAD-7 / PHQ-9 / PSS-10 (заявленная адаптация, 24 пункта, не исходные шкалы)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": true,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_anxiety_mood_draft_v1",
+     "psy_anxiety_mood_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_anxiety_mood_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_anxiety_mood_draft_v1"
+   ]
+  },
+  {
+   "id": "eq-intelligence",
+   "path": "./psychology/eq-intelligence/",
+   "path_clean": "psychology/eq-intelligence/",
+   "title": "Эмоциональный интеллект (EQ · 5 компетенций)",
+   "desc_short": "25 ситуаций · осознание, саморегуляция, мотивация, эмпатия и социальные навыки в %.",
+   "old_cat": "modern relations",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Отношения и коммуникация",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Эмоциональный интеллект (EQ · 5 компетенций)",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "25 ситуаций · осознание, саморегуляция, мотивация, эмпатия и социальные навыки в %.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 25,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": true,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_eq_intel_draft_v1",
+     "psy_eq_intel_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_eq_intel_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_eq_intel_draft_v1"
+   ]
+  },
+  {
+   "id": "young-schemas",
+   "path": "./psychology/young-schemas/",
+   "path_clean": "psychology/young-schemas/",
+   "title": "Профиль ранних схем (Дж. Янг · 5 доменов)",
+   "desc_short": "25 пунктов · 5 доменов схема-терапии в % + карточка Здорового Взрослого · не диагноз.",
+   "old_cat": "modern identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Профиль ранних схем (Дж. Янг · 5 доменов)",
+    "author": "автор адаптации не указан; прототип: ранние схемы Дж. Янга (традиция, 5 доменов)",
+    "year_version": "UNKNOWN",
+    "goal": "25 пунктов · 5 доменов схема-терапии в % + карточка Здорового Взрослого · не диагноз.",
+    "theoretical_model": "ранние схемы Дж. Янга (традиция, 5 доменов)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 25,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": true,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_young_schemas_draft_v1",
+     "psy_young_schemas_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_young_schemas_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_young_schemas_draft_v1"
+   ]
+  },
+  {
+   "id": "leary-interpersonal",
+   "path": "./psychology/leary-interpersonal/",
+   "path_clean": "psychology/leary-interpersonal/",
+   "title": "Межличностный октант (Т. Лири · 8 стилей)",
+   "desc_short": "32 пункта · 8 октантов общения в % на круговой и радарной диаграмме + PNG/PDF.",
+   "old_cat": "modern relations",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Межличностный октант (Т. Лири · 8 стилей)",
+    "author": "автор адаптации не указан; прототип: межличностный октант Т. Лири (традиция)",
+    "year_version": "UNKNOWN",
+    "goal": "32 пункта · 8 октантов общения в % на круговой и радарной диаграмме + PNG/PDF.",
+    "theoretical_model": "межличностный октант Т. Лири (традиция)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": 32,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "psy-engine",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": true,
+    "storage_keys": [
+     "psy_leary_octant_draft_v1",
+     "psy_leary_octant_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_leary_octant_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_leary_octant_draft_v1"
+   ]
+  },
+  {
+   "id": "addictions-habits",
+   "path": "./psychology/addictions-habits/",
+   "path_clean": "psychology/addictions-habits/",
+   "title": "Карта зависимостей и привычек (24 фактора)",
+   "desc_short": "Алкоголь, никотин, кофе, чай, сахар, мясо, соцсети, игры, секс и др. · 9 градаций частоты + тяга + PNG/PDF.",
+   "old_cat": "modern energy",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Эмоции и стресс",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Карта зависимостей и привычек (24 фактора)",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Алкоголь, никотин, кофе, чай, сахар, мясо, соцсети, игры, секс и др. · 9 градаций частоты + тяга + PNG/PDF.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": 24,
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": true,
+    "residual": true,
+    "disclaimer": true,
+    "meta_description": true,
+    "storage_keys": [
+     "psy-addictions-habits-v1",
+     "psy_addictions_draft_v1",
+     "psy_addictions_hist_v1"
+    ],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psy_addictions_hist_v1"
+   ],
+   "menu_draft_keys": [
+    "psy_addictions_draft_v1"
+   ]
+  },
+  {
+   "id": "motivation-wheel",
+   "path": "./psychology/motivation-wheel/",
+   "path_clean": "psychology/motivation-wheel/",
+   "title": "Мотивация по Герчикову (30 п.)",
+   "desc_short": "Колесо трудовой мотивации: 5 типов по методике В. И. Герчикова.",
+   "old_cat": "classic identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Мотивация и карьера",
+   "kind": "questionnaire_selfreport",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "Мотивация по Герчикову (30 п.)",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Колесо трудовой мотивации: 5 типов по методике В. И. Герчикова.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "questionnaire_selfreport",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [],
+   "menu_draft_keys": [
+    "yugatneo-motivation-wheel-v2"
+   ]
+  },
+  {
+   "id": "belov-temperament",
+   "path": "./psychology/belov-temperament/",
+   "path_clean": "psychology/belov-temperament/",
+   "title": "Формула темперамента Белова (классика)",
+   "desc_short": "Классический расчёт формулы темперамента по методике А. Белова.",
+   "old_cat": "classic identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Формула темперамента Белова (классика)",
+    "author": "автор адаптации не указан; прототип: формула темперамента А. Белова",
+    "year_version": "UNKNOWN",
+    "goal": "Классический расчёт формулы темперамента по методике А. Белова.",
+    "theoretical_model": "формула темперамента А. Белова",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "psychogeometry",
+   "path": "./psychology/psychogeometry/",
+   "path_clean": "psychology/psychogeometry/",
+   "title": "Психогеометрия (компактная)",
+   "desc_short": "Быстрая версия психогеометрического профиля по 5 фигурам Деллингер.",
+   "old_cat": "classic identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Личность и характер",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Психогеометрия (компактная)",
+    "author": "автор адаптации не указан; прототип: психогеометрия (компактная версия)",
+    "year_version": "UNKNOWN",
+    "goal": "Быстрая версия психогеометрического профиля по 5 фигурам Деллингер.",
+    "theoretical_model": "психогеометрия (компактная версия)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": [],
+   "scale_type": "ordinal"
+  },
+  {
+   "id": "luscher-color",
+   "path": "./psychology/luscher-color/?v=2.3&mode=6",
+   "path_clean": "psychology/luscher-color/",
+   "title": "Цветовой тест Люшера",
+   "desc_short": "Выбор цветовых предпочтений и проективный анализ эмоционального тонуса.",
+   "old_cat": "classic identity",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Проективные методики",
+   "kind": "questionnaire_selfreport",
+   "category": "B_adapted_scientific_claimed",
+   "validity_verified": false,
+   "passport": {
+    "name": "Цветовой тест Люшера",
+    "author": "автор адаптации не указан; прототип: восьмицветовый тест М. Люшера (процедура выбора)",
+    "year_version": "UNKNOWN",
+    "goal": "Выбор цветовых предпочтений и проективный анализ эмоционального тонуса.",
+    "theoretical_model": "восьмицветовый тест М. Люшера (процедура выбора)",
+    "sources": "частично: назван прототип, ссылок на публикации нет",
+    "type": "questionnaire_selfreport",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "also_in": [
+    "03 Психология · Проективные методики"
+   ],
+   "menu_keys": [],
+   "menu_draft_keys": [],
+   "scale_type": "ordinal"
+  },
+  {
+   "id": "iq-lab",
+   "path": "./psychology/iq-lab/",
+   "path_clean": "psychology/iq-lab/",
+   "title": "IQ Lab — тест мышления",
+   "desc_short": "Логические задачи, последовательности и тренировка аналитического мышления.",
+   "old_cat": "classic mind",
+   "new_section": "05",
+   "new_section_title": "Тренажёры",
+   "new_subsection": null,
+   "kind": "cognitive_test",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "IQ Lab — тест мышления",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Логические задачи, последовательности и тренировка аналитического мышления.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "cognitive_test",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": true,
+    "timer": false,
+    "residual": false,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "also_in": [
+    "03 Психология · Память и внимание"
+   ],
+   "menu_keys": [
+    "yugatneo-iq-v2-history"
+   ],
+   "menu_draft_keys": [
+    "yugatneo-iq-v2"
+   ]
+  },
+  {
+   "id": "coaching",
+   "path": "./psychology/coaching/",
+   "path_clean": "psychology/coaching/",
+   "title": "Диалог с собой 2.0 — коучинг",
+   "desc_short": "242 коучинговых вопроса для спокойного самостоятельного разбора задач.",
+   "old_cat": "classic practice",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Тренажёры и практики",
+   "kind": "reflective_practice",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Диалог с собой 2.0 — коучинг",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "242 коучинговых вопроса для спокойного самостоятельного разбора задач.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "reflective_practice",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "therapy-reflection",
+   "path": "./psychology/therapy-reflection/?v=7.1",
+   "path_clean": "psychology/therapy-reflection/",
+   "title": "Письменная рефлексия",
+   "desc_short": "36 тем и 441 вопрос для дневниковой саморефлексии и проработки ситуаций.",
+   "old_cat": "classic practice",
+   "new_section": "03",
+   "new_section_title": "Психология",
+   "new_subsection": "Тренажёры и практики",
+   "kind": "reflective_practice",
+   "category": "D_educational_experimental",
+   "validity_verified": false,
+   "passport": {
+    "name": "Письменная рефлексия",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "36 тем и 441 вопрос для дневниковой саморефлексии и проработки ситуаций.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "reflective_practice",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "локальный автоматический расчёт на странице",
+    "interpretation": "автотекст по шкалам; не диагноз",
+    "limits": "«не заменяет клиническую диагностику» — есть",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "inline",
+    "theme_css": true,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": true,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "wheel",
+   "path": "./wheel/",
+   "path_clean": "wheel/",
+   "title": "Основное колесо баланса",
+   "desc_short": "Оценка 9 сфер жизни с целями, историей изменений и экспортом PNG/PDF.",
+   "old_cat": "wheels",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Основное колесо баланса",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Оценка 9 сфер жизни с целями, историей изменений и экспортом PNG/PDF.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelBalanceV3Values"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "cabinet.html",
+   "path": "./wheel/cabinet.html",
+   "path_clean": "wheel/cabinet.html",
+   "title": "Личный кабинет колёс баланса",
+   "desc_short": "Сводка всех заполненных колёс, история, сравнение и общий экспорт PDF.",
+   "old_cat": "wheels",
+   "new_section": "08",
+   "new_section_title": "Личный кабинет",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Личный кабинет колёс баланса",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Сводка всех заполненных колёс, история, сравнение и общий экспорт PDF.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "custom",
+   "path": "./wheel/custom/",
+   "path_clean": "wheel/custom/",
+   "title": "Конструктор своего колеса",
+   "desc_short": "Соберите индивидуальное колесо баланса со своими лучами и шкалами.",
+   "old_cat": "wheels",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Конструктор своего колеса",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Соберите индивидуальное колесо баланса со своими лучами и шкалами.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelBalanceCustomV1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "health",
+   "path": "./wheel/health/",
+   "path_clean": "wheel/health/",
+   "title": "Колесо: Здоровье",
+   "desc_short": "Сон, питание, движение, энергия и телесное самочувствие по лучам.",
+   "old_cat": "wheels energy",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо: Здоровье",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Сон, питание, движение, энергия и телесное самочувствие по лучам.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelNestedV2_health_Values"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "work",
+   "path": "./wheel/work/",
+   "path_clean": "wheel/work/",
+   "title": "Колесо: Работа и карьера",
+   "desc_short": "Нагрузка, смысл, рост, коллеги и профессиональный баланс.",
+   "old_cat": "wheels identity",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо: Работа и карьера",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Нагрузка, смысл, рост, коллеги и профессиональный баланс.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelNestedV2_work_Values"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "finance",
+   "path": "./wheel/finance/",
+   "path_clean": "wheel/finance/",
+   "title": "Колесо: Финансы",
+   "desc_short": "Доходы, расходы, подушка безопасности и финансовая устойчивость.",
+   "old_cat": "wheels practice",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо: Финансы",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Доходы, расходы, подушка безопасности и финансовая устойчивость.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelNestedV2_finance_Values"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "relationships",
+   "path": "./wheel/relationships/",
+   "path_clean": "wheel/relationships/",
+   "title": "Колесо: Отношения и семья",
+   "desc_short": "Близость, доверие, поддержка, границы и совместное время.",
+   "old_cat": "wheels relations",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо: Отношения и семья",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Близость, доверие, поддержка, границы и совместное время.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelNestedV2_relationships_Values"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "social",
+   "path": "./wheel/social/",
+   "path_clean": "wheel/social/",
+   "title": "Колесо: Друзья и общение",
+   "desc_short": "Круг общения, социальная опора, клубы и качество контактов.",
+   "old_cat": "wheels relations",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо: Друзья и общение",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Круг общения, социальная опора, клубы и качество контактов.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelNestedV2_social_Values"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "development",
+   "path": "./wheel/development/",
+   "path_clean": "wheel/development/",
+   "title": "Колесо: Личное развитие",
+   "desc_short": "Обучение, навыки, книги, менторство и горизонт роста.",
+   "old_cat": "wheels identity",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо: Личное развитие",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Обучение, навыки, книги, менторство и горизонт роста.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelNestedV2_development_Values"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "rest",
+   "path": "./wheel/rest/",
+   "path_clean": "wheel/rest/",
+   "title": "Колесо: Отдых и восстановление",
+   "desc_short": "Паузы, досуг, переключение, отпуск и восполнение ресурса.",
+   "old_cat": "wheels energy",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо: Отдых и восстановление",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Паузы, досуг, переключение, отпуск и восполнение ресурса.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelNestedV2_rest_Values"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "creativity",
+   "path": "./wheel/creativity/",
+   "path_clean": "wheel/creativity/",
+   "title": "Колесо: Творчество и самореализация",
+   "desc_short": "Идеи, проекты, самовыражение и творческий поток.",
+   "old_cat": "wheels identity",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо: Творчество и самореализация",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Идеи, проекты, самовыражение и творческий поток.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelNestedV2_creativity_Values"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "self_awareness",
+   "path": "./wheel/self_awareness/",
+   "path_clean": "wheel/self_awareness/",
+   "title": "Колесо: Самоосознание и рефлексия",
+   "desc_short": "Ценности, внутренние опоры, внимание к состояниям и честность с собой.",
+   "old_cat": "wheels mind",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо: Самоосознание и рефлексия",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Ценности, внутренние опоры, внимание к состояниям и честность с собой.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelBalanceSelfAwarenessValues"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "dependencies",
+   "path": "./wheel/dependencies/",
+   "path_clean": "wheel/dependencies/",
+   "title": "Колесо привычек и зависимостей",
+   "desc_short": "Спокойная фиксация частоты привычек, контроля и точек замены.",
+   "old_cat": "wheels energy",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо привычек и зависимостей",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Спокойная фиксация частоты привычек, контроля и точек замены.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psyToolsHabitFrequencyV1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "virtues",
+   "path": "./wheel/virtues/",
+   "path_clean": "wheel/virtues/",
+   "title": "Колесо добродетелей (этика и VIA)",
+   "desc_short": "Оценка поступков и качеств через 5 философских моделей и VIA.",
+   "old_cat": "wheels identity",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо добродетелей (этика и VIA)",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Оценка поступков и качеств через 5 философских моделей и VIA.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelBalanceVirtuesV1"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "soft-skills",
+   "path": "./wheel/soft-skills/",
+   "path_clean": "wheel/soft-skills/",
+   "title": "Гибкие навыки детей (6–16 лет)",
+   "desc_short": "Возрастные колёса развития soft skills для детей и подростков.",
+   "old_cat": "wheels practice",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Гибкие навыки детей (6–16 лет)",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Возрастные колёса развития soft skills для детей и подростков.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "psyToolsSoftSkillsV1"
+   ],
+   "menu_draft_keys": [],
+   "also_in": [
+    "04 Развитие навыков"
+   ]
+  },
+  {
+   "id": "fear",
+   "path": "./wheel/fear/",
+   "path_clean": "wheel/fear/",
+   "title": "Колесо страхов",
+   "desc_short": "Карта тревог, страхов, зоны выбора и внутренних опор.",
+   "old_cat": "wheels mind",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо страхов",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Карта тревог, страхов, зоны выбора и внутренних опор.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelFearV3Values"
+   ],
+   "menu_draft_keys": [],
+   "also_in": [
+    "03 Психология · Эмоции и стресс"
+   ]
+  },
+  {
+   "id": "sexuality",
+   "path": "./wheel/sexuality/",
+   "path_clean": "wheel/sexuality/",
+   "title": "Колесо сексуальности",
+   "desc_short": "Близость, взаимность, телесный комфорт, согласие и личные границы.",
+   "old_cat": "wheels relations",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо сексуальности",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Близость, взаимность, телесный комфорт, согласие и личные границы.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelSexualityV3Values"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "destructiveness",
+   "path": "./wheel/destructiveness/",
+   "path_clean": "wheel/destructiveness/",
+   "title": "Колесо деструктивности",
+   "desc_short": "Самонаблюдение импульсов, резких реакций и точек экологичной разрядки.",
+   "old_cat": "wheels practice",
+   "new_section": "06",
+   "new_section_title": "Колёса баланса",
+   "new_subsection": null,
+   "kind": "wheel",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Колесо деструктивности",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Самонаблюдение импульсов, резких реакций и точек экологичной разрядки.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "wheel",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [
+    "wheelDestructivenessV3Values"
+   ],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "qa.html",
+   "path": "./psychology/qa.html",
+   "path_clean": "psychology/qa.html",
+   "title": "QA-проверка публикации",
+   "desc_short": "Самопроверка доступности и целостности всех страниц платформы.",
+   "old_cat": "practice",
+   "new_section": "08",
+   "new_section_title": "Личный кабинет",
+   "new_subsection": null,
+   "kind": "navigation_or_service",
+   "category": "C_author_original",
+   "validity_verified": false,
+   "passport": {
+    "name": "QA-проверка публикации",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Самопроверка доступности и целостности всех страниц платформы.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "navigation_or_service",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": true
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "world-clock",
+   "path": "./mini-apps/world-clock/",
+   "path_clean": "mini-apps/world-clock/",
+   "title": "Мировые часы",
+   "desc_short": "Сопоставление часовых поясов.",
+   "old_cat": "mini",
+   "new_section": "05",
+   "new_section_title": "Тренажёры",
+   "new_subsection": null,
+   "kind": "utility_app",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Мировые часы",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Сопоставление часовых поясов.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "utility_app",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "sand-clock",
+   "path": "./mini-apps/sand-clock/",
+   "path_clean": "mini-apps/sand-clock/",
+   "title": "Песочные часы",
+   "desc_short": "Интервальный таймер.",
+   "old_cat": "mini",
+   "new_section": "05",
+   "new_section_title": "Тренажёры",
+   "new_subsection": null,
+   "kind": "utility_app",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Песочные часы",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Интервальный таймер.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "utility_app",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "exercise-timer",
+   "path": "./mini-apps/exercise-timer/",
+   "path_clean": "mini-apps/exercise-timer/",
+   "title": "Таймер упражнений",
+   "desc_short": "Цели, интервалы, журнал упражнений.",
+   "old_cat": "mini",
+   "new_section": "05",
+   "new_section_title": "Тренажёры",
+   "new_subsection": null,
+   "kind": "utility_app",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Таймер упражнений",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Цели, интервалы, журнал упражнений.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "utility_app",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "age-tenure",
+   "path": "./mini-apps/age-tenure/",
+   "path_clean": "mini-apps/age-tenure/",
+   "title": "Возраст и стаж",
+   "desc_short": "Календарный калькулятор трудовых периодов.",
+   "old_cat": "mini",
+   "new_section": "05",
+   "new_section_title": "Тренажёры",
+   "new_subsection": null,
+   "kind": "utility_app",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Возраст и стаж",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Календарный калькулятор трудовых периодов.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "utility_app",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "pythagoras",
+   "path": "./mini-apps/pythagoras/",
+   "path_clean": "mini-apps/pythagoras/",
+   "title": "Квадрат Пифагора",
+   "desc_short": "Развлекательный инструмент, не научная диагностика.",
+   "old_cat": "mini",
+   "new_section": "05",
+   "new_section_title": "Тренажёры",
+   "new_subsection": null,
+   "kind": "utility_app",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Квадрат Пифагора",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Развлекательный инструмент, не научная диагностика.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "utility_app",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "natal-chart",
+   "path": "./mini-apps/natal-chart/",
+   "path_clean": "mini-apps/natal-chart/",
+   "title": "Натальная карта",
+   "desc_short": "Астрологический инструмент, не научная диагностика.",
+   "old_cat": "mini",
+   "new_section": "05",
+   "new_section_title": "Тренажёры",
+   "new_subsection": null,
+   "kind": "utility_app",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Натальная карта",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Астрологический инструмент, не научная диагностика.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "utility_app",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "client-desk",
+   "path": "./mini-apps/client-desk/",
+   "path_clean": "mini-apps/client-desk/",
+   "title": "Время и звонки · CRM",
+   "desc_short": "Организация звонков и рабочего времени.",
+   "old_cat": "mini",
+   "new_section": "05",
+   "new_section_title": "Тренажёры",
+   "new_subsection": null,
+   "kind": "utility_app",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Время и звонки · CRM",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Организация звонков и рабочего времени.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "utility_app",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "message-builder",
+   "path": "./mini-apps/message-builder/",
+   "path_clean": "mini-apps/message-builder/",
+   "title": "Конструктор сообщений · CRM",
+   "desc_short": "Модульные сообщения, шаблоны и отработка возражений.",
+   "old_cat": "mini",
+   "new_section": "05",
+   "new_section_title": "Тренажёры",
+   "new_subsection": null,
+   "kind": "utility_app",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Конструктор сообщений · CRM",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Модульные сообщения, шаблоны и отработка возражений.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "utility_app",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "research",
+   "path": "./research/",
+   "path_clean": "research/",
+   "title": "Исследования",
+   "desc_short": "Каталог исследовательских материалов.",
+   "old_cat": "practice",
+   "new_section": "07",
+   "new_section_title": "Исследовательская лаборатория",
+   "new_subsection": null,
+   "kind": "academy_or_research",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "Исследования",
+    "author": "UNKNOWN (автор не указан)",
+    "year_version": "UNKNOWN",
+    "goal": "Каталог исследовательских материалов.",
+    "theoretical_model": "UNKNOWN (модель не указана явно)",
+    "sources": "UNKNOWN (нет раздела «Источники»)",
+    "type": "academy_or_research",
+    "items": "UNKNOWN",
+    "time_minutes": "UNKNOWN",
+    "scoring": "UNKNOWN",
+    "interpretation": "UNKNOWN",
+    "limits": "UNKNOWN",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "n/a",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  },
+  {
+   "id": "academy",
+   "path": "./academy/",
+   "path_clean": "academy/",
+   "title": "YUGATNEO Academy (Vite-модуль)",
+   "desc_short": "15 факультетов, 18 курсов, 15 программ, 215 уроков, геймификация, питомец",
+   "old_cat": "— (не связан из корня)",
+   "new_section": "02",
+   "new_section_title": "Академия",
+   "new_subsection": null,
+   "kind": "academy_or_research",
+   "category": "NOT_A_METHODOLOGY",
+   "validity_verified": false,
+   "passport": {
+    "name": "YUGATNEO Academy 0.3.0",
+    "author": "YUGATNEO",
+    "year_version": "0.3.0 (README)",
+    "goal": "обучение по 15 факультетам; 18 курсов; 15 программ",
+    "theoretical_model": "образовательная программа",
+    "sources": "academy/README.md, academy/GAMIFICATION.md",
+    "type": "academy_bundle",
+    "items": "49 пакетов контента",
+    "time_minutes": "зависит от курса",
+    "scoring": "XP/монеты за завершённые уроки (10 монет/урок), не за балл",
+    "interpretation": "нет психологической интерпретации",
+    "limits": "не подключён к навигации PSY-TOOLS",
+    "age_group": "UNKNOWN"
+   },
+   "flags": {
+    "engine": "vite-bundle",
+    "theme_css": false,
+    "psy_export": false,
+    "timer": false,
+    "residual": false,
+    "disclaimer": false,
+    "meta_description": false,
+    "storage_keys": [
+     "yugatneo-academy-game-v1",
+     "yugatneo_academy_pet_v1"
+    ],
+    "in_profile_hub": false
+   },
+   "menu_keys": [],
+   "menu_draft_keys": []
+  }
+ ]
+}

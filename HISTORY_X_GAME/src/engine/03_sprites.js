@@ -94,6 +94,12 @@ const Sprites = {
       // Чистое лицо: только рот и лёгкая тень подбородка.
       g.fillStyle = P.skinSh; g.fillRect(5, hy + 5, 3, 1);
       g.fillStyle = P.beard; g.fillRect(6, hy + 6, 2, 1);
+    } else if (look === 'jack') {
+      // Джек: короткая стрижка, чистый подбородок, патрульная рация.
+      g.fillStyle = P.skinSh; g.fillRect(5, hy + 5, 3, 1);
+      g.fillStyle = P.jacketHi; g.fillRect(0, hy + 1, 8, 1);
+      g.fillStyle = P.gunDk; g.fillRect(7, shY + 2, 2, 3);
+      g.fillStyle = P.glint; g.fillRect(8, shY + 2, 1, 1);
     } else {
       g.fillStyle = P.beard; g.fillRect(1, hy + 4, 3, 3); g.fillRect(2, hy + 6, 2, 2);
     }
@@ -152,6 +158,7 @@ const Sprites = {
       ['N', PN, 'yugatn'], ['M', PH, 'yugatn'], ['F', PF, 'yugatn'], ['B', PB, 'yugatn'],
       ['R', PBR, 'brotsky'], ['S', PBM, 'brotsky'], ['T', PBF, 'brotsky'], ['U', PBB, 'brotsky'],
       ['Z', PZ, 'zelenin'],
+      ['J', PJ, 'jack'], ['JM', PJM, 'jack'], ['JF', PJF, 'jack'], ['JB', PJB, 'jack'],
     ];
     for (const palN of sets) {
       const P = palN[1], key = palN[0], look = palN[2];
@@ -394,18 +401,19 @@ const Sprites = {
     // фон: звёздное небо / экран Матрицы
     this.star = mkCanvas(480, H + 96); this.starM = mkCanvas(480, H + 96);
     const g = this.star.getContext('2d'), g2 = this.starM.getContext('2d');
-    g.fillStyle = '#000'; g.fillRect(0, 0, 480, H + 96);
-    g2.fillStyle = '#000'; g2.fillRect(0, 0, 480, H + 96);
+    // Прозрачный звёздный слой: небо остаётся мягким, без чёрных прямоугольников.
+    g.clearRect(0, 0, 480, H + 96);
+    g2.clearRect(0, 0, 480, H + 96);
     let sd = 777;
     const rr2 = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
-    for (let i = 0; i < 240; i++) {
+    for (let i = 0; i < 150; i++) {
       const x = Math.floor(rr2() * 480), y = Math.floor(rr2() * (H + 96));
-      const c = rr2() < 0.15 ? '#7c86a8' : rr2() < 0.5 ? '#3b4054' : '#1d2030';
+      const c = rr2() < 0.12 ? '#8e9bb8' : rr2() < 0.5 ? '#46516a' : '#273248';
       g.fillStyle = c; g.fillRect(x, y, 1, 1);
       g2.fillStyle = rr2() < 0.3 ? '#0a3a18' : '#06230f'; g2.fillRect(x, y, 1, 1);
     }
     // луна
-    pcircle(g, 384, 46, 16, '#161822'); pcircle(g, 379, 41, 15, '#1d202c'); pcircle(g, 375, 38, 12, '#242838');
+    pcircle(g, 384, 46, 16, '#202839'); pcircle(g, 379, 41, 15, '#263146'); pcircle(g, 375, 38, 12, '#2d3950');
     pcircle(g2, 384, 46, 16, '#06130a'); pcircle(g2, 379, 41, 15, '#082a12'); pcircle(g2, 375, 38, 12, '#0a3a18');
     // глаза-наблюдатели в Матрице
     g2.fillStyle = '#0a3a18';

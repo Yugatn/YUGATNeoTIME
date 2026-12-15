@@ -143,8 +143,8 @@ try:
           locked:document.querySelectorAll('.card.locked').length,
           schema:SX.readSave().schema
         })""")
-        check('hub renders four HTML episodes and five graph edges', hub['cards'] == 4 and hub['edges'] == 5, json.dumps(hub, ensure_ascii=False))
-        check('hub reads cross-page completions and open merge', hub['open'] == 5 and hub['locked'] == 0 and '3/4' in hub['status'], json.dumps(hub, ensure_ascii=False))
+        check('hub keeps the original four episodes and adds cinema + Oblivion', hub['cards'] == 6 and hub['edges'] == 9, json.dumps(hub, ensure_ascii=False))
+        check('hub reads cross-page completions and open merge', hub['open'] == 9 and hub['locked'] == 0 and '3/6' in hub['status'], json.dumps(hub, ensure_ascii=False))
         check('hub reads schema 2 save', hub['schema'] == 2, str(hub['schema']))
 
         # Тот же shell обязан давать рабочую сенсорную раскладку в side HTML.
@@ -166,7 +166,7 @@ try:
         touch.close()
 
         # Все HTML доступны напрямую, а не только кликом по карте.
-        for path in ['index.html', 'episodes/index.html', 'episodes/echo-a/index.html', 'episodes/echo-b/index.html', 'episodes/echo-bridge/index.html']:
+        for path in ['index.html', 'episodes/index.html', 'episodes/echo-a/index.html', 'episodes/echo-b/index.html', 'episodes/echo-bridge/index.html', 'episodes/cinema/index.html', 'episodes/oblivion/index.html']:
             response = page.goto(BASE + path)
             check('HTTP 200 · ' + path, response is not None and response.status == 200, str(response.status if response else None))
         check('no JavaScript/page errors during multi-HTML run', not errors, json.dumps(errors, ensure_ascii=False)[:1500])

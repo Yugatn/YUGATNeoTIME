@@ -99,10 +99,21 @@
     if (typeof save !== 'undefined' && save) return save;
     return SX.readSave() || {};
   };
-  // Единое чтение канона исцеления для движка и хаба. Старые мирные финалы
-  // считаются исцелением: в новой версии мир без внедрённого Закона невозможен.
+  // Текущий финал нужен, чтобы прошлая победа не «перекрашивала» новый цикл.
+  // Исторические достижения (trueEnding/liberated) остаются в save, но
+  // текущее состояние мира определяется последним выбором игрока.
+  SX.currentEnding = function (value) {
+    const s = object(value);
+    const ending = s.lastEnding || s.ending;
+    return ending === 'peace' || ending === 'true' || ending === 'liberate' || ending === 'power' ? ending : '';
+  };
+
+  // Единое чтение канона исцеления для движка и хаба. Старые сохранения без
+  // lastEnding читаются по прежним флагам: мир без внедрённого Закона невозможен.
   SX.isCuredSave = function (value) {
     const s = object(value);
+    const ending = SX.currentEnding(s);
+    if (ending) return ending !== 'power';
     return s.lawInstalled === true || s.matrixCured === true || s.warsEnded === true ||
       s.peace === true || s.trueEnding === true || s.liberated === true;
   };

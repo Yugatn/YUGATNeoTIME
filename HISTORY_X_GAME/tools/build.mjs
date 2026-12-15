@@ -47,6 +47,7 @@ function manifestContext() {
 
 const runtimeFile = path.join(ROOT, 'src/runtime/sx.js');
 const storyFile = path.join(ROOT, 'src/content/story.js');
+const cinemaFile = path.join(ROOT, 'src/content/cinema.js');
 const engineFiles = filesUnder(path.join(ROOT, 'src/engine')).filter(f => f.endsWith('.js'));
 const episodeFiles = filesUnder(path.join(ROOT, 'src/content/episodes')).filter(f => f.endsWith('.js'));
 const levelFiles = filesUnder(path.join(ROOT, 'src/content/levels')).filter(f => f.endsWith('.js'));
@@ -137,6 +138,7 @@ function commonScripts(prefix) {
     'src/runtime/sx.js',
     rel(storyFile),
     'src/content/heroes.js',
+    rel(cinemaFile),
     ...episodeFiles.map(rel),
     rel(campaignFile),
   ];
@@ -146,11 +148,13 @@ function commonScripts(prefix) {
 function gameHtml(ep) {
   const depth = ep.url.split('/').length - 1;
   const prefix = depth ? '../'.repeat(depth) : './';
-  const neededLevels = ep.levels.map(id => {
+  // Несколько уровней могут жить в одном content-модуле (все плёнки
+  // кино). Подключаем файл один раз, иначе повторная register() падает.
+  const neededLevels = [...new Set(ep.levels.map(id => {
     const levelFile = levelFileById.get(id);
     if (!levelFile) throw new Error(ep.id + ': не найден ' + id);
     return rel(levelFile);
-  });
+  }))];
   const scripts = [
     commonScripts(prefix),
     ...neededLevels.map(p => scriptTag(prefix + p)),

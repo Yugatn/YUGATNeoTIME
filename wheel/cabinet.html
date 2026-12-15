@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Личный кабинет · Колесо баланса</title>
+<link rel="canonical" href="https://yugatn.github.io/psy-tools/wheel/cabinet.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#0b1120;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{padding:14px}
+.container{max-width:920px;margin:0 auto}
+nav{margin-bottom:14px;font-size:13px;color:#8fa0b8;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a{color:#9db8df;text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1{font-size:28px;margin:6px 0 8px}
+.subtitle{color:#aab4c3;font-size:14.5px;line-height:1.5;margin:0 0 18px}
+.card{background:#111a2e;border:1px solid #26324a;border-radius:18px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:#0f172a;border:1px solid #26324a;border-radius:14px;padding:12px;text-align:center}
+.stat-value{font-size:24px;font-weight:800;color:#6ea8fe}
+.stat-label{font-size:12px;color:#8fa0b8;margin-top:4px}
+.wheel-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #1e2a42}
+.wheel-row:last-child{border-bottom:0}
+.wheel-name{font-weight:700;font-size:15px}
+.wheel-meta{color:#8fa0b8;font-size:12px;margin-top:3px}
+.badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+.badge.ok{background:#122e25;color:#55e6b0;border:1px solid #235847}
+.badge.partial{background:#2c2512;color:#f5c57a;border:1px solid #5c4b22}
+.badge.empty{background:#1c2536;color:#9da9bb;border:1px solid #303f5c}
+.bars{display:flex;gap:3px;align-items:flex-end;height:40px;margin-top:8px}
+.bar{flex:1;min-width:14px;background:#1e2a42;border-radius:4px 4px 0 0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bar i{display:block;width:100%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#6ea8fe,#3b82f6)}
+.bar span{font-size:9px;color:#aab4c3;margin-bottom:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:11px;border:1px solid #2b3a59;background:#1a243b;color:#fff;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer}
+button:hover,.btn:hover{border-color:#526789;background:#233150}
+.primary{background:#2563eb;border-color:#3b82f6}
+.primary:hover{background:#1d4ed8}
+.danger{background:#3b1520;border-color:#7f1d1d;color:#fecaca}
+.danger:hover{background:#4c1d2b}
+.history-item{padding:10px 12px;border-radius:12px;background:#0f172a;border:1px solid #1e2a42;margin-bottom:8px;font-size:13.5px;line-height:1.45}
+.history-item .date{color:#9db8df;font-weight:700;font-size:12px;margin-bottom:4px}
+.empty{color:#8fa0b8;text-align:center;padding:24px 10px;font-size:14px}
+.empty a{color:#6ea8fe}
+.muted{color:#8fa0b8;font-size:12.5px;line-height:1.5}
+details{margin-top:8px}
+summary{cursor:pointer;color:#9db8df;font-size:13px}
+.ray-list{margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px;font-size:12.5px}
+.ray-list div{background:#0f172a;border:1px solid #1e2a42;border-radius:8px;padding:6px 8px;display:flex;justify-content:space-between;gap:8px}
+</style>
+</head>
+<body>
+<div class="container">
+<nav><a href="../">psy-tools</a> / <a href="./hub.html">Хаб колёс</a> / Личный кабинет · <a href="../psychology/profile-hub.html">Единый кабинет методик</a></nav>
+<h1>Личный кабинет колёс баланса</h1>
+<p class="subtitle">Все сохранённые результаты 18 колёс баланса на этом устройстве (основное, 9 сфер жизни, конструктор, привычки, добродетели, гибкие навыки детей, страхи, сексуальность, деструктивность). Данные хранятся только в браузере (localStorage) и не отправляются на сервер.</p>
+
+<div class="card">
+  <h2>Сводка</h2>
+  <div class="stats">
+    <div class="stat"><div class="stat-value" id="statWheels">0</div><div class="stat-label">Колёс с данными</div></div>
+    <div class="stat"><div class="stat-value" id="statAvg">—</div><div class="stat-label">Среднее (по оцененным)</div></div>
+    <div class="stat"><div class="stat-value" id="statHistory">0</div><div class="stat-label">Записей истории</div></div>
+    <div class="stat"><div class="stat-value" id="statJournal">0</div><div class="stat-label">Дневник</div></div>
+  </div>
+  <p class="muted">Данные локальные. Неоценённые лучи не приравниваются к 0 (Остаток, UNKNOWN ≠ ABSENT). Используйте экспорт JSON для переноса или PDF для архивного отчёта.</p>
+  <div class="actions">
+    <a class="btn primary" href="./">Главное колесо</a>
+    <a class="btn" href="./hub.html">Все колёса</a>
+    <a class="btn" href="../psychology/profile-hub.html">Единый кабинет PSY-TOOLS</a>
+    <a class="btn" href="./soft-skills/">Гибкие навыки детей</a>
+    <a class="btn" href="./virtues/">Колесо добродетелей</a>
+    <a class="btn" href="./dependencies/">Частота привычек</a>
+    <a class="btn" href="./custom/">Конструктор колёс</a>
+    <button type="button" id="exportPdfBtn" class="primary">📄 Сводка PDF</button>
+    <button type="button" id="exportBtn">Экспорт JSON</button>
+    <button type="button" id="refreshBtn">Обновить</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Мои результаты</h2>
+  <div id="resultsList"><div class="empty">Загрузка…</div></div>
+</div>
+
+<div class="card">
+  <h2>История изменений</h2>
+  <div id="historyList"><div class="empty">Нет сохранённой истории.</div></div>
+</div>
+
+<div class="card">
+  <h2>Дневник / рефлексия</h2>
+  <div id="journalList"><div class="empty">Записей пока нет.</div></div>
+</div>
+
+<div class="card">
+  <h2>Данные и приватность</h2>
+  <p class="muted">Личный кабинет читает ключи localStorage всех колёс баланса: <code>wheelBalance*</code>, <code>wheelNested*</code>, <code>wheelFear*</code>, <code>wheelSexuality*</code>, <code>wheelDestructiveness*</code>, <code>psyToolsHabitFrequencyV1</code> и <code>psyToolsSoftSkillsV1</code>. Серверной авторизации нет — это «кабинет на устройстве».</p>
+  <div class="actions">
+    <button type="button" id="importBtn">Импорт JSON</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <button type="button" id="clearBtn" class="danger">Очистить все данные колёс</button>
+  </div>
+</div>
+</div>
+
+<script src="./wheel-engine.js"></script>
+<script src="../assets/psy-export.js"></script>
+<script>
+(function () {
+  "use strict";
+  const E = window.WheelEngine || {};
+  const escapeHtml = E.escapeHtml || function (s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  };
+  const parseJSON = E.parseJSON || function (v, fb) {
+    try { return JSON.parse(v); } catch (_) { return fb; }
+  };
+
+  const WHEEL_CATALOG = [
+    { id: "main", title: "Колесо баланса", href: "./", valuesKey: "wheelBalanceV3Values" },
+    { id: "health", title: "Здоровье", href: "./health/", valuesKey: "wheelNestedV2_health_Values" },
+    { id: "work", title: "Работа и карьера", href: "./work/", valuesKey: "wheelNestedV2_work_Values" },
+    { id: "finance", title: "Финансы", href: "./finance/", valuesKey: "wheelNestedV2_finance_Values" },
+    { id: "relationships", title: "Отношения и семья", href: "./relationships/", valuesKey: "wheelNestedV2_relationships_Values" },
+    { id: "social", title: "Социальная жизнь", href: "./social/", valuesKey: "wheelNestedV2_social_Values" },
+    { id: "development", title: "Личное развитие", href: "./development/", valuesKey: "wheelNestedV2_development_Values" },
+    { id: "rest", title: "Отдых и восстановление", href: "./rest/", valuesKey: "wheelNestedV2_rest_Values" },
+    { id: "creativity", title: "Творчество и самореализация", href: "./creativity/", valuesKey: "wheelNestedV2_creativity_Values" },
+    { id: "self_awareness", title: "Самоосознание и рефлексия", href: "./self_awareness/", valuesKey: "wheelBalanceSelfAwarenessValues" },
+    { id: "fear", title: "Колесо страхов", href: "./fear/", valuesKey: "wheelFearV3Values" },
+    { id: "sexuality", title: "Колесо сексуальности", href: "./sexuality/", valuesKey: "wheelSexualityV3Values" },
+    { id: "destructiveness", title: "Колесо деструктивности", href: "./destructiveness/", valuesKey: "wheelDestructivenessV3Values" }
+  ];
+
+  const EXTRA_WHEEL_KEYS = ["psyToolsHabitFrequencyV1", "psyToolsSoftSkillsV1"];
+  const WHEEL_PREFIXES = ["wheelBalance", "wheelNested", "wheelFear", "wheelSexuality", "wheelDestructiveness"];
+
+  function isWheelStorageKey(k) {
+    if (!k) return false;
+    if (EXTRA_WHEEL_KEYS.indexOf(k) >= 0) return true;
+    for (let i = 0; i < WHEEL_PREFIXES.length; i++) {
+      if (k.indexOf(WHEEL_PREFIXES[i]) === 0) return true;
+    }
+    return false;
+  }
+
+  function isRated(v) {
+    if (E.isRated) return E.isRated(v);
+    return v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v));
+  }
+
+  function avg(values) {
+    if (E.average) return E.average(values);
+    const r = (values || []).filter(isRated).map(Number);
+    if (!r.length) return 0;
+    return r.reduce(function (a, b) { return a + b; }, 0) / r.length;
+  }
+
+  function allWheelKeys() {
+    const keys = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (isWheelStorageKey(k)) keys.push(k);
+      }
+    } catch (_) {}
+    return keys.sort();
+  }
+
+  function readValues(key) {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const p = parseJSON(raw, null);
+    return Array.isArray(p) ? p : null;
+  }
+
+  function discoverEntries() {
+    const keys = allWheelKeys();
+    const entries = [];
+    const seen = {};
+
+    function add(title, href, valuesKey, values, extra) {
+      if (!values || seen[valuesKey]) return;
+      seen[valuesKey] = true;
+      const rated = values.filter(isRated);
+      const status = !rated.length ? "empty" : rated.length < values.length ? "partial" : "ok";
+      const historyKey = valuesKey + ":history";
+      let journal = (extra && Array.isArray(extra.journal)) ? extra.journal : [];
+      if (!journal.length) {
+        const jCandidates = [];
+        const jFromValues = valuesKey.replace(/Values$/, "Journal");
+        if (jFromValues !== valuesKey) jCandidates.push(jFromValues);
+        const jFromUnderscore = valuesKey.replace(/_Values$/, "_Journal");
+        if (jFromUnderscore !== valuesKey && jCandidates.indexOf(jFromUnderscore) < 0) jCandidates.push(jFromUnderscore);
+        if (/:values$/i.test(valuesKey)) jCandidates.push(valuesKey.replace(/:values$/i, ":journal"));
+        jCandidates.push(valuesKey + ":journal");
+        if (valuesKey === "wheelBalanceV3Values") jCandidates.unshift("wheelBalanceV3Journal");
+        for (let i = 0; i < jCandidates.length; i++) {
+          const j = parseJSON(localStorage.getItem(jCandidates[i]) || "[]", []);
+          if (Array.isArray(j) && j.some(function (x) { return x && typeof x === "object" && !Array.isArray(x); })) {
+            journal = j.filter(function (x) { return x && typeof x === "object" && !Array.isArray(x); });
+            break;
+          }
+        }
+      }
+      const history = (extra && Array.isArray(extra.history))
+        ? extra.history
+        : parseJSON(localStorage.getItem(historyKey) || "[]", []);
+      entries.push({
+        title: title,
+        href: href,
+        valuesKey: valuesKey,
+        values: values,
+        status: status,
+        average: rated.length ? avg(values) : null,
+        ratedCount: rated.length,
+        total: values.length,
+        history: Array.isArray(history) ? history : [],
+        journal: Array.isArray(journal) ? journal : [],
+        metaNote: (extra && extra.metaNote) || ""
+      });
+    }
+
+    const mainVals = readValues("wheelBalanceV3Values");
+    if (mainVals) add("Колесо баланса", "./", "wheelBalanceV3Values", mainVals);
+
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (k.indexOf(":history") >= 0 || k.indexOf(":journal") >= 0 || k.indexOf(":improvements") >= 0 ||
+          k.indexOf(":reflections") >= 0 || k.indexOf(":share") >= 0 || k.indexOf(":spoiler") >= 0) continue;
+      if (/Journal$|Improvements$|Reflections$|Share$|SpoilerPlan$/i.test(k)) continue;
+      if (k === "wheelBalanceV3Values") continue;
+
+      const parsed = parseJSON(localStorage.getItem(k), null);
+      if (Array.isArray(parsed) && parsed.length) {
+        let title = k;
+        let href = "./";
+        if (k.indexOf("wheelBalanceDetail:") === 0) {
+          const id = decodeURIComponent(k.replace(/^wheelBalanceDetail:/, "").replace(/:values$/, ""));
+          title = "Детально · " + id.replace(/:/g, " · ");
+          href = "./detail/";
+        } else if (k.indexOf("wheelNestedV2_") === 0) {
+          const rest = k.replace(/^wheelNestedV2_/, "").replace(/_Values$/, "").replace(/Values$/, "");
+          const map = {health:["./health/","Здоровье"],work:["./work/","Работа и карьера"],finance:["./finance/","Финансы"],relationships:["./relationships/","Отношения и семья"],social:["./social/","Социальная жизнь"],development:["./development/","Личное развитие"],rest:["./rest/","Отдых и восстановление"],creativity:["./creativity/","Творчество и самореализация"],self_awareness:["./self_awareness/","Самоосознание и рефлексия"]};
+          const m = map[rest];
+          if (m) { href = m[0]; title = m[1]; } else { title = rest; href = "./hub.html"; }
+        }
+        add(title, href, k, parsed);
+        continue;
+      }
+
+      // Modern object-structured wheels
+      if (k === "wheelBalanceCustomV1" && parsed && Array.isArray(parsed.wheels)) {
+        parsed.wheels.forEach(function (w, idx) {
+          if (!w || !Array.isArray(w.rays) || !w.rays.length) return;
+          const vals = w.rays.map(function (r) { return r && isRated(r.value) ? Number(r.value) : null; });
+          add("Конструктор · " + (w.title || ("Колесо " + (idx + 1))), "./custom/", k + ":" + (w.id || idx), vals, {
+            history: Array.isArray(w.history) ? w.history : []
+          });
+        });
+      } else if (k === "wheelBalanceVirtuesV1" && parsed && parsed.records && typeof parsed.records === "object") {
+        Object.keys(parsed.records).forEach(function (modeKey) {
+          const rec = parsed.records[modeKey];
+          if (!rec || typeof rec !== "object") return;
+          const scores = rec.scores && typeof rec.scores === "object" ? Object.values(rec.scores) : [];
+          if (!scores.length) return;
+          add("Колесо добродетелей (" + modeKey + ")", "./virtues/", k + ":" + modeKey, scores, {
+            history: Array.isArray(rec.history) ? rec.history : []
+          });
+        });
+      } else if (k === "psyToolsSoftSkillsV1" && parsed && parsed.records && typeof parsed.records === "object") {
+        Object.keys(parsed.records).forEach(function (profKey) {
+          const rec = parsed.records[profKey];
+          if (!rec || typeof rec !== "object") return;
+          const vals = rec.scores && typeof rec.scores === "object" ? Object.values(rec.scores) : [];
+          if (!vals.length) return;
+          add("Гибкие навыки детей · " + profKey, "./soft-skills/", k + ":" + profKey, vals, {
+            history: Array.isArray(rec.history) ? rec.history : []
+          });
+        });
+      } else if (k === "psyToolsHabitFrequencyV1" && parsed && parsed.entries && typeof parsed.entries === "object") {
+        const keysEntries = Object.keys(parsed.entries);
+        const ratedFlags = keysEntries.map(function (ek) {
+          const item = parsed.entries[ek];
+          return item && item.status && item.status !== "unanswered" ? 10 : null;
+        });
+        if (ratedFlags.some(isRated)) {
+          add("Колесо привычек и зависимостей", "./dependencies/", k, ratedFlags, {
+            history: Array.isArray(parsed.history) ? parsed.history : [],
+            metaNote: "Частотно-статусная шкала (не балл 0–10)"
+          });
+        }
+      }
+    }
+
+    for (let i = 0; i < entries.length; i++) {
+      for (let j = 0; j < WHEEL_CATALOG.length; j++) {
+        const c = WHEEL_CATALOG[j];
+        if (c.valuesKey && entries[i].valuesKey === c.valuesKey) {
+          entries[i].title = c.title;
+          entries[i].href = c.href;
+        }
+      }
+    }
+
+    return entries.sort(function (a, b) { return (b.average || 0) - (a.average || 0); });
+  }
+
+  function statusBadge(status) {
+    if (status === "ok") return '<span class="badge ok">Заполнено</span>';
+    if (status === "partial") return '<span class="badge partial">Частично</span>';
+    return '<span class="badge empty">Остаток</span>';
+  }
+
+  function barsHtml(values) {
+    if (!values || !values.length) return "";
+    return '<div class="bars">' + values.map(function (v) {
+      const n = isRated(v) ? Number(v) : 0;
+      const h = Math.max(4, (n / 10) * 100);
+      const label = isRated(v) ? String(v) : "—";
+      return '<div class="bar" title="' + escapeHtml(label) + '"><span>' + escapeHtml(label) +
+        '</span><i style="height:' + h + '%;opacity:' + (isRated(v) ? 1 : 0.25) + '"></i></div>';
+    }).join("") + "</div>";
+  }
+
+  let latestEntries = [];
+
+  function render() {
+    const entries = discoverEntries();
+    latestEntries = entries;
+    const withData = entries.filter(function (e) { return e.ratedCount > 0; });
+    const scoredOnly = withData.filter(function (e) { return !e.metaNote && e.average != null; });
+    const allAvg = scoredOnly.length
+      ? scoredOnly.reduce(function (s, e) { return s + e.average; }, 0) / scoredOnly.length
+      : null;
+    const histCount = entries.reduce(function (s, e) { return s + e.history.length; }, 0);
+    const journalCount = entries.reduce(function (s, e) { return s + e.journal.length; }, 0);
+
+    document.getElementById("statWheels").textContent = String(withData.length);
+    document.getElementById("statAvg").textContent = allAvg == null ? "—" : allAvg.toFixed(1);
+    document.getElementById("statHistory").textContent = String(histCount);
+    document.getElementById("statJournal").textContent = String(journalCount);
+
+    const list = document.getElementById("resultsList");
+    if (!withData.length) {
+      list.innerHTML = '<div class="empty">Пока нет сохранённых оценок.<br><a href="./">Пройти главное колесо</a> или выберите сферу в <a href="./hub.html">хабе</a>.</div>';
+    } else {
+      list.innerHTML = withData.map(function (e) {
+        const metaTxt = e.metaNote
+          ? (e.ratedCount + "/" + e.total + " · " + e.metaNote)
+          : (e.ratedCount + "/" + e.total + " · среднее " + (e.average != null ? e.average.toFixed(1) : "—"));
+        return '<div class="wheel-row">' +
+          '<div><div class="wheel-name">' + escapeHtml(e.title) + '</div>' +
+          '<div class="wheel-meta">' + escapeHtml(metaTxt) + '</div>' +
+          (e.metaNote ? "" : barsHtml(e.values)) +
+          '<details><summary>Оценки по лучам</summary><div class="ray-list">' +
+          e.values.map(function (v, i) {
+            return '<div><span>Луч ' + (i + 1) + '</span><strong>' +
+              (isRated(v) ? escapeHtml(String(v)) : "— (Остаток)") + '</strong></div>';
+          }).join("") +
+          '</div></details></div>' +
+          '<div style="text-align:right">' + statusBadge(e.status) +
+          '<div style="margin-top:8px"><a class="btn" href="' + escapeHtml(e.href) + '">Открыть</a></div></div></div>';
+      }).join("");
+    }
+
+    const histEl = document.getElementById("historyList");
+    let histItems = [];
+    for (let i = 0; i < entries.length; i++) {
+      const e = entries[i];
+      for (let j = 0; j < e.history.length; j++) {
+        histItems.push({ title: e.title, href: e.href, snap: e.history[j] });
+      }
+    }
+    histItems = histItems.filter(function (item) { return item.snap && typeof item.snap === "object"; });
+    histItems.sort(function (a, b) {
+      return String(b.snap.date || "").localeCompare(String(a.snap.date || ""));
+    });
+    if (!histItems.length) {
+      histEl.innerHTML = '<div class="empty">История появится после повторных прохождений колеса.</div>';
+    } else {
+      histEl.innerHTML = histItems.slice(0, 40).map(function (item) {
+        if (!item.snap) return "";
+        const vals = item.snap.values || item.snap.scores || [];
+        const a = Array.isArray(vals) && vals.length ? avg(vals).toFixed(1) : "—";
+        return '<div class="history-item"><div class="date">' + escapeHtml(String(item.snap.date || "без даты")) +
+          ' · ' + escapeHtml(item.title) + ' · среднее ' + a + '</div>' +
+          (Array.isArray(vals) ? barsHtml(vals) : "") + "</div>";
+      }).join("");
+    }
+
+    const journalEl = document.getElementById("journalList");
+    const journals = [];
+    for (let i = 0; i < entries.length; i++) {
+      const e = entries[i];
+      for (let j = 0; j < e.journal.length; j++) {
+        if (e.journal[j] && typeof e.journal[j] === "object") {
+          journals.push({ title: e.title, entry: e.journal[j] });
+        }
+      }
+    }
+    if (!journals.length) {
+      journalEl.innerHTML = '<div class="empty">Записей дневника нет.</div>';
+    } else {
+      journalEl.innerHTML = journals.slice(0, 30).map(function (j) {
+        if (!j.entry || typeof j.entry !== "object") return "";
+        const d = j.entry.date || j.entry.created || "";
+        const text = j.entry.text || j.entry.note || JSON.stringify(j.entry);
+        return '<div class="history-item"><div class="date">' + escapeHtml(String(d)) + ' · ' +
+          escapeHtml(j.title) + '</div><div>' + escapeHtml(String(text).slice(0, 400)) + '</div></div>';
+      }).join("");
+    }
+  }
+
+  function exportAll() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      version: 2,
+      source: "wheel-cabinet",
+      data: {}
+    };
+    const keys = allWheelKeys();
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      payload.data[k] = parseJSON(localStorage.getItem(k), localStorage.getItem(k));
+    }
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "wheel-balance-cabinet-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function exportCabinetPdf() {
+    if (!window.PsyExport) {
+      alert("Модуль PDF-экспорта не загружен.");
+      return;
+    }
+    const withData = latestEntries.filter(function (e) { return e.ratedCount > 0; });
+    const metrics = withData.slice(0, 14).map(function (e) {
+      return {
+        label: e.title,
+        value: e.metaNote ? (e.ratedCount + "/" + e.total) : (e.ratedCount + "/" + e.total + " · ср. " + (e.average != null ? e.average.toFixed(1) : "—")),
+        pct: e.average != null ? Math.round(e.average * 10) : 0
+      };
+    });
+    window.PsyExport.exportPdf({
+      charts: [],
+      title: "Личный кабинет колёс баланса · PSY-TOOLS",
+      subtitle: "Локальная сводка на " + new Date().toLocaleDateString("ru-RU") + " · Колёс с данными: " + withData.length,
+      metrics: metrics,
+      notes: [
+        withData.length ? "Представлены все заполненные колёса баланса с данного устройства." : "Заполненных колёс пока нет — все направления находятся в статусе Остатка (UNKNOWN).",
+        "Принцип Reality = Model + Residual: неоценённые лучи не приравниваются к 0, а сводка отражает контекстный срез самонаблюдения, не диагноз."
+      ],
+      disclaimer: "PSY-TOOLS · Локальный отчёт самонаблюдения. Данные сформированы в браузере и не передавались на сервер.",
+      filename: "psy-tools-wheel-cabinet-" + new Date().toISOString().slice(0, 10)
+    });
+  }
+
+  function importAll(file) {
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const data = JSON.parse(String(reader.result));
+        const map = data.data || data;
+        if (!map || typeof map !== "object") throw new Error("Неверный формат");
+        let n = 0;
+        const keys = Object.keys(map);
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          if (!isWheelStorageKey(k)) continue;
+          const v = map[k];
+          localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
+          n++;
+        }
+        alert("Импортировано ключей: " + n);
+        render();
+      } catch (e) {
+        alert("Ошибка импорта: " + (e && e.message ? e.message : e));
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  document.getElementById("exportBtn").addEventListener("click", exportAll);
+  document.getElementById("exportPdfBtn").addEventListener("click", exportCabinetPdf);
+  document.getElementById("refreshBtn").addEventListener("click", render);
+  document.getElementById("importBtn").addEventListener("click", function () {
+    document.getElementById("importFile").click();
+  });
+  document.getElementById("importFile").addEventListener("change", function (e) {
+    const f = e.target.files && e.target.files[0];
+    if (f) importAll(f);
+    e.target.value = "";
+  });
+  document.getElementById("clearBtn").addEventListener("click", function () {
+    if (!confirm("Удалить ВСЕ данные колёс баланса на этом устройстве?")) return;
+    const keys = allWheelKeys();
+    for (let i = 0; i < keys.length; i++) localStorage.removeItem(keys[i]);
+    render();
+  });
+
+  render();
+})();
+</script>
+<script defer src="./wheel-nav.js"></script>
+</body>
+</html>

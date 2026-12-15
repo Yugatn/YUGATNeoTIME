@@ -125,7 +125,7 @@ function initUI() {
 
 function debugAPI() {
   const api = {
-    G, Player, Level, Enemies, Boss, Portal, Input, Sound, bullets, ebullets, items, LEVELS, save, Tele, SX, Phone, TrainFX, Coop, HEROES: SX.HEROES,
+    G, Player, Level, Enemies, Boss, Portal, Input, Sound, bullets, ebullets, items, LEVELS, save, Tele, SX, Phone, TrainFX, Coop, HEROES: SX.HEROES, Cinema, RealityFX,
     episode: () => SX.currentEpisode(),
     hero(id) { if (!SX.HEROES || !SX.HEROES[id]) return false; save.hero = id; save.heroChosen = true; G.hero = id; writeSave(); return id; },
     Stealth, Hack, WEAPONS, WEAPON_ORDER, weaponUnlocked, unlockWeapon, collectWeapon: w => Player.collectWeapon(w),
@@ -192,7 +192,33 @@ function boot() {
         if (q.has('x')) debugAPI().goto(parseFloat(q.get('x')));
         if (q.has('boss')) { Player.x = Level.bossDef.x - 260; Boss.spawn(); }
       } else G.mode = 'title';
-    } else G.mode = 'title';
+    } else {
+      // Переход из компьютера/между HTML: запускаем выбранную плёнку сразу,
+      // но не подменяем обычный титульный экран при прямом заходе.
+      normalizeRealitySave(save);
+      const auto = save.vr.autoplay;
+      const autoNotice = save.vr.notice;
+      const ep = SX.currentEpisode();
+      if (auto) {
+        save.vr.autoplay = '';
+        if (autoNotice && autoNotice.to === auto) save.vr.notice = null;
+        writeSave();
+        let autoStarted = false;
+        if (auto === 'cinema' && ep && ep.id === 'cinema') { startNewGame(); autoStarted = true; }
+        else {
+          const film = SX.CINEMA.get(auto);
+          if (film && ep && (film.episode || 'cinema') === ep.id) {
+            startNewGame();
+            if (ep.id === 'cinema') {
+              const idx = realityFilmIndex(auto);
+              if (idx > 0) startLevel(idx);
+            }
+            autoStarted = true;
+          } else G.mode = 'title';
+        }
+        if (autoStarted && autoNotice && autoNotice.to === auto) showRealityShift(autoNotice);
+      } else G.mode = 'title';
+    }
     G.camY = -(G.viewH - H) / 2;
     requestAnimationFrame(frame);
   });

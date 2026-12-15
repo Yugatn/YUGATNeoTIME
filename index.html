@@ -1,564 +1,453 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/yugatneotime-192.png">
-<link rel="apple-touch-icon" href="./icons/yugatneotime-192.png">
-<meta name="description" content="YUGATNeoTIME — исследовательский синтез календарных систем на основе календаря Майя.">
-<title>YUGATNeoTIME — Синтез времени</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081312"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><meta name="description" content="PSY-TOOLS — 50 современных психологических методик с круговыми диаграммами и экспортом PNG/PDF, 18 колёс баланса, классические тесты и философия Амбивалентного Солипсизма."><title>PSY-TOOLS · 50 психологических методик и инструментов</title>
+<!-- Conceptual reconstruction: psy-tools source commit 549f5c9f18dee5a67a371ecec06d2c1fd19477dc; bootstrap v0.1; AS source commit d180850dc36cd227316775c4f91c6dac72c87063. Other subjects are not reducible to models; uncertainty remains; a score is not a person; the Law applies to laws and citizens; no coercion or authority to determine another's development; evidence differs from interpretation; agreement/self-tests do not independently verify; canonical changes require author approval. This landing page is an explanatory synthesis, not a revision of the canon. -->
 <style>
-:root{color-scheme:dark;--bg:#090909;--panel:#121212;--line:#353535;--text:#f2f2f2;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{width:min(980px,100% - 32px);margin:0 auto;padding:44px 0 72px}header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:28px}
-.eyebrow{color:var(--muted);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.03;letter-spacing:-.045em;margin:.35em 0}h2{font-size:1.2rem;margin:0 0 12px}p{margin:.5em 0 1em}.muted{color:var(--muted)}.small{font-size:.88rem}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
-.field{display:flex;flex-direction:column;gap:6px;min-width:180px;flex:1}label{font-size:.88rem;color:var(--muted)}
-input,button{font:inherit;color:var(--text);background:#080808;border:1px solid #555;border-radius:9px;padding:10px 12px;min-height:44px}button{cursor:pointer;background:#eee;color:#111;border-color:#eee;font-weight:650}button:hover{opacity:.88}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.result{border:1px solid var(--line);border-radius:12px;padding:18px;min-height:132px}.result .name{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}.result .value{font-size:1.4rem;font-weight:650;overflow-wrap:anywhere;margin-top:8px}.result .detail{font-size:.86rem;color:var(--muted);margin-top:5px}
-.rule{height:1px;background:var(--line);margin:18px 0}.tag{display:inline-block;border:1px solid #555;border-radius:100px;padding:3px 9px;font-size:.75rem;color:#ddd;margin:0 5px 5px 0}
-footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.86rem}a{color:var(--text)}:focus-visible{outline:2px solid white;outline-offset:3px}
-@media(max-width:600px){main{padding-top:28px}.panel{padding:16px}.result{min-height:unset}}
-</style>
-</head>
-<body><main>
-<header><div class="eyebrow">YUGATN · исследовательский проект</div><h1>Синтез времени</h1>
-<p class="muted">Календарь как система координат. Несколько способов описать один день — без предположения, что один из них исчерпывает реальность.</p>
-<p style="margin:14px 0 6px"><a href="./maya/" style="display:inline-block;border:1px solid #d9ba7d;background:#292519;color:#f6dea8;border-radius:10px;padding:10px 16px;text-decoration:none;font-weight:650">☀ Календарь майя · стабильный мини-апп</a></p>
-<p style="margin:14px 0 6px"><a href="./time-mini.html" style="display:inline-block;border:1px solid #a5f0cc;background:#152b25;color:#b5f4d4;border-radius:10px;padding:10px 16px;text-decoration:none;font-weight:650">◷ YUGATNeoTIME мини-апп · время и календари</a></p>
-<p style="margin:14px 0 6px"><a href="./life-clock.html" style="display:inline-block;border:1px solid #777;border-radius:10px;padding:10px 16px;text-decoration:none;font-weight:650">◷ Часы жизни · двойной процентный счётчик</a></p>
-<span class="tag">MVP 0.2</span><span class="tag">Майя · Long Count · Tzolk'in · Haab'</span></header>
-<p style="margin:14px 0 6px"><a href="./shift-planner/" style="display:inline-block;border:1px solid #a5f0cc;background:#152b25;color:#b5f4d4;border-radius:10px;padding:10px 16px;text-decoration:none;font-weight:650">▦ Планировщик рабочих смен · табель бригады</a>
-<a href="./weather-sky.html?v=1.16" style="display:inline-block;border:1px solid #a5f0cc;background:#152b25;color:#b5f4d4;border-radius:10px;padding:10px 16px;text-decoration:none;font-weight:650">☀ Погода и небесные циклы · Солнце, Луна, созвездия</a></p>
-<p style="margin:14px 0 6px"><a href="./calendar/" style="display:inline-block;border:1px solid #a5f0cc;background:#152b25;color:#b5f4d4;border-radius:10px;padding:10px 16px;text-decoration:none;font-weight:650">▦ Календарь и заметки · месяц / неделя</a></p>
-<section class="panel" aria-labelledby="pwa-title"><h2 id="pwa-title">Установка календаря</h2><p class="small muted">Атлас и «Часы жизни» доступны для установки на смартфон и компьютер. После первой успешной загрузки статические данные и расчёты работают офлайн; сетевые библиотеки и данные Всемирного банка остаются сетевыми.</p><button id="pwa-install" type="button" hidden>Установить приложение</button><p class="small muted" id="pwa-status" role="status">Проверяется поддержка установки…</p></section>
-<section class="panel" aria-labelledby="input-title"><h2 id="input-title">Выбрать день</h2><div class="controls">
-<div class="field"><label for="gregorian">Григорианская дата</label><input id="gregorian" type="date"></div>
-<div class="field"><label for="correlation">Корреляция GMT (JDN эпохи)</label><input id="correlation" type="number" step="1" value="584283"></div><div class="field"><label for="egyptian-epoch">Египетская расчётная эпоха (1 Thoth, год 1)</label><input id="egyptian-epoch" type="date" value="2026-01-01"></div>
-<button id="convert" type="button">Синтезировать</button></div>
-<p class="small muted">Корреляция GMT задаёт привязку календаря Майя. Египетская эпоха — настраиваемая математическая точка отсчёта для 365-дневного календаря, а не утверждение о реальной исторической дате начала египетского летосчисления.</p></section>
-<section class="panel" aria-labelledby="atlas-project-title">
-<h2 id="atlas-project-title">Мои проекты · календарные этапы</h2>
-<p id="atlas-project-summary" class="small muted">Загрузка сохранённых контрольных дат…</p>
-<p class="small muted">Сюда попадают только этапы, сохранённые вами на этом устройстве с разрешения в <a href="./life-clock.html">«Часах жизни»</a>. Выберите григорианскую дату выше, чтобы увидеть связанные с ней события; данные не отправляются на сервер проекта.</p>
-<h3 id="atlas-project-day-title" style="font-size:1rem">Этапы выбранного дня</h3>
-<div id="atlas-project-day" class="cards"></div>
-<h3 style="font-size:1rem;margin-top:18px">Ближайшие запланированные этапы</h3>
-<div id="atlas-project-next" class="cards"></div>
-<p class="small muted">Выбрать, завершить или изменить этап можно в <a href="./life-clock.html">календаре проектов</a>. В этом блоке информация доступна только для просмотра.</p>
+:root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#132724;--line:#28403c;--text:#edf6f3;--muted:#a8bcb6;--accent:#73e5c3}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0,#17312c 0,transparent 40%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,sans-serif}main,nav,footer{max-width:1160px;margin:auto;padding:0 22px}header{position:sticky;top:0;z-index:40;background:rgba(7,16,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;min-height:66px;padding-top:10px;padding-bottom:10px}.brand{font-size:13px;letter-spacing:.15em;font-weight:800;color:var(--accent);text-decoration:none}.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;align-items:center}.navlinks a{color:var(--muted);text-decoration:none}.navlinks a.pill{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);font-weight:600}.navlinks a.pill:hover{border-color:var(--accent)}a{color:var(--accent);text-underline-offset:4px}a:hover{color:#fff}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.top-menu-hero{padding:28px 0 18px}
+.eyebrow,.kicker{font-size:12px;color:var(--accent);font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(28px,4.8vw,46px);line-height:1.1;letter-spacing:-.035em;margin:8px 0 12px}
+h2{font-size:clamp(23px,3.6vw,34px);line-height:1.2;letter-spacing:-.025em;margin:9px 0 16px}
+h3{font-size:19px;line-height:1.3;margin:0 0 10px}
+p{margin:0 0 14px;color:var(--muted)}
+.lead{font-size:17px;max-width:74ch}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border-radius:10px;text-decoration:none;border:1px solid var(--line);font-weight:650;color:var(--text);background:var(--panel);cursor:pointer;font-size:14px}
+.button.primary{background:var(--accent);color:#09241b;border-color:var(--accent)}
+.button.primary:hover{background:#b0f8e3;color:#09241b}
+.menu-bar{margin:18px 0 16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);display:grid;gap:12px}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search-wrap{position:relative;flex:1;min-width:240px;display:flex;align-items:center}
+#homeSearch{width:100%;padding:11px 38px 11px 14px;border-radius:11px;border:1px solid var(--line);background:#081312;color:var(--text);font:inherit;font-size:15px}
+.search-clear{position:absolute;right:8px;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;display:grid;place-items:center;font-size:13px;padding:0}
+.search-clear[hidden]{display:none!important}
+.quick-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
+.quick-tag{padding:4px 9px;border-radius:999px;border:1px dashed var(--line);background:#0c1817;color:var(--accent);font:inherit;font-size:12px;cursor:pointer}
+.quick-tag:hover{border-color:var(--accent);background:#15312a;color:#fff}
+.search-scope-hint{font-size:12.5px;color:var(--accent)}
+.search-scope-hint[hidden]{display:none!important}
+.empty-box{margin-top:14px;padding:20px;border:1px dashed var(--line);border-radius:16px;background:var(--panel);text-align:center}
+.empty-box[hidden]{display:none!important}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip[aria-pressed="true"]{background:#194238;border-color:var(--accent);color:#fff}
+.count-line{font-size:13px;color:var(--muted)}
+section{scroll-margin-top:78px;padding:28px 0;border-top:1px solid var(--line)}
+section#tools{border-top:0;padding-top:6px}
+.intro{max-width:80ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.card p:last-child{margin-bottom:0}
+.tool{display:flex;align-items:flex-start;gap:12px;min-height:96px;padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);text-decoration:none}
+.tool[hidden]{display:none!important}
+.tool:hover{border-color:var(--accent);background:var(--panel2)}
+.tool-icon{color:var(--accent);background:#17332b;border:1px solid #31554a;border-radius:10px;width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;font-size:20px}
+.tool strong{display:block;font-size:15.5px;line-height:1.32}
+.tool small{display:block;color:var(--muted);font-size:12.8px;line-height:1.45;margin-top:5px}
+.arrow{margin-left:auto;color:var(--accent)}
+.philosophy-spoiler{margin:34px 0 18px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.philosophy-spoiler>summary{list-style:none;cursor:pointer;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:750;font-size:17px;color:var(--text);background:var(--panel2)}
+.philosophy-spoiler>summary::-webkit-details-marker{display:none}
+.philosophy-spoiler>summary .sp-sub{display:block;font-size:13px;font-weight:450;color:var(--muted);margin-top:3px}
+.philosophy-spoiler>summary .sp-arrow{color:var(--accent);font-size:18px;transition:transform .2s}
+.philosophy-spoiler[open]>summary .sp-arrow{transform:rotate(180deg)}
+.spoiler-body{padding:0 22px 24px}
+.hero{padding:26px 0 22px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(28px,4.5vw,44px);margin:10px 0 14px}
+.hero-note{border:1px solid var(--line);background:#10231f;border-radius:20px;padding:24px;display:grid;gap:14px}
+.hero-note blockquote{font-size:clamp(20px,3vw,28px);line-height:1.35;letter-spacing:-.02em;margin:0;color:var(--text)}
+.hero-note p{margin:0}
+.formula{border-top:1px solid var(--line);padding-top:14px;color:var(--accent);font-weight:700;font-size:18px}
+.law{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:50px 1fr;gap:14px}.law:last-child{border-bottom:0}.law .num{color:var(--accent);font:600 15px/1.8 ui-monospace,monospace}.law p{max-width:82ch}.law blockquote{font-size:19px;color:var(--text);border-left:3px solid var(--accent);padding-left:15px;margin:10px 0 14px}.example{font-size:14px;color:var(--text);background:#0c1817;border:1px solid var(--line);border-radius:10px;padding:12px 15px;max-width:82ch}
+footer{padding-top:24px;padding-bottom:36px;border-top:1px solid var(--line);font-size:13px}.source{font-size:14px;line-height:1.8}.notice{padding:14px 18px;border-left:3px solid var(--accent);background:#0c1817;color:var(--muted);margin:16px 0;border-radius:0 10px 10px 0}
+@media(max-width:720px){.hero{grid-template-columns:1fr;gap:18px}.hero-note{padding:18px}main,nav,footer{padding-left:14px;padding-right:14px}.spoiler-body{padding:0 14px 18px}.law{grid-template-columns:30px 1fr;gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<header><nav aria-label="Главная навигация">
+  <a class="brand" href="./">PSY-TOOLS / ЮГАТН</a>
+  <div class="navlinks">
+    <a class="pill" href="#tools-menu">Меню методик (50)</a>
+    <a class="pill" href="./psychology/">Полный каталог</a>
+    <a class="pill" href="./wheel/hub.html">Колёса баланса (18)</a>
+    <a class="pill" href="./psychology/batteries.html">🧭 Батареи (6)</a>
+    <a class="pill" href="./psychology/profile-hub.html">Кабинет</a>
+    <a class="pill" href="#theme" onclick="event.preventDefault();if(window.PsyShell)PsyShell.toggleTheme();">☀/☾ Тема</a>
+    <a class="pill" href="#tools-menu" onclick="if(window.PsyMethodMenu){event.preventDefault();PsyMethodMenu.open();}">☰ Поиск / Меню</a>
+    <a href="#ambivalent-solipsism">Философия ↓</a>
+  </div>
+</nav></header>
+
+<main>
+<section id="tools-menu" class="top-menu-hero" style="border-top:0">
+  <div class="eyebrow">PSY-TOOLS · Автономная платформа самопознания (офлайн, без слежки)</div>
+  <h1>Меню психологических методик и инструментов</h1>
+  <p class="lead"><strong>50 современных психологических методик</strong> с расчётом в процентах, круговыми и радарными диаграммами, принципом «Остатка» (<code>UNKNOWN ≠ ABSENT</code>) и прямым экспортом <strong>PNG / PDF / JSON / CSV</strong> — плюс <strong>18 колёс баланса</strong>, классические тесты и тренажёры.</p>
+  <div class="actions">
+    <a class="button primary" href="./psychology/">Каталог с «Помощником выбора» →</a>
+    <a class="button" href="./wheel/hub.html">Колёса баланса (18)</a>
+    <a class="button" href="./psychology/batteries.html">🧭 Готовые батареи (6 маршрутов)</a>
+    <a class="button" href="./psychology/profile-hub.html">Кабинет и кросс-анализ</a>
+    <button class="button" type="button" onclick="if(window.PsyMethodMenu){PsyMethodMenu.open();}">☰ Открыть быстрое меню (Alt+M)</button>
+  </div>
+
+  <div class="menu-bar" role="region" aria-label="Фильтр и поиск по методикам">
+    <div class="search-row">
+      <div class="search-wrap">
+        <input id="homeSearch" type="search" placeholder="Поиск среди всех методик и колёс: IQ, Деллингер, Герчиков, Белов, Роршах, МАК, Люшер, сон, стресс..." aria-label="Поиск методик" autocomplete="off">
+        <button id="homeSearchClear" class="search-clear" type="button" aria-label="Очистить поиск" hidden>✕</button>
+      </div>
+      <span id="homeCount" class="count-line" role="status" aria-live="polite"></span>
+    </div>
+    <div id="homeScopeHint" class="search-scope-hint" hidden>Поиск идёт по всем методикам, колёсам и тренажёрам (учитываются опечатки, ё/е, раскладка и синонимы).</div>
+    <div class="quick-tags" aria-label="Быстрый поиск популярных методик">
+      <span>Часто ищут:</span>
+      <button type="button" class="quick-tag" data-q="IQ">IQ</button>
+      <button type="button" class="quick-tag" data-q="Деллингер">Деллингер</button>
+      <button type="button" class="quick-tag" data-q="Герчиков">Герчиков</button>
+      <button type="button" class="quick-tag" data-q="Белов">Белов</button>
+      <button type="button" class="quick-tag" data-q="Психотипы">Психотипы</button>
+      <button type="button" class="quick-tag" data-q="Роршах">Роршах</button>
+      <button type="button" class="quick-tag" data-q="МАК">МАК</button>
+      <button type="button" class="quick-tag" data-q="Люшер">Люшер</button>
+      <button type="button" class="quick-tag" data-q="Колесо">Колёса баланса</button>
+      <button type="button" class="quick-tag" data-q="Выгорание">Выгорание</button>
+      <button type="button" class="quick-tag" data-q="Ригидность">Ригидность</button>
+      <button type="button" class="quick-tag" data-q="Зависимости">Зависимости</button>
+      <button type="button" class="quick-tag" data-q="Шульте">Шульте</button>
+      <button type="button" class="quick-tag" data-q="Струп">Струп</button>
+      <button type="button" class="quick-tag" data-q="Розенцвейг">Розенцвейг</button>
+      <button type="button" class="quick-tag" data-q="Лири">Лири</button>
+      <button type="button" class="quick-tag" data-q="Батареи">Батареи</button>
+    </div>
+    <div id="homeCatFilters" class="chips" role="group" aria-label="Категории методик">
+      <button class="chip" type="button" data-cat="modern" aria-pressed="true">50 современных методик</button>
+      <button class="chip" type="button" data-cat="all" aria-pressed="false">Все инструменты</button>
+      <button class="chip" type="button" data-cat="mind" aria-pressed="false">Мышление и фокус</button>
+      <button class="chip" type="button" data-cat="energy" aria-pressed="false">Энергия, стресс и привычки</button>
+      <button class="chip" type="button" data-cat="relations" aria-pressed="false">Отношения и границы</button>
+      <button class="chip" type="button" data-cat="identity" aria-pressed="false">Личность, роли и карьера</button>
+      <button class="chip" type="button" data-cat="practice" aria-pressed="false">Практика и благополучие</button>
+      <button class="chip" type="button" data-cat="projective" aria-pressed="false">Проективные методики (13)</button>
+      <button class="chip" type="button" data-cat="wheels" aria-pressed="false">Колёса баланса (19)</button>
+      <button class="chip" type="button" data-cat="classic" aria-pressed="false">Классика и тренажёры</button>
+      <button class="chip" type="button" data-cat="mini" aria-pressed="false">Мини-приложения</button>
+    </div>
+  </div>
 </section>
-<section class="panel" aria-labelledby="output-title"><h2 id="output-title">Слои выбранного времени</h2><p id="status" class="muted small" aria-live="polite">Результаты появятся после выбора даты.</p>
-<div class="cards">
-<div class="result"><div class="name">Гражданский слой</div><div class="value" id="out-gregorian">—</div><div class="detail">Григорианская дата</div></div><div class="result"><div class="name">Юлианский календарь</div><div class="value" id="out-julian">—</div><div class="detail">Юлианская дата того же дня</div></div><div class="result"><div class="name">Допетровское летоисчисление</div><div class="value" id="out-russian-era">—</div><div class="detail" id="out-russian-era-detail">Сентябрьский стиль как модель для позднего допетровского периода</div></div>
-<div class="result"><div class="name">Майя · Long Count</div><div class="value" id="out-long">—</div><div class="detail" id="out-days">Абсолютный номер дня: —</div></div>
-<div class="result"><div class="name">Майя · Tzolk'in</div><div class="value" id="out-tzolkin">—</div><div class="detail">Цикл из 13 чисел и 20 имён дней</div></div>
-<div class="result"><div class="name">Майя · Haab'</div><div class="value" id="out-haab">—</div><div class="detail">18 месяцев по 20 дней и Wayeb' из 5 дней</div></div><div class="result"><div class="name">Древний Египет · гражданский календарь</div><div class="value" id="out-egyptian">—</div><div class="detail" id="out-egyptian-detail">12 месяцев по 30 дней и 5 дополнительных дней</div></div></div>
-<div class="rule"></div><h2>Атлас календарей · происхождение результатов</h2>
-<p class="small muted">Каждый слой хранит собственную систему, метод расчёта, источник, неопределённость и статус. Историческая подпись не считается подтверждённой без источника.</p>
-<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.88rem"><thead><tr><th style="text-align:left;padding:9px;border-bottom:1px solid var(--line)">Слой</th><th style="text-align:left;padding:9px;border-bottom:1px solid var(--line)">Значение</th><th style="text-align:left;padding:9px;border-bottom:1px solid var(--line)">Метод и происхождение</th><th style="text-align:left;padding:9px;border-bottom:1px solid var(--line)">Статус</th></tr></thead><tbody id="atlas-rows"><tr><td colspan="4" class="small muted">Рассчитайте дату, чтобы увидеть слои.</td></tr></tbody></table></div>
-<div class="rule"></div><h2>История по дате · карта взаимосвязей</h2>
-<p class="small muted">Демонстрационная подборка событий мировой истории. Фильтруйте по году или теме. Линии показывают общие теги/участников в наборе данных, а не автоматически доказанную причинность.</p>
-<div class="row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:12px 0">
- <label style="flex:1;min-width:130px">Точная дата<input id="history-date" type="date" style="display:block;width:100%;margin-top:5px"></label><label style="flex:1;min-width:130px">Или год<input id="history-year" type="number" min="1" max="9999" placeholder="Например, 1945" style="display:block;width:100%;margin-top:5px"></label>
- <label style="flex:2;min-width:180px">Поиск события, страны, народа или темы<input id="history-query" type="search" placeholder="революция, ООН, Египет…" style="display:block;width:100%;margin-top:5px"></label>
- <button id="history-use-date" type="button">Дата календаря</button><button id="history-reset" type="button">Сбросить</button>
-</div>
-<div id="history-status" class="small muted" aria-live="polite">Загрузка исторических данных…</div>
-<div style="overflow-x:auto;margin:12px 0"><canvas id="history-map" width="1000" height="300" style="width:100%;min-width:600px;border:1px solid var(--line);border-radius:12px" aria-label="Схематическая карта взаимосвязей между событиями"></canvas></div>
-<div id="history-events" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px"></div>
-<p class="small muted">Статус источника: в каждой записи указан внешний источник. Географическая полнота и представленность народов пока ограничены; отсутствие события в подборке не означает, что оно было неважным.</p>
-<div class="rule"></div><h2>Голографический атлас · от Вселенной до ИИ</h2>
-<p class="small muted">Интерактивная концептуальная карта масштабов и переходов: космология, происхождение жизни, клеточная эволюция, сознание, культура и ИИ. Связи между областями не означают, что это одна доказанная причинная цепь.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
- <button type="button" id="cosmic-fit">Показать весь путь</button>
- <button type="button" id="cosmic-bio">Слой жизни</button>
- <button type="button" id="cosmic-culture">Слой культуры и ИИ</button>
-</div>
-<div style="overflow-x:auto"><canvas id="cosmic-atlas" width="1200" height="470" style="width:100%;min-width:680px;border:1px solid var(--line);border-radius:14px;display:block" aria-label="Интерактивная карта развития от Вселенной до искусственного интеллекта"></canvas></div>
-<p class="small muted" id="cosmic-status" aria-live="polite">Загрузка узлов карты… Выберите узел, чтобы прочитать описание и открыть источник.</p>
-<div id="cosmic-detail" style="border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px"><strong>Выберите узел карты</strong><p class="small muted">Каждый узел содержит временную оценку, тип утверждения, исследовательский вопрос и источник.</p></div>
-<p class="small muted">Важно: гипотеза о слиянии двух систем с последующим делением показана как отдельная исследовательская идея о происхождении жизни. Она не означает, что Вселенная возникла из клетки или что клеточное деление породило космос. Современная космология и биология описывают разные процессы.</p>
-<div class="rule"></div><h2>Культурные следы · путешествия идей между народами</h2>
-<p><a href="./cultural-graph.html">Открыть интерактивный граф культурной передачи</a> · отдельная карта узлов, связей, источников и статусов доказательности.</p>
-<p><a href="./docs/SCENARIO_FORECASTING_PROTOCOL.md">Протокол сценарного прогнозирования</a> · <a href="./data/scenario-forecast-template.json">шаблон сценария</a>. Прогнозы должны проверяться на независимых данных и включать альтернативные объяснения.</p>
-<p><a href="./docs/HISTORICAL_TIMELINE_DATA_MODEL.md">Модель исторической временной шкалы</a> · отдельная структура для событий, календарной основы дат, регионов, источников и связей между событиями.</p>
-<p><a href="./data/socrates-plato-starter.json">Исследовательский маршрут: Сократ, Платон, Аристотель и Александр</a> · события, приблизительные даты и ссылки на первичные и научные источники.</p>
-<p><a href="./data/aristotle-transmission-path.json">Межкультурная передача философии: путь текстов Аристотеля</a> · греческие, сирийские, арабские и латинские контексты; маршруты переводов и средневековая рецепция.</p>
-<p><a href="./data/intellectual-transmission-graph-example.json">Граф передачи интеллектуального наследия</a> · типизированные сущности и связи между произведениями, переводческими движениями и институтами.</p>
-<p><a href="./data/translation-network-aristotle.json">Сеть переводов Аристотеля</a> · исследовательский граф с явными источниками, типами связей и ограничениями.</p>
-<p class="small muted">Исторические связи возникают не только через войны и торговлю, но и через тексты, переводы, путешествия, произведения искусства и их читателей. Ищите культурные следы и изучайте, как один автор мог открыть аудитории другой регион или традицию.</p>
-<div class="row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:12px 0">
- <label style="flex:2;min-width:190px">Поиск по автору, региону, идее или способу передачи<input id="culture-query" type="search" placeholder="Хафиз, Азия, перевод, путешествие…" style="display:block;width:100%;margin-top:5px"></label>
- <label style="flex:1;min-width:160px">Тип культурного следа<select id="culture-kind" style="display:block;width:100%;margin-top:5px"><option value="">Все типы</option><option value="documented-influence">Зафиксированное влияние</option><option value="documented-context">Исторический контекст</option><option value="interpretive-framework">Интерпретационная рамка</option></select></label>
-</div>
-<div style="overflow-x:auto"><canvas id="culture-map" width="1100" height="320" style="width:100%;min-width:620px;border:1px solid var(--line);border-radius:12px;display:block" aria-label="Карта литературных и культурных связей"></canvas></div>
-<p id="culture-status" class="small muted" aria-live="polite">Загрузка культурных следов…</p>
-<h3 style="font-size:1rem">Связи с указанием типа</h3><div id="culture-relations" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px"></div>
-<h3 style="font-size:1rem">Записи культурных следов</h3><div id="culture-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px"></div>
-<p class="small muted">Методологическая оговорка: факт публикации или перевода не доказывает, что весь этнос изменил мировоззрение. Для такого вывода нужны отдельные данные о читателях, распространении текста, критике, образовании и общественной рецепции.</p>
-<div class="rule"></div>
-<h2>Сценарная лаборатория · идеи и искусство</h2>
-<p class="small muted">Учебная модель для исследования возможных последствий культурных идей. Настройки меняют набор качественных сценариев, но не создают статистически обоснованный прогноз.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0" id="art-scenario-controls">
- <label>Доступность распространения<select id="art-access"><option value="low">Низкая</option><option value="medium" selected>Средняя</option><option value="high">Высокая</option></select></label>
- <label>Поддержка институций<select id="art-support"><option value="low">Низкая</option><option value="medium" selected>Средняя</option><option value="high">Высокая</option></select></label>
- <label>Общественная полемика<select id="art-controversy"><option value="low">Низкая</option><option value="medium" selected>Средняя</option><option value="high">Высокая</option></select></label>
- <label>Качество свидетельств<select id="art-evidence"><option value="low">Слабое</option><option value="medium" selected>Частичное</option><option value="high">Хорошее</option></select></label>
-</div>
-<div id="art-scenario-results" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px"></div>
-<p id="art-scenario-status" class="small muted" aria-live="polite">Загрузка сценарной модели…</p>
-<p class="small muted">Сценарии условны. Полемика может увеличивать заметность, но не доказывает принятие; поддержка институций не гарантирует художественного влияния. Причинные выводы требуют источников, альтернативных объяснений и проверки на исторических данных.</p>
-<div class="rule"></div><h2>Философская непрерывность · от Сократа до сегодняшнего дня</h2>
-<p class="small muted">Исследовательская точка входа в историю идей. Здесь различаются исторические события, передача текстов, литературный рассказ и вопросы, на которые пока нет подтверждённых ответов.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
- <button type="button" id="philosophy-all">Вся линия</button>
- <button type="button" id="philosophy-ancient">Античность</button>
- <button type="button" id="philosophy-modern">Новое время и современность</button>
- <button type="button" id="philosophy-unverified">Неподтверждённые вопросы</button>
-</div>
-<div id="philosophy-timeline" style="display:grid;gap:10px"></div>
-<h3 style="font-size:1rem;margin-top:16px">Связи и свидетельства</h3>
-<div id="philosophy-edges" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px"></div>
-<p id="philosophy-status" class="small muted" aria-live="polite">Загрузка философской линии…</p>
-<p class="small muted">Уточнение об Атлантиде: в платоновском «Тимее» рассказ пересказывает Критий, а Сократ выступает слушателем. Само наличие рассказа в диалоге не доказывает, что Атлантида существовала как описанное государство.</p>
-<div class="rule"></div><h2>Обратное преобразование</h2><div class="controls">
-<div class="field"><label for="longcount">Long Count, например 13.0.0.0.0</label><input id="longcount" inputmode="numeric" value="13.0.0.0.0" placeholder="бактун.к'атун.тун.виналь.кин"></div><button id="reverse" type="button">Найти дату</button></div>
-<p id="reverse-result" class="small muted" aria-live="polite">Введите Long Count, чтобы получить григорианскую дату при выбранной корреляции.</p></section>
-<section class="panel" aria-labelledby="projection-title">
-<h2 id="projection-title">Голографическая проекция времени</h2>
-<p class="small muted">Экспериментальная визуализация: один выбранный день проецируется на несколько циклических слоёв. Это вычислительная модель для сравнения фаз, не физическая голограмма и не доказательство голографической природы времени.</p>
-<div style="width:100%;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#050505;perspective:1000px">
-<canvas id="time-projection" width="900" height="480" role="img" aria-label="Кольцевая проекция календарных циклов; перетаскивайте, чтобы вращать, или используйте жесты касания" tabindex="0" style="display:block;width:100%;height:auto;transform-origin:center center;touch-action:none;cursor:grab"></canvas>
-</div>
-<div class="panel" style="margin:12px 0;background:#0d0d0d" aria-labelledby="projection-controls-title">
-<h2 id="projection-controls-title">Управление проекцией</h2>
-<p class="small muted">На смартфоне: перетащите одним пальцем для вращения, сведите или разведите два пальца для масштаба. Камера включается только по вашей команде и используется локально в браузере для распознавания жестов.</p>
-<div class="controls">
-<button id="projection-reset" type="button">Сбросить вид</button>
-<button id="hand-start" type="button">Включить управление рукой</button>
-<button id="hand-stop" type="button" disabled>Выключить камеру</button>
-</div>
-<p id="hand-status" class="small muted" aria-live="polite">Камера выключена. Управление касаниями доступно без камеры.</p>
-<video id="hand-video" playsinline muted aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></video>
-</div>
-<p id="projection-caption" class="small muted" aria-live="polite">Выберите дату, чтобы обновить проекцию.</p>
+
+<section id="tools" aria-label="Список психологических методик и инструментов">
+  <div id="homeToolsGrid" class="grid">
+<a class="tool" data-cat="wheels" data-tags="Колёса баланса (хаб) колёса баланс сферы жизни хаб Хаб и QA всех колёс баланса колесо хаб каталог все колёса" href="./wheel/hub.html"><span class="tool-icon" aria-hidden="true">◉</span><span><strong>Колёса баланса (18 инструментов)</strong><small>Основное колесо, конструктор, 9 сфер жизни, 6 тематических колёс, кабинет и экспорт PNG/PDF.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="practice" href="./research/nine-streams/"><span class="tool-icon" aria-hidden="true">◈</span><span><strong>Матрица девяти потоков</strong><small>Исследовательские материалы о субъективном восприятии.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="PSY LAB — тренажёр психолога тренажёр психолог кейсы консультации" href="./psychology/psychologist-lab/"><span class="tool-icon" aria-hidden="true">Ψ</span><span><strong>Когнитивный тренажёр психолога</strong><small>Учебные кейсы, консультации и саморефлексия на бумаге.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="Каталог всех методик каталог список все методики" href="./psychology/"><span class="tool-icon" aria-hidden="true">▦</span><span><strong>Психологические мини-приложения</strong><small>Опросники, когнитивные упражнения и письменная рефлексия.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern energy" data-tags="Баланс ресурсов и выгорания (JD-R) выгорание усталость стресс энергия работа ресурсы" href="./psychology/burnout-energy/"><span class="tool-icon" aria-hidden="true">⚡</span><span><strong>Баланс ресурсов и выгорания</strong><small>24 пункта · модель JD-R · матрица «Нагрузка × Ресурс».</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="Стили поведения в конфликте конфликт спор переговоры отношения работа" href="./psychology/conflict-styles/"><span class="tool-icon" aria-hidden="true">⇄</span><span><strong>Стили поведения в конфликте</strong><small>30 дилемм · 5 стратегий · срез по 3 контекстам.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern identity" data-tags="Пятифакторный профиль (OCEAN) личность big five ocean черты характер" href="./psychology/big-five-facets/"><span class="tool-icon" aria-hidden="true">❖</span><span><strong>Пятифакторный профиль (OCEAN)</strong><small>50 утверждений · 5 факторов и 10 граней · биполярный спектр.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="Эмоциональный компас эмоции чувства регуляция кейсы гранулярность" href="./psychology/emotional-compass/"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Эмоциональный компас</strong><small>Самонаблюдение + 8 кейсов · словарь 36 оттенков чувств.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern identity" data-tags="Компас ценностей и действий ценности смысл шварц act выбор цели" href="./psychology/values-compass/"><span class="tool-icon" aria-hidden="true">✦</span><span><strong>Компас ценностей и действий</strong><small>Круг Шварца × ACT-согласованность · карта разрывов.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern energy" data-tags="Копинг-стратегии в стрессе копинг стресс совладание напряжение" href="./psychology/coping-strategies/"><span class="tool-icon" aria-hidden="true">⛨</span><span><strong>Копинг-стратегии в стрессе</strong><small>32 пункта · 8 стратегий совладания · роза копинга.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="Когнитивные искажения и рефрейминг искажения кпт мысли тревога рефрейминг" href="./psychology/cognitive-traps/"><span class="tool-icon" aria-hidden="true">⟐</span><span><strong>Когнитивные искажения и рефрейминг</strong><small>12 ловушек мышления КПТ и журнал «Мысль → Факты → Остаток».</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="Привязанность и личные границы привязанность границы близость отношения тревога" href="./psychology/attachment-boundaries/"><span class="tool-icon" aria-hidden="true">◐</span><span><strong>Привязанность и личные границы</strong><small>Карта тревоги × избегания, 4 контура границ и формулы диалога.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="Прокрастинация и архитектура внимания прокрастинация фокус внимание откладывание таймер" href="./psychology/procrastination-focus/"><span class="tool-icon" aria-hidden="true">◷</span><span><strong>Прокрастинация и фокус</strong><small>6 механизмов откладывания и встроенный 5-минутный таймер старта.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern energy" data-tags="Психологическая устойчивость и адаптивность устойчивость адаптивность восстановление кризис опора" href="./psychology/resilience-adaptability/"><span class="tool-icon" aria-hidden="true">❖</span><span><strong>Устойчивость и адаптивность</strong><small>6 опор восстановления, Остаток и личный протокол опоры в шторм.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="Архитектура решений и искажения выбора решения выбор эвристики риски премортем рациональность" href="./psychology/decision-biases/"><span class="tool-icon" aria-hidden="true">⚖</span><span><strong>Архитектура решений</strong><small>12 поведенческих дилемм, 6 эвристик выбора и премортем-чеклист.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern energy" data-tags="Ритм восстановления, сна и цифровой нагрузки сон восстановление усталость экран циркадный режим" href="./psychology/sleep-recovery/"><span class="tool-icon" aria-hidden="true">☾</span><span><strong>Ритм сна и восстановления</strong><small>Модель Ru-SATED, циркадный круг и мягкий 7-дневный эксперимент.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="Компас диалога, эмпатии и обратной связи диалог общение эмпатия обратная связь просьба конфликт" href="./psychology/communication-compass/"><span class="tool-icon" aria-hidden="true">⇄</span><span><strong>Компас диалога и обратной связи</strong><small>16 пунктов + 8 кейсов и конструктор бережного сообщения.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern identity" data-tags="Трудовая мотивация по Герчикову (совр., %) герчиков мотивация работа проценты круговая диаграмма карьера" href="./psychology/gerchikov-modern/"><span class="tool-icon" aria-hidden="true">◕</span><span><strong>Мотивация по Герчикову (совр., %)</strong><small>25 современных ситуаций, круговая диаграмма 100%, радар и PNG/PDF.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern identity" data-tags="Формула темперамента А. Белова (совр., %) белов темперамент формула холерик сангвиник флегматик меланхолик проценты диаграмма" href="./psychology/belov-modern/"><span class="tool-icon" aria-hidden="true">◔</span><span><strong>Формула темперамента Белова (%)</strong><small>80 современных утверждений, формула Т = Х%+С%+Ф%+М% = 100% и круговая диаграмма.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern identity" data-tags="Профиль психотипов (8 радикалов характера) психотип психотипы радикалы характер личность проценты диаграмма" href="./psychology/psychotypes/"><span class="tool-icon" aria-hidden="true">◈</span><span><strong>Профиль психотипов (8 радикалов)</strong><small>40 утверждений, 8 характерологических радикалов в % и 8-осевой радар.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="Уровень ригидности и гибкости мышления ригидность гибкость мышление установки инертность кейсы переключение" href="./psychology/cognitive-rigidity/"><span class="tool-icon" aria-hidden="true">⟳</span><span><strong>Ригидность и гибкость мышления</strong><small>30 утверждений + 4 мини-кейса, 5 измерений в % и тренажёр «Разморозка правила».</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="Синдром самозванца и калибровка компетентности самозванец компетентность перфекционизм обесценивание достижения карьера" href="./psychology/impostor-calibration/"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Синдром самозванца и компетентность</strong><small>4 механизма в %, круговая диаграмма и дневник фактов компетентности.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="Локус контроля и зона влияния локус контроля интернальность экстернальность роттер влияние ответственность" href="./psychology/locus-control/"><span class="tool-icon" aria-hidden="true">⊕</span><span><strong>Локус контроля и зона влияния</strong><small>Интернальность vs экстернальность (100%), 6 сфер и матрица кругов влияния.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern energy" data-tags="Карта триггеров стресса и телесных сигналов стресс триггеры тело сигналы стабилизация перегрузка" href="./psychology/stress-triggers/"><span class="tool-icon" aria-hidden="true">∿</span><span><strong>Карта триггеров стресса и тела</strong><small>4 канала стресса в %, круговая диаграмма и 3-минутный план стабилизации.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="Профиль перфекционизма (адаптивный vs дезадаптивный) перфекционизм стандарты страх ошибки критика идеальность" href="./psychology/perfectionism-profile/"><span class="tool-icon" aria-hidden="true">✦</span><span><strong>Профиль перфекционизма (адаптивный vs дезадаптивный)</strong><small>20 пунктов · 4 оси перфекционизма в % и круговая диаграмма · разграничение стандартов и страха ошибки · PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="Исполнительные функции и рабочая память внимание исполнительные функции память фокус планирование" href="./psychology/attention-executive/"><span class="tool-icon" aria-hidden="true">⊞</span><span><strong>Исполнительные функции и рабочая память</strong><small>20 пунктов · 5 контуров самоорганизации в % · круговая диаграмма + радар · тренажёр опоры внимания</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="Критическое мышление и информационная гигиена критическое мышление факты источники манипуляции аргументы" href="./psychology/critical-thinking/"><span class="tool-icon" aria-hidden="true">⟐</span><span><strong>Критическое мышление и информационная гигиена</strong><small>20 пунктов · 5 опор критического анализа в % · круговая диаграмма + радар · протокол проверки новости</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="Метапознание и стратегии обучения обучение метапознание память учёба конспекты практика" href="./psychology/learning-styles/"><span class="tool-icon" aria-hidden="true">▤</span><span><strong>Метапознание и стратегии обучения</strong><small>20 пунктов · 4 научно-обоснованных контура обучения в % · круговая диаграмма + радар · план освоения навыка</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="Творческий стиль и дивергентное мышление креативность творчество идеи дивергентное мышление инновации" href="./psychology/creativity-divergent/"><span class="tool-icon" aria-hidden="true">✧</span><span><strong>Творческий стиль и дивергентное мышление</strong><small>20 пунктов · 4 контура креативности в % · круговая диаграмма + радар · инкубатор одной идеи</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="Толерантность к неопределённости неопределённость неизвестность тревога планирование адаптация" href="./psychology/uncertainty-tolerance/"><span class="tool-icon" aria-hidden="true">◌</span><span><strong>Толерантность к неопределённости</strong><small>20 пунктов · 4 опоры в неизвестности в % · круговая диаграмма + радар · карта известных и неизвестных</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="Руминация, тревожные циклы и выход в действие руминация тревога навязчивые мысли переживания жвачка" href="./psychology/rumination-worry/"><span class="tool-icon" aria-hidden="true">↺</span><span><strong>Руминация, тревожные циклы и выход в действие</strong><small>20 пунктов · 4 контура мысленной жвачки в % · круговая диаграмма + радар · протокол «Стоп-цикл»</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern energy" data-tags="Цифровая гигиена и дофаминовая нагрузка цифровая гигиена телефон дофамин скроллинг экран fomo соцсети" href="./psychology/digital-wellbeing/"><span class="tool-icon" aria-hidden="true">📱</span><span><strong>Цифровая гигиена и дофаминовая нагрузка</strong><small>20 пунктов · 4 контура цифровой нагрузки в % · круговая диаграмма + радар · протокол офлайн-границ</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern energy" data-tags="Архитектура привычек и автоматизмов привычки дисциплина автоматизмы триггеры система срывы" href="./psychology/habit-architecture/"><span class="tool-icon" aria-hidden="true">⬡</span><span><strong>Архитектура привычек и автоматизмов</strong><small>20 пунктов · 4 опоры устойчивых привычек в % · круговая диаграмма + радар · конструктор петли привычки</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern energy" data-tags="Хронотип и суточные окна продуктивности хронотип энергия жаворонок сова биоритмы продуктивность расписание" href="./psychology/chronotype-energy/"><span class="tool-icon" aria-hidden="true">☀</span><span><strong>Хронотип и суточные окна продуктивности</strong><small>20 пунктов · 4 контура суточной энергии в % · круговая диаграмма + радар · карта дня по биоритму</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern energy" data-tags="Самосострадание vs внутренний критик (К. Нефф) самосострадание самокритик поддержка доброта нефф принятие" href="./psychology/self-compassion/"><span class="tool-icon" aria-hidden="true">♡</span><span><strong>Самосострадание vs внутренний критик (К. Нефф)</strong><small>20 пунктов · 4 опоры самосострадания в % · круговая диаграмма + радар · письмо поддержки себе</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern energy" data-tags="Временная перспектива (Ф. Зимбардо, совр.) временная перспектива зимбардо прошлое настоящее будущее баланс" href="./psychology/time-perspective/"><span class="tool-icon" aria-hidden="true">◷</span><span><strong>Временная перспектива (Ф. Зимбардо, совр.)</strong><small>20 пунктов · 5 ориентаций во времени в % · круговая диаграмма + радар · калибровка горизонта</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern energy" data-tags="Поток и вовлечённость в деятельность поток вовлечённость чиксентмихайи интерес вдохновение процесс" href="./psychology/flow-engagement/"><span class="tool-icon" aria-hidden="true">≈</span><span><strong>Поток и вовлечённость в деятельность</strong><small>20 пунктов · 4 условия состояния потока в % · круговая диаграмма + радар · рецепт входа в поток</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="Ассертивность и уверенная коммуникация ассертивность уверенность границы отказ нет просьба критика" href="./psychology/assertiveness-rights/"><span class="tool-icon" aria-hidden="true">⊜</span><span><strong>Ассертивность и уверенная коммуникация</strong><small>20 пунктов · 4 опоры ассертивности в % · круговая диаграмма + радар · тренажёр спокойного «нет»</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="Психологическая безопасность и доверие в команде психологическая безопасность доверие команда открытость ошибки коллектив" href="./psychology/trust-safety/"><span class="tool-icon" aria-hidden="true">🛡</span><span><strong>Психологическая безопасность и доверие в команде</strong><small>20 пунктов · 4 опоры безопасности в % · круговая диаграмма + радар · шаг укрепления доверия</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="Контуры эмпатии и защита от эмоционального заражения эмпатия сопереживание границы заражение понимание забота" href="./psychology/empathy-contours/"><span class="tool-icon" aria-hidden="true">◑</span><span><strong>Контуры эмпатии и защита от эмоционального заражения</strong><small>20 пунктов · 4 контура эмпатии в % · круговая диаграмма + радар · практика «Моё / Чужое»</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="Социальная батарейка и баланс интро-/экстраверсии социальная батарейка интроверсия экстраверсия общение уединение" href="./psychology/social-energy/"><span class="tool-icon" aria-hidden="true">🔋</span><span><strong>Социальная батарейка и баланс интро-/экстраверсии</strong><small>20 пунктов · 4 режима социальной энергии в % · круговая диаграмма + радар · расписание контактов</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="Устойчивость к манипуляциям и газлайтингу манипуляции газлайтинг давление вина границы защита факты" href="./psychology/manipulation-shield/"><span class="tool-icon" aria-hidden="true">⛨</span><span><strong>Устойчивость к манипуляциям и газлайтингу</strong><small>20 пунктов · 4 опоры психологической защиты в % · круговая диаграмма + радар · протокол проверки фактов</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="Языки заботы, поддержки и признания языки любви забота поддержка близость признание внимание время" href="./psychology/love-care-languages/"><span class="tool-icon" aria-hidden="true">❀</span><span><strong>Языки заботы, поддержки и признания</strong><small>20 пунктов · 5 каналов заботы в % · круговая диаграмма + радар · памятка для близких</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="Переговорный профиль и поиск взаимовыгодных решений переговоры сделки win-win интересы позиция аргументация" href="./psychology/negotiation-style/"><span class="tool-icon" aria-hidden="true">≍</span><span><strong>Переговорный профиль и поиск взаимовыгодных решений</strong><small>20 пунктов · 4 опоры сильных переговоров в % · круговая диаграмма + радар · лист подготовки к переговорам</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern identity" data-tags="Якоря карьеры (Э. Шейн, современная редакция) якоря карьеры шейн карьера профессия автономия управление стабильность" href="./psychology/career-anchors/"><span class="tool-icon" aria-hidden="true">⚓</span><span><strong>Якоря карьеры (Э. Шейн, современная редакция)</strong><small>24 пункта · 6 карьерных якорей в % · круговая диаграмма + 6-осевой радар · фильтр вакансий и проектов</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern identity" data-tags="Современные стили лидерства и влияния лидерство управление стиль влияния команда коучинг визионер" href="./psychology/leadership-styles/"><span class="tool-icon" aria-hidden="true">♛</span><span><strong>Современные стили лидерства и влияния</strong><small>20 пунктов · 5 стилей лидерства в % · круговая диаграмма + 5-осевой радар · выбор стиля под контекст</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern identity" data-tags="Командные роли (в традиции Белбина, совр.) командные роли белбин команда генератор аналитик координатор реализатор" href="./psychology/team-roles/"><span class="tool-icon" aria-hidden="true">⬡</span><span><strong>Командные роли (в традиции Белбина, совр.)</strong><small>24 пункта · 6 современных командных ролей в % · круговая диаграмма + 6-осевой радар · профиль роли</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern identity" data-tags="Самоэффективность и агентность (А. Бандура) самоэффективность агентность бандура уверенность преодоление инициатива" href="./psychology/self-efficacy/"><span class="tool-icon" aria-hidden="true">▲</span><span><strong>Самоэффективность и агентность (А. Бандура)</strong><small>20 пунктов · 4 опоры агентности в % · круговая диаграмма + радар · копилка преодолений</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern identity" data-tags="Осмысленность жизни и горизонт целей смысл жизни цели франкл предназначение вклад горизонт" href="./psychology/meaning-purpose/"><span class="tool-icon" aria-hidden="true">✶</span><span><strong>Осмысленность жизни и горизонт целей</strong><small>20 пунктов · 4 опоры осмысленности в % · круговая диаграмма + радар · карта живых смыслов</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern identity" data-tags="Готовность к переменам и навигация переходов перемены адаптация переходы гибкость трансформация кризис" href="./psychology/change-readiness/"><span class="tool-icon" aria-hidden="true">⤢</span><span><strong>Готовность к переменам и навигация переходов</strong><small>20 пунктов · 4 опоры в переменах в % · круговая диаграмма + радар · карта личного перехода</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern practice" data-tags="Финансовая психология и денежные сценарии финансы деньги денежные сценарии траты тревога накопления бюджет" href="./psychology/financial-psychology/"><span class="tool-icon" aria-hidden="true">◈</span><span><strong>Финансовая психология и денежные сценарии</strong><small>20 пунктов · 4 денежных паттерна в % · круговая диаграмма + радар · личное правило спокойных финансов</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern practice" data-tags="Аудит 5 контуров личных границ границы аудит личные границы время работа цифровые тело эмоции" href="./psychology/boundary-audit/"><span class="tool-icon" aria-hidden="true">▢</span><span><strong>Аудит 5 контуров личных границ</strong><small>20 пунктов · 5 контуров границ в % · круговая диаграмма + 5-осевой радар · план защиты границ</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern practice" data-tags="Внутренние эго-состояния (Родитель / Взрослый / Ребёнок) эго-состояния берн родитель взрослый ребёнок транзактный анализ" href="./psychology/inner-roles-transactional/"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Внутренние эго-состояния (Родитель / Взрослый / Ребёнок)</strong><small>20 пунктов · 5 эго-состояний в % · круговая диаграмма + 5-осевой радар · переключение во Взрослого</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern practice" data-tags="Индекс субъективного благополучия (PERMA+) благополучие счастье perma селигман удовлетворённость баланс жизни" href="./psychology/life-satisfaction/"><span class="tool-icon" aria-hidden="true">☼</span><span><strong>Индекс субъективного благополучия (PERMA+)</strong><small>20 пунктов · 5 опор благополучия в % · круговая диаграмма + 5-осевой радар · план «Маленький плюс»</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="Тест на определение уровня IQ (32 задания + матрицы 3×3) iq интеллект матрицы равен логика числа вербалика секундомер" href="./psychology/iq-test/"><span class="tool-icon" aria-hidden="true">◈</span><span><strong>Тест на определение уровня IQ (32 задания + матрицы 3×3)</strong><small>Визуальные матрицы Равена, числа, вербалика, логика · шкала IQ 70–145 · секундомер · PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern projective identity" data-tags="Тест Сьюзен Деллингер (Психогеометрия + 15 ситуаций) деллингер сьюзен психогеометрия фигуры квадрат треугольник круг зигзаг проективная" href="./psychology/susan-dellinger/"><span class="tool-icon" aria-hidden="true">△</span><span><strong>Тест Сьюзен Деллингер (Психогеометрия)</strong><small>5 геометрических фигур + 15 ситуаций · круговая диаграмма 100% · секундомер · PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="projective practice" data-tags="Проективный тест Роршаха (10 симметричных пятен) роршах пятна проективная ассоциации детерминанты" href="./psychology/rorschach-inkblots/"><span class="tool-icon" aria-hidden="true">❖</span><span><strong>Проективный тест Роршаха (10 симметричных пятен)</strong><small>10 авторских пятен · латентность отклика · детерминанты и локализация (%) · секундомер · PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="projective practice" data-tags="Тематический апперцептивный тест (ТАТ — 8 сцен) тат сцены сюжеты мотивы проективная" href="./psychology/tat-stories/"><span class="tool-icon" aria-hidden="true">▦</span><span><strong>Тематический апперцептивный тест (ТАТ — 8 сцен)</strong><small>8 сюжетных иллюстраций · карта мотивов и исходов (%) · секундомер · PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="projective practice" data-tags="Проективный тест Сонди (выбор симпатий и антипатий) сонди портреты маски симпатии антипатии проективная" href="./psychology/szondi-portraits/"><span class="tool-icon" aria-hidden="true">◐</span><span><strong>Проективный тест Сонди (симпатии и антипатии)</strong><small>4 серии × 8 архетипических образов · 8-факторный баланс (+/−/±) · секундомер · PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="projective practice" data-tags="Метафорические ассоциативные карты (МАК — 24 карты) мак метафорические карты расклад проективная ассоциации" href="./psychology/metaphor-cards/"><span class="tool-icon" aria-hidden="true">✦</span><span><strong>Метафорические ассоциативные карты (МАК — 24 карты)</strong><small>24 художественные SVG-карты + слова-подсказки · 3 расклада в открытую/вслепую · секундомер · PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="projective practice" data-tags="Проективный тест «Кактус» и «Дерево Коха» (холст) кактус дерево коха рисунок холст проективная" href="./psychology/cactus-tree-test/"><span class="tool-icon" aria-hidden="true">✿</span><span><strong>Проективный тест «Кактус» и «Дерево Коха» (Холст)</strong><small>Встроенный холст для рисования + протокол признаков · секундомер · экспорт рисунка и отчёта PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="projective classic" data-tags="Дом, дерево, человек проективная рисунок дом дерево человек" href="./psychology/house-tree-person/?v=2.1"><span class="tool-icon" aria-hidden="true">⌂</span><span><strong>Дом, дерево, человек (проективный протокол)</strong><small>82 признака · первичная интерпретация · Остаток · экспорт</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="projective classic" data-tags="Несуществующее животное проективная рисунок животное" href="./psychology/imaginary-animal/?v=1.0"><span class="tool-icon" aria-hidden="true">✧</span><span><strong>Несуществующее животное</strong><small>30 признаков рисунка · проективный разбор · экспорт</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="projective classic" data-tags="Человек под дождём проективная рисунок дождь стресс" href="./psychology/person-in-rain/?v=1.0"><span class="tool-icon" aria-hidden="true">☂</span><span><strong>Человек под дождём</strong><small>30 признаков ресурса в стрессе · первичная интерпретация</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="projective classic" data-tags="Рисунок семьи проективная рисунок семья отношения" href="./psychology/family-drawing/?v=1.0"><span class="tool-icon" aria-hidden="true">♧</span><span><strong>Рисунок семьи</strong><small>30 признаков семейных ролей и дистанции · проективный протокол</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="projective classic" data-tags="Незаконченные предложения проективная предложения письменная" href="./psychology/sentence-completion/?v=1.0"><span class="tool-icon" aria-hidden="true">…</span><span><strong>Незаконченные предложения</strong><small>24 тематических импульса · письменная проективная рефлексия</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="Кабинет самонаблюдения кабинет профиль архив json остаток" href="./psychology/profile-hub.html"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Кабинет самонаблюдения</strong><small>Единый локальный обзор методик («Модель + Остаток») и JSON-архив.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="Социометрия Морено морено социометрия группа связи социограмма" href="./psychology/moreno-sociometry/"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Социометрия Морено</strong><small>Социоматрица, интерактивная социограмма и сравнение волн.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="Тренажер Югатна — возрастная психология возрастная квест развитие семья" href="./psychology/life-quest/"><span class="tool-icon" aria-hidden="true">✦</span><span><strong>Тренажер Югатна</strong><small>Возрастная психология · 30 уровней · 6 мини-игр и рефлексия.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="Рефлексия гибких навыков гибкие навыки soft skills компетенции" href="./skills/"><span class="tool-icon" aria-hidden="true">◇</span><span><strong>Гибкие навыки</strong><small>Практика навыков и наблюдение за развитием.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="Лаборатория субъективного времени время восприятие хронометрия эксперимент" href="./time-perception/"><span class="tool-icon" aria-hidden="true">◷</span><span><strong>Восприятие времени</strong><small>Исследование субъективной оценки времени.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="Adaptive Skill Trainer тренажёр навыки ситуации возраст" href="./trainer/"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Тренажёр</strong><small>Упражнения для самостоятельной практики.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="Опросник Кеттелла (16PF · 185 п.) кеттелл 16pf личность факторы" href="./cattell/"><span class="tool-icon" aria-hidden="true">▤</span><span><strong>Опросник Кеттелла</strong><small>Инструмент психологического исследования с методическими ограничениями.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="Мотивация по Герчикову (25 п.) герчиков мотивация работа карьера" href="./gerchikov/"><span class="tool-icon" aria-hidden="true">◬</span><span><strong>Мотивация по Герчикову</strong><small>Саморефлексия о трудовой мотивации.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="Психогеометрия Деллингер (расш.) деллингер психогеометрия фигуры" href="./dellinger/"><span class="tool-icon" aria-hidden="true">◇</span><span><strong>Психогеометрия</strong><small>Рефлексия о предпочтениях; не диагностический вывод.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="Цветовой тест + Темперамент Белова цвет темперамент белов предпочтения" href="./color-temperament-test/"><span class="tool-icon" aria-hidden="true">▧</span><span><strong>Цветовые предпочтения</strong><small>Упражнение для исследования предпочтений.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="Колесо оценки кандидата кандидат оценка карьера компетенции собеседование" href="./candidate-wheel/"><span class="tool-icon" aria-hidden="true">◉</span><span><strong>Колесо кандидата</strong><small>Структурирование самооценки и профессиональных целей.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="Активность и здоровье здоровье активность привычки энергия" href="./activity-health/"><span class="tool-icon" aria-hidden="true">⌁</span><span><strong>Здоровье и активность</strong><small>Наблюдение за собственными привычками и активностью.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic" data-tags="Трудовая деятельность и отношения работа коллектив отношения карьера" href="./work-relations/"><span class="tool-icon" aria-hidden="true">↔</span><span><strong>Рабочие отношения</strong><small>Инструмент исследования профессионального взаимодействия.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="practice" data-tags="батареи маршруты пакеты комплекс план pdf 6 маршрутов" href="./psychology/batteries.html"><span class="tool-icon" aria-hidden="true">🧭</span><span><strong>Батареи и маршруты методик (6 пакетов)</strong><small>Готовые подборки из 4–5 связанных тестов с автопрогрессом и общим PDF-отчётом.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="шульте горбов таблицы внимание скорость секундомер мс" href="./psychology/schulte-tables/"><span class="tool-icon" aria-hidden="true">▦</span><span><strong>Таблицы Шульте и Горбова-Шульте (мс)</strong><small>5×5 классика + красно-чёрная таблица · расчёт ЭР, ВР и ПУ с миллисекундным секундомером.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="струп stroop интерференция когнитивный контроль внимание мс" href="./psychology/stroop-test/"><span class="tool-icon" aria-hidden="true">◐</span><span><strong>Тест Струпа (интерференция, мс)</strong><small>3 этапа: нейтральные, конгруэнтные и конфликтные слова · индекс интерференции в мс.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="n-back nback нбэк рабочая память внимание dual d-prime" href="./psychology/n-back/"><span class="tool-icon" aria-hidden="true">⊞</span><span><strong>Тест N-back (рабочая память · Dual)</strong><small>1-back / 2-back / 3-back (позиция 3×3 или Dual позиция+буква) · индекс d-prime и RT.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="projective practice" data-tags="розенцвейг фрустрация проективная сцены gcr конфликт" href="./psychology/rosenzweig-frustration/"><span class="tool-icon" aria-hidden="true">💬</span><span><strong>Фрустрационный тест Розенцвейга (12 сцен)</strong><small>12 иллюстрированных SVG-ситуаций · матрица E/I/M × OD/ED/NP и индекс адаптации GCR.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="projective practice" data-tags="лурия пиктограмма проективная рисунок холст память ассоциации" href="./psychology/luria-pictogram/"><span class="tool-icon" aria-hidden="true">✎</span><span><strong>Пиктограмма А. Р. Лурии (холст + память)</strong><small>Рисование символов для 12 понятий и фаза воспроизведения · опосредованная память в %.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern energy" data-tags="скрининг gad phq pss тревога настроение депрессия стресс" href="./psychology/anxiety-mood-screening/"><span class="tool-icon" aria-hidden="true">♡</span><span><strong>Скрининг тревоги, настроения и стресса (GAD/PHQ/PSS)</strong><small>24 пункта за 2 недели · 3 шкалы в % · круговая диаграмма + радар · не диагноз.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="eq эмоциональный интеллект гоулман майер саловей эмпатия саморегуляция" href="./psychology/eq-intelligence/"><span class="tool-icon" aria-hidden="true">✦</span><span><strong>Эмоциональный интеллект (EQ · 5 компетенций)</strong><small>25 ситуаций · осознание, саморегуляция, мотивация, эмпатия и социальные навыки в %.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern identity" data-tags="янг схемы схематерапия домены убеждения здоровый взрослый" href="./psychology/young-schemas/"><span class="tool-icon" aria-hidden="true">❖</span><span><strong>Профиль ранних схем (Дж. Янг · 5 доменов)</strong><small>25 пунктов · 5 доменов схема-терапии в % + карточка Здорового Взрослого · не диагноз.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="лири октант межличностный доминирование дружелюбие стили общения" href="./psychology/leary-interpersonal/"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Межличностный октант (Т. Лири · 8 стилей)</strong><small>32 пункта · 8 октантов общения в % на круговой и радарной диаграмме + PNG/PDF.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern energy" data-tags="зависимость зависимости аддикции привычки алкоголь никотин курение кофе чай сахар сладкое мясо фастфуд соцсети игры секс порно шопинг трудоголизм" href="./psychology/addictions-habits/"><span class="tool-icon" aria-hidden="true">◉</span><span><strong>Карта зависимостей и привычек (24 фактора)</strong><small>Алкоголь, никотин, кофе, чай, сахар, мясо, соцсети, игры, секс и др. · 9 градаций частоты + тяга + PNG/PDF.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic identity" data-tags="Мотивация по Герчикову (30 п.) герчиков мотивация колесо работа" href="./psychology/motivation-wheel/"><span class="tool-icon" aria-hidden="true">◔</span><span><strong>Мотивация по Герчикову (30 п.)</strong><small>Колесо трудовой мотивации: 5 типов по методике В. И. Герчикова.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic identity" data-tags="Формула темперамента Белова белов темперамент формула" href="./psychology/belov-temperament/"><span class="tool-icon" aria-hidden="true">◩</span><span><strong>Формула темперамента Белова (классика)</strong><small>Классический расчёт формулы темперамента по методике А. Белова.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic identity" data-tags="Психогеометрия (компактная) психогеометрия фигуры деллингер" href="./psychology/psychogeometry/"><span class="tool-icon" aria-hidden="true">◇</span><span><strong>Психогеометрия (компактная)</strong><small>Быстрая версия психогеометрического профиля по 5 фигурам Деллингер.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic identity" data-tags="Цветовой тест Люшера люшер цвет предпочтения" href="./psychology/luscher-color/?v=2.3&mode=6"><span class="tool-icon" aria-hidden="true">▧</span><span><strong>Цветовой тест Люшера</strong><small>Выбор цветовых предпочтений и проективный анализ эмоционального тонуса.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic mind" data-tags="IQ Lab — тест мышления iq мышление логика задачи тренажёр" href="./psychology/iq-lab/"><span class="tool-icon" aria-hidden="true">∑</span><span><strong>IQ Lab — тест мышления</strong><small>Логические задачи, последовательности и тренировка аналитического мышления.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic practice" data-tags="Диалог с собой 2.0 — коучинг коучинг вопросы саморефлексия диалог" href="./psychology/coaching/"><span class="tool-icon" aria-hidden="true">✎</span><span><strong>Диалог с собой 2.0 — коучинг</strong><small>242 коучинговых вопроса для спокойного самостоятельного разбора задач.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="classic practice" data-tags="Письменная рефлексия рефлексия дневник письменные вопросы" href="./psychology/therapy-reflection/?v=7.1"><span class="tool-icon" aria-hidden="true">▤</span><span><strong>Письменная рефлексия</strong><small>36 тем и 441 вопрос для дневниковой саморефлексии и проработки ситуаций.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels" data-tags="Основное колесо баланса колесо баланса сферы жизни цели история" href="./wheel/"><span class="tool-icon" aria-hidden="true">◉</span><span><strong>Основное колесо баланса</strong><small>Оценка 9 сфер жизни с целями, историей изменений и экспортом PNG/PDF.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels" data-tags="Личный кабинет колёс колёса кабинет сводка история экспорт" href="./wheel/cabinet.html"><span class="tool-icon" aria-hidden="true">◐</span><span><strong>Личный кабинет колёс баланса</strong><small>Сводка всех заполненных колёс, история, сравнение и общий экспорт PDF.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels" data-tags="Конструктор своего колеса конструктор своё колесо лучи каталог" href="./wheel/custom/"><span class="tool-icon" aria-hidden="true">✦</span><span><strong>Конструктор своего колеса</strong><small>Соберите индивидуальное колесо баланса со своими лучами и шкалами.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels energy" data-tags="Колесо: Здоровье колесо здоровье сон питание энергия тело" href="./wheel/health/"><span class="tool-icon" aria-hidden="true">⌁</span><span><strong>Колесо: Здоровье</strong><small>Сон, питание, движение, энергия и телесное самочувствие по лучам.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels identity" data-tags="Колесо: Работа и карьера колесо работа карьера нагрузка коллеги" href="./wheel/work/"><span class="tool-icon" aria-hidden="true">◈</span><span><strong>Колесо: Работа и карьера</strong><small>Нагрузка, смысл, рост, коллеги и профессиональный баланс.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels practice" data-tags="Колесо: Финансы колесо финансы доход расходы устойчивость" href="./wheel/finance/"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Колесо: Финансы</strong><small>Доходы, расходы, подушка безопасности и финансовая устойчивость.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels relations" data-tags="Колесо: Отношения и семья колесо отношения семья близость партнёр" href="./wheel/relationships/"><span class="tool-icon" aria-hidden="true">⇄</span><span><strong>Колесо: Отношения и семья</strong><small>Близость, доверие, поддержка, границы и совместное время.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels relations" data-tags="Колесо: Друзья и общение колесо друзья общение социальная жизнь" href="./wheel/social/"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Колесо: Друзья и общение</strong><small>Круг общения, социальная опора, клубы и качество контактов.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels identity" data-tags="Колесо: Личное развитие колесо развитие обучение навыки рост" href="./wheel/development/"><span class="tool-icon" aria-hidden="true">✦</span><span><strong>Колесо: Личное развитие</strong><small>Обучение, навыки, книги, менторство и горизонт роста.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels energy" data-tags="Колесо: Отдых и восстановление колесо отдых восстановление досуг пауза" href="./wheel/rest/"><span class="tool-icon" aria-hidden="true">☾</span><span><strong>Колесо: Отдых и восстановление</strong><small>Паузы, досуг, переключение, отпуск и восполнение ресурса.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels identity" data-tags="Колесо: Творчество и самореализация колесо творчество самовыражение идеи" href="./wheel/creativity/"><span class="tool-icon" aria-hidden="true">✧</span><span><strong>Колесо: Творчество и самореализация</strong><small>Идеи, проекты, самовыражение и творческий поток.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels mind" data-tags="Колесо: Самоосознание и рефлексия колесо самоосознание рефлексия ценности" href="./wheel/self_awareness/"><span class="tool-icon" aria-hidden="true">◐</span><span><strong>Колесо: Самоосознание и рефлексия</strong><small>Ценности, внутренние опоры, внимание к состояниям и честность с собой.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels energy" data-tags="Колесо привычек и зависимостей колесо привычки зависимости частота контроль" href="./wheel/dependencies/"><span class="tool-icon" aria-hidden="true">⛨</span><span><strong>Колесо привычек и зависимостей</strong><small>Спокойная фиксация частоты привычек, контроля и точек замены.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels identity" data-tags="Колесо добродетелей (этика и VIA) колесо добродетели этика сократ аристотель via" href="./wheel/virtues/"><span class="tool-icon" aria-hidden="true">⚖</span><span><strong>Колесо добродетелей (этика и VIA)</strong><small>Оценка поступков и качеств через 5 философских моделей и VIA.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels practice" data-tags="Гибкие навыки детей (6–16 лет) колесо дети гибкие навыки soft skills развитие" href="./wheel/soft-skills/"><span class="tool-icon" aria-hidden="true">◇</span><span><strong>Гибкие навыки детей (6–16 лет)</strong><small>Возрастные колёса развития soft skills для детей и подростков.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels mind" data-tags="Колесо страхов колесо страхи тревога выбор опора" href="./wheel/fear/"><span class="tool-icon" aria-hidden="true">⟐</span><span><strong>Колесо страхов</strong><small>Карта тревог, страхов, зоны выбора и внутренних опор.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels relations" data-tags="Колесо сексуальности колесо сексуальность близость взаимность границы" href="./wheel/sexuality/"><span class="tool-icon" aria-hidden="true">♡</span><span><strong>Колесо сексуальности</strong><small>Близость, взаимность, телесный комфорт, согласие и личные границы.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="wheels practice" data-tags="Колесо деструктивности колесо деструктивность импульсы реакции самонаблюдение" href="./wheel/destructiveness/"><span class="tool-icon" aria-hidden="true">⚡</span><span><strong>Колесо деструктивности</strong><small>Самонаблюдение импульсов, резких реакций и точек экологичной разрядки.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="practice" data-tags="QA-проверка публикации qa проверка тесты статус" href="./psychology/qa.html"><span class="tool-icon" aria-hidden="true">✓</span><span><strong>QA-проверка публикации</strong><small>Самопроверка доступности и целостности всех страниц платформы.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="mini" data-tags="Мировые часы (часовые пояса) мировые часы время часовые пояса встречи" href="./mini-apps/world-clock/"><span class="tool-icon" aria-hidden="true">◷</span><span><strong>Мировые часы</strong><small>Сопоставление часовых поясов.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="mini" data-tags="Песочные часы (таймер) песочные часы интервальный таймер фокус" href="./mini-apps/sand-clock/"><span class="tool-icon" aria-hidden="true">⌛</span><span><strong>Песочные часы</strong><small>Интервальный таймер.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="mini" data-tags="Таймер упражнений таймер упражнений интервалы спорт цели" href="./mini-apps/exercise-timer/"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Таймер упражнений</strong><small>Цели, интервалы, журнал упражнений.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="mini" data-tags="Возраст и стаж (калькулятор) возраст стаж календарный калькулятор работа" href="./mini-apps/age-tenure/"><span class="tool-icon" aria-hidden="true">▤</span><span><strong>Возраст и стаж</strong><small>Календарный калькулятор трудовых периодов.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="mini" data-tags="Квадрат Пифагора квадрат пифагора нумерология дата рождения" href="./mini-apps/pythagoras/"><span class="tool-icon" aria-hidden="true">▦</span><span><strong>Квадрат Пифагора</strong><small>Развлекательный инструмент, не научная диагностика.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="mini" data-tags="Натальная карта натальная карта астрология планеты" href="./mini-apps/natal-chart/"><span class="tool-icon" aria-hidden="true">✧</span><span><strong>Натальная карта</strong><small>Астрологический инструмент, не научная диагностика.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="mini" data-tags="Время и звонки · CRM время звонки crm клиенты расписание" href="./mini-apps/client-desk/"><span class="tool-icon" aria-hidden="true">◷</span><span><strong>Время и звонки · CRM</strong><small>Организация звонков и рабочего времени.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="mini" data-tags="Конструктор сообщений · CRM конструктор сообщений crm шаблоны возражения" href="./mini-apps/message-builder/"><span class="tool-icon" aria-hidden="true">✎</span><span><strong>Конструктор сообщений · CRM</strong><small>Модульные сообщения, шаблоны и отработка возражений.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="practice" data-tags="Исследования (9 потоков) исследования потоки сознание" href="./research/"><span class="tool-icon" aria-hidden="true">⌕</span><span><strong>Исследования</strong><small>Каталог исследовательских материалов.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+  </div>
+  <div id="homeEmpty" class="empty-box" hidden>
+    <p style="margin:0 0 12px;color:var(--text)">По запросу <strong id="homeEmptyQ"></strong> ничего не найдено.</p>
+    <button id="homeEmptyReset" class="button primary" type="button">Показать все методики</button>
+  </div>
 </section>
-<section class="panel"><h2>Что означает «синтез»</h2><p>Система не смешивает календарные традиции в один недифференцированный счётчик. Она хранит их как отдельные слои, связанные правилами преобразования. Каждый результат зависит от входной даты, календарного алгоритма и выбранной корреляции.</p>
-<p class="small muted"><strong>OBSERVED:</strong> введённая дата и параметр корреляции. <strong>DERIVED:</strong> значения, вычисленные алгоритмом. <strong>RESIDUAL:</strong> исторические споры, локальные традиции и временные модели, которых пока нет в прототипе.</p></section>
-<footer><p><strong>YUGATNeoTIME</strong> · прототип 0.1</p><p>Не является астрологическим прогнозом и не утверждает причинной связи между календарными циклами и событиями.</p><p><a href="https://github.com/Yugatn/YUGATNeoTIME">Репозиторий на GitHub</a> · <a href="./README.md">Документация</a></p></footer>
+
+<details id="ambivalent-solipsism" class="philosophy-spoiler">
+  <summary>
+    <span>
+      Амбивалентный Солипсизм — философия Югатна, законы и источники
+      <span class="sp-sub">Нажмите, чтобы развернуть вводный обзор философии, 5 законов, практику и ссылки на канон</span>
+    </span>
+    <span class="sp-arrow" aria-hidden="true">▾</span>
+  </summary>
+  <div class="spoiler-body">
+    <div class="hero"><div><div class="eyebrow">Авторская философская система · Югатн</div><h1>Амбивалентный<br>Солипсизм</h1><p class="lead">Философия субъективного восприятия, признания Другого и взаимосвязанного развития. От исследования сознания — к осознанному взаимодействию с человеком и миром.</p><div class="actions"><a class="button primary" href="#laws">Изучить законы</a><a class="button" href="#tools">Открыть психологические инструменты</a></div></div><aside class="hero-note"><div class="kicker">Исходная точка</div><blockquote>«Я воспринимаю, значит существую».</blockquote><p>Моё переживание доступно мне непосредственно. Переживание другого субъекта — не в полной мере. Однако ограниченность моего знания не означает отсутствия Другого.</p><div class="formula">Другой — реален.</div></aside></div>
+    <section id="concept"><div class="kicker">01 / Философия</div><h2>Что такое Амбивалентный Солипсизм?</h2><div class="intro"><p>Амбивалентный Солипсизм — авторская философская и методологическая система Югатна, исследующая субъективность восприятия при одновременном признании реальности других субъектов. Каждый человек воспринимает мир из собственной перспективы, опираясь на возможности тела, память, внимание и приобретённый опыт. Поэтому его представления о мире не исчерпывают сам мир.</p><p>Из этого ограничения следует не отрицание других людей, а необходимость уважать их субъектность. Человек может быть объектом моего восприятия и одновременно оставаться субъектом собственного опыта, который я не способен полностью воспроизвести. Признание этой двойственности создаёт основу для диалога и взаимного развития.</p></div><div class="grid">
+<article class="card"><h3>Субъект, личность, тело</h3><p>Субъект — носитель первого лица, опыта и выбора. Личность изменяется по мере накопления памяти и опыта. Тело в авторской философии рассматривается как транспорт субъекта, через который он воспринимает и действует. Это философская модель, а не доказательство независимого существования сознания.</p></article>
+<article class="card"><h3>Реальность = Модель + Остаток</h3><p>Любая модель охватывает только доступную часть реальности. Остаток — неизвестное, неразрешённое или не описанное текущей моделью. Незнание не доказывает отсутствия. Формула выражает принцип познания, а не физическое уравнение.</p></article>
+<article class="card"><h3>Сознание как интерфейс</h3><p>Сознание можно философски представить как интерфейс, через который субъект взаимодействует с доступной ему реальностью. Восприятие, память и интерпретация формируют картину мира, но не дают полного знания о вещах самих по себе.</p></article>
+<article class="card"><h3>Социальная суперпозиция</h3><p>Один субъект одновременно занимает разные позиции в моделях других: близкий, коллега, гражданин, незнакомец. Ни одна роль не исчерпывает его индивидуальность. Это социально-философское понятие, а не утверждение о квантовом механизме.</p></article>
+<article class="card"><h3>Матрица девяти потоков</h3><p>Авторская исследовательская модель, рассматривающая субъективную картину мира как синтез девяти потоков информации. Она предлагает направление исследования восприятия, а не установленную классификацию всех сенсорных систем.</p><a href="./research/nine-streams/">Исследовательский раздел →</a></article>
+<article class="card"><h3>Нейрокоммунизм</h3><p>Социальная проекция философии: общество рассматривается по аналогии с взаимосвязанной нервной системой. Благополучие и развитие отдельных людей зависят от качества общей инфраструктуры, отношений и возможностей других. Аналогия не означает буквального объединения нервных систем.</p></article></div></section>
+<section id="laws"><div class="kicker">02 / Этика и развитие</div><h2>Законы Амбивалентного Солипсизма</h2><p class="intro">Авторские философские принципы задают ориентиры для поведения, анализа взаимодействий и устройства систем. Они не представлены как универсальные экспериментально установленные законы природы.</p>
+<article class="law"><div class="num">01</div><div><h3>Закон развития</h3><blockquote>«Можно лишь то, что не вредит здоровью и развитию других. Это относится и к законам, и к гражданам».</blockquote><p>Свобода одного субъекта не должна становиться основанием для разрушения возможностей другого. Закон ограничивает не только отдельного человека, но и институты, технологии и правила. Развитие включает здоровье, автономию, обучение, творчество и возможность изменять собственную жизнь. Принцип не даёт права принуждать человека к чужому представлению о его развитии.</p><div class="example"><b>Практика:</b> перед действием спросите, кому оно приносит пользу, какие риски создаёт, можно ли уменьшить вред и сохранить свободу выбора.</div></div></article>
+<article class="law"><div class="num">02</div><div><h3>Закон маленького плюса</h3><p>Малое положительное изменение, повторяясь во времени или распространяясь среди множества людей, может создавать значимый совокупный эффект. Ценность действия определяется не только размером немедленного результата, но и его вкладом в дальнейшее развитие. Важно учитывать реальные последствия, доступность и отсутствие скрытого вреда.</p><div class="example"><b>Практика:</b> один конструктивный вопрос, десять минут обучения или небольшое улучшение доступности инструмента способны стать частью устойчивого процесса.</div></div></article>
+<article class="law"><div class="num">03</div><div><h3>Закон маленького минуса</h3><p>Небольшие отрицательные воздействия, которые по отдельности кажутся незначительными, при повторении могут накапливаться и препятствовать развитию. Это вводное изложение принципа: совокупные последствия зависят от частоты, контекста, восстановления и характера воздействия.</p><div class="example"><b>Практика:</b> замечайте повторяющиеся формы обесценивания, нарушения границ или перегрузки; оценивайте их влияние во времени, не сводя человека к одной ошибке.</div></div></article>
+<article class="law"><div class="num">04</div><div><h3>Закон сохранения чувства реальности</h3><p>Когда привычная картина мира субъекта подвергается сомнению, он может воспринять это как угрозу собственному статус-кво и начать сомневаться в адекватности собеседника. Встречная реакция иногда создаёт замкнутый круг взаимного недоверия. Это возможная динамика, а не неизбежное поведение каждого человека; сравнение с законом сохранения энергии является философской аналогией.</p><div class="example"><b>Практика:</b> отделяйте критику убеждения от оценки личности. Уточняйте данные, допускайте альтернативы и сохраняйте возможность пересмотра собственной позиции.</div></div></article>
+<article class="law" id="system-stability"><div class="num">05</div><div><h3>Закон устойчивости системы</h3><blockquote>«Система, заботящаяся о своих частях, укрепляет себя; система, угнетающая свои части, разрушает собственную основу.»</blockquote><details><summary>Полная авторская формулировка</summary><p style="margin-top:12px">«Если система систематически угнетает, повреждает или лишает условий развития часть собственных элементов, она ослабляет собственную устойчивость, стагнирует и может разрушиться. Если система заботится обо всех своих элементах и создаёт условия для их здоровья, субъектности, развития и взаимовыгодного взаимодействия, система укрепляется, адаптируется, развивается и продолжает существовать.»</p></details><p>Система существует не только благодаря отдельным элементам, но и благодаря связям между ними. Если организация, общество или государство систематически ухудшает здоровье, ограничивает самостоятельность и лишает возможностей развития часть своих участников, последствия могут распространяться на всю систему: снижать доверие, качество взаимодействий и способность к восстановлению.</p><p>Напротив, поддержка здоровья, образования, автономии, взаимовыгодного сотрудничества и обратной связи создаёт условия для долгосрочной устойчивости. Забота не означает одинаковость, отсутствие ответственности или удовлетворение всех желаний. Устойчивость развития отличается от простого сохранения существующего порядка: система должна уметь учиться, исправлять ошибки и адаптироваться, не уничтожая субъектность своих участников.</p><div class="grid" aria-label="Два возможных цикла системных изменений"><div class="card"><h3>Цикл развития</h3><p>Поддержка → здоровье и возможности → участие → полезное взаимодействие → укрепление системы.</p></div><div class="card"><h3>Цикл разрушения</h3><p>Угнетение → ухудшение состояния → снижение способности участвовать → ослабление связей → новые потери.</p></div></div><p style="margin-top:16px">Закон устойчивости системы объединяет Закон развития, законы маленького плюса и маленького минуса и идею взаимозависимости благополучия субъектов. Это авторский философский принцип, а не доказанная универсальная закономерность: конкретные причинные связи необходимо проверять с учётом контекста.</p><div class="example"><b>Практика:</b> предприятие может временно увеличить прибыль за счёт перегрузки сотрудников, но ухудшение здоровья, текучесть и потеря компетенций способны ослабить его в долгосрочной перспективе. При анализе семьи, команды или государства задайте вопросы: кто получает пользу, кто несёт издержки, сохраняются ли здоровье и возможности развития, как система реагирует на критику и исправляет ошибки?</div><p style="margin-top:14px"><a href="https://github.com/Yugatn/ambivalent-solipsism/blob/main/META/LAW_SYSTEM_STABILITY_SYNTHESIS.md">Подробнее: Закон устойчивости системы — авторский материал →</a></p></div></article>
+<p class="notice">Системная устойчивость, право на выход, уважение индивидуальности и открытость пересмотру связывают эти принципы: развитие не должно превращаться в тотальный контроль или требование согласия с философией.</p></section>
+<section id="practice"><div class="kicker">03 / Применение</div><h2>От философии к психологической практике</h2><div class="intro"><p>PSY-TOOLS — пространство цифровых инструментов, позволяющих исследовать собственные состояния, привычки, навыки и способы мышления. Результат упражнения — ограниченная модель, а не окончательное описание личности или ценности субъекта.</p><p>Используйте инструменты добровольно, сравнивайте результаты в контексте, формулируйте небольшие шаги развития. При работе с психологическими кейсами сначала записывайте на бумаге факты, гипотезы и собственное решение, затем изучайте обратную связь и корректируйте рассуждение. Не вносите идентифицирующие сведения реальных клиентов в учебные задания.</p></div><div class="notice">Саморефлексия, учебные тренажёры и опросники не заменяют профессиональную диагностику, медицинскую помощь, психологическое образование или супервизию. Практические гипотезы требуют самостоятельной проверки; согласие с философией не является условием использования инструментов.</div></section>
+    <section id="sources"><div class="kicker">05 / Читать дальше</div><h2>Источники и развитие концепции</h2><p>Изложение на этой странице — вводный обзор, а не замена трактату. Подробные формулировки и рабочие материалы доступны в основном репозитории автора.</p><div class="source"><p><a href="https://github.com/Yugatn/ambivalent-solipsism">Амбивалентный Солипсизм — основной репозиторий</a> · <a href="https://github.com/Yugatn/ambivalent-solipsism/blob/main/GLOSSARY.md">Глоссарий</a> · <a href="https://github.com/Yugatn/ambivalent-solipsism/blob/main/BOOK/06_LAW_OF_DEVELOPMENT.md">Закон развития</a> · <a href="https://github.com/Yugatn/ambivalent-solipsism/blob/main/BOOK/65_LAW_OF_CONSERVATION_OF_THE_FEELING_OF_REALITY.md">Закон сохранения чувства реальности</a> · <a href="https://github.com/Yugatn/ambivalent-solipsism/blob/main/development-law/small-plus.html">Материал о маленьком плюсе</a> · <a href="https://github.com/Yugatn/ambivalent-solipsism/blob/main/META/LAW_SYSTEM_STABILITY_SYNTHESIS.md">Закон устойчивости системы</a></p></div><div class="actions"><a class="button" href="https://ambisolipsizm.blogspot.com/">Блог Амбивалентного Солипсизма</a><a class="button" href="https://github.com/Yugatn/psy-tools">Исходный код PSY-TOOLS</a></div></section>
+  </div>
+</details>
 </main>
-<script src="./src/calendar-engine.js"></script><script>
-(function(){const $=id=>document.getElementById(id);const now=new Date();$('gregorian').value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
-// A milestone link passes only an ISO date; the calendar validates it before use.
-try{const selected=new URLSearchParams(window.location.search).get('date');if(selected&&/^\d{4}-\d{2}-\d{2}$/.test(selected)){MayaTime.gregorianToJdn(selected);$('gregorian').value=selected;}}catch(error){/* Malformed links retain today's date. */}
-let artScenarioData=null;
-async function loadArtScenarioModel(){
- try{
-  const response=await fetch('data/art-idea-scenarios.json');
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  artScenarioData=await response.json();
-  renderArtScenarios();
- }catch(error){$('art-scenario-status').textContent='Сценарная модель недоступна: '+error.message;}
-}
-function renderArtScenarios(){
- if(!artScenarioData)return;
- const access=$('art-access').value,support=$('art-support').value,controversy=$('art-controversy').value,evidence=$('art-evidence').value;
- const selected=[];
- if(access!=='low')selected.push('continuation');
- if(support==='high')selected.push('institutional');
- if(controversy==='high')selected.push('controversy');
- if(evidence==='low')selected.push('uncertainty');
- if(!selected.length)selected.push('uncertainty');
- const results=$('art-scenario-results');results.replaceChildren();
- artScenarioData.scenarios.filter(item=>selected.includes(item.id)).forEach(item=>{
-  const card=document.createElement('article');card.style.cssText='border:1px solid var(--line);border-radius:12px;padding:12px';
-  const title=document.createElement('h3');title.style.cssText='font-size:1rem;margin:0 0 8px';title.textContent=item.title;card.appendChild(title);
-  const desc=document.createElement('p');desc.textContent=item.description;card.appendChild(desc);
-  const meta=document.createElement('p');meta.className='small muted';meta.textContent=item.confidence;card.appendChild(meta);
-  results.appendChild(card);
- });
- $('art-scenario-status').textContent='Активно сценариев: '+selected.length+'. Набор изменён по условным правилам, вероятности не рассчитываются.';
-}
-function bindArtScenarioModel(){
- ['art-access','art-support','art-controversy','art-evidence'].forEach(id=>$(id).addEventListener('change',renderArtScenarios));
-}
-let philosophyData=null;
-let philosophyFilter='all';
-async function loadPhilosophicalContinuity(){
- try{
-  const response=await fetch('data/philosophical-continuity.json');
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  philosophyData=await response.json();
-  if(!Array.isArray(philosophyData.nodes)||!Array.isArray(philosophyData.edges))throw new Error('Некорректный формат данных');
-  renderPhilosophicalContinuity();
- }catch(error){$('philosophy-status').textContent='Не удалось загрузить философскую линию: '+error.message+'. Откройте через GitHub Pages или локальный веб-сервер.';}
-}
-function renderPhilosophicalContinuity(){
- if(!philosophyData)return;
- const nodes=philosophyData.nodes.filter(n=>philosophyFilter==='all'||(philosophyFilter==='ancient'?n.yearEnd<0:philosophyFilter==='modern'?n.yearEnd>=0:n.kind==='unverified-hypothesis'));
- const ids=new Set(nodes.map(n=>n.id));
- const timeline=$('philosophy-timeline');timeline.replaceChildren();
- nodes.forEach(n=>{
-  const card=document.createElement('article');card.style.cssText='border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:minmax(110px, .65fr) minmax(0,3fr);gap:12px';
-  const date=document.createElement('div');date.className='small muted';date.textContent=n.era;card.appendChild(date);
-  const body=document.createElement('div');
-  const title=document.createElement('h3');title.style.cssText='margin:0 0 7px;font-size:1rem';title.textContent=n.title;body.appendChild(title);
-  const kind=document.createElement('p');kind.className='small muted';kind.textContent='Тип записи: '+n.kind+(n.kind==='unverified-hypothesis'?' · ГИПОТЕЗА, НЕ УСТАНОВЛЕННЫЙ ФАКТ':'');body.appendChild(kind);
-  const desc=document.createElement('p');desc.textContent=n.description;body.appendChild(desc);
-  const question=document.createElement('p');question.className='small';question.textContent='Вопрос для исследования: '+n.question;body.appendChild(question);
-  const link=document.createElement('a');link.href=n.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Источник: '+n.sourceTitle;body.appendChild(link);
-  card.appendChild(body);timeline.appendChild(card);
- });
- const edges=philosophyData.edges.filter(e=>ids.has(e.from)&&ids.has(e.to));
- const box=$('philosophy-edges');box.replaceChildren();
- edges.forEach(e=>{
-  const card=document.createElement('article');card.style.cssText='border:1px solid var(--line);border-radius:10px;padding:11px';
-  const status=document.createElement('div');status.className='small muted';status.textContent=e.type+' · '+e.status;card.appendChild(status);
-  const title=document.createElement('h4');title.style.cssText='margin:6px 0;font-size:.95rem';title.textContent=e.label;card.appendChild(title);
-  const desc=document.createElement('p');desc.className='small';desc.textContent=e.description;card.appendChild(desc);
-  const evidence=document.createElement('p');evidence.className='small muted';evidence.textContent='Основание: '+e.evidence;card.appendChild(evidence);
-  const link=document.createElement('a');link.href=e.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Источник: '+e.sourceTitle;card.appendChild(link);box.appendChild(card);
- });
- $('philosophy-status').textContent='Показано '+nodes.length+' узлов и '+edges.length+' отношений. Возможное чтение Лениным Платона оставлено неподтверждённым вопросом, а не историческим фактом.';
-}
-function bindPhilosophicalContinuity(){
- $('philosophy-all').addEventListener('click',()=>{philosophyFilter='all';renderPhilosophicalContinuity();});
- $('philosophy-ancient').addEventListener('click',()=>{philosophyFilter='ancient';renderPhilosophicalContinuity();});
- $('philosophy-modern').addEventListener('click',()=>{philosophyFilter='modern';renderPhilosophicalContinuity();});
- $('philosophy-unverified').addEventListener('click',()=>{philosophyFilter='unverified';renderPhilosophicalContinuity();});
-}
-let culturalTraces=[];
-let culturalRelations=[];
-let cultureNodes=[];
-async function loadCulturalTraces(){
- try{
-  const response=await fetch('data/cultural-traces.json');
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const data=await response.json();
-  if(!Array.isArray(data.traces))throw new Error('Некорректный формат культурных следов');
-  culturalTraces=data.traces;
-  const relationsResponse=await fetch('data/cultural-relations.json');
-  if(relationsResponse.ok){const relationsData=await relationsResponse.json();culturalRelations=Array.isArray(relationsData.edges)?relationsData.edges:[];}
-  renderCulturalTraces();
- }catch(error){$('culture-status').textContent='Культурный набор пока недоступен: '+error.message+'. Откройте через GitHub Pages или локальный веб-сервер.';}
-}
-function renderCulturalTraces(){
- const query=$('culture-query').value.trim().toLocaleLowerCase(),kind=$('culture-kind').value;
- const visible=culturalTraces.filter(t=>(!kind||t.kind===kind)&&(!query||[t.title,t.period,t.origin,t.focus,t.medium,t.mechanism,...t.audiences,...t.tags].join(' ').toLocaleLowerCase().includes(query)));
- $('culture-status').textContent='Показано '+visible.length+' из '+culturalTraces.length+' демонстрационных культурных следов. Связи требуют проверки по источникам и истории рецепции.';
- const cards=$('culture-cards');cards.replaceChildren();
- visible.forEach(t=>{
-  const card=document.createElement('article');card.style.cssText='border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0';
-  const meta=document.createElement('div');meta.className='small muted';meta.textContent=t.period+' · '+t.origin;card.appendChild(meta);
-  const title=document.createElement('h3');title.style.cssText='font-size:1rem;margin:7px 0';title.textContent=t.title;card.appendChild(title);
-  const focus=document.createElement('p');focus.className='small';focus.textContent='Тема / регион: '+t.focus;card.appendChild(focus);
-  const medium=document.createElement('p');medium.className='small muted';medium.textContent='Канал передачи: '+t.medium;card.appendChild(medium);
-  const mechanism=document.createElement('p');mechanism.textContent=t.mechanism;card.appendChild(mechanism);
-  const audience=document.createElement('p');audience.className='small';audience.textContent='Возможная аудитория: '+t.audiences.join(', ');card.appendChild(audience);
-  const tags=document.createElement('p');tags.className='small muted';tags.textContent='Метки: '+t.tags.join(' · ');card.appendChild(tags);
-  const link=document.createElement('a');link.href=t.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Источник: '+t.sourceTitle;card.appendChild(link);
-  const confidence=document.createElement('p');confidence.className='small muted';confidence.style.marginBottom='0';confidence.textContent='Статус: '+t.kind+' · '+t.confidence;card.appendChild(confidence);
-  cards.appendChild(card);
- });
- drawCultureMap(visible);renderCulturalRelations(visible);
-}
-function renderCulturalRelations(items){
- const box=$('culture-relations');if(!box)return;box.replaceChildren();
- const ids=new Set(items.map(t=>t.id));
- const edges=culturalRelations.filter(e=>ids.has(e.from)&&ids.has(e.to));
- if(!edges.length){const empty=document.createElement('p');empty.className='small muted';empty.textContent='Для текущего фильтра нет описанных связей. Отсутствие ребра означает отсутствие записи в графе, а не доказательство отсутствия исторического контакта.';box.appendChild(empty);return;}
- edges.forEach(e=>{
-  const card=document.createElement('article');card.style.cssText='border:1px solid var(--line);border-radius:10px;padding:11px';
-  const kind=document.createElement('div');kind.className='small muted';kind.textContent=e.type+' · '+e.status+' · уверенность: '+e.confidence;card.appendChild(kind);
-  const title=document.createElement('h4');title.style.cssText='margin:6px 0;font-size:.95rem';title.textContent=e.label;card.appendChild(title);
-  const desc=document.createElement('p');desc.className='small';desc.textContent=e.description;card.appendChild(desc);
-  const evidence=document.createElement('p');evidence.className='small muted';evidence.textContent='Основание: '+e.evidence;card.appendChild(evidence);
-  const link=document.createElement('a');link.href=e.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Проверить источник: '+e.sourceTitle;card.appendChild(link);box.appendChild(card);
- });
-}
-function drawCultureMap(items){
- const canvas=$('culture-map');if(!canvas)return;
- const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
- ctx.clearRect(0,0,w,h);ctx.fillStyle='#090a10';ctx.fillRect(0,0,w,h);
- cultureNodes=items.map((trace,i)=>({trace,x:55+i*(w-110)/Math.max(1,items.length-1),y:95+(i%2)*95}));
- const nodeById=new Map(cultureNodes.map(n=>[n.trace.id,n]));
- culturalRelations.forEach(edge=>{
-  const a=nodeById.get(edge.from),b=nodeById.get(edge.to);if(!a||!b)return;
-  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2,Math.min(a.y,b.y)-38,b.x,b.y);
-  ctx.strokeStyle=edge.status==='DOCUMENTED'?'rgba(240,171,252,.8)':'rgba(147,197,253,.45)';
-  ctx.lineWidth=edge.status==='DOCUMENTED'?2.5:1.5;ctx.stroke();
-  const mx=(a.x+b.x)/2,my=(a.y+b.y)/2-20;ctx.fillStyle='#cbd5e1';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText(edge.type.replaceAll('_',' '),mx,my);
- });
- cultureNodes.forEach(n=>{
-  const color=n.trace.kind==='documented-influence'?'#f0abfc':n.trace.kind==='interpretive-framework'?'#fbbf24':'#93c5fd';
-  ctx.beginPath();ctx.arc(n.x,n.y,9,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
-  ctx.fillStyle='#f4f4f5';ctx.font='12px system-ui';ctx.textAlign=n.x<140?'left':n.x>w-140?'right':'center';
-  const title=n.trace.title;for(let i=0;i<Math.min(2,Math.ceil(title.length/20));i++)ctx.fillText(title.slice(i*20,(i+1)*20),n.x,n.y+(n.y<150?27:33)+i*14);
- });
- ctx.fillStyle='#a1a1aa';ctx.textAlign='left';ctx.font='11px system-ui';ctx.fillText('Показаны только рёбра из cultural-relations.json; сравнительные связи не означают прямого влияния.',14,h-14);
-}
-function bindCulturalTraces(){
- $('culture-query').addEventListener('input',renderCulturalTraces);
- $('culture-kind').addEventListener('change',renderCulturalTraces);
- $('culture-map').addEventListener('click',event=>{
-  const canvas=$('culture-map'),rect=canvas.getBoundingClientRect();
-  const x=(event.clientX-rect.left)*canvas.width/rect.width,y=(event.clientY-rect.top)*canvas.height/rect.height;
-  const node=cultureNodes.find(n=>Math.hypot(n.x-x,n.y-y)<22);
-  if(node){$('culture-query').value=node.trace.title;renderCulturalTraces();}
- });
-}
-let cosmicStages=[];
-let cosmicNodes=[];
-async function loadCosmicAtlas(){
- const status=$('cosmic-status');
- try{
-  const response=await fetch('data/cosmic-to-ai-atlas.json');
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const data=await response.json();
-  if(!Array.isArray(data.stages))throw new Error('Некорректная структура атласа');
-  cosmicStages=data.stages;
-  drawCosmicAtlas('all');
-  if(cosmicStages.length)showCosmicDetail(cosmicStages[0].id);
- }catch(error){status.textContent='Не удалось загрузить карту: '+error.message+'. Откройте через GitHub Pages или локальный веб-сервер.';}
-}
-function drawCosmicAtlas(filter){
- const canvas=$('cosmic-atlas');if(!canvas)return;
- const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
- ctx.clearRect(0,0,w,h);ctx.fillStyle='#090a10';ctx.fillRect(0,0,w,h);
- const visible=cosmicStages.filter(s=>filter==='all'||(filter==='bio'?['происхождение жизни','биология','эволюция'].includes(s.domain):(s.domain==='история'||s.domain==='технологии'||s.domain==='ИИ'||s.domain==='антропология')));
- const palette={scientific:'#e4e4e7','open-question':'#fbbf24',hypothesis:'#f472b6'};
- cosmicNodes=visible.map((stage,i)=>({stage,x:60+i*(w-120)/Math.max(1,visible.length-1),y:150+(i%2)*115}));
- ctx.font='12px system-ui';ctx.textAlign='center';
- cosmicNodes.forEach((node,i)=>{
-  if(i===0)return;
-  const prev=cosmicNodes[i-1];
-  ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.bezierCurveTo((prev.x+node.x)/2,prev.y-70,(prev.x+node.x)/2,node.y+70,node.x,node.y);
-  ctx.strokeStyle='rgba(160,180,220,.35)';ctx.lineWidth=2;ctx.stroke();
- });
- cosmicNodes.forEach(node=>{
-  const color=palette[node.stage.kind]||'#93c5fd';
-  ctx.beginPath();ctx.arc(node.x,node.y,12,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
-  ctx.beginPath();ctx.arc(node.x,node.y,19,0,Math.PI*2);ctx.strokeStyle=color+'66';ctx.lineWidth=1;ctx.stroke();
-  const label=node.stage.title;
-  const lines=[];for(let i=0;i<label.length;i+=19)lines.push(label.slice(i,i+19));
-  ctx.fillStyle='#f4f4f5';lines.slice(0,3).forEach((line,j)=>ctx.fillText(line,node.x,node.y+(node.y<200?34:42)+j*15));
-  ctx.fillStyle='#a1a1aa';ctx.fillText(node.stage.era,node.x,node.y+(node.y<200?84:92));
- });
- ctx.fillStyle='#a1a1aa';ctx.textAlign='left';ctx.fillText('Условные обозначения:',18,h-62);
- ctx.fillStyle='#e4e4e7';ctx.fillText('● подтверждённая общая научная рамка',18,h-43);
- ctx.fillStyle='#fbbf24';ctx.fillText('● открытый вопрос',330,h-43);
- ctx.fillStyle='#f472b6';ctx.fillText('● гипотеза / интерпретация',500,h-43);
- $('cosmic-status').textContent='Показано узлов: '+visible.length+' из '+cosmicStages.length+'. Нажмите на узел для описания. Линии обозначают концептуальную последовательность, не одинаковую степень доказанности.';
-}
-function showCosmicDetail(id){
- const stage=cosmicStages.find(s=>s.id===id);if(!stage)return;
- const box=$('cosmic-detail');box.replaceChildren();
- const title=document.createElement('h3');title.textContent=stage.title;title.style.marginTop='0';box.appendChild(title);
- const era=document.createElement('p');era.className='small muted';era.textContent=stage.era+' · '+stage.domain+' · статус: '+stage.kind;box.appendChild(era);
- const summary=document.createElement('p');summary.textContent=stage.summary;box.appendChild(summary);
- const question=document.createElement('p');question.className='small';question.textContent='Исследовательский вопрос: '+stage.question;box.appendChild(question);
- const link=document.createElement('a');link.href=stage.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Источник: '+stage.sourceTitle;box.appendChild(link);
- const canvas=$('cosmic-atlas'),node=cosmicNodes.find(n=>n.stage.id===id);
- if(node&&canvas){const ctx=canvas.getContext('2d');ctx.beginPath();ctx.arc(node.x,node.y,23,0,Math.PI*2);ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.stroke();}
-}
-function bindCosmicAtlas(){
- $('cosmic-fit').addEventListener('click',()=>drawCosmicAtlas('all'));
- $('cosmic-bio').addEventListener('click',()=>drawCosmicAtlas('bio'));
- $('cosmic-culture').addEventListener('click',()=>drawCosmicAtlas('culture'));
- $('cosmic-atlas').addEventListener('click',event=>{
-  const canvas=$('cosmic-atlas'),rect=canvas.getBoundingClientRect();
-  const x=(event.clientX-rect.left)*canvas.width/rect.width,y=(event.clientY-rect.top)*canvas.height/rect.height;
-  const node=cosmicNodes.find(n=>Math.hypot(n.x-x,n.y-y)<26);
-  if(node)showCosmicDetail(node.stage.id);
- });
-}
-let historyEvents=[];
-async function loadHistory(){
- const status=$('history-status');
- try{
-  const response=await fetch('data/historical-events.json');
-  if(!response.ok)throw new Error('Не удалось загрузить data/historical-events.json (HTTP '+response.status+').');
-  const payload=await response.json();
-  if(!payload||!Array.isArray(payload.events))throw new Error('Формат набора исторических событий не распознан.');
-  historyEvents=payload.events;
-  renderHistory();
- }catch(error){status.textContent='Исторические данные пока недоступны: '+error.message+' Если страницу открыли как локальный файл, запустите её через веб-сервер или GitHub Pages.';}
-}
-function renderHistory(){
- const query=$('history-query').value.trim().toLocaleLowerCase();
- const year=$('history-year').value.trim();
- const exactDate=$('history-date').value.trim();
- const visible=historyEvents.filter(ev=>{
-  if(exactDate&&ev.date!==exactDate)return false;
-  if(!exactDate&&year&&String(ev.date).slice(0,4)!==year)return false;
-  const text=[ev.title,ev.region,ev.summary,...(ev.actors||[]),...(ev.places||[]),...(ev.tags||[])].join(' ').toLocaleLowerCase();
-  return !query||text.includes(query);
- }).sort((a,b)=>a.date.localeCompare(b.date));
- $('history-status').textContent='Показано '+visible.length+' из '+historyEvents.length+' демонстрационных событий. Набор не является полной мировой хроникой.';
- const container=$('history-events');container.replaceChildren();
- visible.forEach(ev=>{
-  const card=document.createElement('article');card.style.cssText='border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0';
-  const date=document.createElement('div');date.className='small muted';date.textContent=ev.date+' · '+ev.region;card.appendChild(date);
-  const title=document.createElement('h3');title.style.cssText='font-size:1rem;margin:7px 0';title.textContent=ev.title;card.appendChild(title);
-  const summary=document.createElement('p');summary.className='small';summary.textContent=ev.summary;card.appendChild(summary);
-  const actors=document.createElement('p');actors.className='small muted';actors.textContent='Участники: '+(ev.actors||[]).join(', ');card.appendChild(actors);
-  const tags=document.createElement('p');tags.className='small';tags.textContent='Темы: '+(ev.tags||[]).join(' · ');card.appendChild(tags);
-  const link=document.createElement('a');link.href=ev.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Источник: '+ev.sourceTitle;link.className='small';card.appendChild(link);
-  const status=document.createElement('div');status.className='small muted';status.style.marginTop='7px';status.textContent='Эпистемический статус: '+ev.status+' · оценка источника: '+ev.confidence;card.appendChild(status);
-  container.appendChild(card);
- });
- drawHistoryMap(visible);
-}
-function drawHistoryMap(events){
- const canvas=$('history-map');if(!canvas)return;
- const ctx=canvas.getContext('2d');const w=canvas.width,h=canvas.height;
- ctx.clearRect(0,0,w,h);ctx.fillStyle='#0b0b0d';ctx.fillRect(0,0,w,h);
- if(!events.length){ctx.fillStyle='#bbb';ctx.textAlign='center';ctx.fillText('Нет событий по заданному фильтру',w/2,h/2);return;}
- const sorted=[...events].sort((a,b)=>a.date.localeCompare(b.date));
- const nodes=sorted.map((ev,i)=>({ev,x:events.length===1?w/2:60+i*(w-120)/(events.length-1),y:80+(i%3)*65}));
- const links=[];
- for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
-  const a=nodes[i].ev,b=nodes[j].ev;
-  const common=(a.tags||[]).filter(t=>(b.tags||[]).includes(t));
-  const sharedActors=(a.actors||[]).filter(t=>(b.actors||[]).includes(t));
-  if(common.length||sharedActors.length)links.push({a:nodes[i],b:nodes[j],label:sharedActors.length?'общие участники':'общая тема'});
- }
- links.forEach(l=>{ctx.beginPath();ctx.moveTo(l.a.x,l.a.y);ctx.lineTo(l.b.x,l.b.y);ctx.strokeStyle='rgba(180,190,210,.22)';ctx.lineWidth=1;ctx.stroke();});
- nodes.forEach(n=>{
-  ctx.beginPath();ctx.arc(n.x,n.y,7,0,Math.PI*2);ctx.fillStyle='#e4e4e7';ctx.fill();
-  ctx.fillStyle='#f4f4f5';ctx.font='12px system-ui';ctx.textAlign=n.x>w-150?'right':n.x<150?'left':'center';
-  ctx.fillText(n.ev.date.slice(0,4)+' · '+n.ev.title.slice(0,28),n.x,n.y-14);
- });
- ctx.fillStyle='#aaa';ctx.textAlign='left';ctx.font='11px system-ui';ctx.fillText('Линии = общие теги/участники в выбранной выборке, не доказательство причинности',16,h-14);
-}
-function renderAtlas(atlas){
- const body=$('atlas-rows');if(!body)return;body.replaceChildren();
- atlas.layers.forEach(layer=>{const tr=document.createElement('tr');[layer.system,layer.value,layer.method+' · '+layer.source+' · Неопределённость: '+layer.uncertainty,layer.status].forEach((value,index)=>{const td=document.createElement('td');td.textContent=value;td.style.padding='9px';td.style.borderBottom='1px solid var(--line)';td.style.verticalAlign='top';if(index===3)td.style.whiteSpace='nowrap';tr.appendChild(td);});body.appendChild(tr);});
-}
-let lastProjectionResult=null;
-function drawProjection(r){
- lastProjectionResult=r;
- const canvas=$('time-projection');if(!canvas)return;const ctx=canvas.getContext('2d');if(!ctx)return;
- const w=canvas.width,h=canvas.height,cx=w/2,cy=h/2;
- ctx.clearRect(0,0,w,h);ctx.fillStyle='#050505';ctx.fillRect(0,0,w,h);
- const rotationX=projectionView.rx*Math.PI/180,rotationY=projectionView.ry*Math.PI/180;
- const focal=430*projectionView.scale;
- function rotate(p){const cyy=Math.cos(rotationY),syy=Math.sin(rotationY),cxx=Math.cos(rotationX),sxx=Math.sin(rotationX);const x=p.x*cyy-p.z*syy,z=p.x*syy+p.z*cyy;return{x,y:p.y*cxx-z*sxx,z:p.y*sxx+z*cxx};}
- function project(p){const q=rotate(p),depth=focal/(focal+q.z+240);return{x:cx+q.x*depth,y:cy+q.y*depth,z:q.z,depth};}
- const cycles=[
-  {name:'Tzolk’in · 260',period:260,phase:((r.jdn-r.correlation)%260+260)%260,radius:145,y:-52,tilt:.35},
-  {name:'Haab’ · 365',period:365,phase:((r.jdn-r.correlation)%365+365)%365,radius:112,y:2,tilt:-.42},
-  {name:'Египетский год · 365',period:365,phase:r.egyptian.dayOfYear-1,radius:80,y:55,tilt:.55},
-  {name:'Long Count · 144 000',period:144000,phase:((r.jdn-r.correlation)%144000+144000)%144000,radius:49,y:0,tilt:-.15}
- ];
- const stars=[];for(let i=0;i<95;i++){const x=((i*137.5)%w),y=((i*71.3)%h);stars.push({x,y,a:.18+(i%5)*.1});}
- stars.forEach(s=>{ctx.fillStyle='rgba(210,225,255,'+s.a+')';ctx.fillRect(s.x,s.y,1.5,1.5);});
- // Faint 3D reference axes.
- const axes=[[{x:-225,y:0,z:0},{x:225,y:0,z:0}],[{x:0,y:-170,z:0},{x:0,y:170,z:0}],[{x:0,y:0,z:-150},{x:0,y:0,z:150}]];
- axes.forEach(a=>{const p=project(a[0]),q=project(a[1]);ctx.beginPath();ctx.strokeStyle='#242b33';ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();});
- const renderItems=[];
- cycles.forEach((ring,idx)=>{
-  const pts=[];for(let t=0;t<=180;t++){const a=t/180*Math.PI*2;const local={x:Math.cos(a)*ring.radius,y:Math.sin(a)*ring.radius*Math.cos(ring.tilt)+ring.y,z:Math.sin(a)*ring.radius*Math.sin(ring.tilt)};pts.push(project(local));}
-  ctx.beginPath();pts.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});ctx.closePath();ctx.strokeStyle=['#8fa9c4','#d3dbe5','#9da8b4','#ffffff'][idx];ctx.globalAlpha=.62;ctx.lineWidth=1.2;ctx.stroke();ctx.globalAlpha=1;
-  for(let t=0;t<36;t++){const a=t/36*Math.PI*2;const p=project({x:Math.cos(a)*ring.radius,y:Math.sin(a)*ring.radius*Math.cos(ring.tilt)+ring.y,z:Math.sin(a)*ring.radius*Math.sin(ring.tilt)});ctx.beginPath();ctx.fillStyle=t%3===0?'#cbd7e5':'#687887';ctx.arc(p.x,p.y,t%3===0?1.8:1,0,Math.PI*2);ctx.fill();}
-  const a=ring.phase/ring.period*Math.PI*2-Math.PI/2;
-  const marker=project({x:Math.cos(a)*ring.radius,y:Math.sin(a)*ring.radius*Math.cos(ring.tilt)+ring.y,z:Math.sin(a)*ring.radius*Math.sin(ring.tilt)});
-  renderItems.push({ring,marker,idx});
- });
- // Depth-order markers for a clearer spatial reading.
- renderItems.sort((a,b)=>a.marker.z-b.marker.z);
- renderItems.forEach(({ring,marker,idx})=>{ctx.beginPath();ctx.strokeStyle='#f2f5f8';ctx.globalAlpha=.7;ctx.moveTo(cx,cy);ctx.lineTo(marker.x,marker.y);ctx.stroke();ctx.globalAlpha=1;ctx.beginPath();ctx.fillStyle='#fff';ctx.shadowColor='#a9d6ff';ctx.shadowBlur=10;ctx.arc(marker.x,marker.y,5,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.font='12px system-ui';ctx.fillStyle='#e2e8f0';ctx.textAlign=marker.x<cx?'right':'left';ctx.fillText(ring.name,marker.x+(marker.x<cx?-10:10),marker.y-8);});
- const center=project({x:0,y:0,z:0});ctx.beginPath();ctx.fillStyle='#fff';ctx.arc(center.x,center.y,3,0,Math.PI*2);ctx.fill();
- ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 18px system-ui';ctx.fillText(r.gregorian,cx,26);ctx.font='12px system-ui';ctx.fillStyle='#aeb8c5';ctx.fillText('JDN '+r.jdn+' · интерактивная 3D-проекция',cx,45);
- $('projection-caption').textContent='Схематическая 3D-проекция фаз календарных циклов. Положение маркеров вычислено по выбранной дате и корреляции; пространственная форма нужна для навигации и не означает физическую связь календарей.';
-}
-let projectionView={rx:0,ry:0,scale:1};
-const projectionPointers=new Map();
-let projectionDrag=null,projectionPinch=null,handTracker=null,handStream=null,handFrame=null,handBusy=false,lastHandPoint=null,lastPinch=null;
-function applyProjectionView(){
- const canvas=$('time-projection');
- canvas.style.transform='none';
- canvas.style.cursor=projectionDrag?'grabbing':'grab';
- if(lastProjectionResult)drawProjection(lastProjectionResult);
-}
-function resetProjectionView(){projectionView={rx:0,ry:0,scale:1};applyProjectionView();}
-function changeProjectionScale(delta){projectionView.scale=Math.max(.65,Math.min(1.8,projectionView.scale+delta));applyProjectionView();}
-function bindProjectionTouch(){
- const canvas=$('time-projection');
- canvas.addEventListener('pointerdown',event=>{
-  if(event.pointerType==='mouse'&&event.button!==0)return;
-  canvas.setPointerCapture(event.pointerId);projectionPointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
-  if(projectionPointers.size===1)projectionDrag={x:event.clientX,y:event.clientY};
-  if(projectionPointers.size===2){const pts=[...projectionPointers.values()];projectionPinch=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);projectionDrag=null;}
- });
- canvas.addEventListener('pointermove',event=>{
-  if(!projectionPointers.has(event.pointerId))return;
-  const previous=projectionPointers.get(event.pointerId),dx=event.clientX-previous.x,dy=event.clientY-previous.y;
-  projectionPointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
-  if(projectionPointers.size>=2){
-   const pts=[...projectionPointers.values()],dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
-   if(projectionPinch!==null&&dist>0)changeProjectionScale((dist-projectionPinch)*.004);
-   projectionPinch=dist;
-  }else if(projectionDrag){projectionView.ry=Math.max(-65,Math.min(65,projectionView.ry+dx*.45));projectionView.rx=Math.max(-55,Math.min(55,projectionView.rx-dy*.45));applyProjectionView();}
- });
- const end=event=>{projectionPointers.delete(event.pointerId);if(projectionPointers.size<2)projectionPinch=null;if(projectionPointers.size===1){const p=[...projectionPointers.values()][0];projectionDrag={x:p.x,y:p.y};}else projectionDrag=null;};
- canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);canvas.addEventListener('lostpointercapture',end);
- canvas.addEventListener('wheel',event=>{event.preventDefault();changeProjectionScale(event.deltaY<0?.06:-.06);},{passive:false});
- $('projection-reset').addEventListener('click',resetProjectionView);
-}
-function handGesture(landmarks){
- const index=landmarks[8],thumb=landmarks[4],indexPip=landmarks[6];
- const pinchDistance=Math.hypot(index.x-thumb.x,index.y-thumb.y),pinching=pinchDistance<.055;
- if(pinching){
-  if(lastPinch!==null)changeProjectionScale((lastPinch-pinchDistance)*8);
-  lastPinch=pinchDistance;
- }else lastPinch=null;
- const indexRaised=index.y<indexPip.y-.015;
- if(indexRaised){
-  if(lastHandPoint){const dx=index.x-lastHandPoint.x,dy=index.y-lastHandPoint.y;projectionView.ry=Math.max(-65,Math.min(65,projectionView.ry+dx*240));projectionView.rx=Math.max(-55,Math.min(55,projectionView.rx+dy*200));applyProjectionView();}
-  lastHandPoint={x:index.x,y:index.y};
- }else lastHandPoint=null;
-}
-async function startHandControl(){
- const status=$('hand-status'),start=$('hand-start'),stop=$('hand-stop');
- try{
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Браузер не предоставляет доступ к камере. Нужен HTTPS и поддерживаемый браузер.');
-  status.textContent='Запрашивается доступ к камере…';
-  const scriptUrl='https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js';
-  if(!window.Hands)await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=scriptUrl;script.onload=resolve;script.onerror=()=>reject(new Error('Не удалось загрузить библиотеку распознавания жестов. Проверьте подключение к сети.'));document.head.appendChild(script);});
-  handStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
-  const video=$('hand-video');video.srcObject=handStream;await video.play();
-  handTracker=new window.Hands({locateFile:file=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands/'+file});
-  handTracker.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.65,minTrackingConfidence:.55});
-  handTracker.onResults(results=>{
-   if(results.multiHandLandmarks&&results.multiHandLandmarks.length){handGesture(results.multiHandLandmarks[0]);status.textContent='Жест распознан. Поднимите указательный палец и двигайте рукой для вращения; соедините большой и указательный пальцы для масштаба.';}
-   else{lastHandPoint=null;lastPinch=null;status.textContent='Камера включена. Поместите кисть в кадр.';}
+
+<footer>Югатн · PSY-TOOLS · 50 современных методик и 18 колёс баланса <p>Инструменты для самостоятельного исследования и развития. Все данные хранятся только в вашем браузере. <a href="#tools-menu">К меню методик ↑</a></p></footer>
+
+<script src="./assets/psy-search.js?v=1"></script>
+<script>
+"use strict";
+(function () {
+  const grid = document.getElementById("homeToolsGrid");
+  const input = document.getElementById("homeSearch");
+  const clearBtn = document.getElementById("homeSearchClear");
+  const scopeHint = document.getElementById("homeScopeHint");
+  const emptyBox = document.getElementById("homeEmpty");
+  const emptyQ = document.getElementById("homeEmptyQ");
+  const emptyReset = document.getElementById("homeEmptyReset");
+  const chips = [...document.querySelectorAll("#homeCatFilters .chip")];
+  const cards = [...document.querySelectorAll("#homeToolsGrid .tool")];
+  const countEl = document.getElementById("homeCount");
+  const spoiler = document.getElementById("ambivalent-solipsism");
+  let activeCat = "modern";
+
+  const indexedCards = cards.map((card, origIdx) => {
+    const titleEl = card.querySelector("strong");
+    const descEl = card.querySelector("small");
+    const itemObj = {
+      title: titleEl ? titleEl.textContent : "",
+      desc: descEl ? descEl.textContent : "",
+      tags: card.getAttribute("data-tags") || "",
+      path: card.getAttribute("href") || ""
+    };
+    const searchIdx = window.PsySearch ? window.PsySearch.prepareIndex(itemObj) : null;
+    return {
+      card,
+      origIdx,
+      cats: (card.getAttribute("data-cat") || "").split(/\s+/),
+      fallbackText: (itemObj.title + " " + itemObj.desc + " " + itemObj.tags + " " + itemObj.path).toLowerCase().replace(/ё/g, "е"),
+      searchIdx
+    };
   });
-  start.disabled=true;stop.disabled=false;
-  const loop=async()=>{if(!handStream||!handTracker)return;if(video.readyState>=2&&!handBusy){handBusy=true;try{await handTracker.send({image:video});}catch(e){status.textContent='Ошибка распознавания жестов: '+e.message;}finally{handBusy=false;}}handFrame=requestAnimationFrame(loop);};
-  handFrame=requestAnimationFrame(loop);
-  status.textContent='Камера включена. Поместите кисть в кадр.';
- }catch(error){stopHandControl();status.textContent='Управление рукой не запущено: '+error.message;}
-}
-function stopHandControl(){
- if(handFrame)cancelAnimationFrame(handFrame);handFrame=null;
- if(handStream){handStream.getTracks().forEach(track=>track.stop());handStream=null;}
- const video=$('hand-video');if(video)video.srcObject=null;
- if(handTracker){try{handTracker.close();}catch(e){}handTracker=null;}
- handBusy=false;lastHandPoint=null;lastPinch=null;
- if($('hand-start'))$('hand-start').disabled=false;
- if($('hand-stop'))$('hand-stop').disabled=true;
- if($('hand-status'))$('hand-status').textContent='Камера выключена. Управление касаниями доступно без камеры.';
-}
-$('hand-start').addEventListener('click',startHandControl);
-$('hand-stop').addEventListener('click',stopHandControl);
-window.addEventListener('pagehide',stopHandControl);
-bindProjectionTouch();applyProjectionView();
-function run(){try{const date=$('gregorian').value;const corr=Number($('correlation').value);if(!date)throw new Error('Выберите григорианскую дату.');const epoch=$('egyptian-epoch').value;if(!epoch)throw new Error('Укажите расчётную египетскую эпоху.');const r=MayaTime.fromGregorian(date,corr,epoch);renderAtlas(MayaTime.atlasFromGregorian(date,corr,epoch));$('out-gregorian').textContent=r.gregorian;$('out-julian').textContent=r.julianDate;$('out-russian-era').textContent=r.russianEra.label;$('out-russian-era-detail').textContent=r.russianEra.caveat;$('out-long').textContent=r.longCount;$('out-days').textContent='Абсолютный номер дня: '+r.absoluteDay;$('out-tzolkin').textContent=r.tzolkin;$('out-haab').textContent=r.haab;$('out-egyptian').textContent=r.egyptian.label;$('out-egyptian-detail').textContent='День года '+r.egyptian.dayOfYear+' из 365 · эпоха: '+r.egyptianEpochDate;$('status').textContent='Вычислено локально. Корреляция GMT: '+corr+'.';drawProjection(r);}catch(e){$('status').textContent=e.message;}}
-bindCosmicAtlas();loadCosmicAtlas();bindCulturalTraces();loadCulturalTraces();bindPhilosophicalContinuity();loadPhilosophicalContinuity();bindArtScenarioModel();loadArtScenarioModel();
-$('history-query').addEventListener('input',renderHistory);$('history-year').addEventListener('input',()=>{ $('history-date').value='';renderHistory();});$('history-date').addEventListener('change',()=>{if($('history-date').value)$('history-year').value='';renderHistory();});$('history-use-date').addEventListener('click',()=>{$('history-date').value=$('gregorian').value;$('history-year').value='';renderHistory();});$('history-reset').addEventListener('click',()=>{$('history-query').value='';$('history-year').value='';$('history-date').value='';renderHistory();});loadHistory();
-$('convert').addEventListener('click',run);$('gregorian').addEventListener('change',run);$('correlation').addEventListener('change',run);$('egyptian-epoch').addEventListener('change',run);
-$('reverse').addEventListener('click',()=>{try{const corr=Number($('correlation').value);const jdn=MayaTime.parseLongCount($('longcount').value)+corr;$('reverse-result').textContent='Григорианская дата: '+MayaTime.gregorianFromJdn(jdn)+' (при корреляции '+corr+').';}catch(e){$('reverse-result').textContent=e.message;}});run();})();
-</script><script src="./src/life-milestones.js"></script><script src="./src/life-milestones-home.js"></script><script src="./src/pwa.js"></script></body></html>
+
+  function scoreEntry(q, entry) {
+    if (!q) return 1;
+    if (window.PsySearch && entry.searchIdx) {
+      return window.PsySearch.scoreMatch(q, entry.searchIdx);
+    }
+    const normQ = q.toLowerCase().replace(/ё/g, "е").split(/\s+/).filter(Boolean);
+    return normQ.every((tok) => entry.fallbackText.includes(tok)) ? 50 : 0;
+  }
+
+  function applyHomeFilter() {
+    const q = (input.value || "").trim();
+    const isSearching = q.length > 0;
+    if (clearBtn) clearBtn.hidden = !isSearching;
+    if (scopeHint) scopeHint.hidden = !isSearching;
+
+    const matched = [];
+    indexedCards.forEach((entry) => {
+      // During active search, automatically unlock ALL categories so no methodology is ever hidden
+      const catOk = isSearching || activeCat === "all" || entry.cats.includes(activeCat);
+      const sc = catOk ? scoreEntry(q, entry) : 0;
+      const vis = catOk && sc > 0;
+      entry.card.hidden = !vis;
+      if (vis) matched.push({ entry, score: sc });
+    });
+
+    if (grid) {
+      if (isSearching) {
+        matched.sort((a, b) => b.score - a.score || a.entry.origIdx - b.entry.origIdx);
+        matched.forEach((m) => grid.appendChild(m.entry.card));
+      } else {
+        indexedCards.forEach((entry) => grid.appendChild(entry.card));
+      }
+    }
+
+    const shown = matched.length;
+    if (emptyBox) {
+      emptyBox.hidden = shown > 0;
+      if (emptyQ) emptyQ.textContent = "«" + q + "»";
+    }
+    countEl.textContent = isSearching
+      ? ("Найдено: " + shown + " из " + cards.length)
+      : ("Показано: " + shown + " из " + cards.length);
+  }
+
+  chips.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.getAttribute("data-cat") || "all";
+      if (input.value) input.value = "";
+      chips.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      applyHomeFilter();
+    });
+  });
+
+  document.querySelectorAll(".quick-tag").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      input.value = btn.getAttribute("data-q") || btn.textContent || "";
+      applyHomeFilter();
+      input.focus();
+    });
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      applyHomeFilter();
+      input.focus();
+    });
+  }
+
+  if (emptyReset) {
+    emptyReset.addEventListener("click", () => {
+      input.value = "";
+      activeCat = "all";
+      chips.forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-cat") === "all")));
+      applyHomeFilter();
+      input.focus();
+    });
+  }
+
+  input.addEventListener("input", applyHomeFilter);
+  input.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && input.value) {
+      input.value = "";
+      applyHomeFilter();
+    } else if (ev.key === "Enter") {
+      const firstVisible = grid && grid.querySelector(".tool:not([hidden])");
+      if (firstVisible) {
+        ev.preventDefault();
+        location.href = firstVisible.href;
+      }
+    }
+  });
+  applyHomeFilter();
+
+  function openPhilosophyIfTargeted() {
+    const h = (location.hash || "").slice(1);
+    if (["ambivalent-solipsism", "concept", "laws", "practice", "sources", "system-stability"].includes(h)) {
+      if (spoiler) spoiler.open = true;
+    }
+  }
+  window.addEventListener("hashchange", openPhilosophyIfTargeted);
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", () => {
+      const h = (a.getAttribute("href") || "").slice(1);
+      if (["ambivalent-solipsism", "concept", "laws", "practice", "sources"].includes(h) && spoiler) {
+        spoiler.open = true;
+      }
+    });
+  });
+  openPhilosophyIfTargeted();
+})();
+</script>
+<script defer src="./assets/psy-menu.js?v=1"></script>
+</body></html>

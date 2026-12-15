@@ -119,18 +119,26 @@ function normalizeSaveSchema(value) {
 // Старые/повреждённые сохранения не должны показывать мир без лекарства.
 function normalizeCureState(s) {
   if (!s.branches || typeof s.branches !== 'object' || Array.isArray(s.branches)) s.branches = {};
+  const ending = (window.SX && typeof SX.currentEnding === 'function') ? SX.currentEnding(s) : '';
   const healed = (window.SX && typeof SX.isCuredSave === 'function')
     ? SX.isCuredSave(s)
-    : (s.lawInstalled === true || s.matrixCured === true || s.warsEnded === true ||
-       s.peace === true || s.trueEnding === true || s.liberated === true);
+    : (ending ? ending !== 'power' : (s.lawInstalled === true || s.matrixCured === true || s.warsEnded === true ||
+       s.peace === true || s.trueEnding === true || s.liberated === true));
   s.lawInstalled = healed;
   s.matrixCured = healed;
   s.warsEnded = healed;
+  s.peace = healed;
   if (healed) {
     s.law = s.law || 'ambivalent-development';
     s.branches.law = 'installed';
     s.branches.matrix = 'cured';
     s.branches.wars = 'ended';
+  } else if (ending === 'power') {
+    // Новый цикл с пультом не должен наследовать текущий мир от прошлой победы.
+    s.law = null;
+    delete s.branches.law;
+    delete s.branches.matrix;
+    delete s.branches.wars;
   }
   return s;
 }
@@ -147,9 +155,15 @@ function normalizeSettings(s) {
   s.settings.flash = s.settings.flash !== false;
   return s;
 }
-const save = { schema: SAVE_SCHEMA, best: 0, rebirths: 0, portal: {}, muted: false, settings: { shake: true, flash: true }, stage: 0, cycle: 1, intro: false, introVersion: 0, wins: 0, memories: {}, trueEnding: false, weapons: {}, freed: 0, hacks: 0, episodes: {}, branches: {}, lastEpisode: 'main', hero: 'yugatn', heroChosen: false, coopHero: 'brotsky', lawInstalled: false, matrixCured: false, warsEnded: false, cures: 0, law: null };
+const save = { schema: SAVE_SCHEMA, best: 0, rebirths: 0, portal: {}, muted: false, settings: { shake: true, flash: true }, stage: 0, cycle: 1, intro: false, introVersion: 0, wins: 0, memories: {}, trueEnding: false, weapons: {}, freed: 0, hacks: 0, episodes: {}, branches: {}, lastEpisode: 'main', hero: 'yugatn', heroChosen: false, coopHero: 'brotsky', lawInstalled: false, matrixCured: false, warsEnded: false, cures: 0, law: null, peace: false, lastEnding: '' };
 // Выбор героя влияет на набор спрайтов, но не меняет канонический сюжет.
 function heroPalKeyFor(hero, mode) {
+  if (hero === 'jack') {
+    if (mode === 'matrix') return 'JM';
+    if (mode === 'flash') return 'JF';
+    if (mode === 'barrier') return 'JB';
+    return 'J';
+  }
   const bro = hero === 'brotsky';
   if (mode === 'matrix') return bro ? 'S' : 'M';
   if (mode === 'flash') return bro ? 'T' : 'F';
@@ -160,6 +174,7 @@ function heroPalKey(mode) {
   return heroPalKeyFor((typeof G !== 'undefined' && G && G.hero) || save.hero, mode);
 }
 function heroDef(id) {
+  if (id === 'jack') return (window.SX && SX.HEROES && SX.HEROES.jack) || { id: 'jack', name: 'ДЖЕК', look: 'КОРОТКИЕ ВОЛОСЫ · СВЕТЛЫЙ КОМБИНЕЗОН', role: 'ПАТРУЛЬ 49', description: '' };
   const hid = (window.SX && SX.normalizeHeroId) ? SX.normalizeHeroId(id) : (id === 'brotsky' ? 'brotsky' : 'yugatn');
   return (window.SX && SX.HEROES && SX.HEROES[hid]) || { id: hid, name: hid === 'brotsky' ? 'БРОЦКИЙ' : 'ЮГАТН', look: hid === 'brotsky' ? 'КРУГЛЫЕ ОЧКИ · БЕЗ БОРОДЫ' : 'КРУГЛЫЕ ОЧКИ · БОРОДА', role: '', description: '' };
 }
@@ -187,11 +202,16 @@ function loadSave(cb) {
         normalizeHeroState(save);
         normalizeSettings(save);
         normalizeCureState(save);
+        if (typeof normalizeRealitySave === 'function') normalizeRealitySave(save);
       }
     } catch (e) { /* битое сохранение */ }
   };
   try { apply(localStorage.getItem(SAVE_KEY)); } catch (e) { /* нет доступа */ }
-  const finish = () => { if (done) return; done = true; cb(); };
+  const finish = () => {
+    if (done) return; done = true;
+    if (typeof normalizeRealitySave === 'function') normalizeRealitySave(save);
+    cb();
+  };
   if (tgv('6.9')) {
     tgTry(() => TG.CloudStorage.getItem(SAVE_KEY, (err, val) => { if (!err && val) apply(val); finish(); }));
     setTimeout(finish, 1500);
@@ -202,6 +222,7 @@ function writeSave() {
   normalizeHeroState(save);
   normalizeSettings(save);
   normalizeCureState(save);
+  if (typeof normalizeRealitySave === 'function') normalizeRealitySave(save);
   const s = JSON.stringify(save);
   try { localStorage.setItem(SAVE_KEY, s); } catch (e) { /* приватный режим */ }
   if (tgv('6.9')) tgTry(() => TG.CloudStorage.setItem(SAVE_KEY, s, () => {}));

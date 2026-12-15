@@ -9,8 +9,8 @@ const MoscowFX = {
     const wrap = (v, n) => ((v % n) + n) % n;
     const horizon = 158 - Math.round(camY * 0.12);
     // Рассвет над городом.
-    DC.globalAlpha = 0.22;
-    pcircle(DC, W * 0.78, 48 - Math.round(camY * 0.06), 27 + Math.sin(G.tick * 0.5) * 2, m ? '#3dff7a' : '#ffd1a1');
+    DC.globalAlpha = 0.14;
+    pcircle(DC, W * 0.78, 48 - Math.round(camY * 0.06), 27 + Math.sin(G.tick * 0.5) * 1.5, vc('moscow', 'sun', m));
     DC.globalAlpha = 1;
     // Дальний городской силуэт и башни.
     let off = -((camX * 0.12) % 160);
@@ -18,13 +18,13 @@ const MoscowFX = {
     for (let i = -1; i < W / 160 + 2; i++) {
       const x = i * 160 + off, n = i + seg;
       const h = 30 + Math.floor(hash(n, 21) * 46);
-      rr(x, horizon - h, 112, h, m ? '#04140a' : '#1a1724');
-      rr(x + 10, horizon - h - 10, 26, 10, m ? '#072412' : '#242031');
-      rr(x + 72, horizon - h - 18, 18, 18, m ? '#072412' : '#282135');
-      rr(x + 79, horizon - h - 25, 4, 8, m ? '#0a3a18' : '#4a3652');
+      rr(x, horizon - h, 112, h, vc('moscow', 'far', m));
+      rr(x + 10, horizon - h - 10, 26, 10, vc('moscow', 'far2', m));
+      rr(x + 72, horizon - h - 18, 18, 18, vc('moscow', 'far2', m));
+      rr(x + 79, horizon - h - 25, 4, 8, vc('moscow', 'edge', m));
       for (let wy = horizon - h + 8; wy < horizon - 6; wy += 11) {
         for (let wx = 8; wx < 104; wx += 16) {
-          if (hash(n * 13 + wx, wy) < 0.24) rr(x + wx, wy, 4, 3, m ? '#0f5c28' : '#7a5a72');
+          if (hash(n * 13 + wx, wy) < 0.12) rr(x + wx, wy, 4, 3, vc('moscow', 'window', m));
         }
       }
     }
@@ -34,14 +34,14 @@ const MoscowFX = {
       const poff = wrap(camX * 0.72 - travel * 1.02, 92);
       for (let i = -1; i < W / 92 + 2; i++) {
         const x = i * 92 + poff;
-        rr(x, 46, 3, horizon - 46, m ? '#0a3a18' : '#3a3040');
-        rr(x - 12, 57, 27, 2, m ? '#0f5c28' : '#6c5264');
-        rr(x - 8, 63, 20, 1, m ? '#0f5c28' : '#513c4c');
+        rr(x, 46, 3, horizon - 46, vc('moscow', 'line', m));
+        rr(x - 12, 57, 27, 2, vc('moscow', 'edge', m));
+        rr(x - 8, 63, 20, 1, vc('moscow', 'line', m));
       }
-      rr(0, horizon + 1, W, 2, m ? '#0f5c28' : '#8c6474');
+      rr(0, horizon + 1, W, 2, vc('moscow', 'edge', m));
       const tie = wrap(camX * 1.1 - travel * 1.45, 18);
-      for (let i = -1; i < W / 18 + 2; i++) rr(i * 18 + tie, horizon + 10, 11, 3, m ? '#0a3a18' : '#473240');
-      rr(0, horizon + 22, W, 2, m ? '#178a3c' : '#a17383');
+      for (let i = -1; i < W / 18 + 2; i++) rr(i * 18 + tie, horizon + 10, 11, 3, vc('moscow', 'line', m));
+      rr(0, horizon + 22, W, 2, vc('moscow', 'edge', m));
     } else {
       // Улицы Москвы: витрины, окна и указатели.
       off = -((camX * 0.36) % 112);
@@ -49,15 +49,15 @@ const MoscowFX = {
       for (let i = -1; i < W / 112 + 2; i++) {
         const x = i * 112 + off, n = i + seg;
         const h = 30 + Math.floor(hash(n, 31) * 48);
-        rr(x + 5, horizon - h, 88, h, m ? '#05130a' : '#211b29');
-        rr(x + 5, horizon - h, 88, 2, m ? '#0a3a18' : '#5a435a');
+        rr(x + 5, horizon - h, 88, h, vc('moscow', 'far2', m));
+        rr(x + 5, horizon - h, 88, 2, vc('moscow', 'edge', m));
         for (let wy = horizon - h + 8; wy < horizon - 6; wy += 12) {
-          rr(x + 12, wy, 16, 4, m ? '#0a3a18' : '#6b5268');
-          rr(x + 42, wy, 16, 4, m ? '#0a3a18' : '#5b4658');
-          rr(x + 72, wy, 14, 4, m ? '#0a3a18' : '#75546a');
+          rr(x + 12, wy, 16, 4, vc('moscow', 'line', m));
+          rr(x + 42, wy, 16, 4, vc('moscow', 'line', m));
+          rr(x + 72, wy, 14, 4, vc('moscow', 'window', m));
         }
       }
-      rr(0, horizon + 1, W, 2, m ? '#0f5c28' : '#745165');
+      rr(0, horizon + 1, W, 2, vc('moscow', 'edge', m));
     }
   },
   drawPerson(x, gy, shirt, phase, sign) {
@@ -88,14 +88,14 @@ const MoscowFX = {
       const x = r.x + side * (18 + (row % 6) * 13 + Math.floor(row / 6) * 7);
       if (Math.abs(x - r.x) > spread) continue;
       const yy = gy + (row % 3 === 0 ? 0 : 2);
-      const colors = ['#5b6ea8', '#8a5d78', '#4c7c6c', '#9a744e', '#6b5a92'];
+      const colors = ['#687aa3', '#96677f', '#567f70', '#a0835f', '#766598'];
       const sign = r.joined && i % 7 === 0 ? 'ТЫ ЕСТЬ' : '';
-      this.drawPerson(x, yy, G.matrix ? '#178a3c' : colors[i % colors.length], (i + Math.floor(G.tick * 2)) % 2, sign);
+      this.drawPerson(x, yy, G.matrix ? vc('moscow', 'groundTop', true) : colors[i % colors.length], (i + Math.floor(G.tick * 2)) % 2, sign);
     }
     const c = r.joined ? '#7dff8e' : '#ffd84a';
     Font.draw(r.joined ? 'ТЫ В ТОЛПЕ · ПОДВАЛЬНЫЙ НЕ ОДИН' : r.name, r.x, gy - 74, c, { align: 'center', scale: 1 });
     if (!r.joined && G.bossDefeated) {
-      DC.globalAlpha = 0.18 + Math.sin(G.tick * 4) * 0.08;
+      DC.globalAlpha = 0.12 + Math.sin(G.tick * 3) * 0.04;
       pcircle(DC, r.x, gy - 24, 38, '#ffd84a');
       DC.globalAlpha = 1;
     }
